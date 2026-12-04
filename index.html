@@ -912,7 +912,7 @@ body.partner-mode .date-btn .chg{display:none}
 .mode-seg[hidden]{display:none}
 .mode-seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-family:var(--ui);font-weight:700;font-size:.92rem;color:var(--ink-soft);cursor:pointer}
 .mode-seg button[aria-pressed="true"]{background:var(--mint);color:var(--teal-ink, #0b3b37)}
-body.mode-akg #tab-hubs, body.mode-akg #tab-students, body.mode-akg #tab-sales, body.mode-akg #tab-lessons, body.mode-akg #tab-compositions{display:none!important}
+body.mode-akg #tab-diary, body.mode-akg #tab-hubs, body.mode-akg #tab-students, body.mode-akg #tab-sales, body.mode-akg #tab-lessons, body.mode-akg #tab-compositions{display:none!important}
 body:not(.mode-akg) #tab-classes{display:none!important}
 /* ---------- student search ---------- */
 .std-find{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
@@ -1029,7 +1029,47 @@ body:not(.colleague-mode) #tab-myclasses{display:none!important}
 .class-tile.new-tile{border-style:dashed;align-items:center;justify-content:center;color:var(--teal-ink);font-weight:700;flex-direction:row}
 .my-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
 .my-head h3{margin:0;font-size:1.5rem;flex:1}
-.site-foot{text-align:center;font-family:var(--ui);font-size:.85rem;color:var(--ink-soft);padding:26px 16px 30px;margin-top:10px;border-top:1px solid var(--line)}
+.site-foot{text-align:center;font-family:var(--ui);font-size:1.05rem;font-weight:600;line-height:1.5;color:var(--ink-soft);padding:34px 18px 40px;margin-top:16px;border-top:1px solid var(--line)}
+/* ---------- AKG round 2 ---------- */
+html{font-size:137.5%}
+@media (max-width:600px){html{font-size:131%}}
+:root{--cherry-soft:#F9CDD2;--cherry-ink:#8E1F2C;--cherry-line:#EFA3AC}
+.mode-seg button[data-mode="akg"][aria-pressed="true"]{background:var(--cherry-soft);color:var(--cherry-ink);box-shadow:0 4px 14px rgba(200,50,60,.18)}
+body.mode-akg .tab[aria-selected="true"]{background:var(--cherry-soft)!important;border-color:var(--cherry-soft)!important;color:var(--cherry-ink)!important;box-shadow:0 4px 14px rgba(200,50,60,.16)!important}
+body.mode-akg .class-tile[aria-pressed="true"]{border-color:var(--cherry-line);box-shadow:0 0 0 3px var(--cherry-soft)}
+body.mode-akg .level-btn[aria-pressed="true"]{background:var(--cherry-soft)!important;color:var(--cherry-ink)!important;box-shadow:none!important}
+.class-mats .band-head h3, .class-mats .band:has(> .band-empty) .band-head h3, #myDetail .band-head h3{font-size:2.05rem!important}
+@media (max-width:600px){.class-mats .band-head h3, .class-mats .band:has(> .band-empty) .band-head h3, #myDetail .band-head h3{font-size:1.6rem!important}}
+.class-levels{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.class-levels h4{margin:0 0 4px;font-family:var(--ui);font-size:1rem}
+.class-levels .hint{margin:0 0 8px}
+.lv-chips,#gvClasses{display:flex;flex-wrap:wrap;gap:6px}
+#gvClasses{align-items:center;margin:0 0 10px}
+.lv-chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-family:var(--ui);font-weight:600;font-size:.85rem;color:var(--ink);cursor:pointer}
+.lv-chip[aria-pressed="true"]{background:var(--cherry-soft);border-color:var(--cherry-line);color:var(--cherry-ink)}
+.coursebook{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
+.cb-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.cb-top h3{margin:0;flex:1;font-size:1.6rem}
+.cb-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cb-group{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--bg)}
+.cb-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cb-head h4{margin:0;flex:1;font-family:var(--ui);font-size:1rem}
+.cb-file{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.cb-file:first-of-type{border-top:0}
+.cb-file .link-btn{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--teal-ink,#0b3b37);text-decoration:underline;cursor:pointer;overflow-wrap:anywhere}
+.cb-file small{color:var(--ink-soft);white-space:nowrap}
+@media (max-width:760px){.cb-cols{grid-template-columns:1fr}}
+@media (max-width:600px){.band-head,.group-head{flex-wrap:wrap;row-gap:6px}.band-head .add,.group-head .add{padding:5px 10px}}
+.fb-btn{display:none}
+body.colleague-mode .fb-btn{display:inline-flex}
+.fb-list{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fb-list h4{margin:0 0 8px;font-family:var(--ui);font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.fb-item{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--bg)}
+.fb-item.is-new{border-color:var(--cherry-line);background:#FFF6F7}
+.fb-item p{margin:4px 0 8px;white-space:pre-wrap}
+.fb-meta{font-family:var(--ui);font-size:.85rem;color:var(--ink-soft)}
+.fb-actions{display:flex;align-items:center;gap:8px}
+.fb-actions select{padding:5px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:.9rem;background:var(--surface)}
 body.colleague-mode #modeSeg, body.colleague-mode #statPill, body.colleague-mode #remBanner, body.colleague-mode #bkBanner,
 body.colleague-mode [data-action="backup"], body.colleague-mode [data-action="add-link"], body.colleague-mode [data-action="edit-link"],
 body.colleague-mode [data-action="del-link"], body.colleague-mode [data-action="give-link"], body.colleague-mode [data-action="give-folder"],
@@ -1106,6 +1146,7 @@ body{background:var(--bg)!important}
       <button class="btn-icon" data-action="refresh" aria-label="Refresh" title="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
       <button class="btn btn-outline" data-action="backup"><svg class="i"><use href="#i-down"/></svg><span>Backup</span></button>
       <button class="btn btn-primary" data-action="add-link"><svg class="i"><use href="#i-plus"/></svg><span>Add link</span></button>
+      <button class="btn btn-outline fb-btn" data-action="fb-open">💬 <span>Feedback</span></button>
       <button class="btn-icon" data-action="change-pw" aria-label="Change my password" title="Change my password"><svg class="i"><use href="#i-key"/></svg></button>
       <button class="btn-icon" data-action="logout" aria-label="Log out" title="Log out"><svg class="i"><use href="#i-logout"/></svg></button>
     </div>
@@ -1586,6 +1627,7 @@ body{background:var(--bg)!important}
     <form id="gvForm">
       <p class="note-box" id="gvWhat"></p>
       <details class="gv-list"><summary class="linkish" id="gvListSum">See the links</summary><ul id="gvLinks"></ul></details>
+      <div id="gvClasses" hidden></div>
       <div class="field"><label for="gvSearch">Students</label><input type="search" id="gvSearch" placeholder="Search students…"></div>
       <div class="picker ex-picker" id="gvPick"></div>
       <div class="modal-foot"><button type="button" class="btn btn-outline" data-action="close">Cancel</button><button type="submit" class="btn btn-primary">Give</button></div>
@@ -1603,6 +1645,17 @@ body{background:var(--bg)!important}
     </form>
     <h3 class="section-title" style="margin-top:14px">Earlier homework for this class</h3>
     <div class="hw-list" id="chwList"></div>
+  </div>
+</div>
+<input type="file" id="cbFile" multiple hidden>
+<div class="overlay" id="mFeedback" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mFeedbackTitle">
+    <div class="modal-head"><h3 id="mFeedbackTitle">Feedback for Barbara</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <form id="fbForm">
+      <div class="field"><label for="fbKind">What is it about?</label><select id="fbKind"><option value="idea">💡 Idea for improvement</option><option value="bug">🛠 Something doesn't work</option><option value="material">📚 Material request</option></select></div>
+      <div class="field"><label for="fbText">Your message</label><textarea id="fbText" rows="6" required placeholder="e.g. It would help if the B1 grammar apps were…"></textarea></div>
+      <div class="modal-foot"><button type="button" class="btn btn-outline" data-action="close">Cancel</button><button type="submit" class="btn btn-primary">Send</button></div>
+    </form>
   </div>
 </div>
 <div class="overlay" id="mClassList" hidden>
@@ -2242,6 +2295,7 @@ async function loadAll(){
   await loadPartnerData();
   await loadTests();
   await loadColleagues();
+  await loadFeedback();
   updateCounts();
 }
 let schemaV3 = false;
@@ -2839,7 +2893,7 @@ async function copyText(text, msg){
   ta.remove();
 }
 function updateCounts(){
-  $('c-links').textContent = data.links.length;
+  $('c-links').textContent = akgLibrary() ? data.links.filter(l=>!akgSkip(l)).length : data.links.length;
   $('c-hubs').textContent = allHubs().length;
   $('c-stds').textContent = data.students.length;
   $('s-links').textContent = data.links.length; $('s-pkgs').textContent = data.packages.length; $('s-stds').textContent = data.students.length;
@@ -2848,7 +2902,7 @@ function updateCounts(){
   const r = reminders().length;
   $('c-rem').textContent = r; $('c-rem').hidden = !r;
   const banner = $('remBanner');
-  if (banner){ banner.hidden = !r || view==='diary'; $('remBannerText').textContent = r===1 ? '1 reminder: a 3-month bundle is ending soon' : `${r} reminders: bundles ending or exams coming up`; }
+  if (banner){ banner.hidden = !r || view==='diary' || hubMode==='akg'; $('remBannerText').textContent = r===1 ? '1 reminder: a 3-month bundle is ending soon' : `${r} reminders: bundles ending or exams coming up`; }
 }
 function busy(btn, on, label){ if (!btn) return; if (on){ btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.textContent = label || 'Saving…'; } else { btn.disabled = false; if (btn.dataset.label) btn.innerHTML = btn.dataset.label; } }
 
@@ -3102,14 +3156,14 @@ document.addEventListener('submit', e=>{ if (e.target.id==='lessonForm') saveLes
 /* ================= navigation ================= */
 const VIEWS = ['library','hubs','students','classes','tests','myclasses','diary','compositions','folder','sales','lessons'];
 function go(v){
-  applyMode(); updateBackupBanner();
+  applyMode(); updateBackupBanner(); try { updateCounts(); } catch(e){}
   if (hubMode==='akg' && AKG_HIDDEN_VIEWS.includes(v)) v = 'classes';
   if (hubMode!=='akg' && v==='classes') v = 'students';
   if (ROLE==='colleague' && !['library','tests','myclasses'].includes(v)) v = 'library';
   if (ROLE!=='colleague' && v==='myclasses') v = 'library';
   if (v!=='library' && selecting){ selecting = false; selected = new Set(); updateSelBar(); }
   view = v;
-  if ($('remBanner')) $('remBanner').hidden = !reminders().length || v==='diary';
+  if ($('remBanner')) $('remBanner').hidden = !reminders().length || v==='diary' || hubMode==='akg';
   VIEWS.forEach(x=>{
     $('view-'+x).hidden = x !== v;
     const tab = $('tab-'+x); if (tab) tab.setAttribute('aria-selected', x===v || (v==='folder' && x===folderReturn));
@@ -3198,16 +3252,22 @@ function cardHTML(l){
       <button class="btn-icon del" data-action="del-link" data-id="${esc(l.id)}" aria-label="Delete ${esc(l.title)}" title="Delete">${icon('trash')}</button>` : ''}
     </div></article>`;
 }
+const natTitle = (a,b)=>String(a.title||'').localeCompare(String(b.title||''), 'en', {numeric:true, sensitivity:'base'});
+function sortPortal(pt){ ((pt && pt.hubs) || []).forEach(x=>{ if (Array.isArray(x.links)) x.links.sort(natTitle); }); return pt; }
 const AKG_SKIP_LEVELS = ['Mini','Junior','Summer Camp','Baking with Alice','Professional English'];
-const AKG_SKIP_SUBS = ['ext:tedvocab'];
+const AKG_SKIP_SUBS = ['ext:tedvocab','listening','podcasts','cultural corner','ext:listening','ext:culture'];
+const AKG_FOLDER_SKIP = ['listening','podcasts','cultural corner'];
 const akgSkip = l => AKG_SKIP_LEVELS.includes(l.category) || AKG_SKIP_SUBS.includes(l.subcategory);
 const akgLibrary = () => ROLE==='colleague' || (ROLE==='owner' && hubMode==='akg');
 function renderLibrary(){
+  data.links.sort(natTitle);
   if (!akgLibrary()) return renderLibraryCore();
   if (AKG_SKIP_LEVELS.includes(level)){ level = 'ALL'; skill = 'ALL'; }
-  const all = data.links;
+  const all = data.links, own = OWN_SKILLS.slice();
+  if (AKG_FOLDER_SKIP.includes(skill)) skill = 'ALL';
   data.links = all.filter(l=>!akgSkip(l));
-  try { renderLibraryCore(); } finally { data.links = all; }
+  OWN_SKILLS.splice(0, OWN_SKILLS.length, ...own.filter(s=>!AKG_FOLDER_SKIP.includes(s)));
+  try { renderLibraryCore(); } finally { data.links = all; OWN_SKILLS.splice(0, OWN_SKILLS.length, ...own); }
   document.querySelectorAll('#levelNav .level-btn').forEach(b=>{ if (AKG_SKIP_LEVELS.includes(b.dataset.level)) b.remove(); });
 }
 function renderLibraryCore(){
@@ -3824,6 +3884,12 @@ function studentCard(s, opt={}){
   }
 }
 function hubCheckboxes(selected){
+  if (hubMode==='akg' && ROLE==='owner'){
+    /* AKG: whole levels and exams only – no 3-month bundles (bundles a student already has are kept as they are) */
+    const row = h => `<label class="pick-row"><input type="checkbox" name="stdHubs" value="${esc(h.id)}" ${selected.has(h.id)?'checked':''}><span aria-hidden="true">${h.emoji}</span><span class="t">${esc(h.title)}</span></label>`;
+    const keep = data.packages.filter(x=>selected.has(x.id)).map(x=>`<input type="checkbox" name="stdHubs" value="${esc(x.id)}" checked hidden>`).join('');
+    return `<div class="picker"><h5>Whole levels &amp; exams</h5>${akgLevelHubs().map(row).join('')}${keep}</div>`;
+  }
   const row = h => `<label class="pick-row"><input type="checkbox" name="stdHubs" value="${esc(h.id)}" ${selected.has(h.id)?'checked':''}><span aria-hidden="true">${h.emoji}</span><span class="t">${esc(h.title)}</span><small class="sub">${esc(h.kind==='bundle'?fmtDate(h.start)+' – '+fmtDate(h.end):h.sub)}</small></label>`;
   const bundles = data.packages.map(bundleHub);
   return `<div class="picker">${bundles.length?`<h5>Tailored 3-month bundles</h5>${bundles.map(row).join('')}`:''}<h5>Levels &amp; exams</h5>${categoryHubs().map(row).join('')}</div>`;
@@ -4274,6 +4340,7 @@ $('exForm').addEventListener('submit', saveExtras);
 $('hdForm').addEventListener('submit', saveHidden);
 $('gvForm').addEventListener('submit', saveGive);
 $('gvSearch').addEventListener('input', renderGvPick);
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-gvclass]'); if (!b) return; classMembers(b.dataset.gvclass).forEach(s=>{ if (gvHas(s) < gvLinks.length) gvSel.add(s.id); }); renderGvPick(); });
 $('gvPick').addEventListener('change', e=>{ const v = e.target.dataset.gv; if (v===undefined) return; e.target.checked ? gvSel.add(v) : gvSel.delete(v); });
 $('hdSearch').addEventListener('input', renderHdPick);
 $('hdOnly').addEventListener('change', renderHdPick);
@@ -4538,7 +4605,7 @@ async function stRefresh(){
   stRefresh.busy = true;
   try {
     const r = await sb.rpc('student_portal');
-    if (!r.error && r.data){ st.portal = r.data; if (st.tab==='links' && !document.activeElement?.closest?.('#studentView form')) renderStudentPage(); }
+    if (!r.error && r.data){ st.portal = sortPortal(r.data); if (st.tab==='links' && !document.activeElement?.closest?.('#studentView form')) renderStudentPage(); }
   } catch(e){} finally { stRefresh.busy = false; stRefresh.last = Date.now(); }
 }
 /* ================= individual links: any link picked for one student (BIM only, TED only, …) ================= */
@@ -4647,7 +4714,9 @@ function gvHas(s){
 }
 function renderGvPick(){
   const f = $('gvSearch').value.trim().toLowerCase();
-  const list = data.students.filter(s=>!f || s.name.toLowerCase().includes(f)).sort((a,b)=>a.name.localeCompare(b.name,'hu'));
+  const akg = hubMode==='akg' && ROLE==='owner';
+  const list = data.students.filter(s=>(!akg || classOf(s)) && (!f || s.name.toLowerCase().includes(f))).sort((a,b)=>a.name.localeCompare(b.name,'hu'));
+  const cls = $('gvClasses'); if (cls){ cls.hidden = !akg; if (akg) cls.innerHTML = '<span class="hint">Whole class:</span> ' + AKG_CLASSES.map(c=>`<button type="button" class="lv-chip" data-gvclass="${esc(c.id)}">${c.emoji} ${esc(c.title)} (${classMembers(c.id).length})</button>`).join(''); }
   $('gvPick').innerHTML = list.map(s=>{ const n = gvHas(s), all = n===gvLinks.length;
     return `<label class="pick-row"><input type="checkbox" data-gv="${esc(s.id)}" ${gvSel.has(s.id)?'checked':''} ${all?'disabled':''}><span class="t">${esc(s.name)}</span><small class="sub">${all ? 'already has '+(gvLinks.length>1?'all of them':'it') : n ? `has ${n} of ${gvLinks.length}` : ''}</small></label>`; }).join('')
     || `<p class="notes" style="margin:10px;color:var(--ink-soft)">${data.students.length ? 'No student matches.' : 'Add a student first.'}</p>`;
@@ -4744,7 +4813,7 @@ const AKG_CLASSES = [
   {id:'10k-yellow', title:'10K Yellow Group', level:'C1 exam preparatory', emoji:'🟨'},
   {id:'12k',        title:'12K Group',       level:'Spring Matura',       emoji:'🎓'}
 ];
-const AKG_HIDDEN_VIEWS = ['hubs','students','sales','lessons','compositions'];
+const AKG_HIDDEN_VIEWS = ['hubs','students','sales','lessons','compositions','diary'];
 /* material folders in a class: your own apps and external links of the same skill share one folder */
 const CLASS_FOLDERS = ['vocabulary','grammar','speaking','listening','reading','writing','podcasts','cultural corner','sample tests'];
 const CLASS_FOLDER_OF = {'ext:vocabulary':'vocabulary','ext:grammar':'grammar','ext:speaking':'speaking','ext:listening':'listening','ext:reading':'reading','ext:writing':'writing','ext:culture':'cultural corner','ext:tests':'sample tests','ext:tedvocab':'vocabulary','cae:mock':'sample tests'};
@@ -4772,7 +4841,7 @@ function applyMode(){
 }
 function setMode(m){
   hubMode = m; try { localStorage.setItem('lh_mode', m); } catch(e){}
-  go(m==='akg' ? (view==='library' || view==='diary' ? view : 'classes') : (view==='classes' ? 'students' : view));
+  go(m==='akg' ? (view==='library' || view==='tests' ? view : 'classes') : (view==='classes' ? 'students' : view));
   window.scrollTo(0,0);
 }
 function renderClasses(){
@@ -4787,9 +4856,9 @@ function renderClasses(){
   const shown = qv ? members.filter(s=>s.name.toLowerCase().includes(qv)) : members;
   const picked = members.find(s=>s.id===akgPick) || (qv && shown.length===1 ? shown[0] : null);
   /* material folders */
-  const links = classLinkIds(c.id).map(id=>data.links.find(l=>l.id===id)).filter(Boolean);
+  const links = classLinkIds(c.id).map(id=>data.links.find(l=>l.id===id)).filter(Boolean).sort(natTitle);
   const folders = [...CLASS_FOLDERS, ...[...new Set(links.map(classFolderOf))].filter(f=>!CLASS_FOLDERS.includes(f))];
-  const show = folders.filter(f=>['vocabulary','grammar','speaking','listening','reading','writing'].includes(f) || links.some(l=>classFolderOf(l)===f));
+  const show = folders.filter(f=>!AKG_FOLDER_SKIP.includes(f)).filter(f=>['vocabulary','grammar','speaking','reading','writing'].includes(f) || links.some(l=>classFolderOf(l)===f));
   const band = f => { const S = sk(f), items = links.filter(l=>classFolderOf(l)===f);
     return `<section class="band ${S.cls}">
       <div class="band-head"><span class="emoji" aria-hidden="true">${S.emoji}</span><h3>${esc(S.label)}</h3><span class="n">${items.length}</span>
@@ -4799,9 +4868,8 @@ function renderClasses(){
           <button type="button" class="btn-icon del" data-action="akg-del-mat" data-id="${esc(l.id)}" aria-label="Take ${esc(l.title)} away from the class" title="Take away from the class">${icon('x')}</button></div>`).join('')}</div>`
         : `<p class="band-empty">Nothing here yet.</p>`}
     </section>`; };
-  $('classDetail').innerHTML = `<div class="class-cols">
+  $('classDetail').innerHTML = courseBookHTML(c) + `<div class="class-cols">
     <div class="class-panel">
-      <h3>${c.emoji} ${esc(c.title)}</h3>
       <div class="search"><svg class="i"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
       <div class="class-tools">
@@ -4810,6 +4878,9 @@ function renderClasses(){
       </div>
       <form class="class-add" id="akgAddForm"><label class="sr" for="akgNewName">Add a student to ${esc(c.title)}</label><input id="akgNewName" placeholder="Add a student: full name" autocomplete="off" list="akgNameList"><datalist id="akgNameList">${privateStudents().map(s=>`<option value="${esc(s.name)}">`).join('')}</datalist>
         <button type="submit" class="btn btn-primary btn-sm">${icon('plus')}Add</button></form>
+      <div class="class-levels"><h4>Whole levels for ${esc(c.title)}</h4>
+        <p class="hint">Click a level to give all of it to every student in the class. For single apps, use the + Add buttons.</p>
+        <div class="lv-chips">${akgLevelHubs().map(x=>`<button type="button" class="lv-chip" data-action="akg-level" data-id="${esc(x.id)}" aria-pressed="${classLevels(c.id).includes(x.id)}">${x.emoji||''} ${esc(x.title)}</button>`).join('')}</div></div>
       ${picked ? `<div class="class-student">${studentCard(picked, {akg:true})}</div>` : ''}
     </div>
     <div class="class-mats">${show.map(band).join('')}</div>
@@ -4817,6 +4888,89 @@ function renderClasses(){
   const inp = $('clsSearch');
   if (inp && hadFocus){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
 }
+function akgLevelHubs(){ return categoryHubs().filter(x=>!(x.kind==='level' && AKG_SKIP_LEVELS.includes(x.title))); }
+const classLevels = cid => ((akgData().levels||{})[cid] || []).filter(id=>akgLevelHubs().some(x=>x.id===id));
+async function giveHubsTo(students, ids){
+  for (const s of students){
+    const have = new Set((s.hubs||[]).map(m=>m.id)), add = ids.filter(id=>!have.has(id));
+    if (add.length) await q(sb.from('memberships').upsert(add.map(id=>({student_id:s.id, hub_id:id, joined:today()})), {onConflict:'student_id,hub_id', ignoreDuplicates:true}));
+    add.forEach(id=>(s.hubs = s.hubs||[]).push({id, date:today()}));
+  }
+}
+async function takeHubsFrom(students, ids){
+  for (const s of students){
+    const del = ids.filter(id=>(s.hubs||[]).some(m=>m.id===id));
+    if (del.length) await q(sb.from('memberships').delete().eq('student_id', s.id).in('hub_id', del));
+    s.hubs = (s.hubs||[]).filter(m=>!del.includes(m.id));
+  }
+}
+async function toggleClassLevel(hid){
+  const c = AKG_CLASSES.find(x=>x.id===akgClass), hub = findHub(hid); if (!c || !hub) return;
+  const a = akgData(); a.levels = a.levels || {};
+  const cur = classLevels(c.id), on = cur.includes(hid), members = classMembers(c.id);
+  if (on && !confirm(`Take the whole ${hub.title} away from ${c.title}? It disappears from the students' pages (single apps you added stay).`)) return;
+  try {
+    a.levels[c.id] = on ? cur.filter(x=>x!==hid) : [...cur, hid];
+    await saveAkg();
+    if (on) await takeHubsFrom(members, [hid]); else await giveHubsTo(members, [hid]);
+  } catch(e){ a.levels[c.id] = cur; renderClasses(); return; }
+  renderClasses();
+  toast(on ? `${hub.title} taken away from ${c.title}` : `${c.title} now has the whole ${hub.title}${members.length ? '' : ' – students you add will get it'}`);
+}
+/* coursebook files: private storage bucket "course-files", list kept with the class */
+let cbKind = 'book';
+const courseOf = cid => { const a = akgData(); a.books = a.books || {}; a.books[cid] = a.books[cid] || {title:'', files:[]}; return a.books[cid]; };
+function courseBookHTML(c){
+  const b = courseOf(c.id), files = b.files || [];
+  const row = f => `<div class="cb-file"><span aria-hidden="true">${/\.pdf$/i.test(f.name) ? '📕' : /\.(docx?|odt)$/i.test(f.name) ? '📝' : /\.(mp3|m4a|wav)$/i.test(f.name) ? '🎧' : /\.(pptx?|key)$/i.test(f.name) ? '📊' : '📄'}</span>
+      <button type="button" class="link-btn" data-action="cb-open" data-path="${esc(f.path)}">${esc(f.name)}</button><small>${esc(f.date||'')}</small>
+      <button type="button" class="btn-icon del" data-action="cb-del" data-path="${esc(f.path)}" aria-label="Delete ${esc(f.name)}" title="Delete">${icon('trash')}</button></div>`;
+  const group = (kind, label, empty) => { const fs = files.filter(f=>f.kind===kind);
+    return `<div class="cb-group"><div class="cb-head"><h4>${label}</h4><button type="button" class="btn btn-outline btn-sm" data-action="cb-upload" data-kind="${kind}">${icon('plus')}Upload</button></div>
+      ${fs.length ? fs.map(row).join('') : `<p class="band-empty">${empty}</p>`}</div>`; };
+  return `<section class="coursebook"><div class="cb-top"><h3>📘 ${b.title ? esc(b.title) : 'Coursebook'}</h3>
+      <button type="button" class="btn btn-outline btn-sm" data-action="cb-title">${icon('edit')}${b.title ? 'Rename' : 'Name the coursebook'}</button></div>
+    <div class="cb-cols">${group('book', 'Coursebook', 'Upload the coursebook (PDF) here.')}${group('supp', 'Supplementary material', 'The material we make for the coursebook goes here.')}</div></section>`;
+}
+async function renameCourseBook(){
+  const b = courseOf(akgClass), t = prompt('Title of the coursebook (e.g. Focus 3, 2nd edition)', b.title||''); if (t===null) return;
+  const old = b.title; b.title = t.trim();
+  try { await saveAkg(); } catch(e){ b.title = old; }
+  renderClasses();
+}
+async function uploadCourseFiles(files){
+  if (!files.length) return;
+  const cid = akgClass, b = courseOf(cid), added = [];
+  toast(`Uploading ${plural(files.length,'file')}…`);
+  for (const f of files){
+    const safe = f.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'_');
+    const path = `akg/${cid}/${Date.now().toString(36)}-${safe}`;
+    const r = await sb.storage.from('course-files').upload(path, f, {contentType:f.type||undefined});
+    if (r.error){ toast(/bucket/i.test(r.error.message||'') ? 'Run the latest learning-hub-tests.sql in Supabase first (it makes the coursebook storage)' : 'Upload failed: ' + (r.error.message||'')); break; }
+    added.push({path, name:f.name, kind:cbKind, date:today(), size:f.size});
+  }
+  if (!added.length) return;
+  b.files = [...(b.files||[]), ...added];
+  try { await saveAkg(); } catch(e){ return; }
+  renderClasses(); toast(`${plural(added.length,'file')} uploaded`);
+}
+async function openCourseFile(path){
+  const w = window.open('', '_blank');
+  const r = await sb.storage.from('course-files').createSignedUrls([path], 3600);
+  const url = r.data && r.data[0] && r.data[0].signedUrl;
+  if (!url){ if (w) w.close(); toast('Could not open the file'); return; }
+  if (w) w.location.href = url; else location.href = url;
+}
+async function deleteCourseFile(path){
+  const b = courseOf(akgClass), f = (b.files||[]).find(x=>x.path===path); if (!f) return;
+  if (!confirm(`Delete “${f.name}”?`)) return;
+  await sb.storage.from('course-files').remove([path]);
+  b.files = b.files.filter(x=>x.path!==path);
+  try { await saveAkg(); } catch(e){}
+  renderClasses(); toast('File deleted');
+}
+document.addEventListener('click', e=>{ const t = e.target.closest('[data-action="cb-upload"]'); if (t) cbKind = t.dataset.kind || 'book'; }, true);
+document.addEventListener('change', e=>{ if (e.target.id!=='cbFile') return; const fs = [...e.target.files]; e.target.value = ''; uploadCourseFiles(fs); });
 async function giveLinksTo(students, ids){
   for (const s of students){
     const add = ids.filter(id=>!extraIds(s).includes(id)), unhide = ids.filter(id=>hiddenIds(s).includes(id));
@@ -4844,6 +4998,7 @@ async function addToClass(e){
     akgData().students[s.id] = akgClass;
     await saveAkg();
     await giveLinksTo([s], classLinkIds(akgClass));
+    await giveHubsTo([s], classLevels(akgClass));
     akgPick = s.id;
   } catch(err){ busy(btn,false); return; }
   busy(btn,false); updateCounts(); renderClasses();
@@ -4852,7 +5007,7 @@ async function addToClass(e){
 async function leaveClass(sid){
   const s = data.students.find(x=>x.id===sid), c = AKG_CLASSES.find(x=>x.id===classOf(s||{})); if (!s || !c) return;
   if (!confirm(`Take ${s.name} out of ${c.title}? The class material disappears from their page; they become a private student.`)) return;
-  try { await takeLinksFrom([s], classLinkIds(c.id)); delete akgData().students[s.id]; await saveAkg(); } catch(e){ return; }
+  try { await takeLinksFrom([s], classLinkIds(c.id)); await takeHubsFrom([s], classLevels(c.id)); delete akgData().students[s.id]; await saveAkg(); } catch(e){ return; }
   akgPick = null; renderClasses(); toast(`${firstName(s.name)} is no longer in ${c.title}`);
 }
 function openClassMaterial(skillKey){
@@ -4895,6 +5050,11 @@ document.addEventListener('click', e=>{
   else if (a==='akg-class'){ akgClass = id; akgPick = null; try { localStorage.setItem('lh_akg_class', id); } catch(err){} if ($('clsSearch')) $('clsSearch').value = ''; renderClasses(); }
   else if (a==='akg-pick'){ akgPick = akgPick===id ? null : id; renderClasses(); if (akgPick) document.querySelector('.class-student')?.scrollIntoView({block:'nearest', behavior:'smooth'}); }
   else if (a==='akg-add-mat') openClassMaterial(t.dataset.skill);
+  else if (a==='akg-level') toggleClassLevel(id);
+  else if (a==='cb-upload') $('cbFile').click();
+  else if (a==='cb-open') openCourseFile(t.dataset.path);
+  else if (a==='cb-del') deleteCourseFile(t.dataset.path);
+  else if (a==='cb-title') renameCourseBook();
   else if (a==='akg-del-mat') removeClassMaterial(id);
   else if (a==='akg-leave') leaveClass(id);
   else if (a==='akg-hw') openClassHomework();
@@ -4969,7 +5129,7 @@ async function saveClassList(e){
       akgData().students[s.id] = akgClass; newcomers.push(s); added++;
     }
     await saveAkg();
-    if (newcomers.length) await giveLinksTo(newcomers, classLinkIds(akgClass));
+    if (newcomers.length){ await giveLinksTo(newcomers, classLinkIds(akgClass)); await giveHubsTo(newcomers, classLevels(akgClass)); }
   } catch(err){ busy(e.submitter, false); renderClasses(); return; }
   busy(e.submitter, false); closeAll(); updateCounts(); renderClasses();
   toast(`${plural(added,'student')} added${skipped.length ? ` · ${skipped.length} already in another class: ${skipped.join(', ')}` : ''}`);
@@ -4999,13 +5159,14 @@ async function loadColleagues(){
 function colleaguesHTML(){
   if (ROLE!=='owner') return '';
   return `<section class="class-panel colleagues"><h3>👩‍🏫 AKG colleagues</h3>
-    <p class="hint" style="margin:0">Colleagues see your library (without Mini, Junior, Summer Camp, Baking with Alice, Professional English and TED vocabulary) and your tests, and can make folders for their own classes. They never see your students, classes, results or private notes.</p>
+    <p class="hint" style="margin:0">Colleagues see your library and your tests, and can make folders for their own classes.</p>
     ${colleaguesReady ? `${(data.colleagues||[]).map(c=>`<div class="row-c"><span><b>${esc(c.name||'')}</b> · ${esc(c.email)}</span>
         <button type="button" class="btn-icon del" data-action="col-del" data-id="${esc(c.email)}" aria-label="Remove ${esc(c.name||c.email)}" title="Remove">${icon('trash')}</button></div>`).join('') || '<p class="hint" style="margin:0">No colleagues yet.</p>'}
       <form id="colForm"><input id="colName" placeholder="Name" required autocomplete="off"><input id="colEmail" type="email" placeholder="Their email (the one they log in with)" required autocomplete="off">
         <button type="submit" class="btn btn-primary btn-sm">${icon('plus')}Add</button></form>
       <p class="hint" style="margin:0">Then create their login in Supabase: <b>Authentication → Users → Add user</b> (same email, a starting password, tick “Auto Confirm User”). They log in on this page with it.</p>`
     : '<p class="warn" style="margin:0">To add colleagues, run <b>learning-hub-tests.sql</b> once in Supabase (it includes the colleague set-up), then reload this page.</p>'}
+    ${feedbackHTML()}
   </section>`;
 }
 async function addColleague(e){
@@ -5028,6 +5189,50 @@ async function removeColleague(email){
 document.addEventListener('submit', e=>{ if (e.target.id==='colForm') addColleague(e); });
 document.addEventListener('click', e=>{ const t = e.target.closest('[data-action="col-del"]'); if (t) removeColleague(t.dataset.id); });
 
+/* ================= feedback from AKG colleagues ================= */
+const FB_KINDS = {idea:'💡 Idea', bug:'🛠 Problem', material:'📚 Material request'};
+const FB_STATUS = {new:'New', planned:'Planned', done:'Done', no:'Not now'};
+async function sendFeedback(e){
+  e.preventDefault();
+  const row = {id: uid('fb'), kind: $('fbKind').value, message: $('fbText').value.trim(), page: view};
+  if (!row.message) return;
+  busy(e.submitter, true);
+  const r = await sb.from('hub_feedback').insert(row);
+  busy(e.submitter, false);
+  if (r.error){ toast('Could not send it – ask Barbara to run the latest set-up file in Supabase'); return; }
+  closeAll(); $('fbForm').reset(); toast('Thank you – Barbara will see it');
+}
+async function loadFeedback(){
+  data.feedback = []; data.feedbackReady = false;
+  if (ROLE!=='owner' || !partnerReady) return;
+  try { const r = await sb.from('hub_feedback').select('*').order('created_at', {ascending:false}); if (!r.error){ data.feedbackReady = true; data.feedback = r.data || []; } } catch(e){}
+}
+function feedbackHTML(){
+  if (!data.feedbackReady) return '';
+  const who = em => { const c = (data.colleagues||[]).find(x=>String(x.email).toLowerCase()===String(em||'').toLowerCase()); return c && c.name ? c.name : (em||''); };
+  const fs = data.feedback || [], n = fs.filter(f=>f.status==='new').length;
+  return `<div class="fb-list"><h4>💬 Feedback from colleagues${n ? ` <span class="badge-n">${n} new</span>` : ''}</h4>
+    ${fs.length ? fs.map(f=>`<div class="fb-item ${f.status==='new'?'is-new':''}"><div class="fb-meta"><b>${esc(who(f.from_email))}</b> · ${esc(FB_KINDS[f.kind]||f.kind)} · ${esc(fmtDate(String(f.created_at||'').slice(0,10)))}</div>
+        <p>${esc(f.message)}</p>
+        <div class="fb-actions"><label class="sr" for="fbs-${esc(f.id)}">Status</label><select id="fbs-${esc(f.id)}" data-fbstatus="${esc(f.id)}">${Object.entries(FB_STATUS).map(([k,v])=>`<option value="${k}" ${f.status===k?'selected':''}>${v}</option>`).join('')}</select>
+          <button type="button" class="btn-icon del" data-action="fb-del" data-id="${esc(f.id)}" aria-label="Delete this feedback" title="Delete">${icon('trash')}</button></div></div>`).join('')
+      : '<p class="hint" style="margin:0">No feedback yet. Colleagues send it with the 💬 Feedback button at the top of their page.</p>'}</div>`;
+}
+async function setFeedbackStatus(id, status){
+  const r = await sb.from('hub_feedback').update({status}).eq('id', id);
+  if (r.error){ toast('Could not save'); return; }
+  const f = (data.feedback||[]).find(x=>x.id===id); if (f) f.status = status; renderClasses();
+}
+async function deleteFeedback(id){
+  if (!confirm('Delete this feedback?')) return;
+  const r = await sb.from('hub_feedback').delete().eq('id', id); if (r.error){ toast('Could not delete'); return; }
+  data.feedback = data.feedback.filter(x=>x.id!==id); renderClasses();
+}
+document.addEventListener('submit', e=>{ if (e.target.id==='fbForm') sendFeedback(e); });
+document.addEventListener('change', e=>{ const id = e.target.dataset && e.target.dataset.fbstatus; if (id) setFeedbackStatus(id, e.target.value); });
+document.addEventListener('click', e=>{ const t = e.target.closest('[data-action="fb-open"],[data-action="fb-del"]'); if (!t) return;
+  if (t.dataset.action==='fb-open') openModal('mFeedback'); else deleteFeedback(t.dataset.id); });
+
 /* ================= a colleague's own classes ================= */
 let myReady = false, myOpen = null, exMy = null;
 async function loadMyClasses(){
@@ -5044,9 +5249,9 @@ function renderMyClasses(){
     + (myReady ? `<button type="button" class="class-tile new-tile" data-action="my-new">${icon('plus')} New class</button>` : '');
   const c = cs.find(x=>x.id===myOpen);
   if (!c){ $('myDetail').innerHTML = myReady ? `<div class="empty"><h3>No classes yet</h3><p>Click “New class” to make your first class folder.</p></div>` : ''; return; }
-  const links = myLinks(c);
+  const links = myLinks(c).slice().sort(natTitle);
   const folders = [...CLASS_FOLDERS, ...[...new Set(links.map(classFolderOf))].filter(f=>!CLASS_FOLDERS.includes(f))];
-  const show = folders.filter(f=>['vocabulary','grammar','speaking','listening','reading','writing'].includes(f) || links.some(l=>classFolderOf(l)===f));
+  const show = folders.filter(f=>!AKG_FOLDER_SKIP.includes(f)).filter(f=>['vocabulary','grammar','speaking','reading','writing'].includes(f) || links.some(l=>classFolderOf(l)===f));
   const band = f => { const S = sk(f), items = links.filter(l=>classFolderOf(l)===f);
     return `<section class="band ${S.cls}">
       <div class="band-head"><span class="emoji" aria-hidden="true">${S.emoji}</span><h3>${esc(S.label)}</h3><span class="n">${items.length}</span>
@@ -5148,6 +5353,69 @@ function qPromptHTML(q, inputHTML){
   const txt = parts.length > 1 ? parts.map(esc).join(gap) : esc(q.prompt) + ' ' + gap;
   return q.type==='wf' && q.base ? `${txt} <span class="base">(${esc(String(q.base).toUpperCase())})</span>` : txt;
 }
+/* ---------- printable test: student copy and answer key on one page, switched with two buttons ---------- */
+function printTest(id){
+  const t = testById(id); if (!t) return;
+  const qs = t.questions || [];
+  if (!qs.length){ toast('This test has no questions yet'); return; }
+  const SECT = {mc:'Choose the correct answer.', gap:'Fill in the gaps.', wf:'Use the word in brackets to form a word that fits the gap.', tr:'Translate the Hungarian words into English.'};
+  const L = 'abcdefgh';
+  const gapLine = '<span class="line"></span>';
+  const qHTML = (q, n) => {
+    const key = `<span class="key">${esc(shownAnswer(q.answer))}</span>`;
+    if (q.type==='mc'){
+      const opts = (q.options||[]).map((o,i)=>{ const right = String(q.answer||'').split('/').map(x=>x.trim().toLowerCase()).includes(String(o).trim().toLowerCase());
+        return `<span class="opt${right?' right':''}"><b>${L[i]||'•'})</b> ${esc(o)}</span>`; }).join('');
+      return `<li value="${n}"><div>${esc(q.prompt)}</div><div class="opts">${opts}</div></li>`;
+    }
+    if (q.type==='tr') return `<li value="${n}"><span class="hu">${esc(q.prompt)}</span> → ${gapLine}${key}</li>`;
+    const parts = String(q.prompt||'').split(/_{2,}/);
+    const blank = `${gapLine}${key}`;
+    const txt = parts.length > 1 ? parts.map(esc).join(blank) : esc(q.prompt) + ' ' + blank;
+    return `<li value="${n}">${txt}${q.type==='wf' && q.base ? ` <span class="base">(${esc(String(q.base).toUpperCase())})</span>` : ''}</li>`;
+  };
+  let n = 0;
+  const order = ['mc','gap','wf','tr'], groups = order.map(k=>[k, qs.filter(q=>q.type===k)]).filter(([,a])=>a.length);
+  const body = groups.map(([k, a], gi)=>`<section><h2>${gi+1}. ${esc(SECT[k])}</h2><ol>${a.map(q=>qHTML(q, ++n)).join('')}</ol></section>`).join('');
+  const css = `@page{size:A4;margin:16mm 16mm 18mm}
+    *{box-sizing:border-box} body{font-family:Georgia,'Times New Roman',serif;color:#111;margin:0;padding:24px;font-size:13pt;line-height:1.55}
+    .bar{position:sticky;top:0;background:#f3f6f6;border:1px solid #d5dede;border-radius:12px;padding:10px 12px;margin:0 0 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:11pt}
+    .bar button{font:inherit;padding:7px 14px;border-radius:999px;border:1px solid #9cc;background:#fff;cursor:pointer}
+    .bar button[aria-pressed="true"]{background:#2f8f86;color:#fff;border-color:#2f8f86}
+    .bar .go{margin-left:auto;background:#2f8f86;color:#fff;border-color:#2f8f86}
+    h1{font-size:20pt;margin:0 0 2px} .sub{color:#555;font-size:11pt;margin:0 0 14px}
+    .who{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin:0 0 18px;font-size:11.5pt}
+    .who span{border-bottom:1px solid #333;padding-bottom:2px}
+    h2{font-size:13pt;margin:18px 0 8px;font-family:Arial,sans-serif}
+    ol{margin:0;padding-left:26px} li{margin:0 0 12px;break-inside:avoid}
+    .opts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:3px}
+    .line{display:inline-block;min-width:120px;border-bottom:1px solid #333;margin:0 4px;height:1em;vertical-align:baseline}
+    .base{font-weight:700;letter-spacing:.03em} .hu{font-style:italic}
+    .key{display:none;font-family:Arial,sans-serif;font-weight:700;color:#1d6b63;margin:0 4px}
+    body.answers .key{display:inline} body.answers .line{display:none} body.answers .opt.right{font-weight:700;color:#1d6b63;text-decoration:underline}
+    body.answers .who{display:none} .keytag{display:none;color:#1d6b63;font-family:Arial,sans-serif;font-weight:700}
+    body.answers .keytag{display:inline}
+    .score{margin-top:22px;text-align:right;font-family:Arial,sans-serif;font-size:12pt} body.answers .score{display:none}
+    .foot{margin-top:26px;border-top:1px solid #ccc;padding-top:6px;color:#666;font-size:9pt;text-align:center;font-family:Arial,sans-serif}
+    @media print{.bar{display:none} body{padding:0}}`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(t.title||'Test')}</title><style>${css}</style></head>
+    <body><div class="bar"><span>Print:</span><button type="button" id="bS" aria-pressed="true">Student copy</button><button type="button" id="bK" aria-pressed="false">Answer key</button><button type="button" class="go" id="bP">🖨 Print / save as PDF</button></div>
+    <h1>${esc(t.title||'Test')} <span class="keytag">– answer key</span></h1>
+    <p class="sub">${esc([t.level, plural(qs.length,'question')].filter(Boolean).join(' · '))}</p>
+    <div class="who"><span>Name:</span><span>Class:</span><span>Date:</span></div>
+    ${body}
+    <p class="score">Score: ______ / ${qs.length}</p>
+    <div class="foot">Piece of Cake Learning Hub · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</div>
+    <script>
+      const set = k => { document.body.classList.toggle('answers', k); document.getElementById('bS').setAttribute('aria-pressed', !k); document.getElementById('bK').setAttribute('aria-pressed', k); document.title = ${JSON.stringify(t.title||'Test')} + (k ? ' – answer key' : ''); };
+      document.getElementById('bS').onclick = () => set(false);
+      document.getElementById('bK').onclick = () => set(true);
+      document.getElementById('bP').onclick = () => window.print();
+    <\/script></body></html>`;
+  const w = window.open('', '_blank');
+  if (!w){ toast('Allow pop-ups for this page to print the test'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
 const shownAnswer = a => String(a||'').split('/').map(x=>x.trim()).filter(Boolean).join(' / ');
 function renderTests(){
   $('testsWarn').hidden = testsReady;
@@ -5164,6 +5432,7 @@ function renderTests(){
       <div class="panel-actions"><div class="grp">
         <button class="btn btn-primary btn-sm" data-action="test-results" data-id="${esc(t.id)}">Results</button>
         <button class="btn btn-primary btn-sm" data-action="test-view" data-id="${esc(t.id)}">View test</button>
+        <button class="btn btn-outline btn-sm" data-action="test-print" data-id="${esc(t.id)}" title="Print a student copy or the answer key">🖨 Print</button>
         <button class="btn btn-outline btn-sm" data-action="test-give" data-id="${esc(t.id)}">${icon('invite')}Give</button>
         <button class="btn btn-outline btn-sm" data-action="test-edit" data-id="${esc(t.id)}">${icon('edit')}Edit</button></div>
         <div class="grp"><button class="btn-icon" data-action="test-copy" data-id="${esc(t.id)}" title="Duplicate" aria-label="Duplicate">${icon('copy')}</button>
@@ -5422,6 +5691,7 @@ document.addEventListener('click', e=>{
   else if (a==='test-copy') duplicateTest(id);
   else if (a==='test-del') deleteTest(id);
   else if (a==='test-give') openTestGive(id);
+  else if (a==='test-print') printTest(id);
   else if (a==='test-view'){ testOpen = testOpen===id ? null : id; renderTests(); if (testOpen) $('testDetail').scrollIntoView({block:'start', behavior:'smooth'}); }
   else if (a==='test-results'){ testOpen = testOpen===id ? null : id; testAnswersOpen = null; renderTests(); if (testOpen) $('testDetail').scrollIntoView({block:'start', behavior:'smooth'}); }
   else if (a==='test-answers'){ const k = id+'|'+t.dataset.sid; testAnswersOpen = testAnswersOpen===k ? null : k; renderTestDetail(); }
@@ -5585,7 +5855,7 @@ async function startStudent(token){
   if (claim.error){ gate(`<h2>This link doesn't work any more</h2><p>Your teacher may have sent you a new one. Please ask them for your latest link.</p>`); return; }
   st.sid = claim.data;
   try {
-    st.portal = await q(sb.rpc('student_portal'), 'Could not load your page');
+    st.portal = sortPortal(await q(sb.rpc('student_portal'), 'Could not load your page'));
     await stLoadFolder();
     await stLoadTests();
   } catch(e){ gate(`<h2>Something went wrong</h2><p>Check your internet connection and reload the page.</p>`); return; }
