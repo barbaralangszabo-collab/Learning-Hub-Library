@@ -1025,7 +1025,7 @@ body:not(.mode-akg) #tab-classes{display:none!important}
 .st-score{font-family:var(--ui);font-size:1.15rem;background:var(--surface);border:1.5px solid var(--mint);border-radius:18px;padding:14px 16px;margin:0 0 12px}
 /* ---------- AKG colleagues: library and tests only, read-only ---------- */
 body.colleague-mode #tabs .tab:not(#tab-library):not(#tab-tests):not(#tab-myclasses){display:none!important}
-body:not(.colleague-mode) #tab-myclasses{display:none!important}
+#tab-myclasses{display:none!important}
 .class-tile.new-tile{border-style:dashed;align-items:center;justify-content:center;color:var(--teal-ink);font-weight:700;flex-direction:row}
 .my-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
 .my-head h3{margin:0;font-size:1.5rem;flex:1}
@@ -1033,10 +1033,16 @@ body:not(.colleague-mode) #tab-myclasses{display:none!important}
 /* ---------- AKG round 2 ---------- */
 html{font-size:137.5%}
 @media (max-width:600px){html{font-size:131%}}
-:root{--cherry-soft:#F9CDD2;--cherry-ink:#8E1F2C;--cherry-line:#EFA3AC}
-.mode-seg button[data-mode="akg"][aria-pressed="true"]{background:var(--cherry-soft);color:var(--cherry-ink);box-shadow:0 4px 14px rgba(200,50,60,.18)}
-body.mode-akg .tab[aria-selected="true"]{background:var(--cherry-soft)!important;border-color:var(--cherry-soft)!important;color:var(--cherry-ink)!important;box-shadow:0 4px 14px rgba(200,50,60,.16)!important}
-body.mode-akg .class-tile[aria-pressed="true"]{border-color:var(--cherry-line);box-shadow:0 0 0 3px var(--cherry-soft)}
+:root{--cherry-soft:#159A86;--cherry-ink:#FFFFFF;--cherry-line:#0E7A6A}
+.mode-seg button[data-mode="akg"][aria-pressed="true"]{background:var(--cherry-soft);color:var(--cherry-ink);box-shadow:0 4px 14px rgba(21,154,134,.28)}
+body.mode-akg .tab[aria-selected="true"]{background:var(--cherry-soft)!important;border-color:var(--cherry-soft)!important;color:var(--cherry-ink)!important;box-shadow:0 4px 14px rgba(21,154,134,.28)!important}
+body.mode-akg .class-tile{transition:transform .15s,box-shadow .15s,background .15s;position:relative}
+body.mode-akg .class-tile[aria-pressed="false"]{opacity:.82}
+body.mode-akg .class-tile[aria-pressed="false"]:hover{opacity:1;transform:translateY(-2px)}
+body.mode-akg .class-tile[aria-pressed="true"]{background:var(--cherry-soft)!important;border:2px solid var(--cherry-line)!important;color:#fff;box-shadow:0 10px 26px rgba(14,122,106,.35);transform:translateY(-3px)}
+body.mode-akg .class-tile[aria-pressed="true"] .ct-name, body.mode-akg .class-tile[aria-pressed="true"] .ct-level, body.mode-akg .class-tile[aria-pressed="true"] .ct-meta{color:#fff!important}
+body.mode-akg .class-tile[aria-pressed="true"]::after{content:"✓ Selected";position:absolute;bottom:10px;right:12px;background:#fff;color:var(--cherry-line);font-family:var(--ui);font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:999px}
+.class-now{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-family:var(--ui);font-weight:700;font-size:1.05rem;color:var(--cherry-line)}
 body.mode-akg .level-btn[aria-pressed="true"]{background:var(--cherry-soft)!important;color:var(--cherry-ink)!important;box-shadow:none!important}
 .class-mats .band-head h3, .class-mats .band:has(> .band-empty) .band-head h3, #myDetail .band-head h3{font-size:2.05rem!important}
 @media (max-width:600px){.class-mats .band-head h3, .class-mats .band:has(> .band-empty) .band-head h3, #myDetail .band-head h3{font-size:1.6rem!important}}
@@ -1065,7 +1071,7 @@ body.colleague-mode .fb-btn{display:inline-flex}
 .fb-list{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .fb-list h4{margin:0 0 8px;font-family:var(--ui);font-size:1.05rem;display:flex;align-items:center;gap:8px}
 .fb-item{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--bg)}
-.fb-item.is-new{border-color:var(--cherry-line);background:#FFF6F7}
+.fb-item.is-new{border-color:var(--cherry-line);background:#EEFAF7}
 .fb-item p{margin:4px 0 8px;white-space:pre-wrap}
 .fb-meta{font-family:var(--ui);font-size:.85rem;color:var(--ink-soft)}
 .fb-actions{display:flex;align-items:center;gap:8px}
@@ -3159,8 +3165,8 @@ function go(v){
   applyMode(); updateBackupBanner(); try { updateCounts(); } catch(e){}
   if (hubMode==='akg' && AKG_HIDDEN_VIEWS.includes(v)) v = 'classes';
   if (hubMode!=='akg' && v==='classes') v = 'students';
-  if (ROLE==='colleague' && !['library','tests','myclasses'].includes(v)) v = 'library';
-  if (ROLE!=='colleague' && v==='myclasses') v = 'library';
+  if (ROLE==='colleague' && !['library','tests'].includes(v)) v = 'library';
+  if (v==='myclasses') v = 'library';
   if (v!=='library' && selecting){ selecting = false; selected = new Set(); updateSelBar(); }
   view = v;
   if ($('remBanner')) $('remBanner').hidden = !reminders().length || v==='diary' || hubMode==='akg';
@@ -3276,7 +3282,7 @@ function renderLibraryCore(){
   if (!data.links.length){
     const hasLocal = !!localStorage.getItem(OLD_STORE_KEY);
     $('bands').innerHTML = `<div class="empty"><h3>Your online library is empty</h3>
-      <p>${hasLocal ? 'Your links from the offline version are still in this browser. Copy them across in one go, or start fresh.' : 'Add your first link, or start with your own Englishkola apps.'}</p>
+      <p>${hasLocal ? 'Your links from the offline version are still in this browser. Copy them across in one go, or start fresh.' : 'Add your first link, or start with your own apps.'}</p>
       ${hasLocal ? `<button class="btn btn-primary" data-action="move-local">${icon('up')}Copy browser library online</button> ` : ''}
       <button class="btn ${hasLocal?'btn-outline':'btn-primary'}" data-action="add-apps">${icon('plus')}Add my apps</button>
       <button class="btn btn-outline" data-action="add-link">${icon('plus')}Add link</button></div>`;
@@ -4868,7 +4874,7 @@ function renderClasses(){
           <button type="button" class="btn-icon del" data-action="akg-del-mat" data-id="${esc(l.id)}" aria-label="Take ${esc(l.title)} away from the class" title="Take away from the class">${icon('x')}</button></div>`).join('')}</div>`
         : `<p class="band-empty">Nothing here yet.</p>`}
     </section>`; };
-  $('classDetail').innerHTML = courseBookHTML(c) + `<div class="class-cols">
+  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: ${c.emoji} ${esc(c.title)}</div>` + courseBookHTML(c) + `<div class="class-cols">
     <div class="class-panel">
       <div class="search"><svg class="i"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
@@ -5159,7 +5165,7 @@ async function loadColleagues(){
 function colleaguesHTML(){
   if (ROLE!=='owner') return '';
   return `<section class="class-panel colleagues"><h3>👩‍🏫 AKG colleagues</h3>
-    <p class="hint" style="margin:0">Colleagues see your library and your tests, and can make folders for their own classes.</p>
+    <p class="hint" style="margin:0">Colleagues see your library and your tests.</p>
     ${colleaguesReady ? `${(data.colleagues||[]).map(c=>`<div class="row-c"><span><b>${esc(c.name||'')}</b> · ${esc(c.email)}</span>
         <button type="button" class="btn-icon del" data-action="col-del" data-id="${esc(c.email)}" aria-label="Remove ${esc(c.name||c.email)}" title="Remove">${icon('trash')}</button></div>`).join('') || '<p class="hint" style="margin:0">No colleagues yet.</p>'}
       <form id="colForm"><input id="colName" placeholder="Name" required autocomplete="off"><input id="colEmail" type="email" placeholder="Their email (the one they log in with)" required autocomplete="off">
