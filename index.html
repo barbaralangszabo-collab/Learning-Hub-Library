@@ -6022,6 +6022,19 @@ document.addEventListener('click', e=>{
   if (typeof pv!=='undefined' && pv){ window.open(href, '_blank', 'noopener'); return; }
   window.location.assign(href);
 }, true);
+/* own apps opened from the hub skip their landing page (the app reads ?from=hub) */
+function hubAppUrl(href){
+  try {
+    const u = new URL(href, location.href);
+    if (u.hostname !== 'barbaralangszabo-collab.github.io' || /^\/learning-hub/i.test(u.pathname) || u.searchParams.has('from')) return href;
+    u.searchParams.set('from', 'hub'); return u.toString();
+  } catch(e){ return href; }
+}
+['pointerdown','click','auxclick','contextmenu','keydown'].forEach(t=>window.addEventListener(t, e=>{
+  const a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
+  const href = a.getAttribute('href'); if (!/^https?:/i.test(href||'')) return;
+  const nu = hubAppUrl(href); if (nu !== href) a.setAttribute('href', nu);
+}, true));
 /* coming back with the Back button from the browser's memory: everything is still in place, just tidy up */
 window.addEventListener('pageshow', e=>{ if (e.persisted){ try { sessionStorage.removeItem('lh-return'); } catch(_){} if (typeof updateFab==='function') updateFab(); } });
 </script>
