@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pioneer Pre-Intermediate Extra Material</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#2bb3a3;--mint-d:#0f766e;--mint-ink:#0b3b37;--mint-soft:#e3f5f2;--bg:#f6fbfa;--card:#fff;--line:#d5ebe7;--ink:#1d2b2a;--soft:#5b6f6c;--red:#c2410c;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;color:var(--mint-ink);margin:0}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 24px;background:#fff;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:1.6rem;flex:1}
+.count{display:flex;align-items:center;gap:8px;font-weight:700;background:var(--mint-soft);border:2px solid var(--line);border-radius:14px;padding:6px 12px}
+.count input{width:70px;font:inherit;font-size:1.2rem;text-align:center;border:2px solid var(--line);border-radius:10px;padding:4px}
+.wrap{display:grid;grid-template-columns:270px 1fr;gap:22px;max-width:1300px;margin:0 auto;padding:22px}
+nav{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;align-self:start;position:sticky;top:90px}
+nav h3{font-size:1.05rem;margin:10px 4px 6px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;padding:9px 12px;border-radius:12px;cursor:pointer;color:var(--ink)}
+nav button small{display:block;color:var(--soft);font-size:.8rem}
+nav button[aria-current="true"]{background:var(--mint-d);color:#fff}
+nav button[aria-current="true"] small{color:#d9f3ef}
+nav .soon{color:var(--soft);font-size:.85rem;padding:4px 12px}
+main section{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-bottom:18px}
+.lt{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.lt h2{font-size:2rem}
+.pages{background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:4px 12px;font-weight:800}
+.topic{color:var(--soft);margin:8px 0 0}
+section>h3{font-size:1.3rem;margin-bottom:12px}
+.plan{width:100%;border-collapse:collapse}
+.plan td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.plan td:first-child{width:70px;font-weight:800;color:var(--mint-d);white-space:nowrap}
+.plan td:nth-child(2){width:170px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}
+.tile:hover,.tile:focus-visible{border-color:var(--mint);outline:none}
+.tile b{display:block;font-size:1.1rem;margin-bottom:4px}
+.tile span{color:var(--soft);font-size:.9rem}
+.tile .n{display:inline-block;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mint-d);font-weight:800;font-size:.85rem}
+.words{columns:3 220px;font-size:.95rem;margin:0;padding:0;list-style:none}
+.words li{break-inside:avoid;padding:2px 0}.words li i{color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:1rem;padding:22px}
+/* projector */
+#proj{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column}
+#proj.on{display:flex}
+.pbar{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#fff;border-bottom:2px solid var(--line)}
+.pbar h2{flex:1;font-size:1.5rem}
+.btn{border:2px solid var(--mint-d);background:var(--mint-d);color:#fff;border-radius:14px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;font-size:1.1rem}
+.btn.o{background:#fff;color:var(--mint-d)}
+.pbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto;text-align:center}
+.big{font-family:Comfortaa;font-size:clamp(48px,8vw,120px);color:var(--mint-ink);font-weight:700;line-height:1.1}
+.mid{font-size:clamp(26px,3.4vw,48px);line-height:1.3}
+.hu{color:var(--red);font-weight:800}
+.sent{color:var(--soft);font-style:italic}
+.score{display:flex;gap:16px;font-size:1.4rem;font-weight:800}
+.score div{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 18px}
+.score .turn{border-color:var(--mint)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:18px;margin-top:30px;width:min(1200px,96%)}
+.opt{font:inherit;font-size:clamp(22px,2.6vw,38px);font-weight:800;background:#fff;border:4px solid var(--line);border-radius:22px;padding:22px;cursor:pointer;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#dcfce7}.opt.no{border-color:var(--red);background:#ffedd5}
+.gap{display:inline-block;min-width:3em;border-bottom:5px solid var(--mint);color:var(--mint-d)}
+.timer{font-size:clamp(40px,6vw,90px);font-weight:800;color:var(--mint-d);font-family:Comfortaa}
+.letters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.letters span{width:clamp(44px,5vw,80px);height:clamp(56px,6.5vw,100px);border-bottom:6px solid var(--mint);font-size:clamp(34px,4.5vw,70px);font-weight:800;font-family:Comfortaa;display:flex;align-items:center;justify-content:center;color:var(--mint-ink)}
+.letters span.sp{border:0}
+.sortcols{display:grid;gap:16px;width:min(1300px,98%);margin-top:20px}
+.sortcol{background:#fff;border:4px dashed var(--line);border-radius:22px;min-height:200px;padding:12px;cursor:pointer}
+.sortcol h3{font-size:2.2rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.chip{font:inherit;font-size:clamp(20px,2.2vw,32px);font-weight:800;background:#fff;border:3px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--mint-d);background:var(--mint-soft)}
+.chip.ok{border-color:var(--ok)}.chip.no{border-color:var(--red)}
+#print{display:none}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{
+  body{background:#fff;font-size:12pt}
+  header,.wrap,footer,#proj{display:none!important}
+  #print{display:block}
+  .pg{page-break-after:always;break-after:page;padding:0}
+  .pg:last-child{page-break-after:auto;break-after:auto}
+  @page{size:A4;margin:14mm}
+}
+/* printable pieces */
+.pg h2{font-size:17pt;margin-bottom:2mm}.pg .sub{color:#555;font-size:10pt;margin-bottom:5mm}
+.pg .nm{display:flex;gap:10mm;font-size:11pt;margin-bottom:4mm}
+.pg h4{font-size:12.5pt;margin:5mm 0 2mm;font-family:Comfortaa}
+.pg ol{margin:0;padding-left:7mm;line-height:1.75}
+.mtab{display:grid;grid-template-columns:1fr 1fr;gap:1mm 10mm;font-size:11.5pt;line-height:1.7}
+.bank{border:1.5px solid #9cc;border-radius:3mm;padding:2mm 4mm;margin:2mm 0;font-weight:700;line-height:1.8;font-size:11pt}
+.bingo{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.bcard{border:2px solid #0f766e;border-radius:4mm;padding:3mm}
+.bcard table{width:100%;border-collapse:collapse;table-layout:fixed}
+.bcard td{border:1px solid #9cc;height:22mm;text-align:center;font-weight:700;font-size:9pt;padding:1mm;overflow-wrap:anywhere;hyphens:auto;line-height:1.2}
+.bcard .t{font-family:Comfortaa;text-align:center;font-weight:700;margin-bottom:2mm}
+.cut{display:grid;grid-template-columns:1fr 1fr;border-top:1px dashed #888;border-left:1px dashed #888}
+.cut div{border-right:1px dashed #888;border-bottom:1px dashed #888;height:31mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3mm;font-size:16pt;font-weight:800}
+.cut div small{font-size:9pt;font-weight:600;color:#666;margin-top:1mm}
+.cut.q div{font-size:12.5pt;font-weight:700;height:45mm}
+.tix{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,125mm);border-top:1px dashed #888;border-left:1px dashed #888}
+.tix div{border-right:1px dashed #888;border-bottom:1px dashed #888;padding:5mm;font-size:11pt;line-height:2.1}
+.set{font-size:9pt;color:#666;text-align:right;margin-bottom:2mm}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="bookTitle">📘 Pioneer Pre-Intermediate · Extra Material</h1>
+  <label class="count">👩‍🎓 Students in the class <input id="nStud" type="number" min="1" max="40" value="16"></label>
+  <a class="btn o" href="vocabulary.html" target="_blank" rel="noopener" style="text-decoration:none">Student vocabulary app ↗</a>
+</header>
+<div class="wrap">
+  <nav id="nav" aria-label="Lessons"></nav>
+  <main id="main"></main>
+</div>
+<footer><span id="footName">Pioneer Pre-Intermediate Extra Material</span> · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
+<div id="proj" role="dialog" aria-modal="true" aria-label="Game"><div class="pbar"><h2 id="pTitle"></h2><span id="pExtra"></span><button class="btn o" id="pFull" type="button">⛶ Full screen</button><button class="btn" id="pClose" type="button">✕ Close</button></div><div class="pbody" id="pBody"></div></div>
+<div id="print"></div>
+
+<script src="data/pioneer-preint.js"></script>
+<script>
+const BOOK = 'pioneer-preint', P = window.EXTRA[BOOK];
+document.title = P.book + ' Extra Material';
+const ppOf = l => l.pages ? 'pp. ' + l.pages : 'lesson ' + l.code;
+document.getElementById('bookTitle').textContent = '📘 ' + P.book + ' · Extra Material'; document.getElementById('footName').textContent = P.book + ' Extra Material';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lessons = P.modules.flatMap(m => [...m.lessons.map(l => ({...l, mod:m})), ...(m.grammar ? [{...m.grammar, gram:true, code:'Module ' + m.n + ' grammar ·', pages:'', mod:m}] : [])]);
+let cur = lessons.find(l => l.id === decodeURIComponent(location.hash.slice(1))) || lessons[0];
+addEventListener('hashchange', () => { const l = lessons.find(x => x.id === decodeURIComponent(location.hash.slice(1))); if (l){ cur = l; render(); } });
+/* seeded shuffle so a worksheet and its key always match */
+function rng(seed){ let h = 2166136261; for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const shuffle = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ans = w => w.a || w.e;
+const bankword = w => w.e.replace(/\s*\((?:n|v|adj)\.\)/g,'').replace(/\s*\([^)]*\)/g,'').replace(/\s+(sth|sb)(\/(sth|sb))?\b/g,'').replace(/\bone’s\b/,'one’s').trim();
+const headword = w => w.e.replace(/\s*\((?:n|v|adj)\.\)/g,'');
+const gapped = (w, mark = '<span class="gap">______</span>') => { const a = ans(w), i = w.x.toLowerCase().indexOf(a.toLowerCase()); return i < 0 ? esc(w.x) : esc(w.x.slice(0, i)) + mark + esc(w.x.slice(i + a.length)); };
+const nStud = () => Math.max(1, Math.min(40, parseInt($('nStud').value) || 1));
+try { const v = localStorage.getItem('poc-pioneer-n'); if (v) $('nStud').value = v; } catch(e){}
+$('nStud').addEventListener('input', () => { try { localStorage.setItem('poc-pioneer-n', nStud()); } catch(e){} render(); });
+
+function renderNav(){
+  $('nav').innerHTML = P.modules.map(m => `<h3>${m.icon} Module ${m.n}: ${esc(m.title)}</h3>` + m.lessons.map(l =>
+    `<button type="button" data-l="${l.id}" aria-current="${l.id===cur.id}">${l.code} · ${esc(l.title)}<small>${ppOf(l)}</small></button>`).join('')
+    + (m.grammar ? `<button type="button" data-l="${m.grammar.id}" aria-current="${m.grammar.id===cur.id}">✏️ Grammar<small>${esc(m.grammar.title)}</small></button>` : '')).join('')
+    + `<p class="soon">Modules 2–12: coming next</p>`;
+}
+function render(){
+  renderNav();
+  if (cur.gram) return renderGrammar();
+  const l = cur, n = nStud(), groups = Math.ceil(n / 4), pairs = Math.ceil(n / 2);
+  const games = [
+    ['flash','🃏 Flash cards','Word → meaning + example. Click or → for the next card.'],
+    ['quiz','🏆 Quiz Show','Team A vs Team B: gapped sentences, 3 options.'],
+    ['explain','🔥 Hot seat','One player sits with their back to the board; the team explains the words in 60 s.'],
+    ['mystery','🔤 Mystery Word','Letters appear one by one – buzz in!'],
+    ...(l.collocations ? [['sort','🧩 Collocation Sort','Put each phrase in the right column.']] : []),
+    ['caller','🎱 Bingo caller','Calls the Hungarian meanings for the printed bingo cards.']];
+  const prints = [
+    ['plan','📝 Lesson plan','1 copy for you', 1],
+    ['ws','📄 Worksheet + key',`${n} student copies + 1 key`, n + 1],
+    ['bingo','🎱 Bingo cards',`${n} different cards (2 per page)`, Math.ceil(n / 2)],
+    ['cards','✂️ Explain-it cards',`${groups} set${groups>1?'s':''} (1 per group of 4)`, groups * 2],
+    ['speak','💬 Speaking cards',`${pairs} set${pairs>1?'s':''} (1 per pair)`, pairs],
+    ['exit','🎟️ Exit tickets',`${n} tickets (4 per page)`, Math.ceil(n / 4)]];
+  $('main').innerHTML = `
+  <section><div class="lt"><h2>${l.code} · ${esc(l.title)}</h2><span class="pages">Coursebook ${ppOf(l)}</span></div><p class="topic">${esc(l.topic)}</p></section>
+  <section><h3>45-minute lesson plan</h3><table class="plan">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table></section>
+  <section><h3>🎬 Games to project</h3><div class="grid">${games.map(g => `<button type="button" class="tile" data-game="${g[0]}"><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div></section>
+  <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid">${prints.map(p => `<button type="button" class="tile" data-print="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span><br><span class="n">${p[3]} page${p[3]>1?'s':''}</span></button>`).join('')}</div></section>
+  <section><h3>Words in this lesson (${l.words.length})</h3><ul class="words">${l.words.map(w => `<li><b>${esc(w.e)}</b> – <i>${esc(w.h)}</i></li>`).join('')}</ul></section>`;
+}
+function renderGrammar(){
+  const g = cur, n = nStud();
+  $('main').innerHTML = `<section><div class="lt"><h2>Module ${g.mod.n} grammar</h2><span class="pages">${esc(g.title)}</span></div></section>
+  <section><h3>Rules in a nutshell</h3><ul>${g.rules.map(r => `<li style="margin:6px 0">${esc(r)}</li>`).join('')}</ul></section>
+  <section><h3>🎬 Game to project</h3><div class="grid"><button type="button" class="tile" data-game="gquiz"><b>🏆 Grammar Quiz Show</b><span>Team A vs Team B: choose the right verb form.</span></button></div></section>
+  <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid"><button type="button" class="tile" data-print="gws"><b>📄 Grammar worksheet + key</b><span>${n} student copies + 1 key</span><br><span class="n">${n + 1} pages</span></button></div></section>
+  <section><h3>Sentences (${g.items.length})</h3><ol>${g.items.map(it => `<li style="margin:4px 0">${esc(it.s)} → <b>${esc(it.two ? it.two.join(' … ') : it.a[0])}</b></li>`).join('')}</ol></section>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-l],[data-game],[data-print]'); if (!b) return;
+  if (b.dataset.l){ cur = lessons.find(x => x.id === b.dataset.l); history.replaceState(null, '', '#' + cur.id); render(); scrollTo(0, 0); }
+  else if (b.dataset.game) openGame(b.dataset.game);
+  else if (b.dataset.print) doPrint(b.dataset.print);
+});
+
+/* ---------- projector games ---------- */
+let G = null; const team = {A:0, B:0, turn:'A'};
+function scoreHTML(){ return `<div class="score"><div class="${team.turn==='A'?'turn':''}">Team A: ${team.A}</div><div class="${team.turn==='B'?'turn':''}">Team B: ${team.B}</div></div>`; }
+function openGame(kind){
+  team.A = team.B = 0; team.turn = 'A';
+  const l = cur, words = shuffle(l.words || l.items);
+  G = {kind, i:0, words};
+  if (kind === 'gquiz') G.words = shuffle(cur.items);
+  $('pTitle').textContent = {gquiz:'Grammar Quiz Show', flash:'Flash cards', quiz:'Quiz Show', explain:'Hot seat', mystery:'Mystery Word', sort:'Collocation Sort', caller:'Bingo caller'}[kind] + ' · ' + l.code + ' ' + l.title;
+  $('proj').classList.add('on'); drawGame();
+}
+function drawGame(){
+  const g = G, w = g.words[g.i % g.words.length], B = $('pBody'), X = $('pExtra');
+  X.innerHTML = '';
+  if (g.kind === 'flash'){
+    X.textContent = `${g.i % g.words.length + 1} / ${g.words.length}`;
+    B.innerHTML = `<div class="big">${esc(headword(w))}</div><div id="back" style="visibility:${g.show?'visible':'hidden'}"><p class="mid hu">${esc(w.h)}</p><p class="mid sent">${esc(w.x)}</p></div>
+      <p><button class="btn o" type="button" id="say">🔊 Listen</button> <button class="btn" type="button" id="flip">${g.show?'Next ➜':'Show meaning'}</button></p>`;
+    $('flip').onclick = () => { if (g.show){ g.show = false; g.i++; } else g.show = true; drawGame(); };
+    $('say').onclick = () => say(headword(w));
+  } else if (g.kind === 'gquiz'){
+    X.innerHTML = scoreHTML();
+    if (g.i >= g.words.length){ B.innerHTML = `<div class="big">🏁 ${team.A===team.B ? 'It’s a draw!' : 'Team ' + (team.A>team.B?'A':'B') + ' wins!'}</div><p class="mid">${team.A} : ${team.B}</p>`; return; }
+    const it = g.words[g.i], opts = shuffle(it.o.map((o, k) => ({o, ok:k === 0})));
+    B.innerHTML = `<p style="font-weight:800;color:var(--soft)">Question ${g.i+1} / ${g.words.length} · Team ${team.turn}</p><div class="mid">${esc(it.s).replace(/___/g, '<span class="gap">______</span>')}</div>
+      <div class="opts" style="grid-template-columns:repeat(2,minmax(220px,1fr))">${opts.map(o => `<button type="button" class="opt" data-ok="${o.ok}">${esc(o.o)}</button>`).join('')}</div><p id="after"></p>`;
+    B.querySelectorAll('.opt').forEach(o => o.onclick = () => {
+      if (g.done) return; g.done = true;
+      const ok = o.dataset.ok === 'true'; o.classList.add(ok ? 'ok' : 'no'); B.querySelector('[data-ok="true"]').classList.add('ok');
+      if (ok) team[team.turn]++; $('pExtra').innerHTML = scoreHTML();
+      $('after').innerHTML = `<button class="btn" type="button" id="nx" style="margin-top:16px">Next ➜</button>`;
+      $('nx').onclick = () => { g.done = false; g.i++; team.turn = team.turn === 'A' ? 'B' : 'A'; drawGame(); };
+    });
+  } else if (g.kind === 'quiz'){
+    X.innerHTML = scoreHTML();
+    if (g.i >= 12){ B.innerHTML = `<div class="big">🏁 ${team.A===team.B ? 'It’s a draw!' : 'Team ' + (team.A>team.B?'A':'B') + ' wins!'}</div><p class="mid">${team.A} : ${team.B}</p><button class="btn" type="button" id="again">Play again</button>`; $('again').onclick = () => openGame('quiz'); return; }
+    const others = shuffle(cur.words.filter(x => ans(x).toLowerCase() !== ans(w).toLowerCase())).slice(0, 2);
+    const opts = shuffle([w, ...others]);
+    B.innerHTML = `<p style="font-weight:800;color:var(--soft)">Question ${g.i+1} / 12 · Team ${team.turn}</p><div class="mid">${gapped(w)}</div>
+      <div class="opts">${opts.map(o => `<button type="button" class="opt" data-ok="${o===w}">${esc(ans(o))}</button>`).join('')}</div><p id="after"></p>`;
+    B.querySelectorAll('.opt').forEach(o => o.onclick = () => {
+      if (g.done) return; g.done = true;
+      const ok = o.dataset.ok === 'true'; o.classList.add(ok ? 'ok' : 'no');
+      B.querySelector('[data-ok="true"]').classList.add('ok');
+      if (ok) team[team.turn]++;
+      $('pExtra').innerHTML = scoreHTML();
+      $('after').innerHTML = `<span class="mid hu">${esc(w.h)}</span><br><button class="btn" type="button" id="nx" style="margin-top:16px">Next ➜</button>`;
+      $('nx').onclick = () => { g.done = false; g.i++; team.turn = team.turn === 'A' ? 'B' : 'A'; drawGame(); };
+    });
+  } else if (g.kind === 'explain'){
+    X.innerHTML = scoreHTML();
+    B.innerHTML = `<p style="font-weight:800;color:var(--soft)">Team ${team.turn}: one player sits with their back to the board. The team explains – no Hungarian, don’t say the word!</p>
+      <div class="big" id="ew" style="filter:${g.running?'none':'blur(18px)'}">${esc(headword(w))}</div><div class="timer" id="tm">${g.left ?? 60}</div>
+      <p><button class="btn" type="button" id="go">${g.running ? '✔ Guessed!' : '▶ Start 60 s'}</button> <button class="btn o" type="button" id="skip">Skip</button> <button class="btn o" type="button" id="endt">End turn</button></p>`;
+    $('go').onclick = () => { if (!g.running){ g.running = true; g.left = 60; g.t = setInterval(() => { g.left--; const t = $('tm'); if (t) t.textContent = g.left; if (g.left <= 0){ endTurn(); } }, 1000); drawGame(); } else { team[team.turn]++; g.i++; drawGame(); } };
+    $('skip').onclick = () => { g.i++; drawGame(); };
+    $('endt').onclick = endTurn;
+  } else if (g.kind === 'mystery'){
+    const word = headword(w), letters = [...word];
+    if (g.shown == null){ g.shown = 0; clearInterval(g.t); g.t = setInterval(() => { g.shown++; const sp = $('pBody').querySelectorAll('.letters span'); const order = g.order; if (order && g.shown <= order.length){ sp[order[g.shown-1]].textContent = letters[order[g.shown-1]]; } else clearInterval(g.t); }, 2200); g.order = shuffle(letters.map((c, i) => c === ' ' || c === '-' || c === '’' ? -1 : i).filter(i => i >= 0)); }
+    X.textContent = `${g.i % g.words.length + 1} / ${g.words.length}`;
+    B.innerHTML = `<div class="letters">${letters.map((c, i) => c === ' ' ? '<span class="sp"></span>' : `<span>${c === '-' || c === '’' ? c : (g.order.indexOf(i) < g.shown && g.order.indexOf(i) >= 0 ? esc(c) : '')}</span>`).join('')}</div>
+      <p id="hint" class="mid hu" style="visibility:hidden">${esc(w.h)}</p>
+      <p><button class="btn o" type="button" id="hb">💡 Hungarian hint</button> <button class="btn" type="button" id="rv">Reveal</button> <button class="btn o" type="button" id="nx">Next ➜</button></p>`;
+    $('hb').onclick = () => $('hint').style.visibility = 'visible';
+    $('rv').onclick = () => { clearInterval(g.t); $('pBody').querySelectorAll('.letters span:not(.sp)').forEach((s, k) => { const idx = [...letters.keys()].filter(i => letters[i] !== ' ')[k]; s.textContent = letters[idx]; }); $('hint').style.visibility = 'visible'; };
+    $('nx').onclick = () => { clearInterval(g.t); g.i++; g.shown = null; drawGame(); };
+  } else if (g.kind === 'sort'){
+    const cols = Object.keys(cur.collocations);
+    if (!g.items){ g.items = shuffle(cols.flatMap(c => cur.collocations[c].map(p => ({c, p, at:null})))); g.sel = null; }
+    B.innerHTML = `<p class="mid">Click a phrase, then click its verb.</p>
+      <div class="chips">${g.items.map((it, k) => it.at ? '' : `<button type="button" class="chip ${g.sel===k?'sel':''}" data-k="${k}">${esc(it.p)}</button>`).join('')}</div>
+      <div class="sortcols" style="grid-template-columns:repeat(${cols.length},1fr)">${cols.map(c => `<div class="sortcol" data-c="${c}"><h3>${c}</h3><div class="chips">${g.items.map((it, k) => it.at === c ? `<button type="button" class="chip ${g.check ? (it.c===c?'ok':'no') : ''}" data-k="${k}">${esc(it.p)}</button>` : '').join('')}</div></div>`).join('')}</div>
+      <p><button class="btn" type="button" id="chk">Check</button> <button class="btn o" type="button" id="rs">Start again</button></p>`;
+    B.querySelectorAll('.chip').forEach(ch => ch.onclick = ev => { ev.stopPropagation(); const k = +ch.dataset.k; if (g.items[k].at){ g.items[k].at = null; g.check = false; } else g.sel = k; drawGame(); });
+    B.querySelectorAll('.sortcol').forEach(col => col.onclick = () => { if (g.sel == null) return; g.items[g.sel].at = col.dataset.c; g.sel = null; g.check = false; drawGame(); });
+    $('chk').onclick = () => { g.check = true; drawGame(); };
+    $('rs').onclick = () => { g.items = null; g.check = false; drawGame(); };
+  } else if (g.kind === 'caller'){
+    const pool = bingoPool(cur);
+    if (!g.calls){ g.calls = shuffle(pool); g.i = 0; }
+    const c = g.calls[g.i];
+    X.textContent = `${g.i + 1} / ${g.calls.length}`;
+    B.innerHTML = c ? `<div class="big hu" style="color:var(--red)">${esc(c.h)}</div><p class="mid sent" id="sol" style="visibility:hidden">${esc(headword(c))}</p>
+      <p><button class="btn o" type="button" id="sv">Show the English</button> <button class="btn" type="button" id="nx">Next ➜</button></p>
+      <p style="color:var(--soft)">Called so far: ${g.calls.slice(0, g.i).map(x => esc(headword(x))).join(' · ') || '–'}</p>` : `<div class="big">All words called</div>`;
+    if (c){ $('sv').onclick = () => $('sol').style.visibility = 'visible'; $('nx').onclick = () => { g.i++; drawGame(); }; }
+  }
+}
+function endTurn(){ clearInterval(G.t); G.running = false; G.left = 60; team.turn = team.turn === 'A' ? 'B' : 'A'; G.i++; drawGame(); }
+function closeGame(){ if (G) clearInterval(G.t); G = null; $('proj').classList.remove('on'); if (document.fullscreenElement) document.exitFullscreen(); }
+$('pClose').onclick = closeGame;
+$('pFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('proj').requestFullscreen && $('proj').requestFullscreen();
+document.addEventListener('keydown', e => {
+  if (!G) return;
+  if (e.key === 'Escape' && !document.fullscreenElement) closeGame();
+  if (G.kind === 'flash' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); $('flip').click(); }
+  if (G.kind === 'flash' && e.key === 'ArrowLeft'){ G.show = false; G.i = Math.max(0, G.i - 1); drawGame(); }
+});
+function say(t){ try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){} }
+
+/* ---------- printables ---------- */
+const bingoPool = l => { const seen = new Set(); return l.words.filter(w => { const k = headword(w).toLowerCase(); if (seen.has(k) || k.length > 26) return false; seen.add(k); return true; }); };
+function head(title, l, name = true){ return `<h2>${esc(title)}</h2><div class="sub">${esc(P.book)} · ${l.code} · ${esc(l.title)}${l.pages ? ' · pp. ' + l.pages : ''}</div>${name ? '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>' : ''}`; }
+function worksheet(l, key){
+  const r = rng(l.id + 'ws'), pool = shuffle(l.words.filter(w => !w.col && ans(w).toLowerCase().slice(0,3) === bankword(w).toLowerCase().slice(0,3)), r);
+  const m = pool.slice(0, 8), gap = pool.slice(8, 16), hus = shuffle(m, r), letters = 'abcdefgh';
+  let h = head(key ? 'Answer key' : 'Vocabulary practice', l, !key);
+  h += `<h4>A. Match the English words with their Hungarian meanings.</h4><div class="mtab">${m.map((w, i) => `<div>${i+1}. ${esc(headword(w))} ${key ? `<b>– ${letters[hus.indexOf(w)]}</b>` : '___'}</div><div>${letters[i]}) ${esc(hus[i].h)}</div>`).join('')}</div>`;
+  h += `<h4>B. Complete the sentences with the words in the box. Change the form if necessary.</h4><div class="bank">${shuffle(gap, r).map(w => esc(bankword(w))).join(' &nbsp;·&nbsp; ')}</div>
+    <ol>${gap.map(w => `<li>${key ? gapped(w, `<b><u>${esc(ans(w))}</u></b>`) : gapped(w, '________________')}</li>`).join('')}</ol>`;
+  const q = l.questions.slice(0, 2);
+  h += `<h4>C. Answer in full sentences. Use at least one word from this lesson in each answer.</h4><ol>${q.map(x => `<li>${esc(x)}<br>${key ? '<i>(own answers)</i>' : '______________________________________________________________________<br>______________________________________________________________________'}</li>`).join('')}</ol>`;
+  return `<div class="pg">${h}</div>`;
+}
+function bingoCard(l, k){
+  const pool = bingoPool(l), pick = shuffle(pool).slice(0, 16);
+  return `<div class="bcard"><div class="t">BINGO · ${l.code} ${esc(l.title)} · card ${k}</div><table>${[0,1,2,3].map(r => `<tr>${pick.slice(r*4, r*4+4).map(w => `<td>${esc(headword(w))}</td>`).join('')}</tr>`).join('')}</table><div style="font-size:9pt;margin-top:2mm">Name: ____________________</div></div>`;
+}
+function doPrint(kind){
+  const l = cur, n = nStud(); let html = '';
+  if (kind === 'gws'){
+    const g = cur, items = shuffle(g.items, rng(g.id));
+    const ws = key => `<div class="pg"><h2>${key ? 'Answer key' : 'Grammar practice'}</h2><div class="sub">${esc(P.book)} · Module ${g.mod.n} · ${esc(g.title)}</div>${key ? '' : '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>'}
+      <h4>Complete the sentences with the correct form of the verbs in brackets.</h4><ol style="line-height:2.1">${items.map(it => `<li>${key ? (it.two ? esc(it.s).replace(/___/, `<b><u>${esc(it.two[0])}</u></b>`).replace(/___/, `<b><u>${esc(it.two[1])}</u></b>`) : esc(it.s).replace(/___/, `<b><u>${esc(it.a[0])}</u></b>`)) : esc(it.s).replace(/___/g, '__________')}</li>`).join('')}</ol></div>`;
+    html = Array(n).fill(ws(false)).join('') + ws(true);
+  } else if (kind === 'plan'){
+    html = `<div class="pg">${head('Lesson plan – 45 minutes', l, false)}<p><b>Topic:</b> ${esc(l.topic)}</p><table class="plan" style="font-size:11pt">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table>
+      <h4>Key words</h4><p style="font-size:10.5pt;line-height:1.6">${l.words.map(w => `<b>${esc(headword(w))}</b> (${esc(w.h)})`).join(' · ')}</p></div>`;
+  } else if (kind === 'ws'){
+    const one = worksheet(l, false); html = Array(n).fill(one).join('') + worksheet(l, true);
+  } else if (kind === 'bingo'){
+    for (let i = 0; i < n; i += 2) html += `<div class="pg"><div class="bingo">${bingoCard(l, i+1)}${i+1 < n ? bingoCard(l, i+2) : ''}</div></div>`;
+  } else if (kind === 'cards'){
+    const g = Math.ceil(n / 4), pool = bingoPool(l), pick = shuffle(pool, rng(l.id + 'cards')).slice(0, 32);
+    for (let s = 1; s <= g; s++) for (let p = 0; p < 2; p++) html += `<div class="pg"><div class="set">Explain it! · ${l.code} · set ${s} of ${g} · page ${p+1}</div><div class="cut">${pick.slice(p*16, p*16+16).map(w => `<div>${esc(headword(w))}<small>${l.code} ${esc(l.title)}</small></div>`).join('')}</div></div>`;
+  } else if (kind === 'speak'){
+    const g = Math.ceil(n / 2);
+    for (let s = 1; s <= g; s++) html += `<div class="pg"><div class="set">Speaking cards · ${l.code} · set ${s} of ${g}</div><div class="cut q">${l.questions.map(q => `<div>${esc(q)}<small>${l.code} ${esc(l.title)}</small></div>`).join('')}</div></div>`;
+  } else if (kind === 'exit'){
+    const t = `<div><b>Exit ticket · ${l.code} ${esc(l.title)}</b><br>Name: ____________________<br>3 new words I learnt today:<br>1. ____________________<br>2. ____________________<br>3. ____________________<br>My sentence with one of them:<br>__________________________________<br>__________________________________<br>Today was: 😀 🙂 😐</div>`;
+    for (let i = 0; i < n; i += 4) html += `<div class="pg"><div class="tix">${Array(Math.min(4, n - i)).fill(t).join('')}</div></div>`;
+  }
+  $('print').innerHTML = html;
+  setTimeout(() => window.print(), 50);
+}
+render();
+</script>
+</body>
+</html>

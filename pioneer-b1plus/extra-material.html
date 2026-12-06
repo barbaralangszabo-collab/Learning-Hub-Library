@@ -121,6 +121,8 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:22px}
 <script>
 const BOOK = 'pioneer-b1plus', P = window.EXTRA[BOOK];
 document.title = P.book + ' Extra Material';
+const ppOf = l => l.pages ? 'pp. ' + l.pages : 'lesson ' + l.code;
+document.getElementById('bookTitle').textContent = '📘 ' + P.book + ' · Extra Material'; document.getElementById('footName').textContent = P.book + ' Extra Material';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const lessons = P.modules.flatMap(m => [...m.lessons.map(l => ({...l, mod:m})), ...(m.grammar ? [{...m.grammar, gram:true, code:'Module ' + m.n + ' grammar ·', pages:'', mod:m}] : [])]);
@@ -139,7 +141,7 @@ $('nStud').addEventListener('input', () => { try { localStorage.setItem('poc-pio
 
 function renderNav(){
   $('nav').innerHTML = P.modules.map(m => `<h3>${m.icon} Module ${m.n}: ${esc(m.title)}</h3>` + m.lessons.map(l =>
-    `<button type="button" data-l="${l.id}" aria-current="${l.id===cur.id}">${l.code} · ${esc(l.title)}<small>pp. ${l.pages}</small></button>`).join('')
+    `<button type="button" data-l="${l.id}" aria-current="${l.id===cur.id}">${l.code} · ${esc(l.title)}<small>${ppOf(l)}</small></button>`).join('')
     + (m.grammar ? `<button type="button" data-l="${m.grammar.id}" aria-current="${m.grammar.id===cur.id}">✏️ Grammar<small>${esc(m.grammar.title)}</small></button>` : '')).join('')
     + `<p class="soon">Modules 2–12: coming next</p>`;
 }
@@ -162,7 +164,7 @@ function render(){
     ['speak','💬 Speaking cards',`${pairs} set${pairs>1?'s':''} (1 per pair)`, pairs],
     ['exit','🎟️ Exit tickets',`${n} tickets (4 per page)`, Math.ceil(n / 4)]];
   $('main').innerHTML = `
-  <section><div class="lt"><h2>${l.code} · ${esc(l.title)}</h2><span class="pages">Coursebook pp. ${l.pages}</span></div><p class="topic">${esc(l.topic)}</p></section>
+  <section><div class="lt"><h2>${l.code} · ${esc(l.title)}</h2><span class="pages">Coursebook ${ppOf(l)}</span></div><p class="topic">${esc(l.topic)}</p></section>
   <section><h3>45-minute lesson plan</h3><table class="plan">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table></section>
   <section><h3>🎬 Games to project</h3><div class="grid">${games.map(g => `<button type="button" class="tile" data-game="${g[0]}"><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div></section>
   <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid">${prints.map(p => `<button type="button" class="tile" data-print="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span><br><span class="n">${p[3]} page${p[3]>1?'s':''}</span></button>`).join('')}</div></section>
@@ -286,7 +288,7 @@ function say(t){ try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-G
 
 /* ---------- printables ---------- */
 const bingoPool = l => { const seen = new Set(); return l.words.filter(w => { const k = headword(w).toLowerCase(); if (seen.has(k) || k.length > 26) return false; seen.add(k); return true; }); };
-function head(title, l, name = true){ return `<h2>${esc(title)}</h2><div class="sub">Pioneer B1+ · ${l.code} · ${esc(l.title)} · pp. ${l.pages}</div>${name ? '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>' : ''}`; }
+function head(title, l, name = true){ return `<h2>${esc(title)}</h2><div class="sub">${esc(P.book)} · ${l.code} · ${esc(l.title)}${l.pages ? ' · pp. ' + l.pages : ''}</div>${name ? '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>' : ''}`; }
 function worksheet(l, key){
   const r = rng(l.id + 'ws'), pool = shuffle(l.words.filter(w => !w.col && ans(w).toLowerCase().slice(0,3) === bankword(w).toLowerCase().slice(0,3)), r);
   const m = pool.slice(0, 8), gap = pool.slice(8, 16), hus = shuffle(m, r), letters = 'abcdefgh';

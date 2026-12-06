@@ -79,6 +79,7 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:20px}
 <script src="data/pioneer-b1plus.js"></script>
 <script>
 const P = window.EXTRA['pioneer-b1plus'], $ = id => document.getElementById(id);
+document.title = P.book + ' Vocabulary & Grammar Portal'; document.querySelector('header h1').textContent = P.book + ' Vocabulary & Grammar Portal'; document.querySelector('footer').firstChild.textContent = P.book + ' Vocabulary & Grammar Portal · Developed by Barbara Láng-Szabó · English teacher & digital learning content developer';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const head = w => w.e.replace(/\s*\((?:n|v|adj)\.\)/g,''), ans = w => w.a || w.e;
 const norm = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, ' ').trim();
@@ -95,7 +96,7 @@ function menu(){
       : `<div class="card off"><div class="ic">🔒</div><b>Module ${m.n}</b><span>coming soon</span></div>`).join('')}</div>`;
   } else {
     $('menu').innerHTML = `<button class="back" type="button" data-home>← All modules</button><h2>${mod.icon} Module ${mod.n}: ${esc(mod.title)}</h2>
-      <div class="grid">${mod.lessons.map((l, k) => `<button type="button" class="card" data-l="${k}"><b>${l.code} · ${esc(l.title)}</b><span>Coursebook pp. ${l.pages} · ${l.words.length} words</span><div class="bar"><i style="width:${pct(l.words)}%"></i></div></button>`).join('')}
+      <div class="grid">${mod.lessons.map((l, k) => `<button type="button" class="card" data-l="${k}"><b>${l.code} · ${esc(l.title)}</b><span>${l.pages ? 'Coursebook pp. ' + l.pages + ' · ' : ''}${l.words.length} words</span><div class="bar"><i style="width:${pct(l.words)}%"></i></div></button>`).join('')}
       <button type="button" class="card" data-l="all"><div class="ic">🔀</div><b>Whole module mix</b><span>all words, shuffled</span></button>
       ${mod.grammar ? `<button type="button" class="card" data-l="gram"><div class="ic">✏️</div><b>Grammar</b><span>${esc(mod.grammar.title)}</span><div class="bar"><i style="width:${pct(gramSet(mod))}%"></i></div></button>` : ''}</div>`;
   }
@@ -106,7 +107,7 @@ $('menu').addEventListener('click', e => {
   if (b.dataset.m){ mod = P.modules.find(m => m.n == b.dataset.m); view = 'lessons'; return menu(); }
   if (b.dataset.l === 'gram'){ start(`Module ${mod.n} grammar: ${mod.grammar.title}`, gramSet(mod), true); return; }
   if (b.dataset.l === 'all'){ const ws = mod.lessons.flatMap(l => l.words); for (let k = ws.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [ws[k], ws[j]] = [ws[j], ws[k]]; } start(`Module ${mod.n} mix`, ws); }
-  else { const l = mod.lessons[+b.dataset.l]; start(`${l.code} · ${l.title} (pp. ${l.pages})`, l.words); }
+  else { const l = mod.lessons[+b.dataset.l]; start(`${l.code} · ${l.title}${l.pages ? ' (pp. ' + l.pages + ')' : ''}`, l.words); }
 });
 let gram = false;
 const gramSet = m => m.grammar.items.map((it, k) => ({e:`g${m.n}-${k}`, gram:it}));
