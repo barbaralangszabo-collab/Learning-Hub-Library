@@ -1855,7 +1855,7 @@ const COURSES = ['Summer Camp','Baking with Alice','Professional English'];
 const HUB_EMOJI = {'Mini':'🐣','Junior':'🧒','A1':'🌰','A2':'🌱','B1':'🌿','B2':'🌳','C1':'🏔️','Érettségi':'📜','CAE':'🏅','Summer Camp':'🏕️','Baking with Alice':'🧁','Professional English':'💼'};
 const BUNDLE_MONTHS = 3;
 const MAX_FILE_MB = 15;
-const ALL_SKILLS = [...EXAM_SECTIONS, ...OWN_SKILLS, ...PRO_SECTIONS, ...EXT_SECTIONS, 'general'];
+const ALL_SKILLS = [...new Set([...EXAM_SECTIONS, ...OWN_SKILLS, ...PRO_SECTIONS, ...EXT_SECTIONS, 'general'])];
 function skillsFor(level){
   if (NO_SKILL[level]) return ['general'];
   if (level === 'Professional English') return [...PRO_SECTIONS, ...EXT_SECTIONS];
@@ -1930,6 +1930,8 @@ const snapshotOf = url => 'https://s.wordpress.com/mshots/v1/' + encodeURICompon
 const faviconOf = url => 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(domain(url));
 /* landing-page pictures of your own apps, built in so they always look sharp */
 const BUILTIN_PREVIEWS = {
+  "barbaralangszabo-collab.github.io/ted-procrastination-monster": 'previews/barbaralangszabo-collab-github-io-ted-procrastination-monster.webp',
+  "barbaralangszabo-collab.github.io/learning-hub-demo/london-directions.html": 'previews/barbaralangszabo-collab-github-io-learning-hub-demo-london-directions.webp',
   /* your apps on Vercel and GitHub without a share picture: their start pages, photographed */
   "fluency-lab-1-b1.vercel.app": 'previews/fluency-lab-1-b1-vercel-app.webp',
   "fluency-lab-b1plus-part2.vercel.app": 'previews/fluency-lab-b1plus-part2-vercel-app.webp',
@@ -3202,8 +3204,21 @@ function go(v){
 function rerender(){ updateCounts(); go(view); }
 
 /* ================= library ================= */
+/* in "All links" an app saved under several levels is shown once, with all its levels as tags */
+function uniqLinks(list){
+  const seen = new Map(), out = [];
+  for (const l of list){
+    const k = l.url ? normKey(urlKey(l.url)) : 'id:' + l.id, t = /barbaralangszabo|\.vercel\.app/i.test(l.url||'') ? 'title:' + String(l.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'') : '';
+    /* the same app on GitHub Pages and on Vercel: github.io/<name> = <name>.vercel.app */
+    const nk = normKey(urlKey(l.url||'')), slug = /\.vercel\.app/.test(nk) ? 'app:' + nk.split('.')[0] : /github\.io\/[^/]+$/.test(nk) ? 'app:' + nk.split('/').pop() : '';
+    const hit = seen.get(k) || (t.length > 8 ? seen.get(t) : null) || (slug.length > 10 ? seen.get(slug) : null);
+    if (hit){ if (l.category && !hit._cats.includes(l.category)) hit._cats.push(l.category); continue; }
+    const c = {...l, _cats: l.category ? [l.category] : []}; seen.set(k, c); if (t.length > 8) seen.set(t, c); if (slug.length > 10) seen.set(slug, c); out.push(c);
+  }
+  return out;
+}
 function renderLevels(){
-  const count = lv => lv==='ALL' ? data.links.length : lv==='MINE' ? data.links.filter(l=>l.owner).length : data.links.filter(l=>l.category===lv).length;
+  const count = lv => lv==='ALL' ? uniqLinks(data.links).length : lv==='MINE' ? data.links.filter(l=>l.owner).length : data.links.filter(l=>l.category===lv).length;
   const btn = lv => `<button class="level-btn" data-action="level" data-level="${esc(lv)}" aria-pressed="${level===lv}">
       <span>${lv==='ALL'?'All links':lv==='MINE'?'⭐ My own links':esc(lv)}</span><span class="n">${count(lv)}</span></button>`;
   $('levelNav').innerHTML = `<h2>Levels</h2>${btn('ALL')}${ROLE==='partner' ? btn('MINE') : ''}<div class="level-sep"></div>
@@ -3251,7 +3266,7 @@ function renderChips(){
 }
 function cardHTML(l){
   const tags = [];
-  if (level==='ALL' || level==='MINE') tags.push(`<span class="tag">${esc(l.category)}</span>`);
+  if (level==='ALL' || level==='MINE') (l._cats && l._cats.length ? l._cats : [l.category]).forEach(c => tags.push(`<span class="tag">${esc(c)}</span>`));
   if (ROLE==='partner' && l.owner) tags.unshift(`<span class="tag mine">Mine</span>`);
   if (l.category==='Exams' && l.exam && (level==='ALL' || exam==='ALL')) tags.push(`<span class="tag exam">${esc(l.exam)}</span>`);
   const isNew = l.created && (Date.now() - new Date(l.created).getTime()) < 14*864e5;
@@ -3302,9 +3317,10 @@ function renderLibraryCore(){
     return;
   }
   const q_ = $('searchInput').value.trim().toLowerCase();
-  const inScope = level==='MINE' ? data.links.filter(l=>l.owner) : data.links.filter(l =>
+  const inScope0 = level==='MINE' ? data.links.filter(l=>l.owner) : data.links.filter(l =>
     (level==='ALL' || l.category===level) &&
     (level!=='Exams' || exam==='ALL' || l.exam===exam));
+  const inScope = (level==='ALL' || level==='MINE') ? uniqLinks(inScope0) : inScope0;
   const shown = inScope.filter(l =>
     matchSkill(l.subcategory) &&
     (!q_ || [l.title,l.notes,l.subcategory,l.category,l.exam,l.url].some(v=>String(v||'').toLowerCase().includes(q_))));
