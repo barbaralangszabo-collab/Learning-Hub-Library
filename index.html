@@ -1061,6 +1061,17 @@ body.mode-akg .level-btn[aria-pressed="true"]{background:var(--cherry-soft)!impo
 .cb-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .cb-head h4{margin:0;flex:1;font-family:var(--ui);font-size:1rem}
 .cb-head{flex-wrap:wrap}
+.xm{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--bg);margin-top:14px}
+.xm select,.xm input[type=date]{font:inherit;font-size:.95rem;border:1.5px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--surface);color:var(--ink);max-width:100%}
+.xm-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid var(--line);border-radius:10px}
+.xm-row.past{opacity:.55}
+.xm-row.next{background:var(--cherry-soft);border:1.5px solid var(--cherry-line);color:#fff}
+.xm-row.next .xm-l,.xm-row.next .xm-l small,.xm-row.next .del{color:#fff}
+.xm-date{font-weight:800;min-width:110px}
+.xm-l{flex:1;min-width:180px;font-weight:700;color:var(--teal-ink,#0b3b37)}
+.xm-l small{display:block;font-weight:600;color:var(--ink-soft)}
+.xm-badge{background:#fff;color:var(--cherry-line);border-radius:999px;padding:2px 10px;font-weight:800;font-size:.8rem}
+.xm-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 a.link-btn{display:block}
 .cb-file{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 .cb-file:first-of-type{border-top:0}
@@ -4941,8 +4952,66 @@ function courseBookHTML(c){
       ${fs.length ? fs.map(row).join('') : `<p class="band-empty">${empty}</p>`}</div>`; };
   return `<section class="coursebook"><div class="cb-top"><h3>📘 ${b.title ? esc(b.title) : 'Coursebook'}</h3>
       <button type="button" class="btn btn-outline btn-sm" data-action="cb-title">${icon('edit')}${b.title ? 'Rename' : 'Name the coursebook'}</button></div>
-    <div class="cb-cols">${group('book', 'Coursebook', 'Upload the coursebook (PDF) or add the link to its multimedia version.')}${group('supp', 'Supplementary material', 'The material we make for the coursebook goes here.')}</div></section>`;
+    <div class="cb-cols">${group('book', 'Coursebook', 'Upload the coursebook (PDF) or add the link to its multimedia version.')}${group('supp', 'Supplementary material', 'The material we make for the coursebook goes here.')}</div>
+    ${extraPlanHTML(c, b)}</section>`;
 }
+/* extra material: lessons made for the coursebook, put on dates for each class */
+const EXTRA_BOOKS = [
+  {key:'pioneer-b1plus', title:'Pioneer B1+'},
+  {key:'pioneer-preint', title:'Pioneer Pre-Intermediate'}];
+const EXTRA_DEFAULT = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint'};
+const xmLoading = {};
+function xmBookOf(cid, b){ return b.extra === undefined ? (EXTRA_DEFAULT[cid] || '') : b.extra; }
+function xmLessons(key){
+  const d = window.EXTRA && window.EXTRA[key];
+  if (!d){
+    if (!xmLoading[key]){ xmLoading[key] = 1; const sc = document.createElement('script'); sc.src = `${key}/data/${key}.js`; sc.onload = () => { if (hubMode==='akg') renderClasses(); }; sc.onerror = () => { xmLoading[key] = 'none'; if (hubMode==='akg') renderClasses(); }; document.head.appendChild(sc); }
+    return null;
+  }
+  return d.modules.flatMap(m => [...m.lessons.map(l => ({id:l.id, label:`${l.code} · ${l.title}`, pages:l.pages, mod:m.n})), ...(m.grammar ? [{id:m.grammar.id, label:`Module ${m.n} grammar`, pages:m.grammar.title, mod:m.n}] : [])]);
+}
+function extraPlanHTML(c, b){
+  const key = xmBookOf(c.id, b), bk = EXTRA_BOOKS.find(x=>x.key===key);
+  const sel = `<select id="xmBook" aria-label="Extra material for this class"><option value="">– none –</option>${EXTRA_BOOKS.map(x=>`<option value="${x.key}" ${x.key===key?'selected':''}>${esc(x.title)}</option>`).join('')}</select>`;
+  let body = '';
+  if (!bk) body = `<p class="band-empty">Choose the coursebook to plan its extra material lessons.</p>`;
+  else {
+    const ls = xmLessons(key);
+    if (!ls) body = `<p class="band-empty">${xmLoading[key]==='none' ? `The ${esc(bk.title)} extra material is being prepared – it will appear here.` : 'Loading…'}</p>`;
+    else {
+      const plan = (b.plan||[]).filter(r=>r.book===key).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0), t = today();
+      const next = plan.find(r=>r.date>=t), used = new Set(plan.map(r=>r.id));
+      const firstFree = ls.find(l=>!used.has(l.id)), last = plan.length ? plan[plan.length-1].date : '';
+      const defDate = last && last >= t ? isoOf(new Date(new Date(last+'T00:00:00').getTime() + 7*864e5)) : t;
+      const row = r => { const l = ls.find(x=>x.id===r.id) || {label:r.id, pages:''}; const st = r===next ? 'next' : r.date < t ? 'past' : '';
+        return `<div class="xm-row ${st}"><span class="xm-date">${esc(fmtDate(r.date))}</span>
+          <a class="xm-l" href="${key}/extra-material.html#${encodeURIComponent(r.id)}" target="_blank" rel="noopener">${esc(l.label)}<small>${l.pages ? (/^\d/.test(l.pages) ? 'pp. ' : '') + esc(l.pages) : ''}</small></a>
+          ${r===next ? '<span class="xm-badge">Next lesson</span>' : ''}
+          <button type="button" class="btn-icon del" data-action="xm-del" data-date="${esc(r.date)}" data-id="${esc(r.id)}" aria-label="Remove ${esc(l.label)} on ${esc(fmtDate(r.date))}" title="Remove">${icon('trash')}</button></div>`; };
+      body = `${plan.length ? plan.map(row).join('') : '<p class="band-empty">No lessons on dates yet – add the first one below.</p>'}
+        <div class="xm-add"><input type="date" id="xmDate" value="${defDate}" aria-label="Date">
+          <select id="xmLesson" aria-label="Lesson">${ls.map(l=>`<option value="${esc(l.id)}" ${firstFree && l.id===firstFree.id ? 'selected' : ''}>${used.has(l.id)?'✓ ':''}${esc(l.label)}${l.pages && /^\d/.test(l.pages) ? ' (pp. '+esc(l.pages)+')' : ''}</option>`).join('')}</select>
+          <button type="button" class="btn btn-sm" data-action="xm-add">${icon('plus')}Add to the plan</button>
+          <a class="btn btn-outline btn-sm" href="${key}/extra-material.html" target="_blank" rel="noopener">Open all extra material ↗</a></div>`;
+    }
+  }
+  return `<div class="xm"><div class="cb-head"><h4>📅 Extra material lessons by date</h4>${sel}</div>${body}</div>`;
+}
+async function xmSetBook(v){ const b = courseOf(akgClass), old = b.extra; b.extra = v; try { await saveAkg(); } catch(e){ b.extra = old; } renderClasses(); }
+async function xmAdd(){
+  const b = courseOf(akgClass), key = xmBookOf(akgClass, b), date = $('xmDate').value, id = $('xmLesson').value;
+  if (!date || !id){ toast('Choose a date and a lesson'); return; }
+  b.plan = [...(b.plan||[]), {book:key, date, id}];
+  try { await saveAkg(); } catch(e){ b.plan.pop(); return; }
+  renderClasses(); toast('Added to the plan');
+}
+async function xmDel(date, id){
+  const b = courseOf(akgClass), key = xmBookOf(akgClass, b), k = (b.plan||[]).findIndex(r=>r.book===key && r.date===date && r.id===id); if (k<0) return;
+  const old = b.plan; b.plan = b.plan.filter((_, j)=>j!==k);
+  try { await saveAkg(); } catch(e){ b.plan = old; return; }
+  renderClasses();
+}
+document.addEventListener('change', e=>{ if (e.target.id==='xmBook') xmSetBook(e.target.value); });
 async function renameCourseBook(){
   const b = courseOf(akgClass), t = prompt('Title of the coursebook (e.g. Focus 3, 2nd edition)', b.title||''); if (t===null) return;
   const old = b.title; b.title = t.trim();
@@ -5075,6 +5144,8 @@ document.addEventListener('click', e=>{
   else if (a==='cb-open') openCourseFile(t.dataset.path);
   else if (a==='cb-del') deleteCourseFile(t.dataset.path, t.dataset.url);
   else if (a==='cb-link') addCourseLink(t.dataset.kind || 'book');
+  else if (a==='xm-add') xmAdd();
+  else if (a==='xm-del') xmDel(t.dataset.date, t.dataset.id);
   else if (a==='cb-title') renameCourseBook();
   else if (a==='akg-del-mat') removeClassMaterial(id);
   else if (a==='akg-leave') leaveClass(id);

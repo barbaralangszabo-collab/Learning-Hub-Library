@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pioneer B1+ Teacher Companion</title>
+<title>Pioneer B1+ Extra Material</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:22px}
 </head>
 <body>
 <header>
-  <h1>📘 Pioneer B1+ · Teacher Companion</h1>
+  <h1 id="bookTitle">📘 Pioneer B1+ · Extra Material</h1>
   <label class="count">👩‍🎓 Students in the class <input id="nStud" type="number" min="1" max="40" value="16"></label>
   <a class="btn o" href="vocabulary.html" target="_blank" rel="noopener" style="text-decoration:none">Student vocabulary app ↗</a>
 </header>
@@ -113,17 +113,19 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:22px}
   <nav id="nav" aria-label="Lessons"></nav>
   <main id="main"></main>
 </div>
-<footer>Pioneer B1+ Teacher Companion · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
+<footer><span id="footName">Pioneer B1+ Extra Material</span> · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
 <div id="proj" role="dialog" aria-modal="true" aria-label="Game"><div class="pbar"><h2 id="pTitle"></h2><span id="pExtra"></span><button class="btn o" id="pFull" type="button">⛶ Full screen</button><button class="btn" id="pClose" type="button">✕ Close</button></div><div class="pbody" id="pBody"></div></div>
 <div id="print"></div>
 
-<script src="data/m1.js"></script>
+<script src="data/pioneer-b1plus.js"></script>
 <script>
-const P = window.PIONEER;
+const BOOK = 'pioneer-b1plus', P = window.EXTRA[BOOK];
+document.title = P.book + ' Extra Material';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const lessons = P.modules.flatMap(m => m.lessons.map(l => ({...l, mod:m})));
-let cur = lessons[0];
+const lessons = P.modules.flatMap(m => [...m.lessons.map(l => ({...l, mod:m})), ...(m.grammar ? [{...m.grammar, gram:true, code:'Module ' + m.n + ' grammar ·', pages:'', mod:m}] : [])]);
+let cur = lessons.find(l => l.id === decodeURIComponent(location.hash.slice(1))) || lessons[0];
+addEventListener('hashchange', () => { const l = lessons.find(x => x.id === decodeURIComponent(location.hash.slice(1))); if (l){ cur = l; render(); } });
 /* seeded shuffle so a worksheet and its key always match */
 function rng(seed){ let h = 2166136261; for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const shuffle = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -137,11 +139,13 @@ $('nStud').addEventListener('input', () => { try { localStorage.setItem('poc-pio
 
 function renderNav(){
   $('nav').innerHTML = P.modules.map(m => `<h3>${m.icon} Module ${m.n}: ${esc(m.title)}</h3>` + m.lessons.map(l =>
-    `<button type="button" data-l="${l.id}" aria-current="${l.id===cur.id}">${l.code} · ${esc(l.title)}<small>pp. ${l.pages}</small></button>`).join('')).join('')
+    `<button type="button" data-l="${l.id}" aria-current="${l.id===cur.id}">${l.code} · ${esc(l.title)}<small>pp. ${l.pages}</small></button>`).join('')
+    + (m.grammar ? `<button type="button" data-l="${m.grammar.id}" aria-current="${m.grammar.id===cur.id}">✏️ Grammar<small>${esc(m.grammar.title)}</small></button>` : '')).join('')
     + `<p class="soon">Modules 2–12: coming next</p>`;
 }
 function render(){
   renderNav();
+  if (cur.gram) return renderGrammar();
   const l = cur, n = nStud(), groups = Math.ceil(n / 4), pairs = Math.ceil(n / 2);
   const games = [
     ['flash','🃏 Flash cards','Word → meaning + example. Click or → for the next card.'],
@@ -164,9 +168,17 @@ function render(){
   <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid">${prints.map(p => `<button type="button" class="tile" data-print="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span><br><span class="n">${p[3]} page${p[3]>1?'s':''}</span></button>`).join('')}</div></section>
   <section><h3>Words in this lesson (${l.words.length})</h3><ul class="words">${l.words.map(w => `<li><b>${esc(w.e)}</b> – <i>${esc(w.h)}</i></li>`).join('')}</ul></section>`;
 }
+function renderGrammar(){
+  const g = cur, n = nStud();
+  $('main').innerHTML = `<section><div class="lt"><h2>Module ${g.mod.n} grammar</h2><span class="pages">${esc(g.title)}</span></div></section>
+  <section><h3>Rules in a nutshell</h3><ul>${g.rules.map(r => `<li style="margin:6px 0">${esc(r)}</li>`).join('')}</ul></section>
+  <section><h3>🎬 Game to project</h3><div class="grid"><button type="button" class="tile" data-game="gquiz"><b>🏆 Grammar Quiz Show</b><span>Team A vs Team B: choose the right verb form.</span></button></div></section>
+  <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid"><button type="button" class="tile" data-print="gws"><b>📄 Grammar worksheet + key</b><span>${n} student copies + 1 key</span><br><span class="n">${n + 1} pages</span></button></div></section>
+  <section><h3>Sentences (${g.items.length})</h3><ol>${g.items.map(it => `<li style="margin:4px 0">${esc(it.s)} → <b>${esc(it.two ? it.two.join(' … ') : it.a[0])}</b></li>`).join('')}</ol></section>`;
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-l],[data-game],[data-print]'); if (!b) return;
-  if (b.dataset.l){ cur = lessons.find(x => x.id === b.dataset.l); render(); scrollTo(0, 0); }
+  if (b.dataset.l){ cur = lessons.find(x => x.id === b.dataset.l); history.replaceState(null, '', '#' + cur.id); render(); scrollTo(0, 0); }
   else if (b.dataset.game) openGame(b.dataset.game);
   else if (b.dataset.print) doPrint(b.dataset.print);
 });
@@ -176,9 +188,10 @@ let G = null; const team = {A:0, B:0, turn:'A'};
 function scoreHTML(){ return `<div class="score"><div class="${team.turn==='A'?'turn':''}">Team A: ${team.A}</div><div class="${team.turn==='B'?'turn':''}">Team B: ${team.B}</div></div>`; }
 function openGame(kind){
   team.A = team.B = 0; team.turn = 'A';
-  const l = cur, words = shuffle(l.words);
+  const l = cur, words = shuffle(l.words || l.items);
   G = {kind, i:0, words};
-  $('pTitle').textContent = {flash:'Flash cards', quiz:'Quiz Show', explain:'Hot seat', mystery:'Mystery Word', sort:'Collocation Sort', caller:'Bingo caller'}[kind] + ' · ' + l.code + ' ' + l.title;
+  if (kind === 'gquiz') G.words = shuffle(cur.items);
+  $('pTitle').textContent = {gquiz:'Grammar Quiz Show', flash:'Flash cards', quiz:'Quiz Show', explain:'Hot seat', mystery:'Mystery Word', sort:'Collocation Sort', caller:'Bingo caller'}[kind] + ' · ' + l.code + ' ' + l.title;
   $('proj').classList.add('on'); drawGame();
 }
 function drawGame(){
@@ -190,6 +203,19 @@ function drawGame(){
       <p><button class="btn o" type="button" id="say">🔊 Listen</button> <button class="btn" type="button" id="flip">${g.show?'Next ➜':'Show meaning'}</button></p>`;
     $('flip').onclick = () => { if (g.show){ g.show = false; g.i++; } else g.show = true; drawGame(); };
     $('say').onclick = () => say(headword(w));
+  } else if (g.kind === 'gquiz'){
+    X.innerHTML = scoreHTML();
+    if (g.i >= g.words.length){ B.innerHTML = `<div class="big">🏁 ${team.A===team.B ? 'It’s a draw!' : 'Team ' + (team.A>team.B?'A':'B') + ' wins!'}</div><p class="mid">${team.A} : ${team.B}</p>`; return; }
+    const it = g.words[g.i], opts = shuffle(it.o.map((o, k) => ({o, ok:k === 0})));
+    B.innerHTML = `<p style="font-weight:800;color:var(--soft)">Question ${g.i+1} / ${g.words.length} · Team ${team.turn}</p><div class="mid">${esc(it.s).replace(/___/g, '<span class="gap">______</span>')}</div>
+      <div class="opts" style="grid-template-columns:repeat(2,minmax(220px,1fr))">${opts.map(o => `<button type="button" class="opt" data-ok="${o.ok}">${esc(o.o)}</button>`).join('')}</div><p id="after"></p>`;
+    B.querySelectorAll('.opt').forEach(o => o.onclick = () => {
+      if (g.done) return; g.done = true;
+      const ok = o.dataset.ok === 'true'; o.classList.add(ok ? 'ok' : 'no'); B.querySelector('[data-ok="true"]').classList.add('ok');
+      if (ok) team[team.turn]++; $('pExtra').innerHTML = scoreHTML();
+      $('after').innerHTML = `<button class="btn" type="button" id="nx" style="margin-top:16px">Next ➜</button>`;
+      $('nx').onclick = () => { g.done = false; g.i++; team.turn = team.turn === 'A' ? 'B' : 'A'; drawGame(); };
+    });
   } else if (g.kind === 'quiz'){
     X.innerHTML = scoreHTML();
     if (g.i >= 12){ B.innerHTML = `<div class="big">🏁 ${team.A===team.B ? 'It’s a draw!' : 'Team ' + (team.A>team.B?'A':'B') + ' wins!'}</div><p class="mid">${team.A} : ${team.B}</p><button class="btn" type="button" id="again">Play again</button>`; $('again').onclick = () => openGame('quiz'); return; }
@@ -278,7 +304,12 @@ function bingoCard(l, k){
 }
 function doPrint(kind){
   const l = cur, n = nStud(); let html = '';
-  if (kind === 'plan'){
+  if (kind === 'gws'){
+    const g = cur, items = shuffle(g.items, rng(g.id));
+    const ws = key => `<div class="pg"><h2>${key ? 'Answer key' : 'Grammar practice'}</h2><div class="sub">${esc(P.book)} · Module ${g.mod.n} · ${esc(g.title)}</div>${key ? '' : '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>'}
+      <h4>Complete the sentences with the correct form of the verbs in brackets.</h4><ol style="line-height:2.1">${items.map(it => `<li>${key ? (it.two ? esc(it.s).replace(/___/, `<b><u>${esc(it.two[0])}</u></b>`).replace(/___/, `<b><u>${esc(it.two[1])}</u></b>`) : esc(it.s).replace(/___/, `<b><u>${esc(it.a[0])}</u></b>`)) : esc(it.s).replace(/___/g, '__________')}</li>`).join('')}</ol></div>`;
+    html = Array(n).fill(ws(false)).join('') + ws(true);
+  } else if (kind === 'plan'){
     html = `<div class="pg">${head('Lesson plan – 45 minutes', l, false)}<p><b>Topic:</b> ${esc(l.topic)}</p><table class="plan" style="font-size:11pt">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table>
       <h4>Key words</h4><p style="font-size:10.5pt;line-height:1.6">${l.words.map(w => `<b>${esc(headword(w))}</b> (${esc(w.h)})`).join(' · ')}</p></div>`;
   } else if (kind === 'ws'){

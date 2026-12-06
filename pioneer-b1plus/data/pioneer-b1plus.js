@@ -1,7 +1,32 @@
-/* Pioneer B1+ — Module 1 (Work). Words from the Study Companion word list; example sentences, games and plans: Piece of Cake.
+/* Pioneer B1+ — extra material data. Module 1 (A job worth doing). Words from the Study Companion word list; example sentences, games and plans: Piece of Cake.
    word: e = word as in the list, h = Hungarian, a = form used in the sentence (if different), x = example sentence */
-window.PIONEER = window.PIONEER || {book:'Pioneer B1+', modules:[]};
-window.PIONEER.modules.push({n:1, title:'Work', icon:'💼', lessons:[
+window.EXTRA = window.EXTRA || {};
+window.EXTRA['pioneer-b1plus'] = {key:'pioneer-b1plus', book:'Pioneer B1+', folder:'pioneer-b1plus', modules:[]};
+window.EXTRA['pioneer-b1plus'].modules.push({n:1, title:'A job worth doing', icon:'💼',
+grammar:{id:'1g', title:'Present Simple vs Present Progressive · Stative verbs',
+  rules:['Present Simple: habits, routines, facts and permanent situations (usually, every day, always, never).','Present Progressive: actions happening now or around now, temporary situations and changing situations (now, at the moment, these days, this week).','Stative verbs (like, love, hate, want, need, know, believe, understand, mean, seem, belong, own) are not normally used in the progressive.','Some verbs change meaning: I think it’s a good job (opinion) / I’m thinking about a new job (considering); She has a car (possession) / She’s having lunch (action).'],
+  items:[
+  {s:'My dad usually ___ (start) work at 8 o’clock.',a:['starts'],o:['starts','is starting']},
+  {s:'Look! The new intern ___ (talk) to our biggest client.',a:['is talking',"'s talking"],o:['is talking','talks']},
+  {s:'I ___ (love) my job – it’s really rewarding.',a:['love'],o:['love','am loving']},
+  {s:'She ___ (work) from home this week because the office is closed.',a:['is working',"'s working"],o:['is working','works']},
+  {s:'Nurses often ___ (work) at night.',a:['work'],o:['work','are working']},
+  {s:'The number of self-employed people ___ (grow) every year.',a:['is growing',"'s growing"],o:['is growing','grows']},
+  {s:'I ___ (not understand) this contract. Can you help me?',a:["don't understand",'do not understand'],o:["don't understand","am not understanding"]},
+  {s:'What ___ you ___ (do) at the moment? – I’m writing my CV.',a:['are doing'],o:['are … doing','do … do'],two:['are','doing']},
+  {s:'He ___ (want) to be his own boss one day.',a:['wants'],o:['wants','is wanting']},
+  {s:'I ___ (think) about applying for a summer job.',a:['am thinking',"'m thinking"],o:['am thinking','think']},
+  {s:'I ___ (think) that teaching is a demanding job.',a:['think'],o:['think','am thinking']},
+  {s:'This laptop ___ (belong) to the company, not to me.',a:['belongs'],o:['belongs','is belonging']},
+  {s:'The shop assistants ___ (not wear) uniforms on Saturdays.',a:["don't wear",'do not wear'],o:["don't wear","aren't wearing"]},
+  {s:'Our boss ___ (have) lunch with a client right now.',a:['is having',"'s having"],o:['is having','has']},
+  {s:'My sister ___ (have) a really well-paid job.',a:['has'],o:['has','is having']},
+  {s:'The train drivers ___ (be) on strike today, so I’m taking the bus.',a:['are'],o:['are','are being']},
+  {s:'How much ___ a plumber ___ (earn) in Hungary?',a:['does earn'],o:['does … earn','is … earning'],two:['does','earn']},
+  {s:'It ___ (get) harder and harder to find a cheap flat in Budapest.',a:['is getting',"'s getting"],o:['is getting','gets']},
+  {s:'She always ___ (arrive) at the office before everyone else.',a:['arrives'],o:['arrives','is arriving']},
+  {s:'I ___ (need) more experience before I apply for that position.',a:['need'],o:['need','am needing']}]},
+lessons:[
 { id:'1a-1', code:'1a', pages:'7–9', title:'Unusual jobs',
   topic:'What makes a job worth doing? Unusual jobs: ethical hackers, golf-ball divers',
   words:[

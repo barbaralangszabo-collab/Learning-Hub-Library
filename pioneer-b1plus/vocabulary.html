@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pioneer B1+ Vocabulary Portal</title>
+<title>Pioneer B1+ Vocabulary &amp; Grammar Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>Pioneer B1+ Vocabulary Portal</h1><p>Learn the words of each lesson, then practise them in sentences.</p></header>
+<header><h1>Pioneer B1+ Vocabulary &amp; Grammar Portal</h1><p>Learn the words of each lesson, then practise the words and the grammar in sentences.</p></header>
 <div id="menu" class="container"></div>
 <div id="app" class="container hidden">
   <button class="back" type="button" id="back">← Back</button>
@@ -64,6 +64,7 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:20px}
     <div class="face"><div class="w" id="w"></div><div class="x" id="x"></div><button class="say" type="button" id="say" aria-label="Listen">🔊</button></div>
     <div class="face b"><div class="h" id="h"></div><div class="x" id="x2"></div></div></div></div>
     <p style="text-align:center;color:var(--soft)">Tap the card to see the Hungarian meaning.</p></div>
+  <div id="rules" class="zone hidden" style="text-align:left;margin-bottom:16px;font-size:1rem"></div>
   <div id="prac" class="zone hidden">
     <div class="hint" id="hint"></div>
     <div class="sent" id="q"></div>
@@ -74,10 +75,10 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:20px}
   </div>
   <div class="nav"><button type="button" id="prev" aria-label="Previous">←</button><span id="cnt"></span><button type="button" id="next" aria-label="Next">→</button></div>
 </div>
-<footer>Pioneer B1+ Vocabulary Portal · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
-<script src="data/m1.js"></script>
+<footer>Pioneer B1+ Vocabulary &amp; Grammar Portal · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
+<script src="data/pioneer-b1plus.js"></script>
 <script>
-const P = window.PIONEER, $ = id => document.getElementById(id);
+const P = window.EXTRA['pioneer-b1plus'], $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const head = w => w.e.replace(/\s*\((?:n|v|adj)\.\)/g,''), ans = w => w.a || w.e;
 const norm = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, ' ').trim();
@@ -95,23 +96,34 @@ function menu(){
   } else {
     $('menu').innerHTML = `<button class="back" type="button" data-home>← All modules</button><h2>${mod.icon} Module ${mod.n}: ${esc(mod.title)}</h2>
       <div class="grid">${mod.lessons.map((l, k) => `<button type="button" class="card" data-l="${k}"><b>${l.code} · ${esc(l.title)}</b><span>Coursebook pp. ${l.pages} · ${l.words.length} words</span><div class="bar"><i style="width:${pct(l.words)}%"></i></div></button>`).join('')}
-      <button type="button" class="card" data-l="all"><div class="ic">🔀</div><b>Whole module mix</b><span>all words, shuffled</span></button></div>`;
+      <button type="button" class="card" data-l="all"><div class="ic">🔀</div><b>Whole module mix</b><span>all words, shuffled</span></button>
+      ${mod.grammar ? `<button type="button" class="card" data-l="gram"><div class="ic">✏️</div><b>Grammar</b><span>${esc(mod.grammar.title)}</span><div class="bar"><i style="width:${pct(gramSet(mod))}%"></i></div></button>` : ''}</div>`;
   }
 }
 $('menu').addEventListener('click', e => {
   const b = e.target.closest('[data-m],[data-l],[data-home]'); if (!b) return;
   if (b.dataset.home !== undefined){ view = 'mods'; return menu(); }
   if (b.dataset.m){ mod = P.modules.find(m => m.n == b.dataset.m); view = 'lessons'; return menu(); }
+  if (b.dataset.l === 'gram'){ start(`Module ${mod.n} grammar: ${mod.grammar.title}`, gramSet(mod), true); return; }
   if (b.dataset.l === 'all'){ const ws = mod.lessons.flatMap(l => l.words); for (let k = ws.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [ws[k], ws[j]] = [ws[j], ws[k]]; } start(`Module ${mod.n} mix`, ws); }
   else { const l = mod.lessons[+b.dataset.l]; start(`${l.code} · ${l.title} (pp. ${l.pages})`, l.words); }
 });
-function start(t, ws){ set = ws; i = 0; $('ttl').textContent = t; $('menu').classList.add('hidden'); $('app').classList.remove('hidden'); setMode('learn'); }
+let gram = false;
+const gramSet = m => m.grammar.items.map((it, k) => ({e:`g${m.n}-${k}`, gram:it}));
+function start(t, ws, g = false){ gram = g; set = ws; i = 0; $('tLearn').classList.toggle('hidden', g); $('rules').classList.toggle('hidden', !g); if (g) $('rules').innerHTML = '<b>Rules in a nutshell</b><ul>' + mod.grammar.rules.map(r => `<li>${esc(r)}</li>`).join('') + '</ul>'; $('ttl').textContent = t; $('menu').classList.add('hidden'); $('app').classList.remove('hidden'); setMode(g ? 'prac' : 'learn'); }
 function setMode(m){ mode = m; $('tLearn').setAttribute('aria-pressed', m === 'learn'); $('tPrac').setAttribute('aria-pressed', m === 'prac'); $('learn').classList.toggle('hidden', m !== 'learn'); $('prac').classList.toggle('hidden', m !== 'prac'); draw(); }
 function draw(){
   const w = set[i]; $('cnt').textContent = `${i + 1} / ${set.length}`;
   if (mode === 'learn'){ $('inner').classList.remove('f'); $('w').textContent = head(w); $('x').textContent = w.x; $('h').textContent = w.h; $('x2').textContent = head(w); }
   else {
+    if (w.gram){
+      $('hint').textContent = w.gram.two ? 'PUT THE VERB IN THE CORRECT FORM – TYPE BOTH MISSING WORDS' : 'PUT THE VERB IN THE CORRECT FORM';
+      let n = 0; $('q').innerHTML = esc(w.gram.s).replace(/___/g, () => `<b class="gp">${done[w.e] ? esc(w.gram.two ? w.gram.two[n++] : w.gram.a[0]) : '_____'}</b>`);
+      $('inp').placeholder = 'Type the verb form…'; $('inp').value = ''; $('inp').className = done[w.e] ? 'ok' : ''; $('fb').textContent = done[w.e] ? '✔ Already done' : ''; $('fb').style.color = 'var(--ok)';
+      $('score').textContent = `${set.filter(x => done[x.e]).length} / ${set.length}`; setTimeout(() => $('inp').focus(), 100); return;
+    }
     const a = ans(w), k = w.x.toLowerCase().indexOf(a.toLowerCase());
+    $('inp').placeholder = 'Type the English word…';
     $('hint').textContent = 'HUNGARIAN: ' + w.h.toUpperCase();
     $('q').innerHTML = esc(w.x.slice(0, k)) + `<b id="gp">${done[w.e] ? esc(a) : '_____'}</b>` + esc(w.x.slice(k + a.length));
     $('inp').value = ''; $('inp').className = done[w.e] ? 'ok' : ''; $('fb').textContent = done[w.e] ? '✔ Already done' : '';
@@ -121,23 +133,25 @@ function draw(){
   }
 }
 $('inp').addEventListener('input', () => {
-  const w = set[i];
-  if (norm($('inp').value) === norm(ans(w))){
-    $('inp').className = 'ok'; $('gp').textContent = ans(w); $('fb').textContent = 'Well done! ⭐'; $('fb').style.color = 'var(--ok)';
+  const w = set[i], v = norm($('inp').value);
+  if (w.gram ? w.gram.a.some(x => norm(x) === v || norm(x.replace("'", ' ')) === v) : v === norm(ans(w))){
+    $('inp').className = 'ok';
+    if (w.gram){ let n = 0; $('q').querySelectorAll('.gp').forEach(g => g.textContent = w.gram.two ? w.gram.two[n++] : w.gram.a[0]); } else $('gp').textContent = ans(w); $('fb').textContent = 'Well done! ⭐'; $('fb').style.color = 'var(--ok)';
     if (!done[w.e]){ done[w.e] = 1; save(); }
     $('score').textContent = `${set.filter(x => done[x.e]).length} / ${set.length}`;
     setTimeout(() => { if (i < set.length - 1 && mode === 'prac'){ i++; draw(); } }, 1000);
   }
 });
-$('first').onclick = () => { const a = ans(set[i]); $('fb').style.color = 'var(--warm)'; $('fb').textContent = `It starts with “${a[0]}” and has ${a.replace(/[^a-z]/gi, '').length} letters.`; $('inp').focus(); };
-$('show').onclick = () => { $('fb').style.color = 'var(--warm)'; $('fb').textContent = `Answer: ${ans(set[i])} – now type it!`; $('inp').focus(); };
+const answerOf = w => w.gram ? w.gram.a[0] : ans(w);
+$('first').onclick = () => { const a = answerOf(set[i]); $('fb').style.color = 'var(--warm)'; $('fb').textContent = `It starts with “${a[0]}” and has ${a.replace(/[^a-z]/gi, '').length} letters.`; $('inp').focus(); };
+$('show').onclick = () => { $('fb').style.color = 'var(--warm)'; $('fb').textContent = `Answer: ${answerOf(set[i])} – now type it!`; $('inp').focus(); };
 $('reset').onclick = () => { if (confirm('Start this set again?')){ set.forEach(w => delete done[w.e]); save(); i = 0; draw(); } };
 $('flip').onclick = () => $('inner').classList.toggle('f');
 $('say').onclick = e => { e.stopPropagation(); try { const u = new SpeechSynthesisUtterance(head(set[i])); u.lang = 'en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(_){} };
 $('prev').onclick = () => { i = (i - 1 + set.length) % set.length; draw(); };
 $('next').onclick = () => { i = (i + 1) % set.length; draw(); };
 $('tLearn').onclick = () => setMode('learn'); $('tPrac').onclick = () => setMode('prac');
-$('back').onclick = () => { view = 'lessons'; menu(); };
+$('back').onclick = () => { view = 'lessons'; $('rules').classList.add('hidden'); $('tLearn').classList.remove('hidden'); menu(); };
 document.addEventListener('keydown', e => { if ($('app').classList.contains('hidden') || e.target === $('inp')) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === ' ' && mode === 'learn'){ e.preventDefault(); $('flip').click(); } });
 menu();
 </script>
