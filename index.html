@@ -1060,6 +1060,8 @@ body.mode-akg .level-btn[aria-pressed="true"]{background:var(--cherry-soft)!impo
 .cb-group{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--bg)}
 .cb-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .cb-head h4{margin:0;flex:1;font-family:var(--ui);font-size:1rem}
+.cb-head{flex-wrap:wrap}
+a.link-btn{display:block}
 .cb-file{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 .cb-file:first-of-type{border-top:0}
 .cb-file .link-btn{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--teal-ink,#0b3b37);text-decoration:underline;cursor:pointer;overflow-wrap:anywhere}
@@ -4928,15 +4930,18 @@ let cbKind = 'book';
 const courseOf = cid => { const a = akgData(); a.books = a.books || {}; a.books[cid] = a.books[cid] || {title:'', files:[]}; return a.books[cid]; };
 function courseBookHTML(c){
   const b = courseOf(c.id), files = b.files || [];
-  const row = f => `<div class="cb-file"><span aria-hidden="true">${/\.pdf$/i.test(f.name) ? '📕' : /\.(docx?|odt)$/i.test(f.name) ? '📝' : /\.(mp3|m4a|wav)$/i.test(f.name) ? '🎧' : /\.(pptx?|key)$/i.test(f.name) ? '📊' : '📄'}</span>
+  const row = f => f.url ? `<div class="cb-file"><span aria-hidden="true">${f.kind==='book' ? '💻' : '🔗'}</span>
+      <a class="link-btn" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a><small>${esc(f.date||'')}</small>
+      <button type="button" class="btn-icon del" data-action="cb-del" data-url="${esc(f.url)}" aria-label="Remove ${esc(f.name)}" title="Remove">${icon('trash')}</button></div>`
+    : `<div class="cb-file"><span aria-hidden="true">${/\.pdf$/i.test(f.name) ? '📕' : /\.(docx?|odt)$/i.test(f.name) ? '📝' : /\.(mp3|m4a|wav)$/i.test(f.name) ? '🎧' : /\.(pptx?|key)$/i.test(f.name) ? '📊' : '📄'}</span>
       <button type="button" class="link-btn" data-action="cb-open" data-path="${esc(f.path)}">${esc(f.name)}</button><small>${esc(f.date||'')}</small>
       <button type="button" class="btn-icon del" data-action="cb-del" data-path="${esc(f.path)}" aria-label="Delete ${esc(f.name)}" title="Delete">${icon('trash')}</button></div>`;
   const group = (kind, label, empty) => { const fs = files.filter(f=>f.kind===kind);
-    return `<div class="cb-group"><div class="cb-head"><h4>${label}</h4><button type="button" class="btn btn-outline btn-sm" data-action="cb-upload" data-kind="${kind}">${icon('plus')}Upload</button></div>
+    return `<div class="cb-group"><div class="cb-head"><h4>${label}</h4><button type="button" class="btn btn-outline btn-sm" data-action="cb-upload" data-kind="${kind}">${icon('plus')}Upload</button><button type="button" class="btn btn-outline btn-sm" data-action="cb-link" data-kind="${kind}">${icon('plus')}Link</button></div>
       ${fs.length ? fs.map(row).join('') : `<p class="band-empty">${empty}</p>`}</div>`; };
   return `<section class="coursebook"><div class="cb-top"><h3>📘 ${b.title ? esc(b.title) : 'Coursebook'}</h3>
       <button type="button" class="btn btn-outline btn-sm" data-action="cb-title">${icon('edit')}${b.title ? 'Rename' : 'Name the coursebook'}</button></div>
-    <div class="cb-cols">${group('book', 'Coursebook', 'Upload the coursebook (PDF) here.')}${group('supp', 'Supplementary material', 'The material we make for the coursebook goes here.')}</div></section>`;
+    <div class="cb-cols">${group('book', 'Coursebook', 'Upload the coursebook (PDF) or add the link to its multimedia version.')}${group('supp', 'Supplementary material', 'The material we make for the coursebook goes here.')}</div></section>`;
 }
 async function renameCourseBook(){
   const b = courseOf(akgClass), t = prompt('Title of the coursebook (e.g. Focus 3, 2nd edition)', b.title||''); if (t===null) return;
@@ -4967,11 +4972,20 @@ async function openCourseFile(path){
   if (!url){ if (w) w.close(); toast('Could not open the file'); return; }
   if (w) w.location.href = url; else location.href = url;
 }
-async function deleteCourseFile(path){
-  const b = courseOf(akgClass), f = (b.files||[]).find(x=>x.path===path); if (!f) return;
-  if (!confirm(`Delete “${f.name}”?`)) return;
-  await sb.storage.from('course-files').remove([path]);
-  b.files = b.files.filter(x=>x.path!==path);
+async function addCourseLink(kind){
+  let url = prompt(kind==='book' ? 'Paste the link to the multimedia (online) coursebook' : 'Paste the link to the material', ''); if (!url) return;
+  url = url.trim(); if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  const name = prompt('Name shown in the list', kind==='book' ? 'Multimedia coursebook' : ''); if (name===null) return;
+  const b = courseOf(akgClass);
+  b.files = [...(b.files||[]), {url, name:name.trim() || url, kind, date:today()}];
+  try { await saveAkg(); } catch(e){ b.files = b.files.filter(x=>x.url!==url); return; }
+  renderClasses(); toast('Link added');
+}
+async function deleteCourseFile(path, url){
+  const b = courseOf(akgClass), f = (b.files||[]).find(x=>url ? x.url===url : x.path===path); if (!f) return;
+  if (!confirm(`${url ? 'Remove' : 'Delete'} “${f.name}”?`)) return;
+  if (!url) await sb.storage.from('course-files').remove([path]);
+  b.files = b.files.filter(x=>x!==f);
   try { await saveAkg(); } catch(e){}
   renderClasses(); toast('File deleted');
 }
@@ -5059,7 +5073,8 @@ document.addEventListener('click', e=>{
   else if (a==='akg-level') toggleClassLevel(id);
   else if (a==='cb-upload') $('cbFile').click();
   else if (a==='cb-open') openCourseFile(t.dataset.path);
-  else if (a==='cb-del') deleteCourseFile(t.dataset.path);
+  else if (a==='cb-del') deleteCourseFile(t.dataset.path, t.dataset.url);
+  else if (a==='cb-link') addCourseLink(t.dataset.kind || 'book');
   else if (a==='cb-title') renameCourseBook();
   else if (a==='akg-del-mat') removeClassMaterial(id);
   else if (a==='akg-leave') leaveClass(id);

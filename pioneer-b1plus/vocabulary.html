@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pioneer B1+ Vocabulary Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#2bb3a3;--mint-d:#0f766e;--mint-ink:#0b3b37;--mint-soft:#e3f5f2;--bg:#f6fbfa;--line:#d5ebe7;--ink:#1d2b2a;--soft:#5b6f6c;--ok:#15803d;--warm:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;min-height:100vh;display:flex;flex-direction:column}
+header{padding:22px 16px;text-align:center;background:#fff;border-bottom:2px solid var(--line)}
+header h1{font-family:Comfortaa;color:var(--mint-ink);margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}
+header p{margin:6px 0 0;color:var(--soft)}
+.container{max-width:920px;width:100%;margin:22px auto;padding:0 16px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border:3px solid var(--line);border-radius:24px;padding:22px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:.2s}
+.card:hover,.card:focus-visible{border-color:var(--mint);transform:translateY(-3px);outline:none}
+.card .ic{font-size:2.6rem}.card b{display:block;font-family:Comfortaa;font-size:1.3rem;color:var(--mint-ink);margin:8px 0 4px}
+.card span{color:var(--soft);font-size:.95rem}
+.card.off{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--mint-soft);border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint)}
+.back{background:var(--mint-soft);border:0;color:var(--mint-d);font:inherit;font-weight:800;border-radius:14px;padding:10px 18px;cursor:pointer;margin-bottom:16px}
+h2{font-family:Comfortaa;color:var(--mint-ink);text-align:center;margin:0 0 16px}
+.tabs{display:flex;justify-content:center;gap:12px;margin-bottom:20px}
+.tab{padding:12px 28px;border-radius:15px;border:2px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:800;font-size:1.1rem;color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--mint-d);border-color:var(--mint-d);color:#fff}
+.flip{height:360px;perspective:1000px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.inner.f{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:30px;border:5px solid var(--line);background:#fff;padding:24px;text-align:center}
+.face.b{transform:rotateY(180deg);background:var(--mint-soft);border-color:var(--mint)}
+.w{font-family:Comfortaa;font-size:clamp(2rem,6vw,3.4rem);font-weight:700;color:var(--mint-ink)}
+.x{font-style:italic;color:var(--soft);font-size:1.4rem;margin-top:18px}
+.h{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;color:var(--warm)}
+.say{margin-top:22px;background:var(--mint-d);color:#fff;border:0;width:58px;height:58px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.nav{display:flex;justify-content:center;align-items:center;gap:30px;margin-top:22px}
+.nav button{width:62px;height:62px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:1.6rem;cursor:pointer;color:var(--mint-d)}
+.nav span{font-weight:900;font-size:1.6rem;font-family:Comfortaa}
+.zone{background:#fff;padding:34px 22px;border-radius:30px;text-align:center;border:2px solid var(--line)}
+.hint{color:var(--warm);font-weight:900;letter-spacing:.5px;font-size:1.2rem}
+.sent{font-size:clamp(1.4rem,3.6vw,2rem);margin:22px 0;font-weight:600;line-height:1.4}
+.sent b{color:var(--mint-d);text-decoration:underline}
+input{width:100%;max-width:460px;padding:16px;font:inherit;font-size:1.6rem;border-radius:15px;border:3px solid var(--line);text-align:center;outline:none}
+input:focus{border-color:var(--mint)}
+input.ok{border-color:var(--ok);background:#f0fdf4;color:var(--ok)}
+.fb{margin-top:16px;font-weight:800;font-size:1.3rem;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.sm{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer;color:var(--mint-d)}
+.badge{background:var(--mint-d);color:#fff;padding:10px 26px;border-radius:22px;font-weight:900;display:inline-block;margin-top:16px;font-size:1.2rem}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--soft);font-size:1rem;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>Pioneer B1+ Vocabulary Portal</h1><p>Learn the words of each lesson, then practise them in sentences.</p></header>
+<div id="menu" class="container"></div>
+<div id="app" class="container hidden">
+  <button class="back" type="button" id="back">← Back</button>
+  <h2 id="ttl"></h2>
+  <div class="tabs"><button class="tab" type="button" id="tLearn" aria-pressed="true">📖 Learn</button><button class="tab" type="button" id="tPrac" aria-pressed="false">✍️ Practise</button></div>
+  <div id="learn"><div class="flip" id="flip"><div class="inner" id="inner">
+    <div class="face"><div class="w" id="w"></div><div class="x" id="x"></div><button class="say" type="button" id="say" aria-label="Listen">🔊</button></div>
+    <div class="face b"><div class="h" id="h"></div><div class="x" id="x2"></div></div></div></div>
+    <p style="text-align:center;color:var(--soft)">Tap the card to see the Hungarian meaning.</p></div>
+  <div id="prac" class="zone hidden">
+    <div class="hint" id="hint"></div>
+    <div class="sent" id="q"></div>
+    <input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the English word…">
+    <div class="fb" id="fb"></div>
+    <div class="row"><button class="sm" type="button" id="first">💡 First letter</button><button class="sm" type="button" id="show">👀 Show answer</button><button class="sm" type="button" id="reset">↺ Start again</button></div>
+    <div class="badge" id="score"></div>
+  </div>
+  <div class="nav"><button type="button" id="prev" aria-label="Previous">←</button><span id="cnt"></span><button type="button" id="next" aria-label="Next">→</button></div>
+</div>
+<footer>Pioneer B1+ Vocabulary Portal · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
+<script src="data/m1.js"></script>
+<script>
+const P = window.PIONEER, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const head = w => w.e.replace(/\s*\((?:n|v|adj)\.\)/g,''), ans = w => w.a || w.e;
+const norm = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, ' ').trim();
+let set = null, i = 0, mode = 'learn', view = 'mods', mod = null;
+const KEY = 'poc-pioneer-vocab';
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} };
+const pct = ws => ws.length ? Math.round(ws.filter(w => done[w.e]).length / ws.length * 100) : 0;
+function menu(){
+  $('menu').classList.remove('hidden'); $('app').classList.add('hidden');
+  if (view === 'mods'){
+    const all = Array.from({length:12}, (_, k) => P.modules.find(m => m.n === k + 1) || {n:k + 1});
+    $('menu').innerHTML = `<div class="grid">${all.map(m => m.lessons ? `<button type="button" class="card" data-m="${m.n}"><div class="ic">${m.icon}</div><b>Module ${m.n}: ${esc(m.title)}</b><span>${m.lessons.reduce((a, l) => a + l.words.length, 0)} words</span><div class="bar"><i style="width:${pct(m.lessons.flatMap(l => l.words))}%"></i></div></button>`
+      : `<div class="card off"><div class="ic">🔒</div><b>Module ${m.n}</b><span>coming soon</span></div>`).join('')}</div>`;
+  } else {
+    $('menu').innerHTML = `<button class="back" type="button" data-home>← All modules</button><h2>${mod.icon} Module ${mod.n}: ${esc(mod.title)}</h2>
+      <div class="grid">${mod.lessons.map((l, k) => `<button type="button" class="card" data-l="${k}"><b>${l.code} · ${esc(l.title)}</b><span>Coursebook pp. ${l.pages} · ${l.words.length} words</span><div class="bar"><i style="width:${pct(l.words)}%"></i></div></button>`).join('')}
+      <button type="button" class="card" data-l="all"><div class="ic">🔀</div><b>Whole module mix</b><span>all words, shuffled</span></button></div>`;
+  }
+}
+$('menu').addEventListener('click', e => {
+  const b = e.target.closest('[data-m],[data-l],[data-home]'); if (!b) return;
+  if (b.dataset.home !== undefined){ view = 'mods'; return menu(); }
+  if (b.dataset.m){ mod = P.modules.find(m => m.n == b.dataset.m); view = 'lessons'; return menu(); }
+  if (b.dataset.l === 'all'){ const ws = mod.lessons.flatMap(l => l.words); for (let k = ws.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [ws[k], ws[j]] = [ws[j], ws[k]]; } start(`Module ${mod.n} mix`, ws); }
+  else { const l = mod.lessons[+b.dataset.l]; start(`${l.code} · ${l.title} (pp. ${l.pages})`, l.words); }
+});
+function start(t, ws){ set = ws; i = 0; $('ttl').textContent = t; $('menu').classList.add('hidden'); $('app').classList.remove('hidden'); setMode('learn'); }
+function setMode(m){ mode = m; $('tLearn').setAttribute('aria-pressed', m === 'learn'); $('tPrac').setAttribute('aria-pressed', m === 'prac'); $('learn').classList.toggle('hidden', m !== 'learn'); $('prac').classList.toggle('hidden', m !== 'prac'); draw(); }
+function draw(){
+  const w = set[i]; $('cnt').textContent = `${i + 1} / ${set.length}`;
+  if (mode === 'learn'){ $('inner').classList.remove('f'); $('w').textContent = head(w); $('x').textContent = w.x; $('h').textContent = w.h; $('x2').textContent = head(w); }
+  else {
+    const a = ans(w), k = w.x.toLowerCase().indexOf(a.toLowerCase());
+    $('hint').textContent = 'HUNGARIAN: ' + w.h.toUpperCase();
+    $('q').innerHTML = esc(w.x.slice(0, k)) + `<b id="gp">${done[w.e] ? esc(a) : '_____'}</b>` + esc(w.x.slice(k + a.length));
+    $('inp').value = ''; $('inp').className = done[w.e] ? 'ok' : ''; $('fb').textContent = done[w.e] ? '✔ Already done' : '';
+    $('fb').style.color = 'var(--ok)';
+    $('score').textContent = `${set.filter(x => done[x.e]).length} / ${set.length}`;
+    setTimeout(() => $('inp').focus(), 100);
+  }
+}
+$('inp').addEventListener('input', () => {
+  const w = set[i];
+  if (norm($('inp').value) === norm(ans(w))){
+    $('inp').className = 'ok'; $('gp').textContent = ans(w); $('fb').textContent = 'Well done! ⭐'; $('fb').style.color = 'var(--ok)';
+    if (!done[w.e]){ done[w.e] = 1; save(); }
+    $('score').textContent = `${set.filter(x => done[x.e]).length} / ${set.length}`;
+    setTimeout(() => { if (i < set.length - 1 && mode === 'prac'){ i++; draw(); } }, 1000);
+  }
+});
+$('first').onclick = () => { const a = ans(set[i]); $('fb').style.color = 'var(--warm)'; $('fb').textContent = `It starts with “${a[0]}” and has ${a.replace(/[^a-z]/gi, '').length} letters.`; $('inp').focus(); };
+$('show').onclick = () => { $('fb').style.color = 'var(--warm)'; $('fb').textContent = `Answer: ${ans(set[i])} – now type it!`; $('inp').focus(); };
+$('reset').onclick = () => { if (confirm('Start this set again?')){ set.forEach(w => delete done[w.e]); save(); i = 0; draw(); } };
+$('flip').onclick = () => $('inner').classList.toggle('f');
+$('say').onclick = e => { e.stopPropagation(); try { const u = new SpeechSynthesisUtterance(head(set[i])); u.lang = 'en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(_){} };
+$('prev').onclick = () => { i = (i - 1 + set.length) % set.length; draw(); };
+$('next').onclick = () => { i = (i + 1) % set.length; draw(); };
+$('tLearn').onclick = () => setMode('learn'); $('tPrac').onclick = () => setMode('prac');
+$('back').onclick = () => { view = 'lessons'; menu(); };
+document.addEventListener('keydown', e => { if ($('app').classList.contains('hidden') || e.target === $('inp')) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === ' ' && mode === 'learn'){ e.preventDefault(); $('flip').click(); } });
+menu();
+</script>
+</body>
+</html>
