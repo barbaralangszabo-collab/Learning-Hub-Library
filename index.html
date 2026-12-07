@@ -2016,6 +2016,7 @@ const BUILTIN_PREVIEWS = {
   "barbaralangszabo-collab.github.io/letter-writing-b1": 'previews/barbaralangszabo-collab-github-io-letter-writing-b1.webp',
   "barbaralangszabo-collab.github.io/listening-1": 'previews/barbaralangszabo-collab-github-io-listening-1.webp',
   "barbaralangszabo-collab.github.io/level-up-b2-b": 'previews/barbaralangszabo-collab-github-io-level-up-b2-b.webp',
+  "barbaralangszabo-collab.github.io/level-up-b2-plus": 'previews/barbaralangszabo-collab-github-io-level-up-b2-plus.webp',
   "barbaralangszabo-collab.github.io/conditional-chronicles": 'previews/barbaralangszabo-collab-github-io-conditional-chronicles.webp',
   "barbaralangszabo-collab.github.io/picture-discussion-b2": 'previews/barbaralangszabo-collab-github-io-picture-discussion-b2.webp',
   "barbaralangszabo-collab.github.io/letter-writing-b2": 'previews/barbaralangszabo-collab-github-io-letter-writing-b2.webp',
@@ -2132,7 +2133,7 @@ const urlKey = u => String(u||'').toLowerCase().replace(/^https?:\/\/(www\.)?/,'
 const PREFER_LIVE = new Set(['barbaralangszabo-collab.github.io/fluency-lab-b1']);
 const previewOf = (url, image) => (image || !isExternal(url)) ? previewOfOld(url, image) : (ogSrc(pictureSources(url, image)[0]) || snapshotOf(url));
 /* built-in pictures of your own apps: matched even when the web address is written slightly differently
-   (capitals, double dashes, a trailing slash or index.html), and Level Up B1+ / B2+ are never mixed up */
+   (capitals, double dashes, a trailing slash or index.html), and Level Up B1+ / B2+ / C1 are never mixed up */
 const normKey = k => String(k||'').toLowerCase().replace(/\/index\.html?$/,'').replace(/[^a-z0-9./]+/g,'-').replace(/-+/g,'-').replace(/-(?=\/|$)/g,'').replace(/\/+$/,'');
 const BUILTIN_NORM = Object.fromEntries(Object.entries(BUILTIN_PREVIEWS).map(([k,v])=>[normKey(k), v]));
 function builtinFor(url){
@@ -2141,7 +2142,8 @@ function builtinFor(url){
   const slug = n.split('/').filter(Boolean).pop() || '', sub = (n.split('/')[0]||'').split('.')[0];
   for (const cand of [slug, sub]){ if (cand && cand.length > 6){ const hit = Object.keys(BUILTIN_NORM).find(k=>k.split('/').pop()===cand); if (hit) return BUILTIN_NORM[hit]; } }
   if (/level-?up/.test(n)){
-    if (/b2/.test(n) && !/c1|cae/.test(n)) return BUILTIN_PREVIEWS['barbaralangszabo-collab.github.io/level-up-b2-b'];
+    if (/b2-?plus|b2p/.test(n)) return BUILTIN_PREVIEWS['barbaralangszabo-collab.github.io/level-up-b2-plus'];
+    if (/c1|b2/.test(n) && !/cae/.test(n)) return BUILTIN_PREVIEWS['barbaralangszabo-collab.github.io/level-up-b2-b'];
     if (/b1/.test(n) && !/c1|cae/.test(n)) return BUILTIN_PREVIEWS['barbaralangszabo-collab.github.io/level-up--b1-'];
   }
   return '';
