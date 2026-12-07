@@ -364,6 +364,7 @@ body.preview-mode .tabs,body.preview-mode .top-actions,body.preview-mode .stat-p
 .pv-banner .pv-text{flex:1 1 260px;min-width:0}
 .pv-banner .pv-text small{display:block;color:var(--ink-soft);font-weight:600}
 .pv-banner .pv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pv-banner .pv-home{font-weight:800}
 #studentView[hidden],#teacherMain[hidden]{display:none}
 @media (max-width:600px){ .inline-add{grid-template-columns:1fr} }
 
@@ -4325,7 +4326,7 @@ async function addApps(){
 document.addEventListener('click', e=>{
   const t = e.target.closest('[data-action]'); if (!t || document.body.classList.contains('student-mode')) return;
   const a = t.dataset.action, id = t.dataset.id;
-  if (a==='go') go(t.dataset.view);
+  if (a==='go'){ if (typeof pv!=='undefined' && pv) exitPreview(); go(t.dataset.view); }
   else if (a==='level'){ level = t.dataset.level; exam='ALL'; skill='ALL'; renderLibrary(); }
   else if (a==='exam'){ exam = t.dataset.exam; renderLibrary(); }
   else if (a==='skill'){ skill = t.dataset.skill; renderLibrary(); }
@@ -6357,8 +6358,9 @@ function renderPreview(){
       ${partnerReady ? `<button type="button" class="btn btn-outline btn-sm" data-pv="homework">📚 Homework${(st.portal.homework||[]).filter(x=>!x.done).length ? ' ('+(st.portal.homework||[]).filter(x=>!x.done).length+')' : ''}</button>` : ''}
       <button type="button" class="btn btn-outline btn-sm" data-pv="files">${icon('folder')}Files${st.subs.length ? ' ('+st.subs.length+')' : ''}</button>
       ${testsReady ? `<button type="button" class="btn btn-outline btn-sm" data-pv="tests">📝 Tests${testRowsOf(pv.sid).length ? ' ('+testRowsOf(pv.sid).length+')' : ''}</button>` : ''}
-      <button type="button" class="btn btn-outline btn-sm" data-pv="removed">🚫 Removed links${hiddenIds(s||{}).length ? ' ('+hiddenIds(s).length+')' : ''}</button></div></div>
-    <div class="pv-btns"><button type="button" class="btn btn-outline btn-sm" data-pv="live">${icon('open')}Open live page</button>
+      <button type="button" class="btn btn-outline btn-sm" data-pv="removed">🚫 Removed links${hiddenIds(s||{}).length ? ' ('+hiddenIds(s).length+')' : ''}</button></div>
+    <div class="pv-btns"><button type="button" class="btn btn-outline btn-sm pv-home" data-pv="home" title="Back to the main page of the Link library" aria-label="Home – Link library">🏠 Home</button>
+      <button type="button" class="btn btn-outline btn-sm" data-pv="live">${icon('open')}Open live page</button>
       <button type="button" class="btn btn-primary btn-sm" data-pv="exit">${icon('x')}Back to teacher view</button></div></div>`);
   v.querySelector('.pv-text small').textContent = 'This is the page as they see it. Add links, set homework and check their files here; the 🗑 button on a card removes that link for this student only.';
   v.querySelectorAll('input[data-st="tick"]').forEach(b=>{ b.disabled = true; });
@@ -6386,6 +6388,7 @@ $('studentView').addEventListener('click', e=>{
   if (!pv) return;
   const t = e.target.closest('[data-pv],[data-st]'); if (!t) return;
   if (t.dataset.pv==='exit') exitPreview();
+  else if (t.dataset.pv==='home'){ exitPreview(); go('library'); window.scrollTo(0,0); }
   else if (t.dataset.pv==='live'){ const u = studentLink(data.students.find(x=>x.id===pv.sid)); if (!u){ toast('Add the app web address first'); return; } window.open(u,'_blank','noopener'); }
   else if (t.dataset.pv==='remove') removeForStudent(pv.sid, t.dataset.id);
   else if (t.dataset.pv==='add-links') openExtras(pv.sid);
