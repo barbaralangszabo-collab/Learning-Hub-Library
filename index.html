@@ -4314,15 +4314,38 @@ async function migrateSections(){
   if (changed.length){ try { await q(sb.from('links').upsert(changed.map(linkRow))); } catch(e){} }
   if (!settings.sectionsV2){ settings.sectionsV2 = true; saveSettings(); }
 }
-/* Level Up "B2+" (Level-Up-B2-B and its Vercel copy) is really C1: rename it once; the new B2+ app comes from APP_LINKS */
-async function renameLevelUpC1Once(){
-  if (settings.levelUpC1) return;
-  const hit = data.links.filter(l=>/level-up-b2-b|level-upb2\.vercel\.app/i.test(l.url||'') && /b2/i.test(l.title||''));
-  for (const l of hit){
-    l.title = 'Level Up! – C1'; if (l.category==='B2') l.category = 'C1';
-    try { await q(sb.from('links').update({title:l.title, category:l.category}).eq('id', l.id)); } catch(e){}
+/* Level Up apps: the old "B2+" app (Level-Up-B2-B, also on an out-of-date Vercel copy) is really C1;
+   the real B2+ app lives in the hub (level-up-b2-plus/). Checked on every start, so titles, levels and
+   addresses always stay right; only links that are wrong are changed. */
+const LU_C1 = 'https://barbaralangszabo-collab.github.io/Level-Up-B2-B/';
+async function fixLevelUpLinks(){
+  for (const l of data.links){
+    const u = l.url || '', want = {};
+    if (/level-upb2\.vercel\.app|github\.io\/level-up-b2-b\b/i.test(u)){
+      if (u !== LU_C1) want.url = LU_C1;
+      if (l.title !== 'Level Up! – C1') want.title = 'Level Up! – C1';
+      if (['B2','B1','C2'].includes(l.category)) want.category = 'C1';
+    } else if (/\/level-up-b2-plus\/?$/i.test(u)){
+      if (l.title !== 'Level Up! – B2+') want.title = 'Level Up! – B2+';
+      if (['C1','B1','C2'].includes(l.category)) want.category = 'B2';
+    } else continue;
+    if (!Object.keys(want).length) continue;
+    Object.assign(l, want);
+    try { await q(sb.from('links').update(want).eq('id', l.id)); } catch(e){}
   }
-  settings.levelUpC1 = true; saveSettings();
+  /* the same app twice in one folder (e.g. the Vercel copy next to the GitHub one): keep one, put the other aside */
+  const seen = new Set();
+  for (const l of [...data.links].sort((a,b)=>(String(b.id).startsWith('gh-')) - (String(a.id).startsWith('gh-')))){
+    if (!/level-up-b2-b|level-up-b2-plus/i.test(l.url||'') || isDeleted(l)) continue;
+    const k = l.url.toLowerCase().replace(/\/+$/,'') + '|' + l.category;
+    if (!seen.has(k)){ seen.add(k); continue; }
+    const cat = tombOf(l.category);
+    try { await q(sb.from('links').update({category:cat}).eq('id', l.id)); } catch(e){ continue; }
+    (data.deletedRows = data.deletedRows||[]).push({id:l.id, title:l.title, url:l.url, category:cat});
+    data.links = data.links.filter(x=>x.id!==l.id);
+  }
+  data.allLinks = data.links;
+  updateCounts();
 }
 async function syncBuiltInLinks(){
   const removed = new Set(settings.removedApps || []);
@@ -6489,7 +6512,7 @@ async function enterTeacher(){
     return;
   }
   if (ROLE==='colleague'){ await enterColleague(); return; }
-  try { await loadAll(); if (ROLE==='owner'){ if (data.links.length || !localStorage.getItem(OLD_STORE_KEY)) await syncBuiltInLinks(); await migrateSections(); await cleanupExternalOnce(); await renameLevelUpC1Once(); } } catch(e){ gate(`<h2>Couldn't load your hub</h2><p>Check that the setup SQL has been run, then reload.</p>`); return; }
+  try { await loadAll(); if (ROLE==='owner'){ if (data.links.length || !localStorage.getItem(OLD_STORE_KEY)) await syncBuiltInLinks(); await migrateSections(); await cleanupExternalOnce(); await fixLevelUpLinks(); } } catch(e){ gate(`<h2>Couldn't load your hub</h2><p>Check that the setup SQL has been run, then reload.</p>`); return; }
   $('gateView').hidden = true; $('teacherMain').hidden = false; $('tabs').hidden = false; $('topActions').hidden = false; $('statPill').hidden = false;
   updateCounts();
   const back = takeReturnState('teacher');
