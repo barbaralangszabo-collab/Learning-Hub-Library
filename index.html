@@ -3313,6 +3313,8 @@ function renderChips(){
   $('skillChips').innerHTML = `<button class="chip all" data-action="skill" data-skill="ALL" aria-pressed="${skill==='ALL'}">All</button>` +
     list.map(s=>{ const m = chipMeta(s); return `<button class="chip ${m.cls}" data-action="skill" data-skill="${esc(s)}" aria-pressed="${skill===s}"><span aria-hidden="true">${m.emoji}</span>${esc(m.label)}</button>`; }).join('');
 }
+/* folders whose cards show no cover picture, just the title and notes */
+const NO_COVER = new Set(['ext:tedvocab']);
 function cardHTML(l){
   const tags = [];
   if (level==='ALL' || level==='MINE') (l._cats && l._cats.length ? l._cats : [l.category]).forEach(c => tags.push(`<span class="tag">${esc(c)}</span>`));
@@ -3322,7 +3324,7 @@ function cardHTML(l){
   return `<article class="card ${sk(l.subcategory).cls}${selecting && selected.has(l.id) ? ' is-selected' : ''}">
     ${isNew ? '<span class="new-flag" title="Added in the last two weeks">NEW</span>' : ''}
     ${selecting ? `<label class="sel-box" title="Select"><input type="checkbox" data-sel="${esc(l.id)}" ${selected.has(l.id)?'checked':''} aria-label="Select ${esc(l.title)}"></label>` : ''}
-    ${thumbHTML(l.url, l.image, l.title)}
+    ${NO_COVER.has(l.subcategory) ? '' : thumbHTML(l.url, l.image, l.title)}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tags.length?`<div class="card-tags">${tags.join('')}</div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
     <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes||'')}</p>
@@ -4501,7 +4503,7 @@ function stCardHTML(l, done){
   const tag = ST_TAG[l.skill];
   return `<article class="card ${sk(l.skill).cls}${done.has(l.id)?' is-done':''}">
     ${stNewSet().has(l.id) ? '<span class="new-flag">NEW</span>' : ''}
-    ${thumbHTML(l.url, l.image, l.title)}
+    ${NO_COVER.has(l.skill) ? '' : thumbHTML(l.url, l.image, l.title)}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tag?`<div class="card-tags"><span class="tag">${esc(tag)}</span></div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
     <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes||'')}</p>
