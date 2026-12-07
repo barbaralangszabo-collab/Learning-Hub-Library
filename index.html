@@ -1022,6 +1022,17 @@ body:not(.mode-akg) #tab-classes{display:none!important}
 .ct-charthead select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--surface);color:var(--ink)}
 .ct-chart{width:100%;height:auto;display:block}
 .ct-missing{margin:8px 4px;color:var(--ink)}
+.cp-page{max-width:1100px;margin:24px auto;padding:0 16px;font-family:var(--ui)}
+.cp-page h2{font-family:var(--script);font-size:2.6rem;margin:6px 0 2px;color:var(--teal-ink,#0b3b37)}
+.cp-sec{margin:22px 0}.cp-sec h3{font-size:1.3rem;margin:0 0 10px}
+.cp-row{display:flex;flex-wrap:wrap;gap:10px}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.cp-tile{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
+.cp-tile:hover,.cp-tile:focus-visible{transform:translateY(-3px);outline:2px solid var(--cherry-line,#0f766e)}
+.cp-img{display:block;aspect-ratio:16/10;background:#F4F8F6}.cp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-t{padding:10px 12px;font-weight:800;line-height:1.3}
+.cp-tests .cp-test{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--cherry-soft);color:#fff;text-decoration:none;margin-bottom:8px}
+.cp-tests .cp-test small{opacity:.85}.cp-tests .cp-test span{margin-left:auto;font-weight:800}
 .qa-list{display:flex;flex-direction:column;gap:6px}
 .qa-row{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface)}
 .qa-pct{font-weight:800;min-width:52px;text-align:center;border-radius:999px;padding:2px 8px}
@@ -4937,8 +4948,8 @@ function renderClasses(){
           <button type="button" class="btn-icon del" data-action="akg-del-mat" data-id="${esc(l.id)}" aria-label="Take ${esc(l.title)} away from the class" title="Take away from the class">${icon('x')}</button></div>`).join('')}</div>`
         : `<p class="band-empty">Nothing here yet.</p>`}
     </section>`; };
-  if (ctReady) ctSyncRosters(c.id);
-  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: ${c.emoji} ${esc(c.title)}</div>` + courseBookHTML(c) + classTestsHTML(c) + `<div class="class-cols">
+  if (ctReady){ ctSyncRosters(c.id); cpSync(c); }
+  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: ${c.emoji} ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + classTestsHTML(c) + `<div class="class-cols">
     <div class="class-panel">
       <div class="search"><svg class="i"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
@@ -5899,14 +5910,36 @@ async function stSubmitTest(btn){
 
 
 /* ================= AKG class tests: one link per class test, results and chart per class ================= */
+let ctLastLoad = null;
+async function ctRefresh(btn, quiet){
+  if (btn) busy(btn, true, 'Loading…');
+  const before = (data.classResults||[]).length;
+  await loadClassTests();
+  if (btn) busy(btn, false);
+  if (hubMode==='akg' && view==='classes') renderClasses();
+  const n = (data.classResults||[]).length - before;
+  if (!quiet) toast(n > 0 ? `${plural(n,'new result')}` : 'Up to date – no new results');
+  else if (n > 0) toast(`${plural(n,'new result')} arrived`);
+}
+/* while a test of the open class is open, fetch new results every 30 seconds (not while you are typing or editing) */
+setInterval(()=>{
+  try {
+    if (document.hidden || hubMode!=='akg' || view!=='classes' || !ctReady || comboEdit || bandsOpen) return;
+    if (document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+    if (document.querySelector('.overlay:not([hidden])')) return;
+    if (!(data.classTests||[]).some(r=>r.class_id===akgClass && r.is_open)) return;
+    const y = window.scrollY; ctRefresh(null, true).then(()=>window.scrollTo(0, y));
+  } catch(e){}
+}, 30000);
 let ctReady = false, ctOpen = null, ctAns = null, ctWho = {}, ctAnaOpen = null;
 async function loadClassTests(){
   data.classTests = []; data.classResults = []; ctReady = false;
   if (ROLE && ROLE!=='owner') return;
   try {
-    const [a, b] = await Promise.all([sb.from('hub_class_tests').select('*').order('test_date'), sb.from('hub_class_results').select('*')]);
+    const [a, b, cpg] = await Promise.all([sb.from('hub_class_tests').select('*').order('test_date'), sb.from('hub_class_results').select('*'), sb.from('hub_class_pages').select('*')]);
     if (a.error || b.error) return;
-    ctReady = true; data.classTests = a.data || []; data.classResults = b.data || [];
+    data.classPages = cpg.error ? null : (cpg.data || []);
+    ctReady = true; data.classTests = a.data || []; data.classResults = b.data || []; ctLastLoad = new Date();
   } catch(e){}
 }
 let ctSyncing = false;
@@ -6074,7 +6107,9 @@ function classTestsHTML(c){
         ${ctMissing(r).length ? `<p class="ct-missing"><b>Not handed in yet:</b> ${ctMissing(r).map(esc).join(', ')}</p>` : ''}</div>` : ''}
       ${ctAnaOpen===r.code ? `<div class="ct-res"><h4 style="margin:6px 0">📊 Question analysis – hardest first</h4>${ctAnalysisHTML(r)}</div>` : ''}
     </div>`; };
-  return `<section class="coursebook ct"><div class="cb-head"><h3>📝 Tests – ${esc(c.title)}</h3></div>
+  return `<section class="coursebook ct"><div class="cb-head"><h3>📝 Tests – ${esc(c.title)}</h3>
+      <button type="button" class="btn btn-outline btn-sm" data-action="ct-refresh" title="Load the newest results">🔄 Refresh results</button>
+      ${ctLastLoad ? `<small class="hint">updated ${ctLastLoad.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}${rows.some(r=>r.is_open) ? ' · updates by itself while a test is open' : ''}</small>` : ''}</div>
     <p class="hint" style="margin:0 0 10px">Give a test from your Tests tab: you get one link for the whole class. Students choose their name from your class list (or type it, if the class has no list yet), get the questions in their own mixed order, hand in once and it is marked straight away. Solutions stay hidden until you click 🔒.</p>
     ${rows.length ? `<div class="ct-chartbox"><div class="ct-charthead"><b>Class average by date</b>
         <label>Show one student: <select id="ctWho" data-class="${esc(c.id)}"><option value="">– whole class –</option>${names.map(([k,v])=>`<option value="${esc(k)}" ${k===who?'selected':''}>${esc(v)}</option>`).join('')}</select></label></div>
@@ -6120,6 +6155,7 @@ document.addEventListener('click', e=>{
   const t = e.target.closest('[data-action]'); if (!t) return;
   const a = t.dataset.action, id = t.dataset.id;
   if (a==='ct-new') ctNew();
+  else if (a==='ct-refresh') ctRefresh(t);
   else if (a==='ct-copy') copyText(ctLink(id), 'Test link copied');
   else if (a==='ct-release') ctToggle(id, 'released');
   else if (a==='ct-open') ctToggle(id, 'is_open');
@@ -6140,6 +6176,73 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('submit', e=>{ if (e.target.id==='comboForm') saveCombo(e); else if (e.target.id==='bandsForm') saveBands(e); });
 document.addEventListener('change', e=>{ if (e.target.id==='ctWho'){ ctWho[e.target.dataset.class] = e.target.value; renderClasses(); } });
+
+
+/* ================= AKG class pages: one permanent link per class with its materials ================= */
+let cpSaving = {};
+function classPagePayload(c){
+  const b = courseOf(c.id), seen = new Set(), items = [];
+  const add = l => { if (!l || seen.has(l.id) || l.owner || akgSkip(l) || AKG_FOLDER_SKIP.includes(classFolderOf(l))) return; seen.add(l.id); items.push(l); };
+  classLevels(c.id).map(id=>akgLevelHubs().find(x=>x.id===id)).filter(Boolean).forEach(h=>hubLinks(h).forEach(add));
+  classLinkIds(c.id).map(id=>data.links.find(l=>l.id===id)).forEach(add);
+  const pic = l => { const p = pictureSources(l.url, l.image || '')[0] || ''; return /^(previews\/|https:)/.test(p) && !/^https:\/\/s\.wordpress\.com|mshots/.test(p) ? p : (builtinFor(l.url) || ''); };
+  const groups = {};
+  items.sort(natTitle).forEach(l=>{ const f = classFolderOf(l); (groups[f] = groups[f] || []).push({t:l.title, u:l.url, p:pic(l)}); });
+  const order = [...CLASS_FOLDERS, ...Object.keys(groups).filter(f=>!CLASS_FOLDERS.includes(f))];
+  const key = xmBookOf(c.id, b), bk = EXTRA_BOOKS.find(x=>x.key===key);
+  return {title:c.title, level:c.level, emoji:c.emoji,
+    book:(b.files||[]).filter(f=>f.url).map(f=>({t:f.name, u:f.url, k:f.kind})),
+    extra: bk ? {t:bk.title, u:`${key}/vocabulary.html`} : null,
+    sections: order.filter(f=>groups[f]).map(f=>({k:f, label:sk(f).label, emoji:sk(f).emoji, items:groups[f]}))};
+}
+const cpOf = cid => (data.classPages||[]).find(x=>x.class_id===cid);
+const cpLink = code => appBase() ? appBase() + '#c=' + code + '&u=' + projectRef() : '';
+/* keep the class page in step with what you give the class (saved quietly in the background) */
+async function cpSync(c){
+  if (!Array.isArray(data.classPages) || cpSaving[c.id]) return;
+  const payload = classPagePayload(c), cur = cpOf(c.id);
+  if (cur && JSON.stringify(cur.payload) === JSON.stringify(payload)) return;
+  cpSaving[c.id] = true;
+  const row = {class_id:c.id, code: cur ? cur.code : ctCode(), payload, updated_at:new Date().toISOString()};
+  try { const r = await sb.from('hub_class_pages').upsert(row, {onConflict:'class_id'}); if (!r.error){ if (cur) Object.assign(cur, row); else data.classPages.push(row); if (!cur) renderClasses(); } } catch(e){}
+  cpSaving[c.id] = false;
+}
+function classPageHTML(c){
+  if (!ctReady || ROLE!=='owner') return '';
+  if (!Array.isArray(data.classPages)) return `<section class="coursebook cp"><div class="cb-head"><h3>🌐 Class page – ${esc(c.title)}</h3></div><p class="warn" style="margin:0">To use class pages, run the latest <b>akg-class-tests.sql</b> once in Supabase, then reload this page.</p></section>`;
+  const cp = cpOf(c.id), n = cp ? (cp.payload.sections||[]).reduce((a,x)=>a+x.items.length, 0) : 0;
+  return `<section class="coursebook cp"><div class="cb-head"><h3>🌐 Class page – ${esc(c.title)}</h3>
+      ${cp ? `<button type="button" class="btn btn-sm" data-action="cp-copy">${icon('copy')}Copy link for the students</button>
+      <a class="btn btn-outline btn-sm" href="${esc(cpLink(cp.code))}" target="_blank" rel="noopener">👀 See it as students do</a>` : '<span class="hint">Setting it up…</span>'}</div>
+    <p class="hint" style="margin:0">One permanent link for the whole class – post it once in Teams or KRÉTA and students bookmark it. It shows ${plural(n,'app')} from the levels and apps you give ${esc(c.title)}, the coursebook links${cp && cp.payload.extra ? ', the ' + esc(cp.payload.extra.t) + ' vocabulary portal' : ''} and the tests that are open. It updates by itself; no names or results are on it.</p></section>`;
+}
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-action="cp-copy"]'); if (!t) return;
+  const cp = cpOf(akgClass); if (cp) copyText(cpLink(cp.code), 'Class page link copied – post it once for the class');
+});
+
+/* ---------- the students' class page (link #c=…) ---------- */
+async function startClassPage(code){
+  document.body.classList.add('student-mode');
+  const tg = document.querySelector('.brand .tagline'); if (tg) tg.textContent = 'Your class page';
+  sb = supabase.createClient(projectUrl, SUPABASE_ANON_KEY, {auth:{storageKey:'lh-classpage', persistSession:false, detectSessionInUrl:false}});
+  $('gateView').hidden = true; $('studentView').hidden = false;
+  const box = $('studentView'); box.innerHTML = '<div class="ct-page"><p>Loading…</p></div>';
+  const r = await sb.rpc('class_page', {p_code: code});
+  if (r.error || !r.data){ box.innerHTML = `<div class="ct-page"><h2>This link doesn't work</h2><p>Please ask your teacher for the class page link again.</p></div>`; return; }
+  const d = r.data;
+  document.title = (d.title || 'Class page') + ' – Piece of Cake Learning Hub';
+  const tile = it => `<a class="cp-tile" href="${esc(it.u)}" target="_blank" rel="noopener">
+      <span class="cp-img">${it.p ? `<img src="${esc(it.p)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="cp-t">${esc(it.t)}</span></a>`;
+  box.innerHTML = `<div class="cp-page">
+    <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
+    ${(d.tests||[]).length ? `<section class="cp-sec cp-tests"><h3>📝 Tests to do now</h3>${d.tests.map(t=>`<a class="cp-test" href="#t=${esc(t.code)}&u=${esc(projectRef())}"><b>${esc(t.title)}</b><small>${esc(fmtDate(t.date))}</small><span>Start ➜</span></a>`).join('')}</section>` : ''}
+    ${(d.book||[]).length || d.extra ? `<section class="cp-sec"><h3>📘 Coursebook</h3><div class="cp-row">${(d.book||[]).map(b=>`<a class="btn btn-outline" href="${esc(b.u)}" target="_blank" rel="noopener">${b.k==='book' ? '💻' : '🔗'} ${esc(b.t)}</a>`).join('')}
+      ${d.extra ? `<a class="btn btn-primary" href="${esc(d.extra.u)}" target="_blank" rel="noopener">✍️ ${esc(d.extra.t)} – vocabulary &amp; grammar practice</a>` : ''}</div></section>` : ''}
+    ${(d.sections||[]).map(x=>`<section class="cp-sec"><h3>${esc(x.emoji||'')} ${esc(x.label||x.k)}</h3><div class="cp-grid">${x.items.map(tile).join('')}</div></section>`).join('')
+      || '<p class="hint">Your teacher hasn’t added any apps yet.</p>'}
+  </div>`;
+}
 
 /* ---------- the student's side of a class test (link #t=…) ---------- */
 let ct = {code:'', name:'', data:null, roster:null};
@@ -6393,7 +6496,7 @@ async function startTeacher(){
   $('fExam').innerHTML  = EXAMS.map(x=>`<option value="${esc(x)}">${esc(x)} (${esc(EXAM_NOTE[x])})</option>`).join('');
   projectUrl = resolveProjectUrl();
   if (!configured()){
-    if (/^#[st]=/.test(location.hash)){ gate(`<h2>This link is incomplete</h2><p>Please ask your teacher to send your link again.</p>`); return; }
+    if (/^#[stc]=/.test(location.hash)){ gate(`<h2>This link is incomplete</h2><p>Please ask your teacher to send your link again.</p>`); return; }
     gate(`<h2>Connect your database</h2><p>One last step. Paste your <b>Project URL</b> from Supabase (Connect → Framework, the part after <code>NEXT_PUBLIC_SUPABASE_URL=</code>).</p>
       <form id="urlForm">
         <div class="field"><label for="urlIn">Project URL</label><input id="urlIn" required placeholder="https://xxxxxxxx.supabase.co" autocomplete="off"></div>
@@ -6410,10 +6513,10 @@ async function startTeacher(){
     return;
   }
   if (!window.supabase){ gate(`<h2>No connection</h2><p>The database library couldn't load. Check your internet connection and reload.</p>`); return; }
-  const m = location.hash.match(/^#s=([0-9a-f-]{36})/i), mt = location.hash.match(/^#t=([a-z0-9]{6,20})/i);
-  if (mt) startClassTest(mt[1]); else if (m) startStudent(m[1]); else startTeacher();
+  const m = location.hash.match(/^#s=([0-9a-f-]{36})/i), mt = location.hash.match(/^#t=([a-z0-9]{6,20})/i), mc = location.hash.match(/^#c=([a-z0-9]{6,20})/i);
+  if (mc) startClassPage(mc[1]); else if (mt) startClassTest(mt[1]); else if (m) startStudent(m[1]); else startTeacher();
 })();
-window.addEventListener('hashchange', ()=>{ if (/^#[st]=/.test(location.hash)) location.reload(); });
+window.addEventListener('hashchange', ()=>{ if (/^#[stc]=/.test(location.hash)) location.reload(); });
 
 /* ================= mobile: Home button ================= */
 function atHome(){
