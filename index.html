@@ -5425,9 +5425,9 @@ const TM_KINDS = {
   test:    {em:'✅', label:'Test'}};
 const TM_DEFAULT = () => ({v:1, start:'2027-01-04',
   off:[{d:'2027-03-15', t:'National holiday'}, {d:'2027-03-26', t:'Good Friday'}, {d:'2027-03-29', t:'Easter Monday'}, {d:'2027-05-17', t:'Whit Monday'}],
-  plans:[{id:'p-8', title:'8K Red & 8K Yellow', print:false, lessons:[]},
-         {id:'p-10', title:'10K – C1', print:false, lessons:[]},
-         {id:'p-12', title:'12K – Érettségi & B2', print:false, lessons:[]}],
+  plans:[{id:'p-8', title:'8K Red & 8K Yellow', lessons:[]},
+         {id:'p-10', title:'10K – C1', lessons:[]},
+         {id:'p-12', title:'12K – Érettségi & B2', lessons:[]}],
   groups:[
     {id:'g-8r', name:'8K Red', cls:'8k-red', em:'🔴', plan:'p-8', n:0, slots:[1,2,3,5].map(d=>({d, s:'08:20', e:'09:05', r:'402'}))},
     {id:'g-8y', name:'8K Yellow', cls:'8k-yellow', em:'🟡', plan:'p-8', n:0, slots:[1,2,3,4,5].map(d=>({d, s:'09:15', e:'10:00', r:'402'}))},
@@ -5453,7 +5453,6 @@ async function tmLoad(){
   try { const r = await sb.from('hub_planner').select('data').maybeSingle(); if (!r.error){ tmReady = true; row = r.data; } } catch(e){}
   let local = null; try { local = JSON.parse(localStorage.getItem('lh_planner') || 'null'); } catch(e){}
   TM = row && row.data && row.data.v ? row.data : (local && local.v ? local : TM_DEFAULT());
-  TM.plans.forEach(p=>{ if (p.print === undefined) p.print = false; });
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
   tmLoading = false;
   if (view==='planner') renderPlanner();
@@ -5574,7 +5573,6 @@ function tmPlansHTML(){
   return `<div class="tm-chips">${chips}<button type="button" class="btn btn-outline btn-sm" data-tm="new-plan">${icon('plus')}New plan</button></div>
     <p class="tm-sum">Used by: ${users}. Changing a lesson here changes it for every group on this plan; each group keeps its own progress.
       <button type="button" class="linkish" data-tm="rename-plan" data-p="${p.id}">Rename plan</button></p>
-    <p class="tm-sum"><label><input type="checkbox" data-tm-f="print" data-p="${p.id}" ${p.print?'checked':''}> 🖨️ This plan uses printed material too (e.g. for a 7th grade – otherwise students work in apps)</label></p>
     <ol class="tm-plan">${p.lessons.map(li).join('')}</ol>
     <div class="tm-acts"><button type="button" class="btn btn-sm" data-tm="add-lesson" data-p="${p.id}">${icon('plus')}Add lesson</button>
       ${books.length ? `<select id="tmBook" aria-label="Coursebook extra material">${books.map(b=>`<option value="${b.key}">${esc(b.title)}</option>`).join('')}</select>
@@ -5618,8 +5616,7 @@ function tmDrawEditor(){
            ${it.k==='print' ? `<input type="number" min="0" data-tm-e="cp" data-k="${k}" value="${esc(it.cp||'')}" placeholder="copies" title="Empty = one per student" style="max-width:90px">` : ''}`}
       <span class="tm-edbtns"><button type="button" class="btn-icon" data-tm="ed-up" data-k="${k}" aria-label="Move up" ${k?'':'disabled'}>▲</button>
       <button type="button" class="btn-icon del" data-tm="ed-del" data-k="${k}" aria-label="Remove">${icon('trash')}</button></span></div>`).join('') || '<p class="band-empty">No items yet.</p>'}</div>
-    <div class="tm-acts">${['digital','game','test','plan','print'].filter(v=>v!=='print' || p.print || e.items.some(i=>i.k==='print')).map(v=>`<button type="button" class="btn btn-outline btn-sm" data-tm="ed-add" data-v="${v}">${TM_KINDS[v].em} ${TM_KINDS[v].label}</button>`).join('')}
-      ${p.print ? '' : '<small class="tm-sum" style="margin:0">This plan works mainly with apps – turn printing on in Plans if you need it.</small>'}</div>
+    <div class="tm-acts">${['digital','game','test','print','plan'].map(v=>`<button type="button" class="btn btn-outline btn-sm" data-tm="ed-add" data-v="${v}">${TM_KINDS[v].em} ${TM_KINDS[v].label}</button>`).join('')}</div>
     <div class="field"><label for="tmLib">📚 Add from the library</label><input id="tmLib" placeholder="Search your library…" autocomplete="off"><div id="tmLibRes" class="tm-libres"></div></div>`;
 }
 function tmEdSync(){
@@ -5679,7 +5676,7 @@ document.addEventListener('click', e=>{
   else if (a==='plan'){ tmPlan = t.dataset.p; renderPlanner(); }
   else if (a==='new-plan'){ const n = prompt('Name of the new plan'); if (!n) return; const p = {id:tmId('p'), title:n.trim(), lessons:[]}; TM.plans.push(p); tmPlan = p.id; tmSave(); renderPlanner(); }
   else if (a==='rename-plan'){ const p = tmP(t.dataset.p), n = prompt('Plan name', p.title); if (!n) return; p.title = n.trim(); tmSave(); renderPlanner(); }
-  else if (a==='add-lesson'){ const p = tmP(t.dataset.p); const l = {id:tmId('l'), title:'', items:[{id:tmId('i'), k:'plan', t:''}, {id:tmId('i'), k:'digital', t:'', url:''}, ...(p.print ? [{id:tmId('i'), k:'print', t:'', url:''}] : [])]}; p.lessons.push(l); tmSave(); tmOpenLesson(p.id, l.id); }
+  else if (a==='add-lesson'){ const p = tmP(t.dataset.p); const l = {id:tmId('l'), title:'', items:[{id:tmId('i'), k:'plan', t:''}, {id:tmId('i'), k:'digital', t:'', url:''}]}; p.lessons.push(l); tmSave(); tmOpenLesson(p.id, l.id); }
   else if (a==='edit-lesson') tmOpenLesson(t.dataset.p, t.dataset.l);
   else if (a==='dup'){ const p = tmP(tmPlan), k = p.lessons.findIndex(x=>x.id===t.dataset.l); const c = JSON.parse(JSON.stringify(p.lessons[k])); c.id = tmId('l'); c.items.forEach(i=>i.id = tmId('i')); c.title = (c.title||'') + ' (copy)'; p.lessons.splice(k+1, 0, c); tmSave(); renderPlanner(); }
   else if (a==='del-lesson'){ const p = tmP(tmPlan), l = p.lessons.find(x=>x.id===t.dataset.l); if (!confirm(`Delete "${l.title || 'this lesson'}" from the plan? Every group on this plan loses it, and the later lessons move forward by one date.`)) return; p.lessons = p.lessons.filter(x=>x.id!==l.id); tmSave(); renderPlanner(); }
@@ -5724,7 +5721,6 @@ document.addEventListener('change', e=>{
   else if (t.dataset && t.dataset.tmF){
     const f = t.dataset.tmF;
     if (f==='start'){ if (t.value) TM.start = t.value; }
-    else if (f==='print'){ const p = tmP(t.dataset.p); if (p) p.print = t.checked; renderPlanner(); }
     else { const g = tmG(t.dataset.g); if (!g) return;
       if (f==='name') g.name = t.value.trim() || g.name;
       else if (f==='plan') g.plan = t.value;
