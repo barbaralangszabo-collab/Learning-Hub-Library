@@ -915,6 +915,7 @@ body.partner-mode .date-btn .chg{display:none}
 .mode-seg button[aria-pressed="true"]{background:var(--mint);color:var(--teal-ink, #0b3b37)}
 body.mode-akg #tab-diary, body.mode-akg #tab-hubs, body.mode-akg #tab-students, body.mode-akg #tab-sales, body.mode-akg #tab-lessons, body.mode-akg #tab-compositions{display:none!important}
 body:not(.mode-akg) #tab-classes{display:none!important}
+body:not(.mode-akg) #tab-planner{display:none!important}
 /* ---------- student search ---------- */
 .std-find{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
 .std-find .search{max-width:560px}
@@ -1193,6 +1194,59 @@ body{background:var(--bg)!important}
 .band:has(> .band-empty) > .band-empty{display:none}
 /* class material rows: a little larger too */
 .mat-row{font-size:1rem;padding:9px 12px}
+
+/* ---------- lesson planner ---------- */
+.tm-tabs,.tm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tm-sum{font-family:var(--ui);font-size:.92rem;color:var(--ink-soft);margin:6px 2px 12px}
+.tm-weekbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px;font-family:var(--ui)}
+.tm-week{display:flex;flex-direction:column;gap:14px}
+.tm-daycards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;align-items:start}
+.tm-day h4{font-family:var(--ui);margin:0 0 8px;font-size:1rem}
+.tm-day.is-today h4{color:var(--teal-ink)}
+.tm-off{font-size:.78rem;background:var(--blush-bg);color:var(--blush-ink);border-radius:999px;padding:2px 8px;margin-left:4px}
+.tm-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);font-family:var(--ui)}
+.tm-card.st-closed{opacity:.75}.tm-card.st-due{border-color:var(--blush-line)}.tm-card.st-today{border-color:var(--mint);box-shadow:var(--mint-glow)}
+.tm-card.empty{background:var(--surface-2);box-shadow:none;padding:8px 12px}
+.tm-card.empty p{margin:4px 0 0;font-size:.85rem}
+.tm-card{margin-bottom:0}.tm-list .tm-card{margin-bottom:10px}
+.tm-card h4{margin:4px 0 8px;font-size:1rem}
+.tm-card-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.8rem;color:var(--ink-soft)}
+.tm-g{font-weight:800;color:var(--ink)}
+.tm-st{border-radius:999px;padding:1px 8px;font-weight:700}.tm-st.ok{background:var(--sage-bg)}.tm-st.due{background:var(--blush-bg);color:var(--blush-ink)}.tm-st.today{background:var(--mint-soft);color:var(--teal-ink)}
+.tm-no{color:var(--ink-soft);font-weight:700;margin-right:2px}
+.tm-items{list-style:none;margin:0 0 8px;padding:0}
+.tm-it{display:flex;align-items:flex-start;gap:7px;padding:4px 0;font-size:.9rem;border-top:1px dashed var(--line)}
+.tm-it:first-child{border-top:0}
+.tm-it.done .tm-txt{text-decoration:line-through;opacity:.6}
+.tm-it input{margin-top:3px}
+.tm-txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.tm-pre{white-space:pre-line}
+.tm-txt small{display:block;color:var(--ink-soft)}
+.tm-badge{display:inline-block;font-size:.75rem;font-weight:700;background:var(--mint-soft);color:var(--teal-ink);border-radius:999px;padding:1px 8px;margin-left:4px}
+.tm-badge.carried{background:#FFF3D6;color:#8A5A00}
+.tm-it.carried{background:#FFFBEF}
+.tm-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.tm-prepbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+.tm-prepbox h3{margin:0 0 8px;font-family:var(--ui);font-size:1.05rem}
+.tm-prep{list-style:none;margin:0;padding:0}
+.tm-prep li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-family:var(--ui);font-size:.92rem}
+.tm-prep li:first-child{border-top:0}.tm-prep li.done span{text-decoration:line-through;opacity:.55}
+.tm-prep label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.tm-prep small{display:block;color:var(--ink-soft)}
+.tm-plan{list-style:none;margin:0 0 10px;padding:0}
+.tm-pl{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:6px;font-family:var(--ui)}
+.tm-pt{flex:1;min-width:0}.tm-pt small{display:block;color:var(--ink-soft)}
+.tm-pa{display:flex;gap:4px;align-items:center}
+.tm-set{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tm-setg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tm-offlist{font-family:var(--ui);font-size:.92rem;padding-left:18px}
+.tm-ed{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.tm-edrow{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;background:var(--surface-2);border-radius:12px;padding:8px}
+.tm-edrow textarea{flex:1 1 100%;min-width:0}.tm-edrow input{flex:1 1 180px;min-width:0}
+.tm-edbtns{display:flex;gap:4px;margin-left:auto}
+.tm-libres{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.tm-libres button{text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;font-family:var(--ui)}
+.tm-libres small{color:var(--ink-soft)}
+.linkish{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 </style>
 </head>
 <body>
@@ -1221,6 +1275,7 @@ body{background:var(--bg)!important}
   <button class="tab" role="tab" id="tab-hubs" aria-selected="false" data-action="go" data-view="hubs"><span class="em" aria-hidden="true">🏫</span>Class hubs <span class="sr">(<span id="c-hubs">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-students" aria-selected="false" data-action="go" data-view="students"><span class="em" aria-hidden="true">🎓</span>Students <span class="sr">(<span id="c-stds">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-classes" aria-selected="false" data-action="go" data-view="classes"><span class="em" aria-hidden="true">🏫</span>Classes</button>
+  <button class="tab" role="tab" id="tab-planner" aria-selected="false" data-action="go" data-view="planner"><span class="em" aria-hidden="true">📅</span>Lesson planner</button>
   <button class="tab" role="tab" id="tab-tests" aria-selected="false" data-action="go" data-view="tests"><span class="em" aria-hidden="true">📝</span>Tests</button>
   <button class="tab" role="tab" id="tab-myclasses" aria-selected="false" data-action="go" data-view="myclasses"><span class="em" aria-hidden="true">🏫</span>My classes</button>
   <button class="tab" role="tab" id="tab-diary" aria-selected="false" data-action="go" data-view="diary"><span class="em" aria-hidden="true">📅</span>Diary <span class="badge-n" id="c-rem" hidden>0</span></button>
@@ -1323,6 +1378,22 @@ body{background:var(--bg)!important}
     <div id="classDetail"></div>
   </section>
 
+  <!-- LESSON PLANNER -->
+  <section class="view" id="view-planner" hidden>
+    <div class="hero">
+      <div class="page-head"><h2>Lesson planner</h2></div>
+      <p class="note-box">Your AKG groups' lessons, card by card, on the dates of the timetable. Only you can see this. Tick items off after the lesson, then close it – you choose what carries over to the next lesson. If a lesson is cancelled, everything moves on by one.</p>
+    </div>
+    <p class="warn" id="tmWarn" hidden>Run <b>akg-lesson-planner.sql</b> once in Supabase (SQL Editor → New query → paste → Run), then reload. Until then the planner is kept only on this computer.</p>
+    <div class="tm-tabs" id="tmTabs" role="group" aria-label="Planner views">
+      <button type="button" class="chip all" data-tm-tab="week" aria-pressed="true">🗓️ This week</button>
+      <button type="button" class="chip all" data-tm-tab="groups" aria-pressed="false">👥 Groups</button>
+      <button type="button" class="chip all" data-tm-tab="plans" aria-pressed="false">📚 Plans (tanmenet)</button>
+      <button type="button" class="chip all" data-tm-tab="settings" aria-pressed="false">⚙️ Timetable &amp; days off</button>
+    </div>
+    <div id="plannerBody"></div>
+  </section>
+
   <!-- COMPOSITIONS INBOX -->
   <section class="view" id="view-compositions" hidden>
     <div class="hero">
@@ -1384,6 +1455,14 @@ body{background:var(--bg)!important}
 <!-- STUDENT-FACING PAGE -->
 <main id="studentView" hidden></main>
 
+<!-- LESSON PLANNER MODAL -->
+<div class="overlay" id="mTm" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mTmTitle">
+    <div class="modal-head"><h3 id="mTmTitle">Lesson</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div id="mTmBody"></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" data-action="close">Cancel</button><button type="button" class="btn btn-primary" id="mTmSave" data-tm="save">Save lesson</button></div>
+  </div>
+</div>
 <!-- LINK MODAL -->
 <div class="overlay" id="mLink" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mLinkTitle">
@@ -3224,11 +3303,12 @@ document.addEventListener('input', e=>{ if (e.target.id==='lStart') lessonFormCh
 document.addEventListener('submit', e=>{ if (e.target.id==='lessonForm') saveLesson(e); });
 
 /* ================= navigation ================= */
-const VIEWS = ['library','hubs','students','classes','tests','myclasses','diary','compositions','folder','sales','lessons'];
+const VIEWS = ['library','hubs','students','classes','planner','tests','myclasses','diary','compositions','folder','sales','lessons'];
 function go(v){
   applyMode(); updateBackupBanner(); try { updateCounts(); } catch(e){}
   if (hubMode==='akg' && AKG_HIDDEN_VIEWS.includes(v)) v = 'classes';
   if (hubMode!=='akg' && v==='classes') v = 'students';
+  if ((hubMode!=='akg' || ROLE!=='owner') && v==='planner') v = hubMode==='akg' ? 'classes' : 'students';
   if (ROLE==='colleague' && !['library','tests'].includes(v)) v = 'library';
   if (v==='myclasses') v = 'library';
   if (v!=='library' && selecting){ selecting = false; selected = new Set(); updateSelBar(); }
@@ -3242,6 +3322,7 @@ function go(v){
   if (v==='hubs') renderHubs();
   if (v==='students') renderStudents();
   if (v==='classes') renderClasses();
+  if (v==='planner') renderPlanner();
   if (v==='tests') renderTests();
   if (v==='myclasses') renderMyClasses();
   if (v==='diary') renderDiary();
@@ -4417,7 +4498,7 @@ document.addEventListener('click', e=>{
   else if (a==='export') exportBackup();
   else if (a==='move-local') moveLocal();
   else if (a==='logout'){ sb.auth.signOut().then(()=>location.reload()); }
-  else if (a==='close') closeAll();
+  else if (a==='close'){ closeAll(); if (typeof tmEdit!=='undefined'){ tmEdit = null; tmClosing = null; } }
 });
 /* close a window by clicking the dark background – but not when you were selecting text in a field and let go outside it */
 document.querySelectorAll('.overlay').forEach(o=>{
@@ -5328,6 +5409,342 @@ async function saveClassList(e){
   toast(`${plural(added,'student')} added${skipped.length ? ` · ${skipped.length} already in another class: ${skipped.join(', ')}` : ''}`);
 }
 
+
+/* ================= LESSON PLANNER (Tanmenet) – AKG groups, private to each teacher ================= */
+/* One row per teacher in hub_planner (Supabase, only the teacher can read or change it).
+   Plans hold the lessons in order; a group follows a plan on the dates of its timetable,
+   so cancelling a lesson (or a day off) moves everything on by one. Both 8K groups share one plan
+   but keep their own progress (done items, carried-over items, closed lessons). */
+const TM_END = '2027-06-18';
+const TM_DAYS = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const TM_KINDS = {
+  plan:    {em:'📝', label:'Lesson plan'},
+  digital: {em:'💻', label:'Digital material'},
+  game:    {em:'🎲', label:'Game'},
+  print:   {em:'🖨️', label:'To print'},
+  test:    {em:'✅', label:'Test'}};
+const TM_DEFAULT = () => ({v:1, start:'2027-01-04',
+  off:[{d:'2027-03-15', t:'National holiday'}, {d:'2027-03-26', t:'Good Friday'}, {d:'2027-03-29', t:'Easter Monday'}, {d:'2027-05-17', t:'Whit Monday'}],
+  plans:[{id:'p-8', title:'8th grade – 8K Red & 8K Yellow', lessons:[]},
+         {id:'p-10', title:'10K – C1', lessons:[]},
+         {id:'p-12', title:'12K – Érettségi & B2', lessons:[]}],
+  groups:[
+    {id:'g-8r', name:'8K Red', cls:'8k-red', em:'🔴', plan:'p-8', n:0, slots:[1,2,3,5].map(d=>({d, s:'08:20', e:'09:05', r:'402'}))},
+    {id:'g-8y', name:'8K Yellow', cls:'8k-yellow', em:'🟡', plan:'p-8', n:0, slots:[1,2,3,4,5].map(d=>({d, s:'09:15', e:'10:00', r:'402'}))},
+    {id:'g-10', name:'10K Yellow (C1)', cls:'10k-yellow', em:'🟨', plan:'p-10', n:0, slots:[{d:1,s:'11:00',e:'11:45',r:'301'},{d:2,s:'11:00',e:'11:45',r:'301'},{d:3,s:'11:00',e:'11:45',r:'301'},{d:5,s:'11:00',e:'11:45',r:'304'}]},
+    {id:'g-12', name:'12K É & B2', cls:'12k', em:'🎓', plan:'p-12', n:0, slots:[2,3,4].map(d=>({d, s:'11:55', e:'12:40', r:''}))}],
+  st:{}, prep:{}});
+let TM = null, tmReady = false, tmUid = null, tmTab = 'week', tmWeek = null, tmGroup = 'g-8r', tmPlan = 'p-8', tmSaveT = null, tmLoading = false;
+const tmId = p => p + '-' + Math.random().toString(36).slice(2, 9);
+const tmG = id => TM.groups.find(g=>g.id===id);
+const tmP = id => TM.plans.find(p=>p.id===id);
+const tmS = gid => { TM.st[gid] = TM.st[gid] || {skip:[], les:{}}; TM.st[gid].skip = TM.st[gid].skip || []; TM.st[gid].les = TM.st[gid].les || {}; return TM.st[gid]; };
+const tmL = (gid, lid) => { const s = tmS(gid); s.les[lid] = s.les[lid] || {done:{}, carry:[]}; return s.les[lid]; };
+const tmCount = g => { const n = typeof classMembers==='function' && g.cls ? classMembers(g.cls).length : 0; return n || +g.n || 0; };
+const tmDayOf = iso => { const d = new Date(iso+'T12:00:00').getDay(); return d===0 ? 7 : d; };
+const tmAddDays = (iso, k) => isoOf(new Date(new Date(iso+'T12:00:00').getTime() + k*864e5));
+const tmMonday = iso => tmAddDays(iso, 1 - tmDayOf(iso));
+const tmFmt = iso => new Date(iso+'T12:00:00').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+
+async function tmLoad(){
+  if (TM || tmLoading) return; tmLoading = true;
+  try { const {data:{session}} = await sb.auth.getSession(); tmUid = session && session.user ? session.user.id : null; } catch(e){}
+  let row = null;
+  try { const r = await sb.from('hub_planner').select('data').maybeSingle(); if (!r.error){ tmReady = true; row = r.data; } } catch(e){}
+  let local = null; try { local = JSON.parse(localStorage.getItem('lh_planner') || 'null'); } catch(e){}
+  TM = row && row.data && row.data.v ? row.data : (local && local.v ? local : TM_DEFAULT());
+  if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
+  tmLoading = false;
+  if (view==='planner') renderPlanner();
+}
+function tmSave(){
+  try { localStorage.setItem('lh_planner', JSON.stringify(TM)); } catch(e){}
+  if (!tmReady || !tmUid) return;
+  clearTimeout(tmSaveT);
+  tmSaveT = setTimeout(async () => {
+    try { await q(sb.from('hub_planner').upsert([{owner:tmUid, data:TM, updated_at:new Date().toISOString()}]), 'Could not save the lesson planner'); } catch(e){}
+  }, 500);
+}
+
+/* the dates a group meets: its timetable from the start date, minus days off and cancelled lessons */
+function tmSessions(g){
+  const st = tmS(g.id), off = new Set(TM.off.map(o=>o.d)), skip = new Set(st.skip), out = [];
+  for (let d = g.start || TM.start; d <= TM_END; d = tmAddDays(d, 1)){
+    const dow = tmDayOf(d); if (dow > 5 || off.has(d)) continue;
+    g.slots.filter(s=>+s.d===dow).sort((a,b)=>a.s<b.s?-1:1).forEach((s, k) => { const key = d + (k ? '#'+k : ''); if (!skip.has(key)) out.push({date:d, key, slot:s}); });
+  }
+  return out;
+}
+/* lesson i of the plan goes to session i of the group */
+function tmTimeline(g){
+  const p = tmP(g.plan), ls = p ? p.lessons : [], ss = tmSessions(g), n = Math.max(ls.length, 0);
+  const rows = [];
+  for (let i = 0; i < Math.max(n, 0); i++) rows.push({i, lesson:ls[i], ses:ss[i] || null});
+  return {rows, spare:ss.slice(n)};
+}
+const tmItemsOf = (g, lesson) => { const L = tmL(g.id, lesson.id); return [...(L.carry||[]).map(c=>({...c, carried:true})), ...(lesson.items||[])]; };
+function tmStatus(g, row){
+  const L = tmL(g.id, row.lesson.id), t = today();
+  if (L.closed) return 'closed';
+  if (row.ses && row.ses.date < t) return 'due';
+  if (row.ses && row.ses.date === t) return 'today';
+  return 'open';
+}
+
+/* ---------- rendering ---------- */
+function renderPlanner(){
+  const box = $('plannerBody'); if (!box) return;
+  if (!TM){ box.innerHTML = '<p class="band-empty">Loading…</p>'; tmLoad(); return; }
+  $('tmWarn').hidden = tmReady;
+  document.querySelectorAll('#tmTabs [data-tm-tab]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tmTab===tmTab));
+  box.innerHTML = tmTab==='week' ? tmWeekHTML() : tmTab==='groups' ? tmGroupsHTML() : tmTab==='plans' ? tmPlansHTML() : tmSettingsHTML();
+}
+function tmItemLi(g, lesson, it, opts={}){
+  const L = tmL(g.id, lesson.id), k = TM_KINDS[it.k] || TM_KINDS.plan, done = !!L.done[it.id];
+  const n = tmCount(g), copies = it.k==='print' ? (it.cp ? +it.cp : n) : 0;
+  const title = it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.t||it.url)}</a>` : esc(it.t||'');
+  return `<li class="tm-it ${done?'done':''} ${it.carried?'carried':''}">
+    ${opts.check ? `<input type="checkbox" ${done?'checked':''} data-tm="done" data-g="${g.id}" data-l="${lesson.id}" data-i="${esc(it.id)}" aria-label="Done: ${esc(it.t||k.label)}">` : ''}
+    <span class="tm-em" title="${k.label}">${k.em}</span><span class="tm-txt"><span class="${it.k==='plan'?'tm-pre':''}">${title}</span>${it.note ? `<small>${esc(it.note)}</small>` : ''}
+    ${it.carried ? `<span class="tm-badge carried">↪ carried over${it.fromTitle ? ' from ' + esc(it.fromTitle) : ''}</span>` : ''}
+    ${it.k==='print' ? `<span class="tm-badge">×${copies || '?'}</span>` : ''}</span></li>`;
+}
+function tmCardHTML(g, row, opts={}){
+  const st = tmStatus(g, row), items = tmItemsOf(g, row.lesson), s = row.ses;
+  const head = `<div class="tm-card-head"><span class="tm-g">${g.em} ${esc(g.name)}</span>
+     <span class="tm-when">${s ? `${opts.noDate ? '' : esc(tmFmt(s.date))+' · '}${esc(s.slot.s)}–${esc(s.slot.e)}${s.slot.r ? ' · room '+esc(s.slot.r) : ''}` : 'no date yet'}</span>
+     ${st==='closed' ? '<span class="tm-st ok">✓ closed</span>' : st==='due' ? '<span class="tm-st due">to close</span>' : st==='today' ? '<span class="tm-st today">today</span>' : ''}</div>`;
+  return `<article class="tm-card st-${st}">${head}
+    <h4><span class="tm-no">${row.i+1}.</span> ${esc(row.lesson.title || 'Lesson ' + (row.i+1))}</h4>
+    ${items.length ? `<ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it, {check:true})).join('')}</ul>` : '<p class="band-empty">Nothing on this card yet – add a lesson plan, digital material, a game or something to print.</p>'}
+    <div class="tm-acts">
+      <button type="button" class="btn btn-outline btn-sm" data-tm="edit-lesson" data-p="${g.plan}" data-l="${row.lesson.id}">✏️ Edit lesson</button>
+      ${st==='closed' ? `<button type="button" class="btn btn-outline btn-sm" data-tm="reopen" data-g="${g.id}" data-l="${row.lesson.id}">Reopen</button>`
+        : `<button type="button" class="btn btn-sm" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}">✓ Close lesson</button>
+           ${s ? `<button type="button" class="btn btn-outline btn-sm" data-tm="cancel" data-g="${g.id}" data-k="${esc(s.key)}">Cancelled – move all on</button>` : ''}`}
+    </div></article>`;
+}
+function tmWeekHTML(){
+  const mon = tmWeek || tmMonday(today() < TM.start ? TM.start : today()); tmWeek = mon;
+  const days = [0,1,2,3,4].map(k=>tmAddDays(mon, k)), off = new Map(TM.off.map(o=>[o.d, o.t]));
+  const byDay = {}; days.forEach(d=>byDay[d]=[]);
+  const prep = [];
+  TM.groups.forEach(g=>{
+    const tl = tmTimeline(g);
+    tl.rows.forEach(r=>{ if (r.ses && byDay[r.ses.date]){ byDay[r.ses.date].push({g, r});
+      tmItemsOf(g, r.lesson).filter(it=>it.k==='print' || it.k==='game').forEach(it=>prep.push({g, r, it})); } });
+    tl.spare.forEach(s=>{ if (byDay[s.date]) byDay[s.date].push({g, empty:s}); });
+  });
+  const dayHTML = d => { const list = byDay[d].sort((a,b)=>((a.r?a.r.ses.slot.s:a.empty.slot.s) < (b.r?b.r.ses.slot.s:b.empty.slot.s) ? -1 : 1));
+    return `<section class="tm-day ${d===today()?'is-today':''}"><h4>${esc(tmFmt(d))}${off.has(d) ? ` <span class="tm-off">${esc(off.get(d))}</span>` : ''}</h4>
+      ${list.length ? '<div class="tm-daycards">' + list.map(x=>x.r ? tmCardHTML(x.g, x.r, {noDate:true})
+        : `<article class="tm-card empty"><div class="tm-card-head"><span class="tm-g">${x.g.em} ${esc(x.g.name)}</span><span class="tm-when">${esc(x.empty.slot.s)}–${esc(x.empty.slot.e)}</span></div>
+           <p>No lesson planned yet · <button type="button" class="linkish" data-tm="add-lesson" data-p="${x.g.plan}">add one</button></p></article>`).join('') + '</div>'
+        : `<p class="band-empty">${off.has(d) ? 'Day off.' : 'No lessons.'}</p>`}</section>`; };
+  const prepHTML = prep.length ? `<ul class="tm-prep">${prep.map(({g, r, it})=>{ const key = `${r.ses.key}|${g.id}|${it.id}`, n = tmCount(g), c = it.k==='print' ? (it.cp ? +it.cp : n) : 0;
+      return `<li class="${TM.prep[key]?'done':''}"><label><input type="checkbox" data-tm="prep" data-key="${esc(key)}" ${TM.prep[key]?'checked':''}>
+        <span>${TM_KINDS[it.k].em} <b>${esc(it.t||'')}</b>${it.k==='print' ? ` – <b>×${c || '?'}</b>` : ''}<small>${g.em} ${esc(g.name)} · ${esc(tmFmt(r.ses.date))} ${esc(r.ses.slot.s)}</small></span></label>
+        ${it.url ? `<a class="btn btn-outline btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener">Open</a>` : ''}</li>`; }).join('')}</ul>`
+    : '<p class="band-empty">Nothing to print or prepare this week.</p>';
+  return `<div class="tm-weekbar"><button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="-7" aria-label="Previous week">◀</button>
+      <b>Week of ${esc(new Date(mon+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}</b>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="7" aria-label="Next week">▶</button>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="0">This week</button></div>
+    <div class="tm-prepbox"><h3>🖨️ To print &amp; prepare this week</h3>${prepHTML}</div>
+    <div class="tm-week">${days.map(dayHTML).join('')}</div>`;
+}
+function tmGroupsHTML(){
+  const g = tmG(tmGroup) || TM.groups[0]; tmGroup = g.id;
+  const tl = tmTimeline(g), t = today(), st = tmS(g.id), p = tmP(g.plan);
+  const nextIdx = tl.rows.findIndex(r=>!tmL(g.id, r.lesson.id).closed);
+  const chips = TM.groups.map(x=>`<button type="button" class="chip all" data-tm="group" data-g="${x.id}" aria-pressed="${x.id===g.id}">${x.em} ${esc(x.name)}</button>`).join('');
+  const closed = tl.rows.filter(r=>tmL(g.id, r.lesson.id).closed).length;
+  return `<div class="tm-chips">${chips}</div>
+    <p class="tm-sum">Plan: <b>${esc(p ? p.title : '–')}</b> · ${tl.rows.length} lessons planned · ${closed} closed · ${tmCount(g) || '?'} students
+      ${nextIdx>=0 ? ` · next: <b>${esc(tl.rows[nextIdx].lesson.title || 'Lesson '+(nextIdx+1))}</b>${tl.rows[nextIdx].ses ? ' on ' + esc(tmFmt(tl.rows[nextIdx].ses.date)) : ''}` : ''}</p>
+    ${st.skip.length ? `<p class="tm-sum">Cancelled lessons: ${st.skip.map(k=>`<span class="tm-badge">${esc(tmFmt(k.slice(0,10)))} <button type="button" class="linkish" data-tm="uncancel" data-g="${g.id}" data-k="${esc(k)}" title="Undo">undo</button></span>`).join(' ')}</p>` : ''}
+    <div class="tm-list">${tl.rows.length ? tl.rows.map(r=>tmCardHTML(g, r)).join('') : `<p class="band-empty">This plan has no lessons yet. <button type="button" class="linkish" data-tm="tab" data-t="plans">Add lessons to the plan</button></p>`}</div>
+    ${tl.spare.length ? `<p class="tm-sum">${tl.spare.length} more dates until ${esc(fmtDate(TM_END))} have no lesson yet (next: ${esc(tmFmt(tl.spare[0].date))}).</p>` : ''}`;
+}
+function tmPlansHTML(){
+  const p = tmP(tmPlan) || TM.plans[0]; tmPlan = p.id;
+  const users = TM.groups.filter(g=>g.plan===p.id).map(g=>g.em+' '+esc(g.name)).join(', ') || 'no group yet';
+  const chips = TM.plans.map(x=>`<button type="button" class="chip all" data-tm="plan" data-p="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.title)}</button>`).join('');
+  const books = (typeof EXTRA_BOOKS!=='undefined' ? EXTRA_BOOKS : []);
+  const li = (l, i) => `<li class="tm-pl"><span class="tm-no">${i+1}.</span><span class="tm-pt">${esc(l.title || 'Lesson '+(i+1))}
+      <small>${(l.items||[]).map(it=>(TM_KINDS[it.k]||TM_KINDS.plan).em).join(' ') || 'empty'}</small></span>
+      <span class="tm-pa"><button type="button" class="btn-icon" data-tm="move" data-l="${l.id}" data-d="-1" aria-label="Move up" title="Move up" ${i?'':'disabled'}>▲</button>
+      <button type="button" class="btn-icon" data-tm="move" data-l="${l.id}" data-d="1" aria-label="Move down" title="Move down" ${i<p.lessons.length-1?'':'disabled'}>▼</button>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="edit-lesson" data-p="${p.id}" data-l="${l.id}">Edit</button>
+      <button type="button" class="btn-icon" data-tm="dup" data-l="${l.id}" aria-label="Duplicate" title="Duplicate">⧉</button>
+      <button type="button" class="btn-icon del" data-tm="del-lesson" data-l="${l.id}" aria-label="Delete" title="Delete">${icon('trash')}</button></span></li>`;
+  return `<div class="tm-chips">${chips}<button type="button" class="btn btn-outline btn-sm" data-tm="new-plan">${icon('plus')}New plan</button></div>
+    <p class="tm-sum">Used by: ${users}. Changing a lesson here changes it for every group on this plan; each group keeps its own progress.
+      <button type="button" class="linkish" data-tm="rename-plan" data-p="${p.id}">Rename plan</button></p>
+    <ol class="tm-plan">${p.lessons.map(li).join('')}</ol>
+    <div class="tm-acts"><button type="button" class="btn btn-sm" data-tm="add-lesson" data-p="${p.id}">${icon('plus')}Add lesson</button>
+      ${books.length ? `<select id="tmBook" aria-label="Coursebook extra material">${books.map(b=>`<option value="${b.key}">${esc(b.title)}</option>`).join('')}</select>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="import-book" data-p="${p.id}">Add the coursebook's extra-material lessons</button>` : ''}</div>`;
+}
+function tmSettingsHTML(){
+  const slotTxt = g => g.slots.map(s=>`${TM_DAYS[s.d]} ${s.s}-${s.e}${s.r ? ' '+s.r : ''}`).join('\n');
+  return `<h3 class="section-title">Groups &amp; timetable</h3>
+    <div class="tm-set">${TM.groups.map(g=>`<div class="tm-setg">
+      <div class="field"><label>Group</label><input data-tm-f="name" data-g="${g.id}" value="${esc(g.name)}"></div>
+      <div class="field"><label>Plan</label><select data-tm-f="plan" data-g="${g.id}">${TM.plans.map(p=>`<option value="${p.id}" ${p.id===g.plan?'selected':''}>${esc(p.title)}</option>`).join('')}</select></div>
+      <div class="field"><label>Students (for printing)</label><input type="number" min="0" data-tm-f="n" data-g="${g.id}" value="${tmCount(g) || ''}" placeholder="${g.cls && classMembers(g.cls).length ? classMembers(g.cls).length+' in the class' : 'number'}"></div>
+      <div class="field"><label>Lessons (one per line: day start-end room)</label><textarea rows="5" data-tm-f="slots" data-g="${g.id}">${esc(slotTxt(g))}</textarea></div>
+    </div>`).join('')}</div>
+    <div class="field" style="max-width:260px"><label for="tmStart">First teaching day</label><input type="date" id="tmStart" data-tm-f="start" value="${esc(TM.start)}"></div>
+    <h3 class="section-title">Days off</h3>
+    <p class="tm-sum">No lesson on these days for any group – lessons move on to the next date. Add school breaks and any other day without teaching.</p>
+    <ul class="tm-offlist">${[...TM.off].sort((a,b)=>a.d<b.d?-1:1).map(o=>`<li>${esc(tmFmt(o.d))} – ${esc(o.t||'')} <button type="button" class="btn-icon del" data-tm="del-off" data-d="${esc(o.d)}" aria-label="Remove">${icon('trash')}</button></li>`).join('')}</ul>
+    <div class="tm-acts"><input type="date" id="tmOffFrom" aria-label="From"><input type="date" id="tmOffTo" aria-label="To (optional)"><input id="tmOffT" placeholder="e.g. Spring break" aria-label="Name">
+      <button type="button" class="btn btn-sm" data-tm="add-off">${icon('plus')}Add day(s) off</button></div>`;
+}
+
+/* ---------- lesson editor ---------- */
+let tmEdit = null;
+function tmOpenLesson(pid, lid){
+  const p = tmP(pid); if (!p) return;
+  const l = p.lessons.find(x=>x.id===lid); if (!l) return;
+  tmEdit = {pid, lid, items:JSON.parse(JSON.stringify(l.items||[])), title:l.title||''};
+  tmDrawEditor(); openModal('mTm');
+}
+function tmDrawEditor(){
+  $('mTmSave').textContent = 'Save lesson';
+  const e = tmEdit, p = tmP(e.pid), i = p.lessons.findIndex(x=>x.id===e.lid);
+  $('mTmTitle').textContent = `Lesson ${i+1}`;
+  $('mTmBody').innerHTML = `<div class="field"><label for="tmLt">Title</label><input id="tmLt" value="${esc(e.title)}" placeholder="e.g. Unit 2 – Past simple & irregular verbs"></div>
+    <div class="tm-ed">${e.items.map((it, k)=>`<div class="tm-edrow">
+      <select data-tm-e="k" data-k="${k}" aria-label="Kind">${Object.entries(TM_KINDS).map(([v, o])=>`<option value="${v}" ${v===it.k?'selected':''}>${o.em} ${o.label}</option>`).join('')}</select>
+      ${it.k==='plan' ? `<textarea rows="3" data-tm-e="t" data-k="${k}" placeholder="Warm-up 5', presentation 10', practice 20', game 10'…">${esc(it.t||'')}</textarea>`
+        : `<input data-tm-e="t" data-k="${k}" value="${esc(it.t||'')}" placeholder="Title">
+           <input data-tm-e="url" data-k="${k}" value="${esc(it.url||'')}" placeholder="Link (optional)">
+           ${it.k==='print' ? `<input type="number" min="0" data-tm-e="cp" data-k="${k}" value="${esc(it.cp||'')}" placeholder="copies" title="Empty = one per student" style="max-width:90px">` : ''}`}
+      <span class="tm-edbtns"><button type="button" class="btn-icon" data-tm="ed-up" data-k="${k}" aria-label="Move up" ${k?'':'disabled'}>▲</button>
+      <button type="button" class="btn-icon del" data-tm="ed-del" data-k="${k}" aria-label="Remove">${icon('trash')}</button></span></div>`).join('') || '<p class="band-empty">No items yet.</p>'}</div>
+    <div class="tm-acts">${Object.entries(TM_KINDS).map(([v, o])=>`<button type="button" class="btn btn-outline btn-sm" data-tm="ed-add" data-v="${v}">${o.em} ${o.label}</button>`).join('')}</div>
+    <div class="field"><label for="tmLib">📚 Add from the library</label><input id="tmLib" placeholder="Search your library…" autocomplete="off"><div id="tmLibRes" class="tm-libres"></div></div>`;
+}
+function tmEdSync(){
+  if (!tmEdit) return; const b = $('mTmBody'); if (!b) return;
+  const t = $('tmLt'); if (t) tmEdit.title = t.value;
+  b.querySelectorAll('[data-tm-e]').forEach(el=>{ const it = tmEdit.items[+el.dataset.k]; if (it && el.dataset.tmE!=='k') it[el.dataset.tmE] = el.value; });
+}
+function tmLibSearch(qs){
+  const r = $('tmLibRes'); if (!r) return; qs = qs.trim().toLowerCase();
+  if (qs.length < 2){ r.innerHTML = ''; return; }
+  const hits = data.links.filter(l=>((l.title||'')+' '+(l.category||'')).toLowerCase().includes(qs)).slice(0, 8);
+  r.innerHTML = hits.map(l=>`<button type="button" data-tm="lib" data-id="${esc(l.id)}">${esc(l.title)} <small>${esc(l.category||'')}</small></button>`).join('') || '<small>No match.</small>';
+}
+function tmEdSave(){
+  tmEdSync(); const p = tmP(tmEdit.pid), l = p && p.lessons.find(x=>x.id===tmEdit.lid); if (!l) return;
+  l.title = tmEdit.title.trim(); l.items = tmEdit.items.filter(it=>(it.t||'').trim() || (it.url||'').trim());
+  tmSave(); closeAll(); tmEdit = null; renderPlanner(); toast('Lesson saved');
+}
+
+/* ---------- closing a lesson ---------- */
+let tmClosing = null;
+function tmOpenClose(gid, lid){
+  const g = tmG(gid), p = tmP(g.plan), lesson = p.lessons.find(x=>x.id===lid), L = tmL(gid, lid);
+  const left = tmItemsOf(g, lesson).filter(it=>!L.done[it.id]);
+  if (!left.length){ tmDoClose(gid, lid, []); return; }
+  tmClosing = {gid, lid};
+  $('mTmTitle').textContent = 'Close lesson';
+  $('mTmBody').innerHTML = `<p class="tm-sum">These items were not ticked off. Choose what moves on to the next lesson (it appears there marked <b>↪ carried over</b>); the rest is dropped.</p>
+    <ul class="tm-items">${left.map(it=>`<li class="tm-it"><label><input type="checkbox" data-tm-carry="${esc(it.id)}" checked> ${(TM_KINDS[it.k]||TM_KINDS.plan).em} ${esc(it.t||it.url||'')}</label></li>`).join('')}</ul>`;
+  $('mTmSave').textContent = 'Close lesson';
+  openModal('mTm');
+}
+function tmDoClose(gid, lid, carryIds){
+  const g = tmG(gid), p = tmP(g.plan), idx = p.lessons.findIndex(x=>x.id===lid), lesson = p.lessons[idx], L = tmL(gid, lid);
+  const all = tmItemsOf(g, lesson), moving = all.filter(it=>carryIds.includes(it.id));
+  if (moving.length){
+    const next = p.lessons[idx+1];
+    if (!next){ toast('Add the next lesson to the plan first, then close this one'); return false; }
+    const N = tmL(gid, next.id);
+    moving.forEach(it=>N.carry.push({id:tmId('c'), k:it.k, t:it.t, url:it.url||'', cp:it.cp||'', note:it.note||'', fromTitle:it.carried ? it.fromTitle : (lesson.title || 'Lesson '+(idx+1))}));
+  }
+  L.closed = 1; L.closedAt = today(); L.moved = moving.map(it=>it.id);
+  tmSave(); renderPlanner(); toast(moving.length ? `Lesson closed – ${moving.length} item${moving.length>1?'s':''} carried over` : 'Lesson closed');
+  return true;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-tm],[data-tm-tab]'); if (!t) return;
+  if (t.dataset.tmTab){ tmTab = t.dataset.tmTab; renderPlanner(); return; }
+  if (!TM) return;
+  const a = t.dataset.tm, g = t.dataset.g;
+  if (a==='done' || a==='prep') return;              /* handled on change */
+  if (a==='tab'){ tmTab = t.dataset.t; renderPlanner(); }
+  else if (a==='week'){ const d = +t.dataset.d; tmWeek = d ? tmAddDays(tmWeek, d) : tmMonday(today()); renderPlanner(); }
+  else if (a==='group'){ tmGroup = g; renderPlanner(); }
+  else if (a==='plan'){ tmPlan = t.dataset.p; renderPlanner(); }
+  else if (a==='new-plan'){ const n = prompt('Name of the new plan'); if (!n) return; const p = {id:tmId('p'), title:n.trim(), lessons:[]}; TM.plans.push(p); tmPlan = p.id; tmSave(); renderPlanner(); }
+  else if (a==='rename-plan'){ const p = tmP(t.dataset.p), n = prompt('Plan name', p.title); if (!n) return; p.title = n.trim(); tmSave(); renderPlanner(); }
+  else if (a==='add-lesson'){ const p = tmP(t.dataset.p); const l = {id:tmId('l'), title:'', items:[{id:tmId('i'), k:'plan', t:''}]}; p.lessons.push(l); tmSave(); tmOpenLesson(p.id, l.id); }
+  else if (a==='edit-lesson') tmOpenLesson(t.dataset.p, t.dataset.l);
+  else if (a==='dup'){ const p = tmP(tmPlan), k = p.lessons.findIndex(x=>x.id===t.dataset.l); const c = JSON.parse(JSON.stringify(p.lessons[k])); c.id = tmId('l'); c.items.forEach(i=>i.id = tmId('i')); c.title = (c.title||'') + ' (copy)'; p.lessons.splice(k+1, 0, c); tmSave(); renderPlanner(); }
+  else if (a==='del-lesson'){ const p = tmP(tmPlan), l = p.lessons.find(x=>x.id===t.dataset.l); if (!confirm(`Delete "${l.title || 'this lesson'}" from the plan? Every group on this plan loses it, and the later lessons move forward by one date.`)) return; p.lessons = p.lessons.filter(x=>x.id!==l.id); tmSave(); renderPlanner(); }
+  else if (a==='move'){ const p = tmP(tmPlan), k = p.lessons.findIndex(x=>x.id===t.dataset.l), j = k + +t.dataset.d; if (j<0 || j>=p.lessons.length) return; [p.lessons[k], p.lessons[j]] = [p.lessons[j], p.lessons[k]]; tmSave(); renderPlanner(); }
+  else if (a==='import-book'){
+    const key = $('tmBook').value, ls = typeof xmLessons==='function' ? xmLessons(key) : null, p = tmP(t.dataset.p);
+    if (!ls){ toast('Loading the extra material – try again in a moment'); return; }
+    const have = new Set(p.lessons.flatMap(l=>(l.items||[]).map(i=>i.url)));
+    let n = 0; ls.forEach(x=>{ const url = `${key}/extra-material.html#${encodeURIComponent(x.id)}`; if (have.has(url)) return;
+      p.lessons.push({id:tmId('l'), title:x.label, items:[{id:tmId('i'), k:'plan', t:''}, {id:tmId('i'), k:'digital', t:'Extra material: '+x.label + (x.pages && /^\d/.test(x.pages) ? ' (pp. '+x.pages+')' : ''), url}]}); n++; });
+    tmSave(); renderPlanner(); toast(n ? `${n} lessons added to the plan` : 'These lessons are already in the plan');
+  }
+  else if (a==='close') tmOpenClose(g, t.dataset.l);
+  else if (a==='reopen'){ const L = tmL(g, t.dataset.l); if (!confirm('Reopen this lesson? Items already carried over to the next lesson stay there.')) return; delete L.closed; tmSave(); renderPlanner(); }
+  else if (a==='cancel'){
+    const G = tmG(g), k = t.dataset.k;
+    if (!confirm(`Lesson cancelled on ${tmFmt(k.slice(0,10))} for ${G.name}?\n\nThis lesson and every lesson after it move on to the next date. You can undo it in the Groups tab.`)) return;
+    tmS(g).skip.push(k); tmSave(); renderPlanner(); toast('Moved on by one lesson');
+  }
+  else if (a==='uncancel'){ const s = tmS(g); s.skip = s.skip.filter(x=>x!==t.dataset.k); tmSave(); renderPlanner(); }
+  else if (a==='del-off'){ TM.off = TM.off.filter(o=>o.d!==t.dataset.d); tmSave(); renderPlanner(); }
+  else if (a==='add-off'){
+    const f = $('tmOffFrom').value, to = $('tmOffTo').value || f, name = $('tmOffT').value.trim();
+    if (!f){ toast('Choose a date'); return; }
+    for (let d = f; d <= to; d = tmAddDays(d, 1)) if (tmDayOf(d) <= 5 && !TM.off.some(o=>o.d===d)) TM.off.push({d, t:name});
+    tmSave(); renderPlanner();
+  }
+  else if (a==='ed-add'){ tmEdSync(); tmEdit.items.push({id:tmId('i'), k:t.dataset.v, t:'', url:''}); tmDrawEditor(); }
+  else if (a==='ed-del'){ tmEdSync(); tmEdit.items.splice(+t.dataset.k, 1); tmDrawEditor(); }
+  else if (a==='ed-up'){ tmEdSync(); const k = +t.dataset.k; [tmEdit.items[k-1], tmEdit.items[k]] = [tmEdit.items[k], tmEdit.items[k-1]]; tmDrawEditor(); }
+  else if (a==='lib'){ tmEdSync(); const l = data.links.find(x=>x.id===t.dataset.id); if (!l) return; tmEdit.items.push({id:tmId('i'), k:'digital', t:l.title, url:l.url}); tmDrawEditor(); }
+  else if (a==='save'){
+    if (tmClosing){ const ids = [...document.querySelectorAll('[data-tm-carry]')].filter(x=>x.checked).map(x=>x.dataset.tmCarry); const c = tmClosing; if (tmDoClose(c.gid, c.lid, ids) !== false){ tmClosing = null; closeAll(); } }
+    else if (tmEdit) tmEdSave();
+  }
+});
+document.addEventListener('change', e=>{
+  const t = e.target; if (!TM) return;
+  if (t.dataset && t.dataset.tm==='done'){ const L = tmL(t.dataset.g, t.dataset.l); if (t.checked) L.done[t.dataset.i] = 1; else delete L.done[t.dataset.i]; t.closest('.tm-it').classList.toggle('done', t.checked); tmSave(); }
+  else if (t.dataset && t.dataset.tm==='prep'){ if (t.checked) TM.prep[t.dataset.key] = 1; else delete TM.prep[t.dataset.key]; t.closest('li').classList.toggle('done', t.checked); tmSave(); }
+  else if (t.dataset && t.dataset.tmE==='k'){ tmEdSync(); tmEdit.items[+t.dataset.k].k = t.value; tmDrawEditor(); }
+  else if (t.dataset && t.dataset.tmF){
+    const f = t.dataset.tmF;
+    if (f==='start'){ if (t.value) TM.start = t.value; }
+    else { const g = tmG(t.dataset.g); if (!g) return;
+      if (f==='name') g.name = t.value.trim() || g.name;
+      else if (f==='plan') g.plan = t.value;
+      else if (f==='n') g.n = +t.value || 0;
+      else if (f==='slots'){
+        const days = {mon:1, tue:2, wed:3, thu:4, fri:5, h:1, k:2, sze:3, cs:4, p:5};
+        const slots = t.value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{ const m = x.match(/^([a-zé]+)\.?\s+(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})\s*(.*)$/i); if (!m) return null;
+          const d = days[m[1].toLowerCase().slice(0,3)] || days[m[1].toLowerCase()]; const pad5 = s => s.replace('.',':').padStart(5,'0');
+          return d ? {d, s:pad5(m[2]), e:pad5(m[3]), r:m[4].trim()} : null; });
+        if (slots.some(s=>!s)){ toast('Write each lesson like: Mon 08:20-09:05 402'); return; }
+        g.slots = slots;
+      } }
+    tmSave(); toast('Saved');
+  }
+});
+document.addEventListener('input', e=>{ if (e.target && e.target.id==='tmLib') tmLibSearch(e.target.value); });
 
 /* ================= AKG colleagues ================= */
 let colleaguesReady = false;
