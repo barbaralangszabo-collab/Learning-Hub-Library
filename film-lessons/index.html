@@ -74,7 +74,12 @@ main{max-width:1180px;margin:0 auto;padding:22px 22px 60px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border-radius:999px;padding:3px 11px;font-family:var(--ui);font-weight:700;font-size:.72rem;background:var(--surface-2);color:var(--ink-soft);white-space:nowrap}
 .chip.lv{background:var(--sk);color:var(--sk-ink)}
-.howto{margin-top:24px;background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:16px 20px;font-size:.9rem;color:var(--ink-soft)}
+.howto{margin:0 0 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:0 20px;font-size:.9rem;color:var(--ink-soft);box-shadow:var(--shadow)}
+.howto summary{cursor:pointer;list-style:none;padding:12px 0;font-family:var(--ui);font-weight:700;color:var(--teal);display:flex;align-items:center;gap:8px}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary::after{content:'▾';margin-left:auto;transition:transform .2s}
+.howto[open] summary::after{transform:rotate(180deg)}
+.howto p{margin:0 0 14px}
 .howto b{color:var(--ink)}
 
 /* film */
@@ -198,9 +203,10 @@ function home(){
   document.title = 'Popcorn English';
   $('#bHome').classList.add('hidden'); $('#bPrint').classList.add('hidden');
   main.innerHTML = `
+  <details class="howto"><summary>💡 How to use</summary><p>Open a film, then go through <b>Part 1–3</b> – one part per lesson. Click a true/false sentence to reveal its answer, or switch on <b>Teacher view</b> to see all answers and the teacher notes (why this film, sensitive moments, where to watch). Type your own <b>minute marks</b> for each part; they are saved in this browser. <b>Projector</b> makes the text bigger, <b>Print</b> prints the whole film lesson.</p></details>
   <section class="hero">
     <h1>Film lessons for the last weeks before a break</h1>
-    <p>One film for each year group, cut into three 45-minute lessons: watch a part, check understanding, then discuss, practise language and finish with a creative task.</p>
+    <p>One film for each grade before Christmas, cut into three 45-minute lessons: watch a part, check understanding, then discuss, practise language and finish with a creative task.</p>
     <div class="seasons" role="tablist">${SEASONS.map(s => `<button class="season" role="tab" aria-selected="${s.on}" ${s.on?'':'disabled'}>${s.name}${s.on?'':' <small>· coming soon</small>'}</button>`).join('')}</div>
   </section>
   <h2 class="sec-title">🎄 Christmas films</h2>
@@ -212,7 +218,7 @@ function home(){
         <div class="chips"><span class="chip lv">${esc(f.level)}</span><span class="chip">${esc(f.year)}</span><span class="chip">${esc(f.length)}</span><span class="chip">3 × 45 min</span></div>
       </div>
     </a>`).join('')}</div>
-  <div class="howto"><b>How to use:</b> open a film, then go through <b>Part 1–3</b> – one part per lesson. Click a true/false sentence to reveal its answer, or switch on <b>Teacher view</b> to see all answers and the teacher notes (why this film, sensitive moments, where to watch). Type your own <b>minute marks</b> for each part; they are saved in this browser. <b>Projector</b> makes the text bigger, <b>Print</b> prints the whole film lesson.</div>`;
+`;
   scrollTo(0,0);
 }
 
