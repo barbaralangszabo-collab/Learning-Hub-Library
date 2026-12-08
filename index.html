@@ -5425,7 +5425,7 @@ const TM_KINDS = {
   test:    {em:'✅', label:'Test'}};
 const TM_DEFAULT = () => ({v:1, start:'2027-01-04',
   off:[{d:'2027-03-15', t:'National holiday'}, {d:'2027-03-26', t:'Good Friday'}, {d:'2027-03-29', t:'Easter Monday'}, {d:'2027-05-17', t:'Whit Monday'}],
-  plans:[{id:'p-8', title:'8K Red & 8K Yellow', print:true, lessons:[]},
+  plans:[{id:'p-8', title:'8K Red & 8K Yellow', print:false, lessons:[]},
          {id:'p-10', title:'10K – C1', print:false, lessons:[]},
          {id:'p-12', title:'12K – Érettségi & B2', print:false, lessons:[]}],
   groups:[
@@ -5453,7 +5453,7 @@ async function tmLoad(){
   try { const r = await sb.from('hub_planner').select('data').maybeSingle(); if (!r.error){ tmReady = true; row = r.data; } } catch(e){}
   let local = null; try { local = JSON.parse(localStorage.getItem('lh_planner') || 'null'); } catch(e){}
   TM = row && row.data && row.data.v ? row.data : (local && local.v ? local : TM_DEFAULT());
-  TM.plans.forEach(p=>{ if (p.print === undefined) p.print = p.id==='p-8'; });
+  TM.plans.forEach(p=>{ if (p.print === undefined) p.print = false; });
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
   tmLoading = false;
   if (view==='planner') renderPlanner();
@@ -5574,7 +5574,7 @@ function tmPlansHTML(){
   return `<div class="tm-chips">${chips}<button type="button" class="btn btn-outline btn-sm" data-tm="new-plan">${icon('plus')}New plan</button></div>
     <p class="tm-sum">Used by: ${users}. Changing a lesson here changes it for every group on this plan; each group keeps its own progress.
       <button type="button" class="linkish" data-tm="rename-plan" data-p="${p.id}">Rename plan</button></p>
-    <p class="tm-sum"><label><input type="checkbox" data-tm-f="print" data-p="${p.id}" ${p.print?'checked':''}> 🖨️ This plan uses printed material too (otherwise students work in apps)</label></p>
+    <p class="tm-sum"><label><input type="checkbox" data-tm-f="print" data-p="${p.id}" ${p.print?'checked':''}> 🖨️ This plan uses printed material too (e.g. for a 7th grade – otherwise students work in apps)</label></p>
     <ol class="tm-plan">${p.lessons.map(li).join('')}</ol>
     <div class="tm-acts"><button type="button" class="btn btn-sm" data-tm="add-lesson" data-p="${p.id}">${icon('plus')}Add lesson</button>
       ${books.length ? `<select id="tmBook" aria-label="Coursebook extra material">${books.map(b=>`<option value="${b.key}">${esc(b.title)}</option>`).join('')}</select>
