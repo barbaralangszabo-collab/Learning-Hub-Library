@@ -3466,14 +3466,40 @@ function cardHTML(l){
     </div></article>`;
 }
 const natTitle = (a,b)=>String(a.title||'').localeCompare(String(b.title||''), 'en', {numeric:true, sensitivity:'base'});
-function sortPortal(pt){ ((pt && pt.hubs) || []).forEach(x=>{ if (Array.isArray(x.links)) x.links.sort(natTitle); }); return pt; }
+/* keep app series (Part 1, 2, 3 …) together and in order, wherever they appear */
+const PART_WORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8};
+function partOf(l){
+  const out = {keys:[], n:null};
+  const slug = String(l.url||'').toLowerCase().replace(/^https?:\/\/[^/]+\//,'').split(/[/?#]/)[0];
+  const u = slug.match(/^(.*?)[-._]*(?:part|vol|volume|episode)[-._]*(\d+)/);
+  if (u && u[1]){ out.keys.push('u:'+u[1].replace(/[^a-z0-9+]+/g,' ').trim()); out.n = +u[2]; }
+  const t = String(l.title||''), m = t.match(/\b(?:part|vol\.?|volume|episode)\s*([0-9]+|one|two|three|four|five|six|seven|eight|i{1,3}|iv|vi{0,3})\b/i);
+  if (m){ const base = t.slice(0, m.index).toLowerCase().replace(/[^a-z0-9+]+/g,' ').trim();
+    if (base) out.keys.push('t:'+base);
+    const n = /^\d+$/.test(m[1]) ? +m[1] : PART_WORDS[m[1].toLowerCase()];
+    if (out.n === null && n) out.n = n; }
+  return out;
+}
+function seriesSort(list){
+  if (!Array.isArray(list) || list.length < 2) return list;
+  const info = list.map(l => ({l, p:partOf(l)})), owner = new Map(), parent = info.map((_,i)=>i);
+  const find = i => parent[i]===i ? i : (parent[i] = find(parent[i]));
+  info.forEach((x,i) => x.p.keys.forEach(k => { if (owner.has(k)) parent[find(i)] = find(owner.get(k)); else owner.set(k, i); }));
+  const anchor = new Map();
+  info.forEach((x,i) => { const r = find(i), a = anchor.get(r); if (!a || natTitle(x.l, a) < 0) anchor.set(r, x.l); });
+  info.forEach((x,i) => { x.a = anchor.get(find(i)); x.g = find(i); });
+  info.sort((x,y) => natTitle(x.a, y.a) || (x.g - y.g) || ((x.p.n ?? 0) - (y.p.n ?? 0)) || natTitle(x.l, y.l));
+  info.forEach((x,i) => { list[i] = x.l; });
+  return list;
+}
+function sortPortal(pt){ ((pt && pt.hubs) || []).forEach(x=>{ if (Array.isArray(x.links)) seriesSort(x.links); }); return pt; }
 const AKG_SKIP_LEVELS = ['Mini','Junior','Summer Camp','Baking with Alice','Professional English'];
 const AKG_SKIP_SUBS = ['ext:tedvocab','listening','podcasts','cultural corner','ext:listening','ext:culture'];
 const AKG_FOLDER_SKIP = ['listening','podcasts','cultural corner'];
 const akgSkip = l => AKG_SKIP_LEVELS.includes(l.category) || AKG_SKIP_SUBS.includes(l.subcategory);
 const akgLibrary = () => ROLE==='colleague' || (ROLE==='owner' && hubMode==='akg');
 function renderLibrary(){
-  data.links.sort(natTitle);
+  seriesSort(data.links);
   if (!akgLibrary()){
     if (AKG_ONLY_LEVELS.includes(level)){ level = 'ALL'; skill = 'ALL'; }
     const all = data.links; data.links = all.filter(l=>!AKG_ONLY_LEVELS.includes(l.category));
@@ -5111,7 +5137,7 @@ function renderClasses(){
   const shown = qv ? members.filter(s=>s.name.toLowerCase().includes(qv)) : members;
   const picked = members.find(s=>s.id===akgPick) || (qv && shown.length===1 ? shown[0] : null);
   /* material folders */
-  const links = classLinkIds(c.id).map(id=>data.links.find(l=>l.id===id)).filter(Boolean).sort(natTitle);
+  const links = classLinkIds(c.id).map(id=>data.links.find(l=>l.id===id)).filter(Boolean); seriesSort(links);
   const folders = [...CLASS_FOLDERS, ...[...new Set(links.map(classFolderOf))].filter(f=>!CLASS_FOLDERS.includes(f))];
   const show = folders.filter(f=>!AKG_FOLDER_SKIP.includes(f)).filter(f=>['vocabulary','grammar','speaking','reading','writing'].includes(f) || links.some(l=>classFolderOf(l)===f));
   const band = f => { const S = sk(f), items = links.filter(l=>classFolderOf(l)===f);
@@ -5906,7 +5932,7 @@ function renderMyClasses(){
     + (myReady ? `<button type="button" class="class-tile new-tile" data-action="my-new">${icon('plus')} New class</button>` : '');
   const c = cs.find(x=>x.id===myOpen);
   if (!c){ $('myDetail').innerHTML = myReady ? `<div class="empty"><h3>No classes yet</h3><p>Click “New class” to make your first class folder.</p></div>` : ''; return; }
-  const links = myLinks(c).slice().sort(natTitle);
+  const links = seriesSort(myLinks(c).slice());
   const folders = [...CLASS_FOLDERS, ...[...new Set(links.map(classFolderOf))].filter(f=>!CLASS_FOLDERS.includes(f))];
   const show = folders.filter(f=>!AKG_FOLDER_SKIP.includes(f)).filter(f=>['vocabulary','grammar','speaking','reading','writing'].includes(f) || links.some(l=>classFolderOf(l)===f));
   const band = f => { const S = sk(f), items = links.filter(l=>classFolderOf(l)===f);
@@ -6690,7 +6716,7 @@ function classPagePayload(c){
   classLinkIds(c.id).map(id=>data.links.find(l=>l.id===id)).forEach(add);
   const pic = l => { const p = pictureSources(l.url, l.image || '')[0] || ''; return /^(previews\/|https:)/.test(p) && !/^https:\/\/s\.wordpress\.com|mshots/.test(p) ? p : (builtinFor(l.url) || ''); };
   const groups = {};
-  items.sort(natTitle).forEach(l=>{ const f = classFolderOf(l); (groups[f] = groups[f] || []).push({t:l.title, u:l.url, p:pic(l)}); });
+  seriesSort(items).forEach(l=>{ const f = classFolderOf(l); (groups[f] = groups[f] || []).push({t:l.title, u:l.url, p:pic(l)}); });
   const order = [...CLASS_FOLDERS, ...Object.keys(groups).filter(f=>!CLASS_FOLDERS.includes(f))];
   const key = xmBookOf(c.id, b), bk = EXTRA_BOOKS.find(x=>x.key===key);
   return {title:c.title, level:c.level, emoji:c.emoji,
