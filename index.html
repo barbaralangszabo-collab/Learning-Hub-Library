@@ -1922,7 +1922,8 @@ const SUPABASE_ANON_KEY = 'sb_publishable_0yLz6cSdEZe4Pe7y9GKxUA_fAcsvmrO';
 /* ================= configuration ================= */
 const OLD_STORE_KEY = 'englishkola_hub_data';     // the offline version's browser storage
 const SETTINGS_KEY  = 'learninghub_settings';
-const LEVELS = ['Mini','Junior','A1','A2','B1','B2','C1','Exams','Summer Camp','Baking with Alice','Professional English'];
+const LEVELS = ['Mini','Junior','A1','A2','B1','B2','C1','Exams','Films','Summer Camp','Baking with Alice','Professional English'];
+const AKG_ONLY_LEVELS = ['Films'];   /* shown only in the AKG library (and to AKG colleagues) */
 const MAIN_LEVELS = 7;
 const EXAMS  = ['Érettségi','CAE'];
 const EXAM_NOTE = {'Érettségi':'Hungarian school-leaving','CAE':'C1 Advanced'};
@@ -1976,7 +1977,7 @@ const PRO_SECTIONS = ['eng:interview','eng:bim','eng:bimrev','presentation','wri
 const EXT_SECTIONS = ['ext:speaking','ext:vocabulary','ext:grammar','ext:listening','ext:reading','ext:writing','ext:culture','ext:tests','ext:pdf','ext:video','ext:ted','ext:tedvocab'];
 const NO_SKILL = {'Summer Camp':'🏕️','Baking with Alice':'🧁'};
 const COURSES = ['Summer Camp','Baking with Alice','Professional English'];
-const HUB_EMOJI = {'Mini':'🐣','Junior':'🧒','A1':'🌰','A2':'🌱','B1':'🌿','B2':'🌳','C1':'🏔️','Érettségi':'📜','CAE':'🏅','Summer Camp':'🏕️','Baking with Alice':'🧁','Professional English':'💼'};
+const HUB_EMOJI = {'Mini':'🐣','Junior':'🧒','A1':'🌰','A2':'🌱','B1':'🌿','B2':'🌳','C1':'🏔️','Érettségi':'📜','CAE':'🏅','Summer Camp':'🏕️','Baking with Alice':'🧁','Professional English':'💼','Films':'🍿'};
 const BUNDLE_MONTHS = 3;
 const MAX_FILE_MB = 15;
 const ALL_SKILLS = [...new Set([...EXAM_SECTIONS, ...OWN_SKILLS, ...PRO_SECTIONS, ...EXT_SECTIONS, 'general'])];
@@ -2037,6 +2038,8 @@ const APP_LINKS = [
    category:'B2', subcategory:'vocabulary', notes:'B2+ adjectives in 12 topics: everyday word → richer word, registers, passages, collocations and a Check yourself quiz.'},
   {id:'gh-popcorn-english', title:'Popcorn English – Christmas film lessons', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/film-lessons/',
    category:'B1', subcategory:'cultural corner', notes:'Film lessons for the weeks before a break, grades 7–12 (A2–C1): Muppet Christmas Carol, The Christmas Chronicles, Elf, Klaus, Red One, Spirited – 3 × 45 min each.'},
+  {id:'gh-popcorn-english-films', title:'Popcorn English – Christmas film lessons', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/film-lessons/index.html',
+   category:'Films', subcategory:'general', notes:'Film lessons for the weeks before a break, grades 7–12 (A2–C1): Muppet Christmas Carol, The Christmas Chronicles, Elf, Klaus, Red One, Spirited – 3 × 45 min each. Student link and QR code inside.'},
 ];
 
 /* ================= state ================= */
@@ -3030,7 +3033,7 @@ document.addEventListener('submit', e=>{
 function categoryHubs(){
   const lv = n => ({id:'lvl:'+n, kind:'level', title:n, emoji:HUB_EMOJI[n], sub:COURSES.includes(n) ? 'Course' : 'Level'});
   const ex = n => ({id:'exam:'+n, kind:'exam', title:n, emoji:HUB_EMOJI[n], sub:EXAM_NOTE[n]});
-  return [...LEVELS.slice(0,MAIN_LEVELS).map(lv), ...EXAMS.map(ex), ...LEVELS.slice(MAIN_LEVELS+1).map(lv)];
+  return [...LEVELS.slice(0,MAIN_LEVELS).map(lv), ...EXAMS.map(ex), ...LEVELS.slice(MAIN_LEVELS+1).filter(n=>!AKG_ONLY_LEVELS.includes(n) || akgLibrary()).map(lv)];
 }
 function bundleHub(p){ return {id:p.id, kind:'bundle', title:p.title, emoji:'🎒', start:p.start, end:addMonths(p.start, p.months||BUNDLE_MONTHS), sub:'3-month bundle', pkg:p}; }
 function allHubs(){ return [...data.packages.map(bundleHub), ...categoryHubs()]; }
@@ -3471,7 +3474,13 @@ const akgSkip = l => AKG_SKIP_LEVELS.includes(l.category) || AKG_SKIP_SUBS.inclu
 const akgLibrary = () => ROLE==='colleague' || (ROLE==='owner' && hubMode==='akg');
 function renderLibrary(){
   data.links.sort(natTitle);
-  if (!akgLibrary()) return renderLibraryCore();
+  if (!akgLibrary()){
+    if (AKG_ONLY_LEVELS.includes(level)){ level = 'ALL'; skill = 'ALL'; }
+    const all = data.links; data.links = all.filter(l=>!AKG_ONLY_LEVELS.includes(l.category));
+    try { renderLibraryCore(); } finally { data.links = all; }
+    document.querySelectorAll('#levelNav .level-btn').forEach(b=>{ if (AKG_ONLY_LEVELS.includes(b.dataset.level)) b.remove(); });
+    return;
+  }
   if (AKG_SKIP_LEVELS.includes(level)){ level = 'ALL'; skill = 'ALL'; }
   const all = data.links, own = OWN_SKILLS.slice();
   if (AKG_FOLDER_SKIP.includes(skill)) skill = 'ALL';
