@@ -7074,7 +7074,7 @@ document.addEventListener('click', e=>{
 function hubAppUrl(href){
   try {
     const u = new URL(href, location.href);
-    if (u.hostname !== 'barbaralangszabo-collab.github.io' || (/^\/learning-hub/i.test(u.pathname) && !/\/level-up-b2-plus/i.test(u.pathname)) || u.searchParams.has('from')) return href;
+    if (u.hostname !== 'barbaralangszabo-collab.github.io' || (/^\/learning-hub/i.test(u.pathname) && !/\/(level-up-b2-plus|film-lessons)/i.test(u.pathname)) || u.searchParams.has('from')) return href;
     u.searchParams.set('from', 'hub'); return u.toString();
   } catch(e){ return href; }
 }
