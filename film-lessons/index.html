@@ -45,7 +45,8 @@ html{background:#FBF7EF}
 body.landing .top, body.landing #main, body.landing > footer{display:none}
 #hero-landing{position:relative;min-height:100vh;min-height:100dvh;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(40px,7vh,80px) 24px max(22px,env(safe-area-inset-bottom));overflow:hidden;
   background:linear-gradient(180deg,#FFFDF8 0%,#FDF8EE 55%,#F9F1E3 100%)}
-.hero-decor{position:absolute;z-index:1;pointer-events:none}
+.hero-decor{position:absolute;z-index:1;pointer-events:none;width:64px;left:0;top:0;visibility:hidden;opacity:0;transition:opacity .45s ease}
+#hero-landing.placed .hero-decor{visibility:visible;opacity:1}
 .hero-decor img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 16px rgba(46,123,141,.16))}
 @keyframes hero-floaty{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-20px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
 .hero-float-slow{animation:hero-floaty 8.5s ease-in-out infinite}
@@ -776,7 +777,7 @@ setTop(); route(); document.body.classList.remove('loading');
   addEventListener('resize', layout); addEventListener('load', layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   hero.querySelectorAll('img').forEach(i => i.addEventListener('load', layout));
-  layout();
+  layout(); hero.classList.add('placed');
 })();
 </script>
 </body>
