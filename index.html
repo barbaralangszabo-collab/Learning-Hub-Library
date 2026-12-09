@@ -2057,6 +2057,21 @@ const snapshotOf = url => 'https://s.wordpress.com/mshots/v1/' + encodeURICompon
 const faviconOf = url => 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(domain(url));
 /* landing-page pictures of your own apps, built in so they always look sharp */
 const BUILTIN_PREVIEWS = {
+  /* watercolour pictures: chosen automatically for tiles that have no picture of their own, and offered in the picture list */
+  "art/alarm-clock": 'previews/art-alarm-clock.webp',
+  "art/bar-chart": 'previews/art-bar-chart.webp',
+  "art/breakfast": 'previews/art-breakfast.webp',
+  "art/envelope": 'previews/art-envelope.webp',
+  "art/graduation-cap": 'previews/art-graduation-cap.webp',
+  "art/magnifying-glass": 'previews/art-magnifying-glass.webp',
+  "art/meeting": 'previews/art-meeting.webp',
+  "art/office-worker": 'previews/art-office-worker.webp',
+  "art/puzzle-pieces": 'previews/art-puzzle-pieces.webp',
+  "art/quill-ink": 'previews/art-quill-ink.webp',
+  "art/red-apple": 'previews/art-red-apple.webp',
+  "art/suitcase": 'previews/art-suitcase.webp',
+  "art/town": 'previews/art-town.webp',
+  "art/typewriter": 'previews/art-typewriter.webp',
   "barbaralangszabo-collab.github.io/ted-procrastination-monster": 'previews/barbaralangszabo-collab-github-io-ted-procrastination-monster.webp',
   "barbaralangszabo-collab.github.io/learning-hub-demo/london-directions.html": 'previews/barbaralangszabo-collab-github-io-learning-hub-demo-london-directions.webp',
   /* your apps on Vercel and GitHub without a share picture: their start pages, photographed */
@@ -2231,6 +2246,31 @@ function builtinFor(url){
   }
   return '';
 }
+/* a watercolour picture for a tile with no picture of its own: chosen from the title, the same one every time */
+const ART_RULES = [
+  ['graduation-cap', /\bexams?\b|érettségi|erettsegi|\bcae\b|\bfce\b|first certificate|advanced|proficiency|ielts|toefl|euroexam|origo|nyelvvizsga|\btest|mock|universit|academic|graduat/i],
+  ['envelope', /letter|e-?mail|\bmail|message|postcard|invitation|levél/i],
+  ['quill-ink', /essay|writing|write|poem|poetry|literatur|story|stories|novel|dickens|shakespeare|fogalmaz/i],
+  ['typewriter', /article|review|report|blog|journal|news|press|summary/i],
+  ['puzzle-pieces', /grammar|tense|conditional|word formation|formation|passive|modal|structure|puzzle|quiz|game|nyelvtan/i],
+  ['magnifying-glass', /reading|read\b|research|detective|mystery|vocabular|words?\b|idiom|phrasal|collocation|olvas|szókincs/i],
+  ['meeting', /meeting|business|negotiat|presentation|interview|speaking|discussion|debate|conversation|beszéd/i],
+  ['office-worker', /office|work|job|career|engineer|digital|online|computer|\bit\b|technolog|app\b/i],
+  ['bar-chart', /chart|graph|data|statistic|progress|result|tracker|planner|score/i],
+  ['breakfast', /food|diet|breakfast|cook|bak|restaurant|order|kitchen|recipe|meal|café|cafe|scone/i],
+  ['alarm-clock', /time|daily|routine|morning|habit|schedule|clock|calendar|week/i],
+  ['suitcase', /travel|holiday|trip|camp|summer|journey|airport|hotel|abroad|utaz/i],
+  ['town', /town|city|london|direction|place|neighbo|community|culture|country|countries|britain|america/i],
+  ['red-apple', /school|teacher|class|kids|child|junior|starter|young|lesson|\ba1\b|\ba2\b/i],
+];
+const ART_ALL = ART_RULES.map(r=>r[0]);
+function artFor(title, url){
+  const t = String(title||'') || appPicName(urlKey(url||''));
+  const hit = ART_RULES.find(([,re])=>re.test(t));
+  let name = hit ? hit[0] : '';
+  if (!name){ let h = 0; for (const c of t) h = (h*31 + c.charCodeAt(0)) >>> 0; name = ART_ALL[h % ART_ALL.length]; }
+  return BUILTIN_PREVIEWS['art/' + name];
+}
 /* a picture chosen from your own app pictures is saved as "builtin:<app address>" */
 const resolvePic = p => String(p||'').startsWith('builtin:') ? (BUILTIN_PREVIEWS[String(p).slice(8)] || '') : (p || '');
 const appPicName = k => k.split('/').pop().replace(/[-_.]+/g,' ').trim().replace(/\b\w/g, c=>c.toUpperCase()) || k;
@@ -2350,6 +2390,7 @@ function thumbLoaded(img){
 }
 function thumbHTML(url, image, title){
   let [first, ...rest] = pictureSources(url, image);
+  { const art = artFor(title, url); if (art && first !== art && !rest.includes(art)) { if (first) rest.push(art); else first = art; } }
   /* the share picture of a site is looked up once and remembered; until then the picture waits until it scrolls into view */
   let og = '';
   if (first && first.startsWith(OG)){ const c = picCached(first.slice(OG.length)); if (c) first = c; else if (c===''){ [first, ...rest] = rest; } else { og = first.slice(OG.length); } }
@@ -4518,7 +4559,7 @@ $('fUrl').addEventListener('change', updateLinkPreview);
 $('fImage').addEventListener('input', updateLinkPreview);
 $('fImageFile').addEventListener('change', updateLinkPreview);
 $('fImageAuto').addEventListener('click', ()=>{ $('fImage').value=''; $('fImageFile').value=''; $('fImagePick').value=''; updateLinkPreview(); });
-$('fImagePick').innerHTML = `<option value="">🖼 Use one of my app pictures…</option>` + Object.keys(BUILTIN_PREVIEWS).filter(k=>k.includes('/')).sort((a,b)=>appPicName(a).localeCompare(appPicName(b))).map(k=>`<option value="${esc(k)}">${esc(appPicName(k))}</option>`).join('');
+$('fImagePick').innerHTML = `<option value="">🖼 Use one of my app pictures…</option>` + Object.keys(BUILTIN_PREVIEWS).filter(k=>k.includes('/')).sort((a,b)=>appPicName(a).localeCompare(appPicName(b))).map(k=>`<option value="${esc(k)}">${k.startsWith('art/') ? '🎨 ' : ''}${esc(appPicName(k))}</option>`).join('');
 $('fImagePick').addEventListener('change', e=>{ if (!e.target.value) return; $('fImage').value = 'builtin:' + e.target.value; $('fImageFile').value = ''; updateLinkPreview(); });
 $('fLevel').addEventListener('change',()=>{ toggleExamField(); fillSkillPicker((document.querySelector('input[name=fSkill]:checked')||{}).value); });
 $('fExam').addEventListener('change',()=>{ fillSkillPicker((document.querySelector('input[name=fSkill]:checked')||{}).value); });
