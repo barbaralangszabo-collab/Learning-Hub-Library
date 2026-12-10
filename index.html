@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-title" content="Piece of Cake">
 <meta name="application-name" content="Piece of Cake">
 <title>Piece of Cake Learning Hub</title>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://qvyqmmmhslrimnozmhha.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Comfortaa:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1075,6 +1078,7 @@ body.colleague-mode #tabs .tab:not(#tab-library):not(#tab-tests):not(#tab-myclas
 .class-tile.new-tile{border-style:dashed;align-items:center;justify-content:center;color:var(--teal-ink);font-weight:700;flex-direction:row}
 .my-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
 .my-head h3{margin:0;font-size:1.5rem;flex:1}
+body:has(#gateView:not([hidden]) > .loading) .site-foot{display:none}
 .site-foot{text-align:center;font-family:var(--ui);font-size:1.05rem;font-weight:600;line-height:1.5;color:var(--ink-soft);padding:34px 18px 40px;margin-top:16px;border-top:1px solid var(--line)}
 /* ---------- AKG round 2 ---------- */
 html{font-size:137.5%}
@@ -2061,6 +2065,18 @@ const faviconOf = url => 'https://www.google.com/s2/favicons?sz=64&domain=' + en
 /* landing-page pictures of your own apps, built in so they always look sharp */
 const BUILTIN_PREVIEWS = {
   /* watercolour pictures: chosen automatically for tiles that have no picture of their own, and offered in the picture list */
+  "art/picture-1": 'previews/art-picture-1.webp',
+  "art/picture-2": 'previews/art-picture-2.webp',
+  "art/picture-3": 'previews/art-picture-3.webp',
+  "art/speaking-1": 'previews/art-speaking-1.webp',
+  "art/speaking-2": 'previews/art-speaking-2.webp',
+  "art/speaking-3": 'previews/art-speaking-3.webp',
+  "art/vocabulary-1": 'previews/art-vocabulary-1.webp',
+  "art/vocabulary-2": 'previews/art-vocabulary-2.webp',
+  "art/vocabulary-3": 'previews/art-vocabulary-3.webp',
+  "art/writing-1": 'previews/art-writing-1.webp',
+  "art/writing-2": 'previews/art-writing-2.webp',
+  "art/writing-3": 'previews/art-writing-3.webp',
   "art/alarm-clock": 'previews/art-alarm-clock.webp',
   "art/bar-chart": 'previews/art-bar-chart.webp',
   "art/breakfast": 'previews/art-breakfast.webp',
@@ -2267,8 +2283,27 @@ const ART_RULES = [
   ['red-apple', /school|teacher|class|kids|child|junior|starter|young|lesson|\ba1\b|\ba2\b/i],
 ];
 const ART_ALL = ART_RULES.map(r=>r[0]);
-function artFor(title, url){
+/* the four big skills have three pictures each: one for lower levels, one for B1–B2, one for C1 and exams */
+const TOPIC_ART = [
+  ['picture', /picture|photo|describ|képleír/i, []],
+  ['speaking', /speaking|conversation|discussion|debate|interview|presentation|small talk|role-?play|beszéd/i, ['speaking','ext:speaking','presentation']],
+  ['writing', /writing|essay|letter|e-?mail|\bwrite|fogalmaz/i, ['writing','ext:writing']],
+  ['vocabulary', /vocabular|idiom|phrasal|collocation|szókincs|\bwords\b|word builder/i, ['vocabulary','ext:vocabulary']],
+];
+function artTier(t, cat){
+  if (/\b(c1|c2|cae|cpe|advanced|proficiency|emelt|érettségi|erettsegi)\b/i.test(t)) return 3;
+  if (/\b(a1|a2|starter|junior|kids?|beginners?|elementary|pre-?intermediate)\b/i.test(t)) return 1;
+  if (/\b(b1\+?|b2\+?|fce|intermediate|upper)/i.test(t)) return 2;
+  if (['Mini','Junior','A1','A2','Summer Camp','Baking with Alice'].includes(cat)) return 1;
+  if (['C1','Exams','Professional English'].includes(cat)) return 3;
+  return 2;
+}
+function artFor(title, url, cat, sub){
   const t = String(title||'') || appPicName(urlKey(url||''));
+  if (!/formation/i.test(t)){
+    const topic = TOPIC_ART.find(([,re])=>re.test(t)) || TOPIC_ART.find(([,,subs])=>subs.includes(String(sub||'')));
+    if (topic) return BUILTIN_PREVIEWS['art/' + topic[0] + '-' + artTier(t, cat)];
+  }
   const hit = ART_RULES.find(([,re])=>re.test(t));
   let name = hit ? hit[0] : '';
   if (!name){ let h = 0; for (const c of t) h = (h*31 + c.charCodeAt(0)) >>> 0; name = ART_ALL[h % ART_ALL.length]; }
@@ -2391,9 +2426,9 @@ function thumbLoaded(img){
   thumb.classList.toggle('fit', fit);
   if (fit) thumb.style.setProperty('--pic', `url("${img.src.replace(/"/g,'%22')}")`); else thumb.style.removeProperty('--pic');
 }
-function thumbHTML(url, image, title){
+function thumbHTML(url, image, title, cat, sub){
   let [first, ...rest] = pictureSources(url, image);
-  { const art = artFor(title, url); if (art && first !== art && !rest.includes(art)) { if (first) rest.push(art); else first = art; } }
+  { const art = artFor(title, url, cat, sub); if (art && first !== art && !rest.includes(art)) { if (first) rest.push(art); else first = art; } }
   /* the share picture of a site is looked up once and remembered; until then the picture waits until it scrolls into view */
   let og = '';
   if (first && first.startsWith(OG)){ const c = picCached(first.slice(OG.length)); if (c) first = c; else if (c===''){ [first, ...rest] = rest; } else { og = first.slice(OG.length); } }
@@ -2455,15 +2490,24 @@ const linkRow = l => ({id:l.id, title:l.title, url:l.url, category:l.category, e
 const bundleRow = p => ({id:p.id, title:p.title, start_date:p.start, months:p.months||BUNDLE_MONTHS, notes:p.notes||'', link_ids:p.linkIds||[]});
 const studentRow = s => ({id:s.id, name:s.name, email:s.email||'', notes:s.notes||'', ...(s.token ? {token:s.token} : {})});
 
-async function loadAll(){
-  const [links, bundles, students, mems, progress, subs] = await Promise.all([
-    q(sb.from('links').select('*').order('created_at',{ascending:false}), 'Could not load'),
-    q(sb.from('bundles').select('*').order('created_at',{ascending:false}), 'Could not load'),
-    q(sb.from('students').select('*').order('created_at',{ascending:false}), 'Could not load'),
-    q(sb.from('memberships').select('*'), 'Could not load'),
-    q(sb.from('progress').select('*'), 'Could not load'),
-    q(sb.from('submissions').select('*').order('created_at',{ascending:false}), 'Could not load')
+/* the main tables are asked for as soon as you are logged in, while your role is still being checked */
+let preMain = null;
+function mainQueries(){
+  const p = Promise.all([
+    sb.from('links').select('*').order('created_at',{ascending:false}),
+    sb.from('bundles').select('*').order('created_at',{ascending:false}),
+    sb.from('students').select('*').order('created_at',{ascending:false}),
+    sb.from('memberships').select('*'),
+    sb.from('progress').select('*'),
+    sb.from('submissions').select('*').order('created_at',{ascending:false})
   ]);
+  p.catch(()=>{});
+  return p;
+}
+async function loadAll(){
+  const pending = preMain || mainQueries(); preMain = null;
+  const raw = await pending;
+  const [links, bundles, students, mems, progress, subs] = await Promise.all(raw.map(r => q(Promise.resolve(r), 'Could not load')));
   /* deleted links are kept as hidden markers, so a restore file or the built-in list never brings them back */
   data.deletedRows = links.filter(l=>isTomb(l.category));
   data.links = links.filter(l=>!isTomb(l.category)).map(l=>({id:l.id, title:l.title, url:l.url, category:l.category, exam:l.exam||undefined, subcategory:l.subcategory, notes:l.notes, image:l.image_url||'', owner:l.owner||null, created:l.created_at||''}));
@@ -2475,6 +2519,8 @@ async function loadAll(){
   data.submissions = subs;
   /* profile fields + diary need the update SQL; the app keeps working without it */
   let diary = {error:true}, cols = {error:true};
+  /* everything else loads at the same time, not one after the other */
+  const rest = Promise.all([loadPartnerData(), loadTests(), loadClassTests(), loadColleagues(), loadFeedback()]);
   try {
     [diary, cols] = await Promise.all([
       sb.from('diary').select('*').order('entry_date'),
@@ -2487,11 +2533,7 @@ async function loadAll(){
   data.students.forEach(s=>{ const r = extra[s.id]||{}; Object.assign(s, {purpose:r.purpose||'', interests:r.interests||'', examName:r.exam_name||'', examLevel:r.exam_level||'', examDate:r.exam_date||''}); });
   const bmap = Object.fromEntries(bundles.map(b=>[b.id, b]));
   data.packages.forEach(p=>{ p.followedUp = !!(bmap[p.id]||{}).followed_up; });
-  await loadPartnerData();
-  await loadTests();
-  await loadClassTests();
-  await loadColleagues();
-  await loadFeedback();
+  await rest;
   updateCounts();
 }
 let schemaV3 = false;
@@ -3452,7 +3494,7 @@ function cardHTML(l){
   return `<article class="card ${sk(l.subcategory).cls}${selecting && selected.has(l.id) ? ' is-selected' : ''}">
     ${isNew ? '<span class="new-flag" title="Added in the last two weeks">NEW</span>' : ''}
     ${selecting ? `<label class="sel-box" title="Select"><input type="checkbox" data-sel="${esc(l.id)}" ${selected.has(l.id)?'checked':''} aria-label="Select ${esc(l.title)}"></label>` : ''}
-    ${NO_COVER.has(l.subcategory) ? '' : thumbHTML(l.url, l.image, l.title)}
+    ${NO_COVER.has(l.subcategory) ? '' : thumbHTML(l.url, l.image, l.title, l.category, l.subcategory)}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tags.length?`<div class="card-tags">${tags.join('')}</div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
     <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes||'')}</p>
@@ -4688,7 +4730,7 @@ function stCardHTML(l, done){
   const tag = ST_TAG[l.skill];
   return `<article class="card ${sk(l.skill).cls}${done.has(l.id)?' is-done':''}">
     ${stNewSet().has(l.id) ? '<span class="new-flag">NEW</span>' : ''}
-    ${NO_COVER.has(l.skill) ? '' : thumbHTML(l.url, l.image, l.title)}
+    ${NO_COVER.has(l.skill) ? '' : thumbHTML(l.url, l.image, l.title, l.category || l.level, l.skill)}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tag?`<div class="card-tags"><span class="tag">${esc(tag)}</span></div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
     <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes||'')}</p>
@@ -5822,12 +5864,12 @@ document.addEventListener('input', e=>{ if (e.target && e.target.id==='tmLib') t
 /* ================= AKG colleagues ================= */
 let colleaguesReady = false;
 async function enterColleague(){
+  preMain = null;
   try {
     const r = await q(sb.from('links').select('*').order('created_at',{ascending:false}), 'Could not load the library');
     data.links = (r||[]).filter(l=>!isTomb(l.category) && !l.owner && !akgSkip(l)).map(l=>({id:l.id, title:l.title, url:l.url, category:l.category, exam:l.exam||undefined, subcategory:l.subcategory, notes:l.notes, image:l.image_url||'', owner:null, created:l.created_at||''}));
     data.allLinks = data.links; data.packages = []; data.students = []; data.progress = []; data.submissions = []; data.notes = [];
-    await loadTests();
-    await loadMyClasses();
+    await Promise.all([loadTests(), loadMyClasses()]);
   } catch(e){ gate(`<h2>Couldn't load the library</h2><p>Check your internet connection and reload the page.</p>`); return; }
   const t = document.querySelector('.brand .tagline'); if (t) t.textContent = 'AKG – shared library';
   if ($('testsNote')) $('testsNote').textContent = 'Tests made by Barbara. Open one to see the questions and the answers.';
@@ -6982,6 +7024,7 @@ function showLogin(msg){
 async function enterTeacher(){
   /* hub_role() comes with learning-hub-partner-setup.sql; without it the hub works as before (you only) */
   let role = null, diag = [];
+  preMain = mainQueries();
   const r = await sb.rpc('hub_role');
   if (!r.error){ partnerReady = true; role = r.data || null; diag.push('role check: ' + (r.data || 'no role'));
     if (!role){ const c = await sb.rpc('hub_colleague'); if (!c.error && c.data) role = 'colleague'; diag.push('colleague check: ' + (c.error ? 'error ' + (c.error.message||'') : String(c.data))); } }
@@ -7122,5 +7165,17 @@ function hubAppUrl(href){
 window.addEventListener('pageshow', e=>{ if (e.persisted){ try { sessionStorage.removeItem('lh-return'); } catch(_){} if (typeof updateFab==='function') updateFab(); } });
 </script>
 <footer class="site-foot">Piece of Cake Learning Hub · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
+<script>
+/* keep the footer at the bottom of the window when a page is short */
+(function(){
+  const f = document.querySelector('.site-foot'); if (!f || !window.ResizeObserver) return;
+  let busy = false;
+  const fit = () => { if (busy) return; busy = true;
+    const cur = parseFloat(f.style.marginTop) || 0, end = f.offsetTop - cur, need = innerHeight - end - f.offsetHeight;
+    const m = Math.max(16, Math.floor(need)); if (Math.abs(m - cur) > 1) f.style.marginTop = m + 'px';
+    requestAnimationFrame(() => { busy = false; }); };
+  new ResizeObserver(fit).observe(document.body); addEventListener('resize', fit); fit();
+})();
+</script>
 </body>
 </html>
