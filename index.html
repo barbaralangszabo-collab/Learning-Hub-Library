@@ -1079,6 +1079,20 @@ body.colleague-mode #tabs .tab:not(#tab-library):not(#tab-tests):not(#tab-myclas
 .my-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
 .my-head h3{margin:0;font-size:1.5rem;flex:1}
 body:has(#gateView:not([hidden]) > .loading) .site-foot{display:none}
+.band.covered .card .thumb{display:none!important}
+.band.covered .band-grid{grid-template-columns:minmax(0,1fr);gap:6px;overflow:visible;max-height:none!important}
+.band.covered .card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 10px 8px 14px;border-radius:12px}
+.band.covered .card-top{flex:1 1 300px;min-width:0;align-items:center;flex-wrap:wrap;row-gap:2px}
+.band.covered .card h4{font-size:1.02rem;margin:0;display:block!important;-webkit-line-clamp:unset;min-height:0!important;overflow:visible;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.band.covered .card-tags{flex:0 0 auto;max-width:none;justify-content:flex-start}
+.band.covered .card .url,.band.covered .card .notes{display:none}
+.band.covered .card-actions{flex:0 0 auto;margin:0}
+.band.covered .card .new-flag{position:static;order:-1}
+.fold-row{display:grid;grid-template-columns:minmax(200px,30%) 1fr;gap:14px;align-items:start}
+.fold-row>.band-grid{min-width:0}
+.fold-cover{border-radius:16px;overflow:hidden;background:#FBF8F1;box-shadow:var(--shadow);aspect-ratio:16/10;position:sticky;top:calc(var(--toph,120px) + 8px)}
+.fold-cover img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){ .fold-row{grid-template-columns:1fr} .fold-cover{position:static;aspect-ratio:16/7} }
 .site-foot{text-align:center;font-family:var(--ui);font-size:1.05rem;font-weight:600;line-height:1.5;color:var(--ink-soft);padding:34px 18px 40px;margin-top:16px;border-top:1px solid var(--line)}
 /* ---------- AKG round 2 ---------- */
 html{font-size:137.5%}
@@ -3457,7 +3471,7 @@ const matchSkill = s => skill==='ALL' || s===skill || (skill.startsWith('GROUP:'
 function fitGrids(root=document){
   root.querySelectorAll('.band-grid').forEach(g=>{
     let hint = g.nextElementSibling && g.nextElementSibling.classList.contains('more-hint') ? g.nextElementSibling : null;
-    const kids = [...g.children]; if (!kids.length || !g.offsetParent){ if (hint) hint.remove(); return; }
+    const kids = [...g.children]; if (!kids.length || !g.offsetParent || g.closest('.band.covered')){ if (hint) hint.remove(); g.style.maxHeight = ''; return; }
     const open = g.classList.contains('expanded');
     g.style.maxHeight = '';
     const top0 = kids[0].getBoundingClientRect().top;
@@ -3485,6 +3499,16 @@ function renderChips(){
 }
 /* folders whose cards show no cover picture, just the title and notes */
 const NO_COVER = new Set(['ext:tedvocab']);
+/* folders shown with one picture for the whole folder and the links as a simple list beside it –
+   new links need no picture of their own */
+const FOLDER_COVER = {
+  'eng:bim':'previews/fold-bim.webp', 'ext:vocabulary':'previews/fold-vocabulary.webp', 'ext:grammar':'previews/fold-grammar.webp',
+  'ext:listening':'previews/fold-listening.webp', 'ext:writing':'previews/fold-writing.webp', 'ext:video':'previews/fold-video.webp',
+  'ext:reading':'previews/fold-reading.webp', 'ext:culture':'previews/fold-culture.webp'
+};
+const coveredFolder = s => FOLDER_COVER[s] || (parentOf(s) && FOLDER_COVER[parentOf(s)]) ? true : false;
+const folderGrid = (s, gridHTML) => FOLDER_COVER[s]
+  ? `<div class="fold-row"><div class="fold-cover"><img src="${FOLDER_COVER[s]}" alt="" loading="lazy"></div>${gridHTML}</div>` : gridHTML;
 function cardHTML(l){
   const tags = [];
   if (level==='ALL' || level==='MINE') (l._cats && l._cats.length ? l._cats : [l.category]).forEach(c => tags.push(`<span class="tag">${esc(c)}</span>`));
@@ -3591,11 +3615,11 @@ function renderLibraryCore(){
     bands = (shown.length || !q_) ? catBand(level, shown) : '';
   } else {
     const itemsOf = s => shown.filter(l=>l.subcategory===s && !NO_SKILL[l.category]);
-    const band = (s, items, kids='', sub=false) => { const S = sk(s); return `<section class="band ${S.cls}${sub?' sub':''}">
+    const band = (s, items, kids='', sub=false) => { const S = sk(s); return `<section class="band ${S.cls}${sub?' sub':''}${coveredFolder(s)?' covered':''}">
       <div class="band-head"><span class="emoji" aria-hidden="true">${S.emoji}</span><h3>${esc(S.label)}</h3>
         <span class="n">${items.length}</span>
         <button class="add" data-action="add-link" data-skill="${esc(s)}">${icon('plus')}Add</button>${items.length || kids ? `<button class="add give" data-action="give-folder" data-skill="${esc(s)}" title="Give this ${sub?'sub-folder':'folder'} to students">${icon('invite')}Give</button>` : ''}</div>
-      ${items.length ? `<div class="band-grid">${items.map(cardHTML).join('')}</div>` : (kids ? '' : `<p class="band-empty">Nothing here yet.</p>`)}
+      ${items.length ? folderGrid(s, `<div class="band-grid">${items.map(cardHTML).join('')}</div>`) : (kids ? '' : `<p class="band-empty">Nothing here yet.</p>`)}
       ${kids}
     </section>`; };
     for (const b of blocksOf(order)){
@@ -4751,9 +4775,9 @@ function stListHTML(){
   if (!shown.length) return `<p class="dash-empty">${q_ ? 'Nothing matches your search.' : hiddenDone ? 'All done here! 🎉 Switch off “Hide done” to see them again.' : 'No links in this skill yet.'}</p>`;
   const itemsOf = s => shown.filter(l=>l.skill===s);
   const grid = items => `<div class="band-grid">${items.map(l=>stCardHTML(l, done)).join('')}</div>`;
-  const band = (s, items, kids='', sub=false) => { const S = sk(s); return `<section class="band ${S.cls}${sub?' sub':''}">
+  const band = (s, items, kids='', sub=false) => { const S = sk(s); return `<section class="band ${S.cls}${sub?' sub':''}${coveredFolder(s)?' covered':''}">
       <div class="band-head"><span class="emoji" aria-hidden="true">${S.emoji}</span><h3>${esc(S.label)}</h3><span class="n">${items.length}</span></div>
-      ${items.length ? grid(items) : ''}${kids}</section>`; };
+      ${items.length ? folderGrid(s, grid(items)) : ''}${kids}</section>`; };
   let out = '';
   for (const b of blocksOf(ALL_SKILLS.filter(x=>x!=='general'))){
     const inner = b.items.filter(s=>!parentOf(s)).map(s=>{
