@@ -5311,7 +5311,7 @@ const EXTRA_DEFAULT = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint'};
 const PIONEER_SECTION = 'PIONEER';
 const PIONEER = {
   'pioneer-preint': {colour:'#16A34A', book:'', practice:'https://barbaralangszabo-collab.github.io/pioneer-extra-practice-pre-intermediate/'},
-  'pioneer-b1plus': {colour:'#0284C7', book:'', practice:''}
+  'pioneer-b1plus': {colour:'#0284C7', book:'', practice:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/pioneer-b1plus/practice/'}
 };
 const pxUsedBy = key => AKG_CLASSES.filter(c=>(ROLE==='owner' ? xmBookOf(c.id, courseOf(c.id)) : EXTRA_DEFAULT[c.id])===key).map(c=>c.title).join(', ');
 function pioneerHTML(){
