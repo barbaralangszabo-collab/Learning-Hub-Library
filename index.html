@@ -1276,6 +1276,26 @@ body{background:var(--bg)!important}
 a.px-link:hover{border-color:var(--pc,#16A34A)}
 .px-link .px-go{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--ink-soft);white-space:nowrap}
 .px-link.off{opacity:.7;font-weight:500}
+
+/* ---------- series that share one picture: a watercolour number badge (pictures stay as they are) ---------- */
+.nbadge{position:absolute;top:8px;left:8px;z-index:3;width:54px;height:54px;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(70,60,40,.28))}
+.nbadge img{position:absolute;inset:0;width:100%;height:100%}
+.nbadge b{position:relative;font:600 1.7rem/1 Georgia,'Times New Roman',serif;color:#3f4543;margin-top:1px}
+.lrow .nbadge{top:2px;left:2px;width:22px;height:22px}
+.lrow .nbadge b{font-size:.72rem}
+
+/* ---------- watercolour icons (replace the emojis everywhere) ---------- */
+img.wi{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain;margin:0 .05em;flex:none}
+.tab .em img.wi{width:1.55em;height:1.55em;vertical-align:-.35em}
+.hub-emoji img.wi{width:1.75em;height:1.75em}
+.hub-emoji:has(img.wi){opacity:1}
+.page-head h2:has(img.wi){display:flex;align-items:center;gap:.28em}
+.page-head h2 img.wi{width:1.15em;height:1.15em;margin:0}
+img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
+.btn img.wi.gi{width:1.5em;height:1.5em;margin:-.2em 0}
+.btn-icon img.wi.gi{width:1.6em;height:1.6em;margin:0}
+.search img.wi{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:24px;height:24px;margin:0}
+.btn-icon.del:hover img.wi{filter:drop-shadow(0 0 2px rgba(200,60,60,.6))}
 </style>
 </head>
 <body>
@@ -1290,12 +1310,12 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
     <div class="stat-pill" id="statPill" aria-label="Totals" hidden><span>Links: <b id="s-links">0</b></span><span>Bundles: <b id="s-pkgs">0</b></span><span>Students: <b id="s-stds">0</b></span></div>
     <div class="top-actions" id="topActions" hidden>
       <div class="mode-seg" id="modeSeg" role="group" aria-label="Which students" hidden><button type="button" data-action="set-mode" data-mode="private" aria-pressed="true">Private</button><button type="button" data-action="set-mode" data-mode="akg" aria-pressed="false">AKG</button></div>
-      <button class="btn-icon" data-action="refresh" aria-label="Refresh" title="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
-      <button class="btn btn-outline" data-action="backup"><svg class="i"><use href="#i-down"/></svg><span>Backup</span></button>
-      <button class="btn btn-primary" data-action="add-link"><svg class="i"><use href="#i-plus"/></svg><span>Add link</span></button>
+      <button class="btn-icon" data-action="refresh" aria-label="Refresh" title="Refresh"><img class="wi gi" src="icons/refresh.webp" alt="" aria-hidden="true" draggable="false"></button>
+      <button class="btn btn-outline" data-action="backup"><img class="wi gi" src="icons/download.webp" alt="" aria-hidden="true" draggable="false"><span>Backup</span></button>
+      <button class="btn btn-primary" data-action="add-link"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false"><span>Add link</span></button>
       <button class="btn btn-outline fb-btn" data-action="fb-open">💬 <span>Feedback</span></button>
-      <button class="btn-icon" data-action="change-pw" aria-label="Change my password" title="Change my password"><svg class="i"><use href="#i-key"/></svg></button>
-      <button class="btn-icon" data-action="logout" aria-label="Log out" title="Log out"><svg class="i"><use href="#i-logout"/></svg></button>
+      <button class="btn-icon" data-action="change-pw" aria-label="Change my password" title="Change my password"><img class="wi gi" src="icons/key.webp" alt="" aria-hidden="true" draggable="false"></button>
+      <button class="btn-icon" data-action="logout" aria-label="Log out" title="Log out"><img class="wi gi" src="icons/logout.webp" alt="" aria-hidden="true" draggable="false"></button>
     </div>
   </div>
 </header>
@@ -1307,7 +1327,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <button class="tab" role="tab" id="tab-planner" aria-selected="false" data-action="go" data-view="planner"><span class="em" aria-hidden="true">📅</span>Lesson planner</button>
   <button class="tab" role="tab" id="tab-tests" aria-selected="false" data-action="go" data-view="tests"><span class="em" aria-hidden="true">📝</span>Tests</button>
   <button class="tab" role="tab" id="tab-myclasses" aria-selected="false" data-action="go" data-view="myclasses"><span class="em" aria-hidden="true">🏫</span>My classes</button>
-  <button class="tab" role="tab" id="tab-diary" aria-selected="false" data-action="go" data-view="diary"><span class="em" aria-hidden="true">📅</span>Diary <span class="badge-n" id="c-rem" hidden>0</span></button>
+  <button class="tab" role="tab" id="tab-diary" aria-selected="false" data-action="go" data-view="diary"><span class="em" aria-hidden="true">📆</span>Diary <span class="badge-n" id="c-rem" hidden>0</span></button>
   <button class="tab" role="tab" id="tab-sales" aria-selected="false" data-action="go" data-view="sales" hidden><span class="em" aria-hidden="true">💰</span>Sales</button>
   <button class="tab" role="tab" id="tab-lessons" aria-selected="false" data-action="go" data-view="lessons" hidden><span class="em" aria-hidden="true">💶</span>Lessons</button>
   <button class="tab" role="tab" id="tab-compositions" aria-selected="false" data-action="go" data-view="compositions"><span class="em" aria-hidden="true">📝</span>Compositions <span class="badge-n" id="c-new" hidden>0</span></button>
@@ -1327,7 +1347,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
       <div class="exam-tabs" id="examTabs" hidden></div>
       <div class="toolbar">
         <div class="search">
-          <svg class="i"><use href="#i-search"/></svg>
+          <img class="wi gi" src="icons/search.webp" alt="" aria-hidden="true" draggable="false">
           <label class="sr" for="searchInput">Search links</label>
           <input type="search" id="searchInput" placeholder="Search by title, notes or skill…">
         </div>
@@ -1345,8 +1365,8 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- CLASS HUBS -->
   <section class="view" id="view-hubs" hidden>
     <div class="hero">
-      <div class="page-head"><h2>Class hubs</h2>
-      <button class="btn btn-primary" data-action="new-bundle"><svg class="i"><use href="#i-plus"/></svg>Create tailored bundle</button></div>
+      <div class="page-head"><h2>🏫 Class hubs</h2>
+      <button class="btn btn-primary" data-action="new-bundle"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false">Create tailored bundle</button></div>
       <p class="note-box">Invite students to a ready quarterly bundle, a tailored bundle, a level or an exam. Each student gets one personal link. Their page is live: anything you add to their hubs appears straight away.</p>
     </div>
     <h3 class="section-title">Ready bundles – the whole year</h3>
@@ -1363,12 +1383,12 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- STUDENTS -->
   <section class="view" id="view-students" hidden>
     <div class="hero">
-      <div class="page-head"><h2>Students</h2>
-      <button class="btn btn-primary" data-action="new-student"><svg class="i"><use href="#i-plus"/></svg>Add student</button></div>
+      <div class="page-head"><h2>🎓 Students</h2>
+      <button class="btn btn-primary" data-action="new-student"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false">Add student</button></div>
       <p class="note-box">Your private students. Start typing a name to open a student's card – or pick one from the list.</p>
     </div>
     <div class="std-find">
-      <div class="search"><svg class="i"><use href="#i-search"/></svg><label class="sr" for="stdSearch">Find a student</label><input type="search" id="stdSearch" placeholder="Start typing a name…" autocomplete="off"></div>
+      <div class="search"><img class="wi gi" src="icons/search.webp" alt="" aria-hidden="true" draggable="false"><label class="sr" for="stdSearch">Find a student</label><input type="search" id="stdSearch" placeholder="Start typing a name…" autocomplete="off"></div>
       <div class="quick" id="stdQuick"></div>
     </div>
     <div class="grid-2" id="stdGrid"></div>
@@ -1377,7 +1397,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- TESTS -->
   <section class="view" id="view-tests" hidden>
     <div class="hero">
-      <div class="page-head"><h2>Tests</h2><button class="btn btn-primary" data-action="test-new"><svg class="i"><use href="#i-plus"/></svg>New test</button></div>
+      <div class="page-head"><h2>📝 Tests</h2><button class="btn btn-primary" data-action="test-new"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false">New test</button></div>
       <p class="note-box" id="testsNote">Make a test, give it to a class or to students, and see the results. Tests are marked automatically; students see the solutions only after you release them.</p>
     </div>
     <p class="warn" id="testsWarn" hidden>To use tests, run <b>learning-hub-tests.sql</b> once in Supabase (SQL Editor → New query → paste → Run), then reload this page.</p>
@@ -1388,7 +1408,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- A COLLEAGUE'S OWN CLASSES -->
   <section class="view" id="view-myclasses" hidden>
     <div class="hero">
-      <div class="page-head"><h2>My classes</h2></div>
+      <div class="page-head"><h2>🏫 My classes</h2></div>
       <p class="note-box">Make a folder for each of your classes and collect the library material you want to use with them. Only you see your classes.</p>
     </div>
     <p class="warn" id="myWarn" hidden>Your classes can't be saved yet – ask Barbara to run the latest set-up file in Supabase.</p>
@@ -1399,7 +1419,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- AKG CLASSES -->
   <section class="view" id="view-classes" hidden>
     <div class="hero">
-      <div class="page-head"><h2>AKG classes</h2></div>
+      <div class="page-head"><h2>🏫 AKG classes</h2></div>
       <p class="note-box">Pick a class. Material you add to a class goes to every student in it, and new students in the class get it too. Open a student's card for their page, folder and homework.</p>
     </div>
     <p class="warn" id="akgWarn" hidden>The classes need the partner set-up in Supabase (learning-hub-partner-setup.sql). Without it they can't be saved.</p>
@@ -1410,7 +1430,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- LESSON PLANNER -->
   <section class="view" id="view-planner" hidden>
     <div class="hero">
-      <div class="page-head"><h2>Lesson planner</h2></div>
+      <div class="page-head"><h2>📅 Lesson planner</h2></div>
       <p class="note-box">Your AKG groups' lessons, card by card, on the dates of the timetable. Only you can see this. Tick items off after the lesson, then close it – you choose what carries over to the next lesson. If a lesson is cancelled, everything moves on by one.</p>
     </div>
     <p class="warn" id="tmWarn" hidden>Run <b>akg-lesson-planner.sql</b> once in Supabase (SQL Editor → New query → paste → Run), then reload. Until then the planner is kept only on this computer.</p>
@@ -1418,7 +1438,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
       <button type="button" class="chip all" data-tm-tab="week" aria-pressed="true">🗓️ This week</button>
       <button type="button" class="chip all" data-tm-tab="groups" aria-pressed="false">👥 Groups</button>
       <button type="button" class="chip all" data-tm-tab="plans" aria-pressed="false">📚 Plans (tanmenet)</button>
-      <button type="button" class="chip all" data-tm-tab="settings" aria-pressed="false">⚙️ Timetable &amp; days off</button>
+      <button type="button" class="chip all" data-tm-tab="settings" aria-pressed="false">⏰ Timetable &amp; days off</button>
     </div>
     <div id="plannerBody"></div>
   </section>
@@ -1426,8 +1446,8 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- COMPOSITIONS INBOX -->
   <section class="view" id="view-compositions" hidden>
     <div class="hero">
-      <div class="page-head"><h2>Compositions</h2>
-      <button class="btn btn-outline" data-action="refresh"><svg class="i"><use href="#i-refresh"/></svg>Check for new</button></div>
+      <div class="page-head"><h2>✍️ Compositions</h2>
+      <button class="btn btn-outline" data-action="refresh"><img class="wi gi" src="icons/refresh.webp" alt="" aria-hidden="true" draggable="false">Check for new</button></div>
       <p class="note-box">Everything your students have handed in. Open a student's folder to read, correct and send back.</p>
     </div>
     <div class="filter-row" id="inboxFilter"></div>
@@ -1437,8 +1457,8 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- DIARY -->
   <section class="view" id="view-diary" hidden>
     <div class="hero">
-      <div class="page-head"><h2>Diary</h2>
-      <button class="btn btn-primary" data-action="new-entry"><svg class="i"><use href="#i-plus"/></svg>Add entry</button></div>
+      <div class="page-head"><h2>📆 Diary</h2>
+      <button class="btn btn-primary" data-action="new-entry"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false">Add entry</button></div>
       <p class="note-box">Reminders appear here 3 weeks before a 3-month bundle ends, so you can plan new material in time. Exam dates from your students' profiles appear here too.</p>
     </div>
     <p class="warn" id="diaryWarn" hidden>To use the diary and exam dates, run <b>learning-hub-update-diary.sql</b> once in Supabase (SQL Editor → New query → paste → Run), then reload this page.</p>
@@ -1451,11 +1471,11 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- SALES -->
   <section class="view" id="view-sales" hidden>
     <div class="hero">
-      <div class="page-head"><h2>Sales</h2>
+      <div class="page-head"><h2>💰 Sales</h2>
         <div class="head-btns">
-          <button class="btn btn-outline" data-action="sales-export"><svg class="i"><use href="#i-down"/></svg>Download (CSV)</button>
+          <button class="btn btn-outline" data-action="sales-export"><img class="wi gi" src="icons/download.webp" alt="" aria-hidden="true" draggable="false">Download (CSV)</button>
           <button class="btn btn-outline owner-only" data-action="sales-settings">⚙️ Prices &amp; partners</button>
-          <button class="btn btn-primary" data-action="sales-new"><svg class="i"><use href="#i-plus"/></svg>Record sale</button></div></div>
+          <button class="btn btn-primary" data-action="sales-new"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false">Record sale</button></div></div>
       <p class="note-box" id="salesIntro">Every bundle, project or professional package sold, with the commission. </p>
     </div>
     <div class="sales-tools" id="salesTools"></div>
@@ -1464,8 +1484,8 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 
   <section class="view" id="view-lessons" hidden>
     <div class="hero">
-      <div class="page-head"><h2>Lessons &amp; payments</h2>
-        <div class="head-btns"><button class="btn btn-primary" data-action="lesson-new"><svg class="i"><use href="#i-plus"/></svg>Add student</button></div></div>
+      <div class="page-head"><h2>💶 Lessons &amp; payments</h2>
+        <div class="head-btns"><button class="btn btn-primary" data-action="lesson-new"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false">Add student</button></div></div>
       <p class="note-box">Counted automatically from the calendar: how many lessons every student has, how much they pay and what you have earned so far. You only enter cancelled lessons. Only you see your own students here.</p>
     </div>
     <div class="sales-tools" id="lessonsTools"></div>
@@ -1475,7 +1495,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
   <!-- ONE STUDENT'S FOLDER -->
   <section class="view" id="view-folder" hidden>
     <button class="btn btn-outline back" data-action="folder-back">Back</button>
-    <div class="hero"><div class="page-head"><h2 id="folderTitle">Folder</h2></div>
+    <div class="hero"><div class="page-head"><h2><span aria-hidden="true">📕</span> <span id="folderTitle">Folder</span></h2></div>
       <p class="note-box">Add your feedback, a grade, and a corrected version (edit the text or upload a file). Your student sees it as soon as you save.</p></div>
     <div class="sub-list" id="folderList"></div>
   </section>
@@ -1487,7 +1507,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- LESSON PLANNER MODAL -->
 <div class="overlay" id="mTm" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mTmTitle">
-    <div class="modal-head"><h3 id="mTmTitle">Lesson</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mTmTitle">Lesson</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <div id="mTmBody"></div>
     <div class="modal-foot"><button type="button" class="btn btn-outline" data-action="close">Cancel</button><button type="button" class="btn btn-primary" id="mTmSave" data-tm="save">Save lesson</button></div>
   </div>
@@ -1495,7 +1515,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- LINK MODAL -->
 <div class="overlay" id="mLink" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mLinkTitle">
-    <div class="modal-head"><h3 id="mLinkTitle">Add link</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mLinkTitle">Add link</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="linkForm">
       <input type="hidden" id="fId">
       <div class="field"><label for="fTitle">Title</label><input id="fTitle" required placeholder="e.g. B1 speaking practice drills"></div>
@@ -1527,7 +1547,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- BUNDLE MODAL -->
 <div class="overlay" id="mPkg" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mPkgTitle">
-    <div class="modal-head"><h3 id="mPkgTitle">Create 3-month bundle</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mPkgTitle">Create 3-month bundle</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="pkgForm">
       <input type="hidden" id="pId">
       <div class="field"><label for="pTitle">Bundle name</label><input id="pTitle" required placeholder="e.g. Anna – Érettségi autumn term"></div>
@@ -1550,7 +1570,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- DIARY ENTRY MODAL -->
 <div class="overlay" id="mEntry" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mEntryTitle">
-    <div class="modal-head"><h3 id="mEntryTitle">Add entry</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mEntryTitle">Add entry</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="entryForm">
       <input type="hidden" id="eId">
       <div class="fields-3">
@@ -1567,7 +1587,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- STUDENT MODAL -->
 <div class="overlay" id="mStd" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mStdTitle">
-    <div class="modal-head"><h3 id="mStdTitle">Add student</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mStdTitle">Add student</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="stdForm">
       <input type="hidden" id="sId">
       <div class="fields-3">
@@ -1599,7 +1619,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- RECORD A SALE -->
 <div class="overlay" id="mSale" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mSaleTitle">
-    <div class="modal-head"><h3 id="mSaleTitle">Record a sale</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mSaleTitle">Record a sale</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="saleForm">
       <div class="field"><label for="saleStudent">Student</label><select id="saleStudent"></select></div>
       <div class="field"><label for="saleProduct">What was sold</label><select id="saleProduct"></select></div>
@@ -1621,7 +1641,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- LESSONS: ONE STUDENT'S PLAN -->
 <div class="overlay" id="mLesson" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mLessonTitle">
-    <div class="modal-head"><h3 id="mLessonTitle">Add a student</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mLessonTitle">Add a student</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="lessonForm">
       <div class="field"><label for="lStudent">Student</label><select id="lStudent"></select></div>
       <div class="field" id="lNameWrap" hidden><label for="lName">Name</label><input id="lName" placeholder="e.g. Robi"></div>
@@ -1652,7 +1672,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- NOTES, CLASS NOTES & HOMEWORK -->
 <div class="overlay" id="mNotes" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mNotesTitle">
-    <div class="modal-head"><h3 id="mNotesTitle">Notes</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mNotesTitle">Notes</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="noteForm" class="note-form">
       <div class="fields-3">
         <div class="field"><label for="noteKind">Type</label><select id="noteKind">
@@ -1674,7 +1694,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- PRODUCT SHEET -->
 <div class="overlay" id="mSheet" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mSheetTitle">
-    <div class="modal-head"><h3 id="mSheetTitle">Product sheet</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mSheetTitle">Product sheet</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <div class="sheet-tools">
       <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="hu" aria-pressed="true">Magyar</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
       <div class="field"><label for="sheetContact">Contact line</label><input id="sheetContact" placeholder="e.g. Kata · kata@example.com · +36 30 123 4567"></div>
@@ -1683,14 +1703,14 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
     <div class="modal-foot">
       <button type="button" class="btn btn-outline" data-action="sheet-mail">✉️ Email</button>
       <button type="button" class="btn btn-outline" data-action="sheet-print">🖨️ Print / save PDF</button>
-      <button type="button" class="btn btn-primary" data-action="sheet-copy"><svg class="i"><use href="#i-copy"/></svg>Copy text</button></div>
+      <button type="button" class="btn btn-primary" data-action="sheet-copy"><img class="wi gi" src="icons/star-papers.webp" alt="" aria-hidden="true" draggable="false">Copy text</button></div>
   </div>
 </div>
 
 <!-- PRICES & PARTNERS (owner) -->
 <div class="overlay" id="mSalesSet" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mSalesSetTitle">
-    <div class="modal-head"><h3 id="mSalesSetTitle">Prices &amp; partners</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mSalesSetTitle">Prices &amp; partners</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="salesSetForm">
       <div class="fields-3">
         <div class="field"><label for="setPBundle">3-month bundle (Ft)</label><input id="setPBundle" type="number" min="0" step="500"></div>
@@ -1712,7 +1732,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
       <div class="field"><label for="newPEmail">Login email</label><input id="newPEmail" type="email" placeholder="kata@example.com"></div>
       <div class="field"><label for="newPComm">Commission %</label><input id="newPComm" type="number" min="0" max="100" value="30"></div>
     </div>
-    <div class="modal-foot"><button type="button" class="btn btn-outline" data-action="add-partner"><svg class="i"><use href="#i-plus"/></svg>Add partner</button></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" data-action="add-partner"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false">Add partner</button></div>
     <div class="note-box steps"><b>Then create her login (once):</b> Supabase → <b>Authentication</b> → <b>Users</b> → <b>Add user</b> → <b>Create new user</b>. Type the same email and a password, tick <b>Auto Confirm User</b>, and click Create. She logs in on the same Learning Hub address with that email and password, and can change the password with “Forgot password”.</div>
   </div>
 </div>
@@ -1720,7 +1740,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- CHANGE PASSWORD -->
 <div class="overlay" id="mPw" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mPwTitle">
-    <div class="modal-head"><h3 id="mPwTitle">Change my password</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mPwTitle">Change my password</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="pwForm">
       <div class="field"><label for="pwNew">New password (at least 8 characters)</label><input id="pwNew" type="password" minlength="8" required autocomplete="new-password"></div>
       <div class="field"><label for="pwNew2">New password again</label><input id="pwNew2" type="password" minlength="8" required autocomplete="new-password"></div>
@@ -1732,7 +1752,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- INVITE MODAL -->
 <div class="overlay" id="mInvite" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mInvTitle">
-    <div class="modal-head"><h3 id="mInvTitle">Invite students</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mInvTitle">Invite students</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="invForm">
       <div id="invStep1">
         <div class="field"><label>Choose students</label><div class="picker" id="invPick"></div></div>
@@ -1741,7 +1761,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
           <div class="inline-add">
             <input id="invName" placeholder="Name">
             <input id="invEmail" type="email" placeholder="Email (optional)">
-            <button type="button" class="btn btn-outline" data-action="inv-add-new"><svg class="i"><use href="#i-plus"/></svg>Add</button>
+            <button type="button" class="btn btn-outline" data-action="inv-add-new"><img class="wi gi" src="icons/plus.webp" alt="" aria-hidden="true" draggable="false">Add</button>
           </div>
         </div>
         <div class="modal-foot"><button type="button" class="btn btn-outline" data-action="close">Cancel</button><button type="submit" class="btn btn-primary">Invite</button></div>
@@ -1765,7 +1785,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <!-- BACKUP MODAL -->
 <div class="overlay" id="mExtras" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mExTitle">
-    <div class="modal-head"><h3 id="mExTitle">Individual links</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mExTitle">Individual links</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="exForm">
       <p class="note-box">Pick any app or link just for this student, for example only the BIM material or only TED talks. They appear in a “⭐ Just for you” hub on the student's page, next to any hubs they are in. TED talks never reach students automatically: they only get the ones you pick here or put in a bundle.</p>
       <div class="ex-filters">
@@ -1782,7 +1802,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 </div>
 <div class="overlay" id="mHidden" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mHdTitle">
-    <div class="modal-head"><h3 id="mHdTitle">Remove links</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mHdTitle">Remove links</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="hdForm">
       <p class="note-box">Everything this student gets, hub by hub. Untick an app to take it away from this student only: the hub and your other students are not affected. A link that is in two of their hubs is shown only once, in the first hub (marked “duplicate” below), so you don't need to remove duplicates by hand.</p>
       <div class="field"><label for="hdSearch">Search</label><input type="search" id="hdSearch" placeholder="Title, notes or website…"></div>
@@ -1795,7 +1815,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 </div>
 <div class="overlay" id="mGive" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mGvTitle">
-    <div class="modal-head"><h3 id="mGvTitle">Give to students</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mGvTitle">Give to students</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="gvForm">
       <p class="note-box" id="gvWhat"></p>
       <details class="gv-list"><summary class="linkish" id="gvListSum">See the links</summary><ul id="gvLinks"></ul></details>
@@ -1808,7 +1828,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 </div>
 <div class="overlay" id="mClassHw" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mClassHwTitle">
-    <div class="modal-head"><h3 id="mClassHwTitle">Homework for the class</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mClassHwTitle">Homework for the class</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="classHwForm">
       <p class="note-box">Everyone in the class sees this on their own page, under 📚 Homework. Students who join the class later don't get earlier homework.</p>
       <div class="field"><label for="chwBody">Homework</label><textarea id="chwBody" rows="4" required placeholder="e.g. Vocabulary Builder Part 1, Topic 3 – Match and Complete"></textarea></div>
@@ -1822,7 +1842,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 <input type="file" id="cbFile" multiple hidden>
 <div class="overlay" id="mFeedback" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mFeedbackTitle">
-    <div class="modal-head"><h3 id="mFeedbackTitle">Feedback for Barbara</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mFeedbackTitle">Feedback for Barbara</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="fbForm">
       <div class="field"><label for="fbKind">What is it about?</label><select id="fbKind"><option value="idea">💡 Idea for improvement</option><option value="bug">🛠 Something doesn't work</option><option value="material">📚 Material request</option></select></div>
       <div class="field"><label for="fbText">Your message</label><textarea id="fbText" rows="6" required placeholder="e.g. It would help if the B1 grammar apps were…"></textarea></div>
@@ -1832,7 +1852,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 </div>
 <div class="overlay" id="mClassList" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mClassListTitle">
-    <div class="modal-head"><h3 id="mClassListTitle">Paste the class list</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mClassListTitle">Paste the class list</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="classListForm">
       <p class="note-box">Paste the names from the school system, one name per line. Names already in the class are skipped; everyone new gets the class material straight away.</p>
       <div class="field"><label for="clNames">Names</label><textarea id="clNames" rows="12" required placeholder="Kiss Anna&#10;Nagy Bence&#10;Tóth Réka"></textarea></div>
@@ -1843,7 +1863,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 </div>
 <div class="overlay" id="mTestEdit" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mTestEditTitle">
-    <div class="modal-head"><h3 id="mTestEditTitle">New test</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mTestEditTitle">New test</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="testForm">
       <div class="fields-3">
         <div class="field"><label for="teTitle">Title</label><input id="teTitle" required placeholder="e.g. Unit 3 test – Travel"></div>
@@ -1870,7 +1890,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 </div>
 <div class="overlay" id="mTestGive" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTestGiveTitle">
-    <div class="modal-head"><h3 id="mTestGiveTitle">Give the test</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mTestGiveTitle">Give the test</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <form id="testGiveForm">
       <h5 class="section-title" style="margin:0 0 6px">AKG classes</h5>
       <div class="picker" id="tgClasses"></div>
@@ -1883,17 +1903,17 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 </div>
 <div class="overlay" id="mStdTests" hidden>
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mStdTestsTitle">
-    <div class="modal-head"><h3 id="mStdTestsTitle">Tests</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mStdTestsTitle">Tests</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <div id="stdTestsBody"></div>
   </div>
 </div>
 <div class="overlay" id="mBackup" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mBackupTitle">
-    <div class="modal-head"><h3 id="mBackupTitle">Backup &amp; restore</h3><button class="btn-icon" data-action="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-head"><h3 id="mBackupTitle">Backup &amp; restore</h3><button class="btn-icon" data-action="close" aria-label="Close"><img class="wi gi" src="icons/close.webp" alt="" aria-hidden="true" draggable="false"></button></div>
     <div class="field">
       <label>Download a backup</label>
       <p class="notes" style="margin:0 0 8px;color:var(--ink-soft)">Saves your links, bundles, students, hubs, progress and composition records in one file. The uploaded composition files themselves stay safely in your database storage.</p>
-      <div><button class="btn btn-primary" data-action="export"><svg class="i"><use href="#i-down"/></svg>Download backup</button></div>
+      <div><button class="btn btn-primary" data-action="export"><img class="wi gi" src="icons/download.webp" alt="" aria-hidden="true" draggable="false">Download backup</button></div>
     </div>
     <div class="field">
       <label for="importFile">Restore from a backup</label>
@@ -1912,7 +1932,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
     <div class="field" id="localMoveWrap" hidden>
       <label>Library saved in this browser</label>
       <p class="notes" style="margin:0 0 8px;color:var(--ink-soft)">This browser still has the library from the offline version. Copy it into your online database.</p>
-      <div><button class="btn btn-outline" data-action="move-local"><svg class="i"><use href="#i-up"/></svg>Copy browser library online</button></div>
+      <div><button class="btn btn-outline" data-action="move-local"><img class="wi gi" src="icons/upload.webp" alt="" aria-hidden="true" draggable="false">Copy browser library online</button></div>
     </div>
   </div>
 </div>
@@ -2081,7 +2101,8 @@ let folderStudent = null, inboxFilter = 'submitted', folderReturn = 'students';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const GEN_ICONS = {"trash": "trash", "edit": "edit-paper", "copy": "star-papers", "invite": "two-people", "mail": "letter-quill", "eye": "eye", "list": "clipboard2", "folder": "strap-notebook", "file": "paper-check", "refresh": "refresh", "key": "key", "open": "link2", "plus": "plus", "x": "close", "search": "search", "down": "download", "up": "upload", "logout": "logout"};
+const icon = n => GEN_ICONS[n] ? `<img class="wi gi" src="icons/${GEN_ICONS[n]}.webp" alt="" aria-hidden="true" draggable="false">` : `<svg class="i"><use href="#i-${n}"/></svg>`;
 const domain = u => { try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return u; } };
 const sk = s => SKILLS[s] || SKILLS.general;
 /* preview pictures, like the link cards in Google Classroom: your own picture, or an automatic snapshot of the page */
@@ -5232,7 +5253,7 @@ function renderClasses(){
   if (ctReady){ ctSyncRosters(c.id); cpSync(c); }
   $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: ${c.emoji} ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + classTestsHTML(c) + `<div class="class-cols">
     <div class="class-panel">
-      <div class="search"><svg class="i"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
+      <div class="search"><img class="wi gi" src="icons/search.webp" alt="" aria-hidden="true" draggable="false"><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
       <div class="class-tools">
         <button type="button" class="btn btn-primary btn-sm" data-action="akg-hw" ${members.length ? '' : 'disabled title="Add students first"'}>📚 Homework for ${esc(c.title.replace(/ Group$/,''))}</button>
@@ -5601,7 +5622,7 @@ async function saveClassList(e){
 const TM_END = '2027-06-18';
 const TM_DAYS = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const TM_KINDS = {
-  plan:    {em:'📝', label:'Lesson plan'},
+  plan:    {em:'📓', label:'Lesson plan'},
   digital: {em:'💻', label:'Digital material'},
   game:    {em:'🎲', label:'Game'},
   print:   {em:'🖨️', label:'To print'},
@@ -5943,7 +5964,7 @@ async function loadColleagues(){
 }
 function colleaguesHTML(){
   if (ROLE!=='owner') return '';
-  return `<section class="class-panel colleagues"><h3>👩‍🏫 AKG colleagues</h3>
+  return `<section class="class-panel colleagues"><h3>👥 AKG colleagues</h3>
     <p class="hint" style="margin:0">Colleagues see your library and your tests.</p>
     ${colleaguesReady ? `${(data.colleagues||[]).map(c=>`<div class="row-c"><span><b>${esc(c.name||'')}</b> · ${esc(c.email)}</span>
         <button type="button" class="btn-icon del" data-action="col-del" data-id="${esc(c.email)}" aria-label="Remove ${esc(c.name||c.email)}" title="Remove">${icon('trash')}</button></div>`).join('') || '<p class="hint" style="margin:0">No colleagues yet.</p>'}
@@ -7225,6 +7246,97 @@ function hubAppUrl(href){
 }, true));
 /* coming back with the Back button from the browser's memory: everything is still in place, just tidy up */
 window.addEventListener('pageshow', e=>{ if (e.persisted){ try { sessionStorage.removeItem('lh-return'); } catch(_){} if (typeof updateFab==='function') updateFab(); } });
+
+/* ================= watercolour icons instead of emojis ================= */
+const ICON_DIR = 'icons/';
+const EMOJI_ICONS = {
+  '🔗':'link','🏫':'group','🎓':'grad-cap','📅':'planner','📆':'calendar-check','🗓':'calendar-pen','⏰':'timetable',
+  '📝':'test-sheet','📓':'notebook-pen','💰':'money-bag','💶':'coins','🖨':'printer','⭐':'star-papers',
+  '💬':'speech','🗣':'speech2','💡':'lightbulb','🌐':'network','🌍':'globe','🧩':'punctuation','🎧':'headphones',
+  '📻':'microphone','🎙':'microphone','🎤':'microphone','📖':'reading-glasses','✍':'scroll-quill','📜':'diploma',
+  '📄':'paper-check','📕':'strap-notebook','🏅':'medal','🎬':'film','💻':'tablet','🎲':'dice','✅':'clipboard-check',
+  '📋':'clipboard2','🎯':'open-book-pen','🍿':'popcorn','🐣':'abc-blocks','🌰':'leaf','🌱':'sprout','🌿':'potted-plant',
+  '🌳':'tree','🏔':'mountain','🔓':'key','🗒':'notes-book','📘':'coursebook','📚':'bookshelf','🎒':'book-stack',
+  '👥':'two-people','🤝':'two-people','🏗':'notebooks-ruler','🛠':'notebooks-ruler','✉':'letter-quill','🏕':'map','🧒':'book-pen',
+  '🖼':'picture-frame','🔒':'padlock','🗑':'trash','⚙':'gear','🔁':'followup','🔄':'refresh','🚫':'unlink','✂':'scissors-paper','✏':'edit-paper','👀':'eye','👁':'eye-doc',
+  '🏠':'home','💾':'floppy','🔔':'bell','💼':'briefcase','🧁':'cupcake','🏢':'office','💎':'diamond','💇':'hair-scissors',
+  '📊':'chart','📎':'paperclip','⛔':'stop','🎉':'party','✨':'sparkles','🔖':'bookmark'
+};
+const EMOJI_RE = new RegExp('(' + Object.keys(EMOJI_ICONS).map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')️?', 'gu');
+const ICON_SKIP = new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','OPTION','SELECT','OPTGROUP','TITLE','NOSCRIPT','CODE','PRE']);
+function iconizeText(node){
+  const t = node.nodeValue; EMOJI_RE.lastIndex = 0; if (!t || !EMOJI_RE.test(t)) return;
+  const par = node.parentNode; if (!par || ICON_SKIP.has(par.nodeName) || par.closest?.('[contenteditable="true"],select,textarea,svg')) return;
+  EMOJI_RE.lastIndex = 0;
+  const frag = document.createDocumentFragment(); let last = 0, m;
+  while ((m = EMOJI_RE.exec(t))){
+    if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+    const img = document.createElement('img');
+    img.className = 'wi'; img.src = ICON_DIR + EMOJI_ICONS[m[1]] + '.webp'; img.alt = ''; img.setAttribute('aria-hidden','true'); img.draggable = false;
+    frag.appendChild(img); last = m.index + m[0].length;
+  }
+  if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+  par.replaceChild(frag, node);
+}
+function iconize(root){
+  if (!root) return;
+  if (root.nodeType === 3){ iconizeText(root); return; }
+  if (root.nodeType !== 1 || ICON_SKIP.has(root.nodeName)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+  while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(iconizeText);
+}
+/* ================= series that share a picture: number badges ================= */
+function seriesNums(arr){
+  const strip = t => String(t).replace(/\b(?:A1|A2|B1\+?|B2\+?|C1|C2)\b/g,' ').replace(/\b(19|20)\d\d\b/g,' ');
+  const take = re => arr.map(({title})=>{ const m = strip(title).match(re); return m ? +m[1] : null; });
+  for (const re of [/\bpart\s*[-–.]?\s*(\d+)/i, /(\d+)/]){
+    const n = take(re);
+    if (n.every(x=>x!==null && x>0) && new Set(n).size === n.length) return n;
+  }
+  return arr.map((x,i)=>i+1);
+}
+let seriesBusy = false;
+function decorateSeries(){
+  seriesBusy = false;
+  const groups = new Map();
+  document.querySelectorAll('.thumb.loaded').forEach(th=>{
+    const img = th.querySelector(':scope > img'); if (!img || !img.src || !th.offsetParent) return;
+    const box = th.closest('.band-grid,.cards,.grid,.list,section,.panel,main') || document.body;
+    const title = (th.parentElement.querySelector('h4,.ltitle')?.textContent || '').trim();
+    if (!groups.has(box)) groups.set(box, new Map());
+    const g = groups.get(box), key = img.src; if (!g.has(key)) g.set(key, []); g.get(key).push({th, title});
+  });
+  const seen = new Set();
+  groups.forEach(g=>g.forEach(arr=>{
+    if (arr.length < 2) return;
+    arr.sort((a,b)=>a.title.localeCompare(b.title, 'en', {numeric:true, sensitivity:'base'}));
+    const nums = seriesNums(arr);
+    arr.forEach(({th}, i)=>{
+      seen.add(th);
+      const n = nums[i], key = String(n);
+      let b = th.querySelector(':scope > .nbadge');
+      if (b && b.dataset.n === key) return;
+      if (!b){ b = document.createElement('span'); b.className = 'nbadge'; b.setAttribute('aria-hidden','true'); th.appendChild(b); }
+      b.dataset.n = key;
+      b.innerHTML = n >= 1 && n <= 4 ? `<img src="icons/badge-${n}.webp" alt="">`
+        : `<img src="icons/${n % 2 ? 'badge-blank2' : 'badge-blank'}.webp" alt=""><b>${n}</b>`;
+    });
+  }));
+  document.querySelectorAll('.thumb > .nbadge').forEach(b=>{ if (!seen.has(b.parentElement)) b.remove(); });
+}
+const scheduleSeries = ()=>{ if (!seriesBusy){ seriesBusy = true; requestAnimationFrame(()=>setTimeout(decorateSeries, 60)); } };
+new MutationObserver(muts=>{
+  let pics = false;
+  for (const m of muts){
+    if (m.type === 'characterData'){ iconizeText(m.target); continue; }
+    if (m.type === 'attributes'){ if (m.attributeName==='hidden' || m.target.classList?.contains('thumb')) pics = true; continue; }
+    m.addedNodes.forEach(n=>{ iconize(n); if (n.nodeType===1 && (n.matches?.('.thumb') || n.querySelector?.('.thumb'))) pics = true; });
+  }
+  if (pics) scheduleSeries();
+}).observe(document.documentElement, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['class','hidden']});
+iconize(document.body); scheduleSeries();
+addEventListener('resize', scheduleSeries);
 </script>
 <footer class="site-foot">Piece of Cake Learning Hub · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
 <script>
