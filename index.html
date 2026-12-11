@@ -1283,6 +1283,9 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 .nbadge b{position:relative;font:600 1.7rem/1 Georgia,'Times New Roman',serif;color:#3f4543;margin-top:1px}
 .lrow .nbadge{top:2px;left:2px;width:22px;height:22px}
 /* each part of a series gets its own light shade (the picture files stay unchanged) */
+.thumb.cream{background:linear-gradient(160deg,#fcf8ee 0%,#f7efdd 55%,#f1e5c9 100%)}
+.thumb.cream > img{mix-blend-mode:multiply}
+.thumb .fallback.app-tile{background:linear-gradient(160deg,#fcf8ee 0%,#f7efdd 55%,#f1e5c9 100%)}
 .thumb[data-sv="1"] > img{filter:hue-rotate(20deg) saturate(1.08)}
 .thumb[data-sv="2"] > img{filter:hue-rotate(34deg) saturate(1.05)}
 .thumb[data-sv="3"] > img{filter:sepia(.3) saturate(1.2)}
@@ -7305,13 +7308,14 @@ function seriesNums(arr){
 let seriesBusy = false;
 function decorateSeries(){
   seriesBusy = false;
-  const groups = new Map();
+  const groups = new Map(), all = [];
   document.querySelectorAll('.thumb.loaded').forEach(th=>{
     const img = th.querySelector(':scope > img'); if (!img || !img.src || !th.offsetParent) return;
     const box = th.closest('.band-grid,.cards,.grid,.list,section,.panel,main') || document.body;
     const title = (th.parentElement.querySelector('h4,.ltitle')?.textContent || '').trim();
     if (!groups.has(box)) groups.set(box, new Map());
-    const g = groups.get(box), key = img.src; if (!g.has(key)) g.set(key, []); g.get(key).push({th, title});
+    const g = groups.get(box), key = img.src.split('/').pop(); if (!g.has(key)) g.set(key, []); g.get(key).push({th, title, img});
+    all.push({th, img});
   });
   const seen = new Set();
   groups.forEach(g=>g.forEach(arr=>{
@@ -7332,6 +7336,14 @@ function decorateSeries(){
   }));
   document.querySelectorAll('.thumb > .nbadge').forEach(b=>{ if (!seen.has(b.parentElement)) b.remove(); });
   document.querySelectorAll('.thumb[data-sv]').forEach(th=>{ if (!seen.has(th)) delete th.dataset.sv; });
+  /* single watercolour tiles sit on the vintage cream gradient (paper-free copy of the same picture); series tiles keep the original */
+  all.forEach(({th, img})=>{
+    const m = img.src.match(/\/(previews|previews-paper)\/(((art|gen|kid|pro|fold)-[^/]+)|barbaralangszabo-collab-github-io-learning-hub-library-film-lessons\.webp)$/);
+    if (!m) { th.classList.remove('cream'); return; }
+    const want = seen.has(th) ? 'previews' : 'previews-paper';
+    if (m[1] !== want) img.src = img.src.replace('/' + m[1] + '/', '/' + want + '/');
+    th.classList.toggle('cream', want === 'previews-paper');
+  });
 }
 const scheduleSeries = ()=>{ if (!seriesBusy){ seriesBusy = true; requestAnimationFrame(()=>setTimeout(decorateSeries, 60)); } };
 new MutationObserver(muts=>{
