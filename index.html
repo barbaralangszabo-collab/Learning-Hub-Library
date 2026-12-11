@@ -145,12 +145,17 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .sk-culture{--sk:var(--culture);--sk-ink:var(--culture-ink)}
 .sk-tests{--sk:var(--tests);--sk-ink:var(--tests-ink)}
 .sk-general{--sk:var(--general);--sk-ink:var(--general-ink)}
+.sk-films{--sk:#F1FCF9;--sk-ink:#2E7B8D}
 
 /* skill bands */
 .bands{display:flex;flex-direction:column;gap:14px}
 .band{background:var(--sk);border-radius:22px;padding:12px 14px 14px;border:1px solid color-mix(in srgb,var(--sk-ink) 12%,transparent)}
 .band-head{display:flex;align-items:center;gap:10px;margin:0 4px 10px;color:var(--sk-ink)}
 .band-head .emoji{font-size:1.25rem;line-height:1}
+.band-head .emoji img.wi{width:2.4em;height:2.4em;margin:-.45em 0;vertical-align:middle}
+.group-head .emoji img.wi{width:2.1em;height:2.1em;margin:-.3em 0;vertical-align:middle}
+.pioneer-sec .px-head h2{display:flex;align-items:center;gap:.35em}
+.pioneer-sec .px-head h2 img.wi{width:2em;height:2em;margin:-.3em 0}
 .band-head h3{margin:0;font-family:var(--script);font-weight:700;font-size:1.65rem;line-height:1.1}
 .band-head .n{font-family:var(--ui);font-weight:700;font-size:.8rem;background:color-mix(in srgb,var(--surface) 70%,transparent);border-radius:999px;padding:2px 9px}
 .band-head .add{margin-left:auto;border:1.5px solid color-mix(in srgb,var(--sk-ink) 30%,transparent);background:color-mix(in srgb,var(--surface) 75%,transparent);color:var(--sk-ink);border-radius:999px;padding:5px 12px;font-family:var(--ui);font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;gap:5px}
@@ -1201,7 +1206,15 @@ body{background:var(--bg)!important}
 .card-tags .tag{font-size:.8rem}
 .card-actions{padding-top:10px}
 .card-actions .btn{padding:8px 18px;font-size:.95rem}
-.card-actions .btn-icon{padding:8px}
+.card-actions{flex-wrap:nowrap;gap:0;min-width:0}
+.card-actions .spacer{min-width:4px}
+.card-actions .btn-icon{padding:2px;flex:none}
+.card-actions .btn{padding:6px 11px;flex:none}
+.card-actions .btn img.wi.gi{width:1.6em;height:1.6em}
+.card-actions .btn-icon img.wi.gi{width:1.55em;height:1.55em}
+.card-actions{container-type:inline-size}
+@container (max-width:270px){.card-actions .btn{padding:5px 8px}.card-actions .btn-icon img.wi.gi{width:1.4em;height:1.4em}}
+.card-actions [data-action="give-link"] img.wi.gi,.card-actions [data-action="copy-link"] img.wi.gi{transform:scale(1.18)}
 .card-actions .btn-icon svg{width:1.15em;height:1.15em}
 @media (max-width:1180px){ .band-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:600px){ .band-grid{grid-template-columns:minmax(0,1fr)} .card h4{font-size:1.1rem} }
@@ -1278,37 +1291,26 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 .px-link.off{opacity:.7;font-weight:500}
 
 /* ---------- series that share one picture: a watercolour number badge (pictures stay as they are) ---------- */
-.nbadge{position:absolute;top:8px;right:8px;z-index:3;width:56px;height:56px;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(60,50,40,.35));--bc:#e98a78}
+.nbadge{position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(60,50,40,.3));--bc:#c9a27e}
 .nbadge::before{content:"";position:absolute;inset:7%;border-radius:50%;background:var(--bc)}
 .nbadge img{mix-blend-mode:multiply}
-.thumb[data-sv="1"] .nbadge{--bc:#68ad8b}
-.thumb[data-sv="2"] .nbadge{--bc:#6a9dd0}
-.thumb[data-sv="3"] .nbadge{--bc:#dfab3c}
-.thumb[data-sv="4"] .nbadge{--bc:#a487d1}
-.thumb[data-sv="5"] .nbadge{--bc:#eb9a5a}
 .nbadge img{position:absolute;inset:0;width:100%;height:100%}
-.nbadge b{position:relative;font:700 1.75rem/1 Georgia,'Times New Roman',serif;color:#fff;margin-top:1px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.lrow .nbadge{top:2px;right:2px;width:24px;height:24px}
+.nbadge b{position:relative;font:700 1.35rem/1 Georgia,'Times New Roman',serif;color:#fff;margin-top:1px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.lrow .nbadge{top:2px;right:2px;width:22px;height:22px}
 /* every watercolour tile sits on one light cream gradient; the parts of a series (same picture) each get their own light shade */
 .thumb.cream{background:linear-gradient(160deg,#fffffe 0%,#fcfbf8 60%,#f6f4ef 100%)}
-.thumb.cream > img,.thumb.tint > img{mix-blend-mode:multiply}
+.thumb.cream > img{mix-blend-mode:multiply}
 .thumb .fallback.app-tile{background:linear-gradient(160deg,#fffffe 0%,#fcfbf8 60%,#f6f4ef 100%)}
-.thumb.tint[data-sv="0"]{background:linear-gradient(160deg,#fffdfb 0%,#fcede7 100%)}
-.thumb.tint[data-sv="1"]{background:linear-gradient(160deg,#fdfffd 0%,#e8f5ed 100%)}
-.thumb.tint[data-sv="2"]{background:linear-gradient(160deg,#fdfeff 0%,#e8f0fa 100%)}
-.thumb.tint[data-sv="3"]{background:linear-gradient(160deg,#fffefa 0%,#fbf1d8 100%)}
-.thumb.tint[data-sv="4"]{background:linear-gradient(160deg,#fefdff 0%,#f0e9f9 100%)}
-.thumb.tint[data-sv="5"]{background:linear-gradient(160deg,#fffdfa 0%,#fcebdc 100%)}
 /* screenshot series (not watercolour) keep a light colour shift on the picture itself */
-.thumb[data-sv="1"]:not(.tint) > img{filter:hue-rotate(20deg) saturate(1.08)}
-.thumb[data-sv="2"]:not(.tint) > img{filter:hue-rotate(34deg) saturate(1.05)}
-.thumb[data-sv="3"]:not(.tint) > img{filter:sepia(.3) saturate(1.2)}
-.thumb[data-sv="4"]:not(.tint) > img{filter:hue-rotate(50deg) saturate(.95) brightness(1.02)}
-.thumb[data-sv="5"]:not(.tint) > img{filter:sepia(.18) hue-rotate(12deg) saturate(1.15)}
+.thumb[data-sv="1"]:not(.cream) > img{filter:hue-rotate(20deg) saturate(1.08)}
+.thumb[data-sv="2"]:not(.cream) > img{filter:hue-rotate(34deg) saturate(1.05)}
+.thumb[data-sv="3"]:not(.cream) > img{filter:sepia(.3) saturate(1.2)}
+.thumb[data-sv="4"]:not(.cream) > img{filter:hue-rotate(50deg) saturate(.95) brightness(1.02)}
+.thumb[data-sv="5"]:not(.cream) > img{filter:sepia(.18) hue-rotate(12deg) saturate(1.15)}
 .lrow .nbadge b{font-size:.72rem}
 
 /* ---------- watercolour icons (replace the emojis everywhere) ---------- */
-img.wi{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain;margin:0 .05em;flex:none}
+img.wi{filter:saturate(1.45) contrast(1.06);display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain;margin:0 .05em;flex:none}
 .tab .em img.wi{width:2.1em;height:2.1em;vertical-align:-.55em;margin:-.25em .05em}
 .hub-emoji img.wi{width:2.3em;height:2.3em}
 .hub-tile .e img.wi,.dash-head .e img.wi{width:2.2em;height:2.2em}
@@ -3663,7 +3665,7 @@ function renderLibraryCore(){
   const order = ((level==='ALL' || level==='MINE') ? ALL_SKILLS.filter(x=>x!=='general') : skillsFor(level))
     .filter(x=>!examOf(x) || !(level==='Exams' && exam!=='ALL' && exam!==examOf(x)));
   const specific = level!=='ALL' && level!=='MINE' && !(level==='Exams' && exam==='ALL');
-  const catBand = (cat, items) => `<section class="band sk-general">
+  const catBand = (cat, items) => `<section class="band ${cat==='Films' ? 'sk-films' : 'sk-general'}">
       <div class="band-head"><span class="emoji" aria-hidden="true">${NO_SKILL[cat]}</span><h3>${esc(cat)}</h3>
         <span class="n">${items.length}</span>
         <button class="add" data-action="add-link" data-level="${esc(cat)}" data-skill="general">${icon('plus')}Add</button>${items.length ? `<button class="add give" data-action="give-folder" data-skill="cat:${esc(cat)}" title="Give this folder to students">${icon('invite')}Give</button>` : ''}</div>
@@ -4852,7 +4854,7 @@ function stListHTML(){
   const gen = itemsOf('general');
   const cats = [...new Set(gen.map(l=>NO_SKILL[l.category] ? l.category : ''))];
   cats.forEach(cat=>{ const items = gen.filter(l=>(NO_SKILL[l.category] ? l.category : '')===cat); if (!items.length) return;
-    out += cat ? `<section class="band sk-general"><div class="band-head"><span class="emoji" aria-hidden="true">${NO_SKILL[cat]}</span><h3>${esc(cat)}</h3><span class="n">${items.length}</span></div>${grid(items)}</section>`
+    out += cat ? `<section class="band ${cat==='Films' ? 'sk-films' : 'sk-general'}"><div class="band-head"><span class="emoji" aria-hidden="true">${NO_SKILL[cat]}</span><h3>${esc(cat)}</h3><span class="n">${items.length}</span></div>${grid(items)}</section>`
                : band('general', items); });
   return out;
 }
@@ -7320,6 +7322,38 @@ function seriesNums(arr){
   }
   return arr.map((x,i)=>i+1);
 }
+/* the number badge takes a soft tone from its own picture, so it matches the watercolour */
+const BADGE_TONE = {};
+function badgeColour(img, b){
+  if (!img) return;
+  const key = img.src.split('/').pop();
+  const set = c => b.style.setProperty('--bc', c);
+  if (BADGE_TONE[key]) return set(BADGE_TONE[key]);
+  const run = ()=>{
+    try {
+      const cv = document.createElement('canvas'); cv.width = 48; cv.height = 30;
+      const cx = cv.getContext('2d', {willReadFrequently:true}); cx.drawImage(img, 0, 0, 48, 30);
+      const d = cx.getImageData(0, 0, 48, 30).data; let r=0, g=0, bl=0, w=0;
+      for (let i=0; i<d.length; i+=4){
+        const R=d[i], G=d[i+1], B=d[i+2], mx=Math.max(R,G,B), mn=Math.min(R,G,B), sat = mx ? (mx-mn)/mx : 0;
+        if (sat < .18 || mx < 60 || mx > 252) continue;
+        const k = sat*sat; r+=R*k; g+=G*k; bl+=B*k; w+=k;
+      }
+      if (!w) return;
+      let [h, sl, l] = rgbHsl(r/w, g/w, bl/w);
+      const c = `hsl(${Math.round(h)} ${Math.round(Math.min(Math.max(sl,.32),.5)*100)}% 58%)`;
+      BADGE_TONE[key] = c; set(c);
+    } catch(e){}
+  };
+  if (img.complete && img.naturalWidth) run(); else img.addEventListener('load', run, {once:true});
+}
+function rgbHsl(r, g, b){
+  r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2;
+  if (mx===mn) return [30, 0, l];
+  const d=mx-mn, sl = l>.5 ? d/(2-mx-mn) : d/(mx+mn);
+  const h = mx===r ? ((g-b)/d + (g<b?6:0)) : mx===g ? ((b-r)/d + 2) : ((r-g)/d + 4);
+  return [h*60, sl, l];
+}
 let seriesBusy = false;
 function decorateSeries(){
   seriesBusy = false;
@@ -7346,19 +7380,18 @@ function decorateSeries(){
       if (b && b.dataset.n === key) return;
       if (!b){ b = document.createElement('span'); b.className = 'nbadge'; b.setAttribute('aria-hidden','true'); th.appendChild(b); }
       b.dataset.n = key;
+      badgeColour(th.querySelector(':scope > img'), b);
       b.innerHTML = `<img src="icons/${n % 2 ? 'badge-blank2' : 'badge-blank'}.webp" alt=""><b>${n}</b>`;
     });
   }));
   document.querySelectorAll('.thumb > .nbadge').forEach(b=>{ if (!seen.has(b.parentElement)) b.remove(); });
   document.querySelectorAll('.thumb[data-sv]').forEach(th=>{ if (!seen.has(th)) delete th.dataset.sv; });
-  /* all watercolour tiles use the paper-free copy: single tiles on the shared cream gradient, series parts on their own light shade */
+  /* all watercolour tiles use the paper-free copy on the same off-white background */
   all.forEach(({th, img})=>{
     const m = img.src.match(/\/(previews|previews-paper)\/(((art|gen|kid|pro|fold)-[^/]+)|barbaralangszabo-collab-github-io-learning-hub-library-film-lessons\.webp)$/);
     if (!m) { th.classList.remove('cream','tint'); return; }
     if (m[1] !== 'previews-paper') img.src = img.src.replace('/' + m[1] + '/', '/previews-paper/');
-    const part = seen.has(th);
-    th.classList.toggle('cream', !part);
-    th.classList.toggle('tint', part);
+    th.classList.add('cream'); th.classList.remove('tint');
   });
 }
 const scheduleSeries = ()=>{ if (!seriesBusy){ seriesBusy = true; requestAnimationFrame(()=>setTimeout(decorateSeries, 60)); } };
