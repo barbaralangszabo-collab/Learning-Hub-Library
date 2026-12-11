@@ -1282,27 +1282,35 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 .nbadge img{position:absolute;inset:0;width:100%;height:100%}
 .nbadge b{position:relative;font:600 1.7rem/1 Georgia,'Times New Roman',serif;color:#3f4543;margin-top:1px}
 .lrow .nbadge{top:2px;left:2px;width:22px;height:22px}
-/* each part of a series gets its own light shade (the picture files stay unchanged) */
-.thumb.cream{background:linear-gradient(160deg,#fcf8ee 0%,#f7efdd 55%,#f1e5c9 100%)}
-.thumb.cream > img{mix-blend-mode:multiply}
-.thumb .fallback.app-tile{background:linear-gradient(160deg,#fcf8ee 0%,#f7efdd 55%,#f1e5c9 100%)}
-.thumb[data-sv="1"] > img{filter:hue-rotate(20deg) saturate(1.08)}
-.thumb[data-sv="2"] > img{filter:hue-rotate(34deg) saturate(1.05)}
-.thumb[data-sv="3"] > img{filter:sepia(.3) saturate(1.2)}
-.thumb[data-sv="4"] > img{filter:hue-rotate(50deg) saturate(.95) brightness(1.02)}
-.thumb[data-sv="5"] > img{filter:sepia(.18) hue-rotate(12deg) saturate(1.15)}
+/* every watercolour tile sits on one light cream gradient; the parts of a series (same picture) each get their own light shade */
+.thumb.cream{background:linear-gradient(160deg,#fffefa 0%,#fdf9f0 55%,#f9f2e3 100%)}
+.thumb.cream > img,.thumb.tint > img{mix-blend-mode:multiply}
+.thumb .fallback.app-tile{background:linear-gradient(160deg,#fffefa 0%,#fdf9f0 55%,#f9f2e3 100%)}
+.thumb.tint[data-sv="0"]{background:linear-gradient(160deg,#fffdfb 0%,#fcede7 100%)}
+.thumb.tint[data-sv="1"]{background:linear-gradient(160deg,#fdfffd 0%,#e8f5ed 100%)}
+.thumb.tint[data-sv="2"]{background:linear-gradient(160deg,#fdfeff 0%,#e8f0fa 100%)}
+.thumb.tint[data-sv="3"]{background:linear-gradient(160deg,#fffefa 0%,#fbf1d8 100%)}
+.thumb.tint[data-sv="4"]{background:linear-gradient(160deg,#fefdff 0%,#f0e9f9 100%)}
+.thumb.tint[data-sv="5"]{background:linear-gradient(160deg,#fffdfa 0%,#fcebdc 100%)}
+/* screenshot series (not watercolour) keep a light colour shift on the picture itself */
+.thumb[data-sv="1"]:not(.tint) > img{filter:hue-rotate(20deg) saturate(1.08)}
+.thumb[data-sv="2"]:not(.tint) > img{filter:hue-rotate(34deg) saturate(1.05)}
+.thumb[data-sv="3"]:not(.tint) > img{filter:sepia(.3) saturate(1.2)}
+.thumb[data-sv="4"]:not(.tint) > img{filter:hue-rotate(50deg) saturate(.95) brightness(1.02)}
+.thumb[data-sv="5"]:not(.tint) > img{filter:sepia(.18) hue-rotate(12deg) saturate(1.15)}
 .lrow .nbadge b{font-size:.72rem}
 
 /* ---------- watercolour icons (replace the emojis everywhere) ---------- */
 img.wi{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain;margin:0 .05em;flex:none}
-.tab .em img.wi{width:1.55em;height:1.55em;vertical-align:-.35em}
-.hub-emoji img.wi{width:1.75em;height:1.75em}
+.tab .em img.wi{width:2.1em;height:2.1em;vertical-align:-.55em;margin:-.25em .05em}
+.hub-emoji img.wi{width:2.3em;height:2.3em}
+.hub-tile .e img.wi,.dash-head .e img.wi{width:2.2em;height:2.2em}
 .hub-emoji:has(img.wi){opacity:1}
 .page-head h2:has(img.wi){display:flex;align-items:center;gap:.28em}
 .page-head h2 img.wi{width:1.15em;height:1.15em;margin:0}
 img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
-.btn img.wi.gi{width:1.5em;height:1.5em;margin:-.2em 0}
-.btn-icon img.wi.gi{width:1.6em;height:1.6em;margin:0}
+.btn img.wi.gi{width:1.85em;height:1.85em;margin:-.3em 0}
+.btn-icon img.wi.gi{width:2.1em;height:2.1em;margin:0}
 .search img.wi{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:24px;height:24px;margin:0}
 .btn-icon.del:hover img.wi{filter:drop-shadow(0 0 2px rgba(200,60,60,.6))}
 </style>
@@ -2182,12 +2190,12 @@ const BUILTIN_PREVIEWS = {
   "barbaralangszabo-collab.github.io/basic-conversations-part3": 'previews/art-speaking-2.webp',
   "barbaralangszabo-collab.github.io/everyday-conversations-1-b1": 'previews/art-speaking-2.webp',
   "barbaralangszabo-collab.github.io/fluency-lab-b1": 'previews/gen-paper-boat.webp',
-  "barbaralangszabo-collab.github.io/level-up--b1-": 'previews/gen-book-staircase.webp',
+  "barbaralangszabo-collab.github.io/level-up--b1-": 'previews/art-balloon-yellow.webp',
   "barbaralangszabo-collab.github.io/alap-noisy-neighbours": 'previews/gen-radio-wall.webp',
   "barbaralangszabo-collab.github.io/letter-writing-b1": 'previews/art-envelope.webp',
   "barbaralangszabo-collab.github.io/listening-1": 'previews/gen-headphones-radio.webp',
-  "barbaralangszabo-collab.github.io/level-up-b2-b": 'previews/gen-book-staircase.webp',
-  "barbaralangszabo-collab.github.io/level-up-b2-plus": 'previews/gen-book-staircase.webp',
+  "barbaralangszabo-collab.github.io/level-up-b2-b": 'previews/art-balloon-lilac.webp',
+  "barbaralangszabo-collab.github.io/level-up-b2-plus": 'previews/art-balloon-coral.webp',
   "barbaralangszabo-collab.github.io/learning-hub-library/film-lessons": 'previews/barbaralangszabo-collab-github-io-learning-hub-library-film-lessons.webp',
   "barbaralangszabo-collab.github.io/conditional-chronicles": 'previews/gen-pocket-watch.webp',
   "barbaralangszabo-collab.github.io/picture-discussion-b2": 'previews/art-picture-2.webp',
@@ -7336,13 +7344,14 @@ function decorateSeries(){
   }));
   document.querySelectorAll('.thumb > .nbadge').forEach(b=>{ if (!seen.has(b.parentElement)) b.remove(); });
   document.querySelectorAll('.thumb[data-sv]').forEach(th=>{ if (!seen.has(th)) delete th.dataset.sv; });
-  /* single watercolour tiles sit on the vintage cream gradient (paper-free copy of the same picture); series tiles keep the original */
+  /* all watercolour tiles use the paper-free copy: single tiles on the shared cream gradient, series parts on their own light shade */
   all.forEach(({th, img})=>{
     const m = img.src.match(/\/(previews|previews-paper)\/(((art|gen|kid|pro|fold)-[^/]+)|barbaralangszabo-collab-github-io-learning-hub-library-film-lessons\.webp)$/);
-    if (!m) { th.classList.remove('cream'); return; }
-    const want = seen.has(th) ? 'previews' : 'previews-paper';
-    if (m[1] !== want) img.src = img.src.replace('/' + m[1] + '/', '/' + want + '/');
-    th.classList.toggle('cream', want === 'previews-paper');
+    if (!m) { th.classList.remove('cream','tint'); return; }
+    if (m[1] !== 'previews-paper') img.src = img.src.replace('/' + m[1] + '/', '/previews-paper/');
+    const part = seen.has(th);
+    th.classList.toggle('cream', !part);
+    th.classList.toggle('tint', part);
   });
 }
 const scheduleSeries = ()=>{ if (!seriesBusy){ seriesBusy = true; requestAnimationFrame(()=>setTimeout(decorateSeries, 60)); } };
