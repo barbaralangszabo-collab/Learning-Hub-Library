@@ -1200,14 +1200,15 @@ body{background:var(--bg)!important}
 .card:hover{box-shadow:0 2px 4px rgba(30,43,58,.05),0 16px 32px -18px rgba(30,43,58,.30)!important;transform:translateY(-2px)}
 .thumb{margin:-14px -16px 12px -16px;border-radius:20px 20px 0 0;aspect-ratio:16/10;border-bottom:1px solid var(--line)}
 .card h4{font-size:1.18rem;font-weight:800;line-height:1.3;color:var(--ink)}
-.card h4{min-height:calc(1.3em * 2)}
+.card h4{min-height:0}
 .card .url{display:none}
 .card .notes{font-size:.95rem;line-height:1.5}
 .card-tags .tag{font-size:.8rem}
-.card-actions{padding-top:4px}
-.card{gap:3px}
-.card .notes{min-height:0}
+.card-actions{padding-top:10px}
+.card{gap:4px}
+.card .notes{min-height:0;margin-top:2px;-webkit-line-clamp:2;line-height:1.45}
 .card .notes:empty{display:none}
+.card h4{min-height:0!important}
 .card-actions .btn{padding:8px 18px;font-size:.95rem}
 .card-actions{flex-wrap:nowrap;gap:0;min-width:0}
 .card-actions .spacer{min-width:4px}
@@ -3583,7 +3584,7 @@ function cardHTML(l){
     ${NO_COVER.has(l.subcategory) ? '' : thumbHTML(l.url, l.image, l.title, l.category, l.subcategory)}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tags.length?`<div class="card-tags">${tags.join('')}</div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
-    <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes||'')}</p>
+    <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes || descFor(l))}</p>
     <div class="card-actions">
       <a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${icon('open')}Open</a>
       <span class="spacer"></span>
@@ -3592,6 +3593,64 @@ function cardHTML(l){
       ${canEditLink(l) ? `<button class="btn-icon" data-action="edit-link" data-id="${esc(l.id)}" aria-label="Edit ${esc(l.title)}" title="Edit">${icon('edit')}</button>
       <button class="btn-icon del" data-action="del-link" data-id="${esc(l.id)}" aria-label="Delete ${esc(l.title)}" title="Delete">${icon('trash')}</button>` : ''}
     </div></article>`;
+}
+/* a very short description for tiles that have no notes of their own */
+const APP_DESC = [
+  [/vocabulary-?builder/, 'Topic vocabulary with flashcards and quizzes'],
+  [/level-?up/, 'Upgrade plain words to richer vocabulary'],
+  [/fluency[-.]?lab/, 'Topic texts, vocabulary and speaking tasks'],
+  [/everyday-conversations-children|children-a1/, 'First everyday dialogues for children'],
+  [/everyday-conversations|basic-conversations/, 'Everyday dialogues to practise and role-play'],
+  [/enter-the-portal|portal\d|ep\d-t-u/, 'Coursebook unit vocabulary practice'],
+  [/unit-?1-?(g|nyelvtan)/, 'Coursebook unit grammar practice'],
+  [/unit-?1/, 'Coursebook unit practice'],
+  [/pioneer/, 'Extra vocabulary and grammar practice'],
+  [/words?-formation/, 'Word-formation exam practice'],
+  [/cae-speaking-studio/, 'CAE Speaking practice with new topics'],
+  [/cae-?3[-.]?discussion|cae-discussion/, 'CAE Speaking Part 3 discussions'],
+  [/picture-discussion|cae-pictures/, 'Compare pictures and talk about them'],
+  [/cae-listening/, 'CAE mock listening tests with audio'],
+  [/cae-use-of-english/, 'CAE Reading and Use of English practice'],
+  [/transcript-cae/, 'CAE listening transcripts and gap-fills'],
+  [/ielts-speaking/, 'IELTS Speaking practice'],
+  [/essay/, 'Step-by-step essay writing training'],
+  [/letter-writing/, 'Letter and email writing practice'],
+  [/report-wr/, 'Report writing training'],
+  [/review-writer/, 'Review writing masterclass'],
+  [/moral|dilemma/, 'Moral dilemmas to discuss and debate'],
+  [/idioms/, 'Idioms and metaphors with flashcards'],
+  [/conditional-chronicles/, 'Conditionals game set in history'],
+  [/order-up/, 'Restaurant role-play with dishes and games'],
+  [/little-chef/, 'Kitchen English for young learners'],
+  [/scone/, 'Baking-class follow-up for children'],
+  [/cherry-pudding/, 'Audio storybook adventure for children'],
+  [/london/, 'Asking for and giving directions in London'],
+  [/passport/, 'Passport control role-play and flashcards'],
+  [/presentation|closing-practice|close-flashcards|setting-the-scene|start-presentation/, 'Presentation skills practice'],
+  [/hr-interview/, 'Job interview practice'],
+  [/hr-terms/, 'HR vocabulary practice'],
+  [/salon/, 'Salon communication for hairdressers'],
+  [/brillanc/, 'Business English for jewellers'],
+  [/\/office\b/, 'Office communication English'],
+  [/time-?travellers/, 'Time Travellers summer camp'],
+  [/film-lessons|popcorn/, 'Film lessons for the weeks before a break'],
+  [/ted-/, 'TED talk lesson: vocabulary and discussion'],
+  [/messages-through-time/, 'Communication through history'],
+  [/noisy-neighbours/, 'Short listening story with vocabulary'],
+  [/listening/, 'Listening practice with audio'],
+  [/bim|bridge|monorail|viaduct|railway|structur|steel|fea-|lca-|linear-projects|madrid|croatia|parametric|mohacs|fire/, 'Engineering English: reading and vocabulary'],
+  [/happiness|emotions|education-c1|health-c1|technology-society/, 'Topic vocabulary and discussion'],
+  [/trial-landing/, 'Trial lesson']
+];
+const SKILL_DESC = {speaking:'Speaking practice', grammar:'Grammar practice', listening:'Listening practice', podcasts:'Podcast listening', vocabulary:'Vocabulary practice',
+  reading:'Reading practice', writing:'Writing practice', 'cultural corner':'Culture and background', 'sample tests':'Exam-style practice test'};
+function descFor(l){
+  const t = ((l.url||'') + ' ' + (l.title||'')).toLowerCase();
+  for (const [re, d] of APP_DESC) if (re.test(t)) return d;
+  const s = String(l.subcategory || l.skill || '');
+  if (SKILL_DESC[s]) return SKILL_DESC[s];
+  const S = SKILLS[s]; if (S && s.startsWith('ext:')) return S.label + ' resource';
+  return '';
 }
 const natTitle = (a,b)=>String(a.title||'').localeCompare(String(b.title||''), 'en', {numeric:true, sensitivity:'base'});
 /* keep app series (Part 1, 2, 3 …) together and in order, wherever they appear */
@@ -4821,7 +4880,7 @@ function stCardHTML(l, done){
     ${NO_COVER.has(l.skill) ? '' : thumbHTML(l.url, l.image, l.title, l.category || l.level, l.skill)}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tag?`<div class="card-tags"><span class="tag">${esc(tag)}</span></div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
-    <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes||'')}</p>
+    <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes || descFor(l))}</p>
     <div class="card-actions"><a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${icon('open')}Open</a><span class="spacer"></span>
       ${pv?`<button type="button" class="btn-icon del" data-pv="remove" data-id="${esc(l.id)}" aria-label="Remove ${esc(l.title)} for this student" title="Remove for this student">${icon('trash')}</button>`:''}
       <label class="done-toggle"><input type="checkbox" data-st="tick" value="${esc(l.id)}" ${done.has(l.id)?'checked':''} ${pv?'disabled':''}>Done</label></div>
