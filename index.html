@@ -1278,14 +1278,21 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 .px-link.off{opacity:.7;font-weight:500}
 
 /* ---------- series that share one picture: a watercolour number badge (pictures stay as they are) ---------- */
-.nbadge{position:absolute;top:8px;left:8px;z-index:3;width:54px;height:54px;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(70,60,40,.28))}
+.nbadge{position:absolute;top:8px;right:8px;z-index:3;width:56px;height:56px;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(60,50,40,.35));--bc:#e98a78}
+.nbadge::before{content:"";position:absolute;inset:7%;border-radius:50%;background:var(--bc)}
+.nbadge img{mix-blend-mode:multiply}
+.thumb[data-sv="1"] .nbadge{--bc:#68ad8b}
+.thumb[data-sv="2"] .nbadge{--bc:#6a9dd0}
+.thumb[data-sv="3"] .nbadge{--bc:#dfab3c}
+.thumb[data-sv="4"] .nbadge{--bc:#a487d1}
+.thumb[data-sv="5"] .nbadge{--bc:#eb9a5a}
 .nbadge img{position:absolute;inset:0;width:100%;height:100%}
-.nbadge b{position:relative;font:600 1.7rem/1 Georgia,'Times New Roman',serif;color:#3f4543;margin-top:1px}
-.lrow .nbadge{top:2px;left:2px;width:22px;height:22px}
+.nbadge b{position:relative;font:700 1.75rem/1 Georgia,'Times New Roman',serif;color:#fff;margin-top:1px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.lrow .nbadge{top:2px;right:2px;width:24px;height:24px}
 /* every watercolour tile sits on one light cream gradient; the parts of a series (same picture) each get their own light shade */
-.thumb.cream{background:linear-gradient(160deg,#fffefa 0%,#fdf9f0 55%,#f9f2e3 100%)}
+.thumb.cream{background:linear-gradient(160deg,#fffffe 0%,#fcfbf8 60%,#f6f4ef 100%)}
 .thumb.cream > img,.thumb.tint > img{mix-blend-mode:multiply}
-.thumb .fallback.app-tile{background:linear-gradient(160deg,#fffefa 0%,#fdf9f0 55%,#f9f2e3 100%)}
+.thumb .fallback.app-tile{background:linear-gradient(160deg,#fffffe 0%,#fcfbf8 60%,#f6f4ef 100%)}
 .thumb.tint[data-sv="0"]{background:linear-gradient(160deg,#fffdfb 0%,#fcede7 100%)}
 .thumb.tint[data-sv="1"]{background:linear-gradient(160deg,#fdfffd 0%,#e8f5ed 100%)}
 .thumb.tint[data-sv="2"]{background:linear-gradient(160deg,#fdfeff 0%,#e8f0fa 100%)}
@@ -7334,12 +7341,12 @@ function decorateSeries(){
       seen.add(th);
       const sv = String(i % 6); if (th.dataset.sv !== sv) th.dataset.sv = sv;
       const n = nums[i], key = String(n);
+      th.querySelectorAll(':scope > .nbadge').forEach((x,j)=>{ if (j) x.remove(); });
       let b = th.querySelector(':scope > .nbadge');
       if (b && b.dataset.n === key) return;
       if (!b){ b = document.createElement('span'); b.className = 'nbadge'; b.setAttribute('aria-hidden','true'); th.appendChild(b); }
       b.dataset.n = key;
-      b.innerHTML = n >= 1 && n <= 4 ? `<img src="icons/badge-${n}.webp" alt="">`
-        : `<img src="icons/${n % 2 ? 'badge-blank2' : 'badge-blank'}.webp" alt=""><b>${n}</b>`;
+      b.innerHTML = `<img src="icons/${n % 2 ? 'badge-blank2' : 'badge-blank'}.webp" alt=""><b>${n}</b>`;
     });
   }));
   document.querySelectorAll('.thumb > .nbadge').forEach(b=>{ if (!seen.has(b.parentElement)) b.remove(); });
