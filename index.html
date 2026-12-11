@@ -1371,6 +1371,34 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
 .btn-icon img.wi.gi{width:2.1em;height:2.1em;margin:0}
 .search img.wi{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:24px;height:24px;margin:0}
 .btn-icon.del:hover img.wi{filter:drop-shadow(0 0 2px rgba(200,60,60,.6))}
+/* ---------- Dec 11 fixes ---------- */
+/* list folders (BIM articles, BIM revision): the titles scroll inside the folder instead of making it very long */
+.band.covered .band-grid{max-height:min(430px,62vh)!important;overflow-y:auto!important;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+.band > .band.sub .band-grid{max-height:min(330px,55vh)!important;overflow-y:auto!important;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+/* hot-air balloon tiles: smaller balloons */
+.thumb > img[src*="art-balloon"]{object-fit:contain;object-position:center;padding:24px 0 18px;box-sizing:border-box}
+/* ready bundles table: slightly bigger level icons */
+.yp tbody th .yp-em img.wi{width:1.75em;height:1.75em;vertical-align:-.5em;margin-right:.15em}
+/* Multimedia book / Extra Practice rows: bigger icons, text stays together */
+.cb-file.cb-auto{flex-wrap:wrap;column-gap:10px;row-gap:0}
+.cb-file.cb-auto .cb-em img.wi{width:2.2em;height:2.2em;vertical-align:middle}
+.cb-file.cb-auto .link-btn{flex:1 1 auto;overflow-wrap:normal;word-break:normal;white-space:nowrap}
+.cb-file.cb-auto small{flex:1 1 100%;white-space:normal;padding-left:calc(2.2em + 10px)}
+.px-link .px-em img.wi{width:2.1em;height:2.1em;vertical-align:middle}
+.px-link .px-lbl{white-space:nowrap}
+/* AKG groups: bigger group symbols */
+.grp-em{display:inline-block;font-size:1.4em;line-height:1;vertical-align:-.12em}
+.grp-em img.wi{width:1.2em;height:1.2em;vertical-align:-.25em}
+.class-tile .ct-name{display:flex;align-items:flex-start;gap:.3em;flex-wrap:nowrap}
+.class-tile .ct-name .grp-em{font-size:1.05em;flex:none;margin-top:.05em}
+/* lesson planner: bigger text in the day-by-day view */
+.tm-day h4{font-size:1.3rem;margin-bottom:10px}
+.tm-week .tm-card-head,.tm-list .tm-card-head{font-size:1rem}
+.tm-week .tm-g,.tm-list .tm-g{font-size:1.1rem}
+.tm-week .tm-card h4,.tm-list .tm-card h4{font-size:1.15rem}
+.tm-week .tm-it,.tm-list .tm-it{font-size:1.02rem}
+.tm-week .tm-card.empty p,.tm-list .tm-card.empty p{font-size:1rem}
+.tm-week .tm-badge,.tm-list .tm-badge{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -1399,7 +1427,7 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
   <button class="tab" role="tab" id="tab-hubs" aria-selected="false" data-action="go" data-view="hubs"><span class="em" aria-hidden="true">🏫</span>Class hubs <span class="sr">(<span id="c-hubs">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-students" aria-selected="false" data-action="go" data-view="students"><span class="em" aria-hidden="true">🎓</span>Students <span class="sr">(<span id="c-stds">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-classes" aria-selected="false" data-action="go" data-view="classes"><span class="em" aria-hidden="true">🏫</span>Classes</button>
-  <button class="tab" role="tab" id="tab-planner" aria-selected="false" data-action="go" data-view="planner"><span class="em" aria-hidden="true">📅</span>Lesson planner</button>
+  <button class="tab" role="tab" id="tab-planner" aria-selected="false" data-action="go" data-view="planner"><span class="em" aria-hidden="true">📆</span>Lesson planner</button>
   <button class="tab" role="tab" id="tab-tests" aria-selected="false" data-action="go" data-view="tests"><span class="em" aria-hidden="true">📝</span>Tests</button>
   <button class="tab" role="tab" id="tab-myclasses" aria-selected="false" data-action="go" data-view="myclasses"><span class="em" aria-hidden="true">🏫</span>My classes</button>
   <button class="tab" role="tab" id="tab-diary" aria-selected="false" data-action="go" data-view="diary"><span class="em" aria-hidden="true">📆</span>Diary <span class="badge-n" id="c-rem" hidden>0</span></button>
@@ -1512,7 +1540,7 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
     <div class="tm-tabs" id="tmTabs" role="group" aria-label="Planner views">
       <button type="button" class="chip all" data-tm-tab="week" aria-pressed="true">🗓️ This week</button>
       <button type="button" class="chip all" data-tm-tab="groups" aria-pressed="false">👥 Groups</button>
-      <button type="button" class="chip all" data-tm-tab="plans" aria-pressed="false">📚 Plans (tanmenet)</button>
+      <button type="button" class="chip all" data-tm-tab="plans" aria-pressed="false">📚 Plans</button>
       <button type="button" class="chip all" data-tm-tab="settings" aria-pressed="false">⏰ Timetable &amp; days off</button>
     </div>
     <div id="plannerBody"></div>
@@ -3618,12 +3646,40 @@ const NO_COVER = new Set(['ext:tedvocab']);
 const FOLDER_COVER = {
   'eng:bim':'previews/fold-bim.webp'
 };
-/* every external-links section shares one cover */
+/* external-links sections: each has its own matching picture (first choice, then spares used when
+   the first one already appears on the same page – no picture is shown twice on one page) */
+const EXT_COVERS = {
+  'ext:speaking':  ['gen-telegraph', 'gen-message-bottle', 'art-envelope'],
+  'ext:vocabulary':['fold-vocabulary', 'gen-glass-jars', 'gen-letter-blocks'],
+  'ext:grammar':   ['fold-grammar', 'gen-balance-scale', 'art-puzzle-pieces'],
+  'ext:listening': ['fold-listening', 'gen-radio-wall', 'gen-headphones-radio'],
+  'ext:reading':   ['fold-reading', 'gen-stone-archway', 'gen-book-staircase'],
+  'ext:writing':   ['fold-writing', 'gen-typewriter-roll', 'art-quill-ink'],
+  'ext:culture':   ['fold-culture', 'gen-pocket-watch', 'art-town'],
+  'ext:tests':     ['gen-hourglass', 'gen-exercise-book', 'art-alarm-clock'],
+  'ext:pdf':       ['ext-cover', 'art-envelope', 'gen-exercise-book'],
+  'ext:video':     ['fold-video', 'art-picture-2', 'gen-radio-wall'],
+  'ext:ted':       ['pro-stage', 'gen-radio-wall', 'gen-telegraph']
+};
 const EXT_COVER = 'previews-paper/ext-cover.webp';
-const coverOf = s => String(s||'').startsWith('ext:') ? EXT_COVER : (FOLDER_COVER[s] || '');
+const coverList = s => (EXT_COVERS[s] || (String(s||'').startsWith('ext:') ? ['ext-cover'] : [])).map(n=>'previews-paper/' + n + '.webp');
+const coverOf = s => coverList(s)[0] || FOLDER_COVER[s] || '';
 const coveredFolder = s => coverOf(s) || (parentOf(s) && coverOf(parentOf(s))) ? true : false;
 const folderGrid = (s, gridHTML) => coverOf(s)
-  ? `<div class="fold-row"><div class="fold-cover"><img src="${coverOf(s)}" alt="" loading="lazy"></div>${gridHTML}</div>` : gridHTML;
+  ? `<div class="fold-row"><div class="fold-cover"><img src="${coverOf(s)}" data-alts="${esc(JSON.stringify(coverList(s)))}" alt="" loading="lazy"></div>${gridHTML}</div>` : gridHTML;
+/* a folder cover never repeats a picture already shown on the page (tiles or another cover): it takes its next spare */
+const picName = src => String(src||'').split('/').pop().split('?')[0];
+function dedupeCovers(){
+  const used = new Set();
+  document.querySelectorAll('.thumb > img').forEach(img=>{ if (img.offsetParent) used.add(picName(img.src)); });
+  document.querySelectorAll('.fold-cover > img[data-alts]').forEach(img=>{
+    if (!img.offsetParent) return;
+    let alts = []; try { alts = JSON.parse(img.dataset.alts); } catch(e){}
+    const pick = alts.find(a=>!used.has(picName(a))) || alts[0]; if (!pick) return;
+    used.add(picName(pick));
+    if (picName(img.getAttribute('src')) !== picName(pick)) img.setAttribute('src', pick);
+  });
+}
 /* parts of a series (Part 1, 2, 3 …) are shown as one tile with number buttons */
 const seriesTitle = t => String(t||'').replace(/\s*[–—:-]?\s*\b(?:part|vol\.?|volume|episode)\s*(?:[0-9]+|one|two|three|four|five|six|seven|eight|i{1,3}|iv|vi{0,3})\b.*$/i, '').trim() || t;
 function seriesCards(items){
@@ -4182,7 +4238,7 @@ function renderYearPlan(){
       ${done ? `<div class="yp-tools owner-only"><button type="button" class="btn btn-outline btn-sm" data-ready="copy-year" data-y="${Y}">Copy ${Y} → ${Y+1}</button></div>` : ''}</div>
     <div class="yp-wrap"><table class="yp"><thead><tr><th>Level / exam</th>${qs.map(qn=>`<th${cur.y===Y && cur.q===qn ? ' class="now"' : ''}>Q${qn}<small>${esc(fmtDate(quarterStart(Y, qn)).replace(/\s*\d{4}\.?$/,''))} – ${esc(fmtDate(addDays(addMonths(quarterStart(Y, qn), 3), -1)).replace(/\s*\d{4}\.?$/,''))}</small></th>`).join('')}</tr></thead>
       <tbody>${READY.map(r=>{ const hub = findHub(r.hub), have = qs.filter(qn=>readyBundle(r.k, Y, qn)), canFill = have.length && have.length < 4;
-        return `<tr><th scope="row"><span aria-hidden="true">${hub ? hub.emoji : '🎒'}</span> ${esc(r.title)}${canFill ? `<button type="button" class="yp-fill owner-only" data-ready="fill-row" data-k="${r.k}" data-y="${Y}" title="Copy the links of Q${have[0]} into the empty quarters of ${Y}">⇉ Copy Q${have[0]} to the empty quarters</button>` : ''}</th>${qs.map(qn=>cell(r, qn)).join('')}</tr>`; }).join('')}</tbody></table></div>`;
+        return `<tr><th scope="row"><span class="yp-em" aria-hidden="true">${hub ? hub.emoji : '🎒'}</span> ${esc(r.title)}${canFill ? `<button type="button" class="yp-fill owner-only" data-ready="fill-row" data-k="${r.k}" data-y="${Y}" title="Copy the links of Q${have[0]} into the empty quarters of ${Y}">⇉ Copy Q${have[0]} to the empty quarters</button>` : ''}</th>${qs.map(qn=>cell(r, qn)).join('')}</tr>`; }).join('')}</tbody></table></div>`;
 }
 function renderReady(){
   renderYearPlan();
@@ -5421,7 +5477,7 @@ function renderClasses(){
   const hadFocus = document.activeElement && document.activeElement.id==='clsSearch';
   $('akgWarn').hidden = !!partnerReady;
   $('classTiles').innerHTML = AKG_CLASSES.map(c=>`<button type="button" class="class-tile" data-action="akg-class" data-id="${esc(c.id)}" aria-pressed="${akgClass===c.id}">
-      <span class="ct-name">${c.emoji} ${esc(c.title)}</span><span class="ct-level">${esc(c.level)}</span>
+      <span class="ct-name"><span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</span><span class="ct-level">${esc(c.level)}</span>
       <span class="ct-meta">${plural(classMembers(c.id).length,'student')} · ${plural(classLinkIds(c.id).length,'link')}</span></button>`).join('');
   const c = AKG_CLASSES.find(x=>x.id===akgClass) || AKG_CLASSES[0];
   const members = classMembers(c.id), qv = (($('clsSearch')||{}).value || '').trim().toLowerCase();
@@ -5442,7 +5498,7 @@ function renderClasses(){
         : `<p class="band-empty">Nothing here yet.</p>`}
     </section>`; };
   if (ctReady){ ctSyncRosters(c.id); cpSync(c); }
-  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: ${c.emoji} ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + classTestsHTML(c) + `<div class="class-cols">
+  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + classTestsHTML(c) + `<div class="class-cols">
     <div class="class-panel">
       <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
@@ -5503,7 +5559,7 @@ function courseBookHTML(c){
       <button type="button" class="link-btn" data-action="cb-open" data-path="${esc(f.path)}">${esc(f.name)}</button><small>${esc(f.date||'')}</small>
       <button type="button" class="btn-icon del" data-action="cb-del" data-path="${esc(f.path)}" aria-label="Delete ${esc(f.name)}" title="Delete">${icon('trash')}</button></div>`;
   const xk = xmBookOf(c.id, b), xb = EXTRA_BOOKS.find(x=>x.key===xk), px = (xb && PIONEER[xk]) || {};
-  const autoRow = (em, t, u) => `<div class="cb-file"><span aria-hidden="true">${em}</span><a class="link-btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><small>from Pioneer Extra Practice – on the class page automatically</small></div>`;
+  const autoRow = (em, t, u) => `<div class="cb-file cb-auto"><span class="cb-em" aria-hidden="true">${em}</span><a class="link-btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><small>from Pioneer Extra Practice – on the class page automatically</small></div>`;
   const autos = {book: px.book ? autoRow('💻', 'Multimedia book', px.book) : '', supp: px.practice ? autoRow('🎯', 'Extra Practice', px.practice) : ''};
   const group = (kind, label, empty) => { const fs = files.filter(f=>f.kind===kind), extraRow = autos[kind] || '';
     return `<div class="cb-group"><div class="cb-head"><h4>${label}</h4><button type="button" class="btn btn-outline btn-sm" data-action="cb-upload" data-kind="${kind}">${icon('plus')}Upload</button><button type="button" class="btn btn-outline btn-sm" data-action="cb-link" data-kind="${kind}">${icon('plus')}Link</button></div>
@@ -5528,8 +5584,8 @@ const PIONEER = {
 const pxUsedBy = key => AKG_CLASSES.filter(c=>(ROLE==='owner' ? xmBookOf(c.id, courseOf(c.id)) : EXTRA_DEFAULT[c.id])===key).map(c=>c.title).join(', ');
 function pioneerHTML(){
   const row = (em, label, url, off) => url
-    ? `<a class="px-link" href="${esc(url)}" target="_blank" rel="noopener"><span aria-hidden="true">${em}</span><span>${label}</span><span class="px-go">Open ↗</span></a>`
-    : `<div class="px-link off"><span aria-hidden="true">${em}</span><span>${label}</span><span class="px-go">${off}</span></div>`;
+    ? `<a class="px-link" href="${esc(url)}" target="_blank" rel="noopener"><span class="px-em" aria-hidden="true">${em}</span><span class="px-lbl">${label}</span><span class="px-go">Open ↗</span></a>`
+    : `<div class="px-link off"><span class="px-em" aria-hidden="true">${em}</span><span class="px-lbl">${label}</span><span class="px-go">${off}</span></div>`;
   return `<section class="pioneer-sec"><div class="px-head"><h2>📘 Pioneer Extra Practice</h2>
       <p>The extra practice app for each Pioneer coursebook, in one place. A class that uses a book gets its app on the class page automatically.</p></div>
     <div class="px-grid">${EXTRA_BOOKS.map(b=>{ const p = PIONEER[b.key] || {}, used = pxUsedBy(b.key);
@@ -5906,7 +5962,7 @@ function tmItemLi(g, lesson, it, opts={}){
 }
 function tmCardHTML(g, row, opts={}){
   const st = tmStatus(g, row), items = tmItemsOf(g, row.lesson), s = row.ses;
-  const head = `<div class="tm-card-head"><span class="tm-g">${g.em} ${esc(g.name)}</span>
+  const head = `<div class="tm-card-head"><span class="tm-g"><span class="grp-em" aria-hidden="true">${g.em}</span> ${esc(g.name)}</span>
      <span class="tm-when">${s ? `${opts.noDate ? '' : esc(tmFmt(s.date))+' · '}${esc(s.slot.s)}–${esc(s.slot.e)}${s.slot.r ? ' · room '+esc(s.slot.r) : ''}` : 'no date yet'}</span>
      ${st==='closed' ? '<span class="tm-st ok">✓ closed</span>' : st==='due' ? '<span class="tm-st due">to close</span>' : st==='today' ? '<span class="tm-st today">today</span>' : ''}</div>`;
   return `<article class="tm-card st-${st}">${head}
@@ -5931,7 +5987,7 @@ function tmWeekHTML(){
   const dayHTML = d => { const list = byDay[d].sort((a,b)=>((a.r?a.r.ses.slot.s:a.empty.slot.s) < (b.r?b.r.ses.slot.s:b.empty.slot.s) ? -1 : 1));
     return `<section class="tm-day ${d===today()?'is-today':''}"><h4>${esc(tmFmt(d))}${off.has(d) ? ` <span class="tm-off">${esc(off.get(d))}</span>` : ''}</h4>
       ${list.length ? '<div class="tm-daycards">' + list.map(x=>x.r ? tmCardHTML(x.g, x.r, {noDate:true})
-        : `<article class="tm-card empty"><div class="tm-card-head"><span class="tm-g">${x.g.em} ${esc(x.g.name)}</span><span class="tm-when">${esc(x.empty.slot.s)}–${esc(x.empty.slot.e)}</span></div>
+        : `<article class="tm-card empty"><div class="tm-card-head"><span class="tm-g"><span class="grp-em" aria-hidden="true">${x.g.em}</span> ${esc(x.g.name)}</span><span class="tm-when">${esc(x.empty.slot.s)}–${esc(x.empty.slot.e)}</span></div>
            <p>No lesson planned yet · <button type="button" class="linkish" data-tm="add-lesson" data-p="${x.g.plan}">add one</button></p></article>`).join('') + '</div>'
         : `<p class="band-empty">${off.has(d) ? 'Day off.' : 'No lessons.'}</p>`}</section>`; };
   return `<div class="tm-weekbar"><button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="-7" aria-label="Previous week">◀</button>
@@ -5944,7 +6000,7 @@ function tmGroupsHTML(){
   const g = tmG(tmGroup) || TM.groups[0]; tmGroup = g.id;
   const tl = tmTimeline(g), t = today(), st = tmS(g.id), p = tmP(g.plan);
   const nextIdx = tl.rows.findIndex(r=>!tmL(g.id, r.lesson.id).closed);
-  const chips = TM.groups.map(x=>`<button type="button" class="chip all" data-tm="group" data-g="${x.id}" aria-pressed="${x.id===g.id}">${x.em} ${esc(x.name)}</button>`).join('');
+  const chips = TM.groups.map(x=>`<button type="button" class="chip all" data-tm="group" data-g="${x.id}" aria-pressed="${x.id===g.id}"><span class="grp-em" aria-hidden="true">${x.em}</span> ${esc(x.name)}</button>`).join('');
   const closed = tl.rows.filter(r=>tmL(g.id, r.lesson.id).closed).length;
   return `<div class="tm-chips">${chips}</div>
     <p class="tm-sum">Plan: <b>${esc(p ? p.title : '–')}</b> · ${tl.rows.length} lessons planned · ${closed} closed · ${tmCount(g) || '?'} students
@@ -7520,7 +7576,10 @@ const BADGE_FIXED = [
   [/cae.*speak/i, '#F4AE6A'],                                         /* CAE Speaking: lighter, warmer orange */
   [/vocabulary\s*build\w*.*b1\s*[-–]\s*b2/i, '#9FDCC6', '#2D5E50'],  /* Vocabulary Builder Suite B1–B2: light mint */
   [/vocabulary\s*build/i, '#5E9ED6'],                                 /* other Vocabulary Builder / Building suites (B2+ …): blue */
-  [/word[\s-]*formation/i, '#C27C5F']                                 /* Word formation: soft terracotta */
+  [/everyday\s*conversation/i, '#5E9ED6'],                            /* Everyday Conversations: blue */
+  [/fluency\s*\.?\s*lab/i, '#A8D98C', '#2F5524'],                      /* Fluency Lab: light green */
+  [/cae.*word[\s-]*formation|word[\s-]*formation.*(cae|c1)/i, '#5E9ED6'], /* CAE word formation: blue */
+  [/word[\s-]*formation/i, '#9FDCC6', '#2D5E50']                      /* Word formation: mint */
 ];
 function badgeColour(img, b, titles){
   b.style.removeProperty('--bt');
@@ -7579,6 +7638,7 @@ async function checkLinks(force){
 let seriesBusy = false;
 function decorateSeries(){
   seriesBusy = false;
+  try { dedupeCovers(); } catch(e){}
   const groups = new Map(), all = [];
   document.querySelectorAll('.thumb.loaded').forEach(th=>{
     const img = th.querySelector(':scope > img'); if (!img || !img.src || !th.offsetParent) return;
