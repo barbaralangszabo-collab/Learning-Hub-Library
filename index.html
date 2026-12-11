@@ -10,8 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Piece of Cake">
 <meta name="application-name" content="Piece of Cake">
 <title>Piece of Cake Learning Hub</title>
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" as="script" href="vendor/supabase.js">
 <link rel="preconnect" href="https://qvyqmmmhslrimnozmhha.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +145,13 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .sk-tests{--sk:var(--tests);--sk-ink:var(--tests-ink)}
 .sk-general{--sk:var(--general);--sk-ink:var(--general-ink)}
 .sk-films{--sk:#F1FCF9;--sk-ink:#2E7B8D}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sk-films{--sk:#1B3A38;--sk-ink:#9FE3DA} :root:not([data-theme="light"]) .thumb.cream{background:#EAE6DE} :root:not([data-theme="light"]) .thumb > img{filter:brightness(.94)} :root:not([data-theme="light"]) .thumb .card-tags.on-pic .tag,:root:not([data-theme="light"]) .thumb .ext-site{background:rgba(30,41,46,.92);color:#DDEBE8} :root:not([data-theme="light"]) .badge-n,:root:not([data-theme="light"]) .band-head .n{background:#3A2C27!important;color:#F4C7B3!important} :root:not([data-theme="light"]) .part-btn[aria-pressed="true"]{background:#7FD3D8;border-color:#7FD3D8;color:#10292B} }
+:root[data-theme="dark"] .sk-films{--sk:#1B3A38;--sk-ink:#9FE3DA}
+:root[data-theme="dark"] .thumb.cream{background:#EAE6DE}
+:root[data-theme="dark"] .thumb > img{filter:brightness(.94)}
+:root[data-theme="dark"] .thumb .card-tags.on-pic .tag,:root[data-theme="dark"] .thumb .ext-site{background:rgba(30,41,46,.92);color:#DDEBE8}
+:root[data-theme="dark"] .badge-n,:root[data-theme="dark"] .band-head .n{background:#3A2C27!important;color:#F4C7B3!important}
+:root[data-theme="dark"] .part-btn[aria-pressed="true"]{background:#7FD3D8;border-color:#7FD3D8;color:#10292B}
 
 /* skill bands */
 .bands{display:flex;flex-direction:column;gap:14px}
@@ -1099,6 +1105,8 @@ body:has(#gateView:not([hidden]) > .loading) .site-foot{display:none}
 .fold-row>.band-grid{min-width:0}
 .fold-cover{border-radius:16px;overflow:hidden;background:#FBF8F1;box-shadow:var(--shadow);aspect-ratio:16/10;position:sticky;top:calc(var(--toph,120px) + 8px)}
 .fold-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.fold-cover:has(img[src*="previews-paper/"]){background:linear-gradient(160deg,#fffffe 0%,#fcfbf8 60%,#f6f4ef 100%)}
+.fold-cover img[src*="previews-paper/"]{mix-blend-mode:multiply}
 @media (max-width:760px){ .fold-row{grid-template-columns:1fr} .fold-cover{position:static;aspect-ratio:16/7} }
 .site-foot{text-align:center;font-family:var(--ui);font-size:1.05rem;font-weight:600;line-height:1.5;color:var(--ink-soft);padding:34px 18px 40px;margin-top:16px;border-top:1px solid var(--line)}
 /* ---------- AKG round 2 ---------- */
@@ -1316,7 +1324,31 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 .thumb[data-sv="5"]:not(.cream) > img{filter:sepia(.18) hue-rotate(12deg) saturate(1.15)}
 .lrow .nbadge b{font-size:.72rem}
 
+/* ---------- level tag on the picture ---------- */
+.thumb .card-tags.on-pic{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;gap:5px;max-width:calc(100% - 20px);flex-wrap:wrap;justify-content:flex-start;pointer-events:none}
+.thumb .card-tags.on-pic .tag{background:rgba(255,255,255,.94);color:var(--teal-ink);box-shadow:0 1px 4px rgba(40,50,60,.18);font-size:.78rem;padding:3px 9px;border-radius:999px}
+.card:has(> .thumb) > .card-top .card-tags{display:none}
+.band.covered .card:has(> .thumb) > .card-top .card-tags{display:flex}
+.lrow .thumb .card-tags.on-pic{display:none}
+.tag.broken{background:#FDECE6!important;color:#B4401F!important}
+/* ---------- one cover for websites made by others ---------- */
+.thumb .ext-site{position:absolute;right:10px;bottom:10px;z-index:3;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--ui);font-weight:700;font-size:.74rem;color:var(--ink-soft);background:rgba(255,255,255,.9);border-radius:999px;padding:3px 9px}
+.lrow .thumb .ext-site{display:none}
+/* ---------- series tile: part buttons ---------- */
+.part-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px}
+.part-bar span{font-family:var(--ui);font-size:.78rem;font-weight:700;color:var(--ink-soft);margin-right:2px}
+.part-btn{min-width:32px;height:32px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 .88rem/1 var(--ui);cursor:pointer}
+.part-btn:hover{border-color:var(--teal);color:var(--teal)}
+.part-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.band.covered .part-bar{order:3;flex:1 1 100%;margin-top:0}
+@media (max-width:600px){
+  .band.covered .card-actions{order:4}
+  .fold-cover{aspect-ratio:16/5}
+  .fold-cover img{object-fit:contain}
+}
 /* ---------- plain teal line symbols on all working buttons ---------- */
+.top-actions .btn > svg.i,.top-actions .btn > img.wi{display:none}
+@media (max-width:600px){ .top-actions .btn > svg.i{display:inline-block;width:1.3em;height:1.3em;margin:0} }
 .btn-icon{color:var(--teal)}
 .btn-icon:hover{color:var(--teal-ink);background:var(--mint-soft)}
 .btn-icon.del:hover{color:#C2410C;background:#FDECE6}
@@ -2004,7 +2036,9 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></symbol>
 </svg>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<!-- the database library is kept in this repo (vendor/), so the hub works even where outside code sites are blocked; the online copy is only a fallback -->
+<script src="vendor/supabase.js"></script>
+<script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"><\/script>');</script>
 <script>
 /* ================= YOUR DATABASE =================
    Paste the two values from Supabase → Project Settings → API (see the setup guide). */
@@ -2516,6 +2550,10 @@ function thumbLoaded(img){
   if (fit) thumb.style.setProperty('--pic', `url("${img.src.replace(/"/g,'%22')}")`); else thumb.style.removeProperty('--pic');
 }
 function thumbHTML(url, image, title, cat, sub){
+  /* websites made by others all share one cover (with the site's name), unless you uploaded a picture yourself */
+  if (isExternal(url) && !builtinFor(url) && !/\/link-previews\//.test(image||''))
+    return `<a class="thumb ext-thumb" href="${esc(url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <img src="previews/ext-cover.webp" alt="" loading="lazy" onload="thumbLoaded(this)"><span class="ext-site">${esc(domain(url))}</span></a>`;
   let [first, ...rest] = pictureSources(url, image);
   { const art = artFor(title, url, cat, sub); if (art && first !== art && !rest.includes(art)) { if (first) rest.push(art); else first = art; } }
   /* the share picture of a site is looked up once and remembered; until then the picture waits until it scrolls into view */
@@ -3578,23 +3616,66 @@ const NO_COVER = new Set(['ext:tedvocab']);
 /* folders shown with one picture for the whole folder and the links as a simple list beside it –
    new links need no picture of their own */
 const FOLDER_COVER = {
-  'eng:bim':'previews/fold-bim.webp', 'ext:vocabulary':'previews/fold-vocabulary.webp', 'ext:grammar':'previews/fold-grammar.webp',
-  'ext:listening':'previews/fold-listening.webp', 'ext:writing':'previews/fold-writing.webp', 'ext:video':'previews/fold-video.webp',
-  'ext:reading':'previews/fold-reading.webp', 'ext:culture':'previews/fold-culture.webp'
+  'eng:bim':'previews/fold-bim.webp'
 };
-const coveredFolder = s => FOLDER_COVER[s] || (parentOf(s) && FOLDER_COVER[parentOf(s)]) ? true : false;
-const folderGrid = (s, gridHTML) => FOLDER_COVER[s]
-  ? `<div class="fold-row"><div class="fold-cover"><img src="${FOLDER_COVER[s]}" alt="" loading="lazy"></div>${gridHTML}</div>` : gridHTML;
+/* every external-links section shares one cover */
+const EXT_COVER = 'previews-paper/ext-cover.webp';
+const coverOf = s => String(s||'').startsWith('ext:') ? EXT_COVER : (FOLDER_COVER[s] || '');
+const coveredFolder = s => coverOf(s) || (parentOf(s) && coverOf(parentOf(s))) ? true : false;
+const folderGrid = (s, gridHTML) => coverOf(s)
+  ? `<div class="fold-row"><div class="fold-cover"><img src="${coverOf(s)}" alt="" loading="lazy"></div>${gridHTML}</div>` : gridHTML;
+/* parts of a series (Part 1, 2, 3 …) are shown as one tile with number buttons */
+const seriesTitle = t => String(t||'').replace(/\s*[–—:-]?\s*\b(?:part|vol\.?|volume|episode)\s*(?:[0-9]+|one|two|three|four|five|six|seven|eight|i{1,3}|iv|vi{0,3})\b.*$/i, '').trim() || t;
+function seriesCards(items){
+  if (selecting || items.length < 2) return items.map(cardHTML).join('');
+  const info = items.map(l => ({l, p:partOf(l)})), parent = info.map((_,i)=>i), owner = new Map();
+  const find = i => parent[i]===i ? i : (parent[i] = find(parent[i]));
+  info.forEach((x,i) => { if (x.p.n == null) return; x.p.keys.forEach(k => { if (owner.has(k)) parent[find(i)] = find(owner.get(k)); else owner.set(k, i); }); });
+  const groups = new Map(); info.forEach((x,i) => { if (x.p.n == null) return; const r = find(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(x); });
+  const done = new Set(); let out = '';
+  info.forEach((x,i) => {
+    if (done.has(x)) return;
+    const g = x.p.n != null ? groups.get(find(i)) : null;
+    if (g && g.length > 1){ g.forEach(y=>done.add(y)); out += seriesCardHTML(g); }
+    else { done.add(x); out += cardHTML(x.l); }
+  });
+  return out;
+}
+function seriesCardHTML(parts){
+  parts = parts.slice().sort((a,b) => (a.p.n - b.p.n) || natTitle(a.l, b.l));
+  const ns = parts.map(x=>x.p.n), labels = new Set(ns).size === ns.length ? ns : parts.map((_,i)=>i+1);
+  const first = parts[0].l, base = seriesTitle(first.title);
+  const info = parts.map((x,i) => ({id:x.l.id, url:x.l.url, title:x.l.title, n:labels[i]}));
+  let h = cardHTML(first);
+  h = h.replace('<article class="card ', `<article data-parts="${esc(JSON.stringify(info))}" class="card series-card `);
+  h = h.replace(`<h4>${esc(first.title)}</h4>`, `<h4 title="${esc(first.title)}">${esc(base)}</h4>`);
+  h = h.replace(/(<a class="thumb[^>]*>)/, `$1<span class="nbadge sb" aria-hidden="true"><img src="icons/badge-blank.webp" alt=""><b>${labels[0]}</b></span>`);
+  const bar = `<div class="part-bar"><span>${parts.length} parts</span>${labels.map((n,i)=>`<button type="button" class="part-btn" data-action="series-part" data-i="${i}" aria-pressed="${i===0}" title="${esc(parts[i].l.title)}">${n}</button>`).join('')}</div>`;
+  return h.replace('<div class="card-actions">', bar + '<div class="card-actions">');
+}
+function pickSeriesPart(btn){
+  const card = btn.closest('.series-card'); if (!card) return;
+  const p = JSON.parse(card.dataset.parts || '[]')[+btn.dataset.i]; if (!p) return;
+  card.querySelectorAll('.part-btn').forEach(b=>b.setAttribute('aria-pressed', b===btn));
+  card.querySelectorAll('[data-id]').forEach(el=>{ el.dataset.id = p.id; });
+  card.querySelectorAll('a.btn-primary, a.thumb').forEach(a=>{ a.href = p.url; });
+  const b = card.querySelector('.nbadge.sb b'); if (b) b.textContent = p.n;
+  const h = card.querySelector('h4'); if (h) h.title = p.title;
+}
 function cardHTML(l){
   const tags = [];
-  if (level==='ALL' || level==='MINE') (l._cats && l._cats.length ? l._cats : [l.category]).forEach(c => tags.push(`<span class="tag">${esc(c)}</span>`));
+  /* the level is always shown, in the same place: on the picture (or next to the title when there is no picture) */
+  (l._cats && l._cats.length && (level==='ALL' || level==='MINE') ? l._cats : [l.category]).forEach(c => {
+    if (c==='Exams' && l.exam) tags.push(`<span class="tag exam">${esc(l.exam)}</span>`);
+    else if (c) tags.push(`<span class="tag lvl">${esc(c)}</span>`);
+  });
   if (ROLE==='partner' && l.owner) tags.unshift(`<span class="tag mine">Mine</span>`);
-  if (l.category==='Exams' && l.exam && (level==='ALL' || exam==='ALL')) tags.push(`<span class="tag exam">${esc(l.exam)}</span>`);
+  if (BROKEN.has(l.id)) tags.push(`<span class="tag broken" title="This address did not answer at the last weekly check – open it to see if it still works">Check link</span>`);
   const isNew = l.created && (Date.now() - new Date(l.created).getTime()) < 14*864e5;
   return `<article class="card ${sk(l.subcategory).cls}${selecting && selected.has(l.id) ? ' is-selected' : ''}">
     ${isNew ? '<span class="new-flag" title="Added in the last two weeks">NEW</span>' : ''}
     ${selecting ? `<label class="sel-box" title="Select"><input type="checkbox" data-sel="${esc(l.id)}" ${selected.has(l.id)?'checked':''} aria-label="Select ${esc(l.title)}"></label>` : ''}
-    ${NO_COVER.has(l.subcategory) ? '' : thumbHTML(l.url, l.image, l.title, l.category, l.subcategory)}
+    ${NO_COVER.has(l.subcategory) ? '' : thumbHTML(l.url, l.image, l.title, l.category, l.subcategory).replace(/<\/a>\s*$/, (tags.length ? `<span class="card-tags on-pic">${tags.join('')}</span>` : '') + '</a>')}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tags.length?`<div class="card-tags">${tags.join('')}</div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
     <p class="notes" title="${esc(String(l.notes||'').trim() || descFor(l))}">${esc(String(l.notes||'').trim() || descFor(l))}</p>
@@ -3661,7 +3742,7 @@ const SKILL_DESC = {'cae:mock':'CAE mock exam practice', presentation:'Presentat
   reading:'Reading practice', writing:'Writing practice', 'cultural corner':'Culture and background', 'sample tests':'Exam-style practice test'};
 function descFor(l){
   const t = ((l.url||'') + ' ' + (l.title||'')).toLowerCase();
-  for (const [re, d] of APP_DESC) if (re.test(t)) return d;
+  if (!isExternal(l.url) || builtinFor(l.url)) for (const [re, d] of APP_DESC) if (re.test(t)) return d;   /* only your own apps */
   const s = String(l.subcategory || l.skill || ''), cat = String(l.category || '');
   if (SKILL_DESC[s]) return SKILL_DESC[s];
   if (CAT_DESC[cat]) return CAT_DESC[cat];
@@ -3752,7 +3833,7 @@ function renderLibraryCore(){
       <div class="band-head"><span class="emoji" aria-hidden="true">${NO_SKILL[cat]}</span><h3>${esc(cat)}</h3>
         <span class="n">${items.length}</span>
         <button class="add" data-action="add-link" data-level="${esc(cat)}" data-skill="general">${icon('plus')}Add</button>${items.length ? `<button class="add give" data-action="give-folder" data-skill="cat:${esc(cat)}" title="Give this folder to students">${icon('invite')}Give</button>` : ''}</div>
-      ${items.length ? `<div class="band-grid">${items.map(cardHTML).join('')}</div>` : `<p class="band-empty">No links here yet.</p>`}
+      ${items.length ? `<div class="band-grid">${seriesCards(items)}</div>` : `<p class="band-empty">No links here yet.</p>`}
     </section>`;
   let bands = '';
   if (NO_SKILL[level]){
@@ -3763,7 +3844,7 @@ function renderLibraryCore(){
       <div class="band-head"><span class="emoji" aria-hidden="true">${S.emoji}</span><h3>${esc(S.label)}</h3>
         <span class="n">${items.length}</span>
         <button class="add" data-action="add-link" data-skill="${esc(s)}">${icon('plus')}Add</button>${items.length || kids ? `<button class="add give" data-action="give-folder" data-skill="${esc(s)}" title="Give this ${sub?'sub-folder':'folder'} to students">${icon('invite')}Give</button>` : ''}</div>
-      ${items.length ? folderGrid(s, `<div class="band-grid">${items.map(cardHTML).join('')}</div>`) : (kids ? '' : `<p class="band-empty">Nothing here yet.</p>`)}
+      ${items.length ? folderGrid(s, `<div class="band-grid">${seriesCards(items)}</div>`) : (kids ? '' : `<p class="band-empty">Nothing here yet.</p>`)}
       ${kids}
     </section>`; };
     for (const b of blocksOf(order)){
@@ -4736,6 +4817,7 @@ async function addApps(){
 document.addEventListener('click', e=>{
   const t = e.target.closest('[data-action]'); if (!t || document.body.classList.contains('student-mode')) return;
   const a = t.dataset.action, id = t.dataset.id;
+  if (a==='series-part'){ pickSeriesPart(t); return; }
   if (a==='go'){ if (typeof pv!=='undefined' && pv) exitPreview(); go(t.dataset.view); }
   else if (a==='level'){ level = t.dataset.level; exam='ALL'; skill='ALL'; renderLibrary(); }
   else if (a==='exam'){ exam = t.dataset.exam; renderLibrary(); }
@@ -7243,6 +7325,7 @@ async function enterTeacher(){
   const back = takeReturnState('teacher');
   if (back){ level = back.level || 'ALL'; exam = back.exam || 'ALL'; skill = back.skill || 'ALL'; go(back.view || 'library'); restoreScroll(back.y); }
   else go('library');
+  setTimeout(()=>checkLinks(), 8000);
 }
 async function startTeacher(){
   sb = supabase.createClient(projectUrl, SUPABASE_ANON_KEY, {auth:{storageKey:'lh-teacher', persistSession:true}});
@@ -7404,7 +7487,7 @@ function plainButtons(root){
   const list = root.matches?.('button,a.btn,.add') ? [root] : [];
   root.querySelectorAll?.('button,a.btn,.add').forEach(b=>list.push(b));
   list.forEach(b=>{
-    if (b.classList.contains('btn-icon') || b.classList.contains('tab') || b.closest('.lact')) return;
+    if (b.classList.contains('btn-icon') || b.classList.contains('tab') || b.closest('.lact,.top-actions')) return;   /* top bar: the words are hidden on phones, so the symbol stays there */
     const pics = b.querySelectorAll(':scope > svg.i, :scope > img.wi'); if (!pics.length) return;
     const words = [...b.childNodes].filter(n=>!(n.nodeType===1 && n.matches('svg.i,img.wi'))).map(n=>n.textContent).join('').trim();
     if (!words) return;
@@ -7471,12 +7554,35 @@ function rgbHsl(r, g, b){
   const h = mx===r ? ((g-b)/d + (g<b?6:0)) : mx===g ? ((b-r)/d + 2) : ((r-g)/d + 4);
   return [h*60, sl, l];
 }
+/* ================= weekly link check: marks apps whose address no longer answers ================= */
+let BROKEN = new Set();
+try { BROKEN = new Set((JSON.parse(localStorage.getItem('lh_linkcheck') || '{}').broken) || []); } catch(e){}
+async function checkLinks(force){
+  if (ROLE!=='owner' || document.body.classList.contains('student-mode')) return;
+  let last = 0; try { last = (JSON.parse(localStorage.getItem('lh_linkcheck') || '{}').ts) || 0; } catch(e){}
+  if (!force && Date.now() - last < 7*864e5) return;
+  const list = (data.links||[]).filter(l => /^https?:/i.test(l.url||'')), broken = [];
+  const one = async l => {
+    try {
+      const u = new URL(l.url);
+      if (u.origin === location.origin){ const r = await fetch(u.href, {method:'HEAD', cache:'no-store'}); if (r.status === 404 || r.status === 410) broken.push(l.id); }
+      else await fetch(u.href, {method:'HEAD', mode:'no-cors', cache:'no-store'});   /* other sites: only a site that does not exist at all can be noticed */
+    } catch(e){ broken.push(l.id); }
+  };
+  for (let i = 0; i < list.length; i += 4) await Promise.all(list.slice(i, i+4).map(one));
+  if (!navigator.onLine || broken.length > Math.max(5, list.length * 0.3)) return;   /* that many failures means the connection was down, not the links */
+  try { localStorage.setItem('lh_linkcheck', JSON.stringify({ts:Date.now(), broken})); } catch(e){}
+  const before = BROKEN.size; BROKEN = new Set(broken);
+  if (broken.length && broken.length !== before) toast(`${broken.length} link${broken.length>1?'s':''} may not work any more – marked “Check link” on the tile`);
+  if (view === 'library') renderLibrary();
+}
 let seriesBusy = false;
 function decorateSeries(){
   seriesBusy = false;
   const groups = new Map(), all = [];
   document.querySelectorAll('.thumb.loaded').forEach(th=>{
     const img = th.querySelector(':scope > img'); if (!img || !img.src || !th.offsetParent) return;
+    if (th.querySelector(':scope > .nbadge.sb') || th.classList.contains('ext-thumb')){ all.push({th, img}); return; }
     const box = th.closest('.band-grid,.cards,.grid,.list,section,.panel,main') || document.body;
     const title = (th.parentElement.querySelector('h4,.ltitle')?.textContent || '').trim();
     if (!groups.has(box)) groups.set(box, new Map());
@@ -7501,11 +7607,12 @@ function decorateSeries(){
       b.innerHTML = `<img src="icons/${n % 2 ? 'badge-blank2' : 'badge-blank'}.webp" alt=""><b>${n}</b>`;
     });
   }));
-  document.querySelectorAll('.thumb > .nbadge').forEach(b=>{ if (!seen.has(b.parentElement)) b.remove(); });
+  document.querySelectorAll('.thumb > .nbadge:not(.sb)').forEach(b=>{ if (!seen.has(b.parentElement)) b.remove(); });
+  document.querySelectorAll('.thumb > .nbadge.sb').forEach(b=>{ if (!b.dataset.c){ b.dataset.c = 1; badgeColour(b.parentElement.querySelector(':scope > img'), b, b.closest('.card')?.querySelector('h4')?.textContent || ''); } });
   document.querySelectorAll('.thumb[data-sv]').forEach(th=>{ if (!seen.has(th)) delete th.dataset.sv; });
   /* all watercolour tiles use the paper-free copy on the same off-white background */
   all.forEach(({th, img})=>{
-    const m = img.src.match(/\/(previews|previews-paper)\/(((art|gen|kid|pro|fold)-[^/]+)|barbaralangszabo-collab-github-io-learning-hub-library-film-lessons\.webp)$/);
+    const m = img.src.match(/\/(previews|previews-paper)\/(((art|gen|kid|pro|fold|ext)-[^/]+)|barbaralangszabo-collab-github-io-learning-hub-library-film-lessons\.webp)$/);
     if (!m) { th.classList.remove('cream','tint'); return; }
     if (m[1] !== 'previews-paper') img.src = img.src.replace('/' + m[1] + '/', '/previews-paper/');
     th.classList.add('cream'); th.classList.remove('tint');
