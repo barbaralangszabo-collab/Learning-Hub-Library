@@ -1265,6 +1265,17 @@ body{background:var(--bg)!important}
 .tm-libres button{text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;font-family:var(--ui)}
 .tm-libres small{color:var(--ink-soft)}
 .linkish{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+/* Pioneer Extra Practice section (AKG library) */
+.pioneer-sec .px-head h2{margin:0 0 4px;font-family:var(--ui);font-size:1.35rem;color:var(--ink)}
+.pioneer-sec .px-head p{margin:0 0 16px;color:var(--ink-soft);font-size:.95rem;max-width:70ch}
+.px-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.px-card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--pc,#16A34A);border-radius:16px;padding:14px 16px 16px;box-shadow:var(--shadow)}
+.px-card h3{margin:0;font-family:var(--ui);font-size:1.12rem;color:var(--ink)}
+.px-used{margin:2px 0 10px;font-size:.85rem;color:var(--ink-soft)}
+.px-link{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:600}
+a.px-link:hover{border-color:var(--pc,#16A34A)}
+.px-link .px-go{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.px-link.off{opacity:.7;font-weight:500}
 </style>
 </head>
 <body>
@@ -3455,7 +3466,8 @@ function renderLevels(){
   const btn = lv => `<button class="level-btn" data-action="level" data-level="${esc(lv)}" aria-pressed="${level===lv}">
       <span>${lv==='ALL'?'All links':lv==='MINE'?'⭐ My own links':esc(lv)}</span><span class="n">${count(lv)}</span></button>`;
   $('levelNav').innerHTML = `<h2>Levels</h2>${btn('ALL')}${ROLE==='partner' ? btn('MINE') : ''}<div class="level-sep"></div>
-    ${LEVELS.slice(0,MAIN_LEVELS).map(btn).join('')}<div class="level-sep"></div>${btn('Exams')}<div class="level-sep"></div>${LEVELS.slice(MAIN_LEVELS+1).map(btn).join('')}`;
+    ${LEVELS.slice(0,MAIN_LEVELS).map(btn).join('')}<div class="level-sep"></div>${btn('Exams')}<div class="level-sep"></div>${LEVELS.slice(MAIN_LEVELS+1).map(btn).join('')}
+    ${akgLibrary() ? `<div class="level-sep"></div><button class="level-btn" data-action="level" data-level="${PIONEER_SECTION}" aria-pressed="${level===PIONEER_SECTION}"><span>📘 Pioneer Extra Practice</span><span class="n">${EXTRA_BOOKS.length}</span></button>` : ''}`;
 }
 function renderExamTabs(){
   const box = $('examTabs');
@@ -3566,6 +3578,7 @@ const akgSkip = l => AKG_SKIP_LEVELS.includes(l.category) || AKG_SKIP_SUBS.inclu
 const akgLibrary = () => ROLE==='colleague' || (ROLE==='owner' && hubMode==='akg');
 function renderLibrary(){
   seriesSort(data.links);
+  if (level===PIONEER_SECTION && !akgLibrary()){ level = 'ALL'; skill = 'ALL'; }
   if (!akgLibrary()){
     if (AKG_ONLY_LEVELS.includes(level)){ level = 'ALL'; skill = 'ALL'; }
     const all = data.links; data.links = all.filter(l=>!AKG_ONLY_LEVELS.includes(l.category));
@@ -3582,6 +3595,7 @@ function renderLibrary(){
   document.querySelectorAll('#levelNav .level-btn').forEach(b=>{ if (AKG_SKIP_LEVELS.includes(b.dataset.level)) b.remove(); });
 }
 function renderLibraryCore(){
+  if (level===PIONEER_SECTION){ renderLevels(); $('examTabs').hidden = true; $('skillChips').hidden = true; $('bands').innerHTML = pioneerHTML(); return; }
   renderLevels(); renderExamTabs(); renderChips();
   { const n = data.links.filter(l=>!l.image && !builtinFor(l.url)).length, b = $('findPics'); if (b){ b.hidden = !n; b.textContent = `🖼 Find pictures (${n})`; } }
   if (!data.links.length){
@@ -5276,9 +5290,12 @@ function courseBookHTML(c){
     : `<div class="cb-file"><span aria-hidden="true">${/\.pdf$/i.test(f.name) ? '📕' : /\.(docx?|odt)$/i.test(f.name) ? '📝' : /\.(mp3|m4a|wav)$/i.test(f.name) ? '🎧' : /\.(pptx?|key)$/i.test(f.name) ? '📊' : '📄'}</span>
       <button type="button" class="link-btn" data-action="cb-open" data-path="${esc(f.path)}">${esc(f.name)}</button><small>${esc(f.date||'')}</small>
       <button type="button" class="btn-icon del" data-action="cb-del" data-path="${esc(f.path)}" aria-label="Delete ${esc(f.name)}" title="Delete">${icon('trash')}</button></div>`;
-  const group = (kind, label, empty) => { const fs = files.filter(f=>f.kind===kind);
+  const xk = xmBookOf(c.id, b), xb = EXTRA_BOOKS.find(x=>x.key===xk), px = (xb && PIONEER[xk]) || {};
+  const autoRow = (em, t, u) => `<div class="cb-file"><span aria-hidden="true">${em}</span><a class="link-btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><small>from Pioneer Extra Practice – on the class page automatically</small></div>`;
+  const autos = {book: px.book ? autoRow('💻', 'Multimedia book', px.book) : '', supp: px.practice ? autoRow('🎯', 'Extra Practice', px.practice) : ''};
+  const group = (kind, label, empty) => { const fs = files.filter(f=>f.kind===kind), extraRow = autos[kind] || '';
     return `<div class="cb-group"><div class="cb-head"><h4>${label}</h4><button type="button" class="btn btn-outline btn-sm" data-action="cb-upload" data-kind="${kind}">${icon('plus')}Upload</button><button type="button" class="btn btn-outline btn-sm" data-action="cb-link" data-kind="${kind}">${icon('plus')}Link</button></div>
-      ${fs.length ? fs.map(row).join('') : `<p class="band-empty">${empty}</p>`}</div>`; };
+      ${extraRow}${fs.length ? fs.map(row).join('') : (extraRow ? '' : `<p class="band-empty">${empty}</p>`)}</div>`; };
   return `<section class="coursebook"><div class="cb-top"><h3>📘 ${b.title ? esc(b.title) : 'Coursebook'}</h3>
       <button type="button" class="btn btn-outline btn-sm" data-action="cb-title">${icon('edit')}${b.title ? 'Rename' : 'Name the coursebook'}</button></div>
     <div class="cb-cols">${group('book', 'Coursebook', 'Upload the coursebook (PDF) or add the link to its multimedia version.')}${group('supp', 'Supplementary material', 'The material we make for the coursebook goes here.')}</div>
@@ -5286,9 +5303,28 @@ function courseBookHTML(c){
 }
 /* extra material: lessons made for the coursebook, put on dates for each class */
 const EXTRA_BOOKS = [
-  {key:'pioneer-b1plus', title:'Pioneer B1+'},
-  {key:'pioneer-preint', title:'Pioneer Pre-Intermediate'}];
+  {key:'pioneer-preint', title:'Pioneer Pre-Intermediate'},
+  {key:'pioneer-b1plus', title:'Pioneer B1+'}];
 const EXTRA_DEFAULT = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint'};
+/* Pioneer Extra Practice: one card per coursebook level – shown in the AKG library and used by the class pages.
+   book = the students' multimedia book link (paste it between the quotes), practice = the extra practice app */
+const PIONEER_SECTION = 'PIONEER';
+const PIONEER = {
+  'pioneer-preint': {colour:'#16A34A', book:'', practice:'https://barbaralangszabo-collab.github.io/pioneer-extra-practice-pre-intermediate/'},
+  'pioneer-b1plus': {colour:'#0284C7', book:'', practice:''}
+};
+const pxUsedBy = key => AKG_CLASSES.filter(c=>(ROLE==='owner' ? xmBookOf(c.id, courseOf(c.id)) : EXTRA_DEFAULT[c.id])===key).map(c=>c.title).join(', ');
+function pioneerHTML(){
+  const row = (em, label, url, off) => url
+    ? `<a class="px-link" href="${esc(url)}" target="_blank" rel="noopener"><span aria-hidden="true">${em}</span><span>${label}</span><span class="px-go">Open ↗</span></a>`
+    : `<div class="px-link off"><span aria-hidden="true">${em}</span><span>${label}</span><span class="px-go">${off}</span></div>`;
+  return `<section class="pioneer-sec"><div class="px-head"><h2>📘 Pioneer Extra Practice</h2>
+      <p>Everything for each Pioneer coursebook in one place: the students' multimedia book and the extra practice app. A class that uses a book gets both on its class page automatically.</p></div>
+    <div class="px-grid">${EXTRA_BOOKS.map(b=>{ const p = PIONEER[b.key] || {}, used = pxUsedBy(b.key);
+      return `<article class="px-card" style="--pc:${esc(p.colour||'#16A34A')}"><h3>${esc(b.title)}</h3>${used ? `<p class="px-used">Used by ${esc(used)}</p>` : '<p class="px-used">&nbsp;</p>'}
+        ${row('💻', 'Multimedia book', p.book, 'Link coming soon')}
+        ${row('🎯', 'Extra Practice', p.practice, 'In preparation')}</article>`; }).join('')}</div></section>`;
+}
 const xmLoading = {};
 function xmBookOf(cid, b){ return b.extra === undefined ? (EXTRA_DEFAULT[cid] || '') : b.extra; }
 function xmLessons(key){
@@ -6784,10 +6820,12 @@ function classPagePayload(c){
   const groups = {};
   seriesSort(items).forEach(l=>{ const f = classFolderOf(l); (groups[f] = groups[f] || []).push({t:l.title, u:l.url, p:pic(l)}); });
   const order = [...CLASS_FOLDERS, ...Object.keys(groups).filter(f=>!CLASS_FOLDERS.includes(f))];
-  const key = xmBookOf(c.id, b), bk = EXTRA_BOOKS.find(x=>x.key===key);
+  const key = xmBookOf(c.id, b), bk = EXTRA_BOOKS.find(x=>x.key===key), px = (bk && PIONEER[key]) || {};
   return {title:c.title, level:c.level, emoji:c.emoji,
-    book:(b.files||[]).filter(f=>f.url).map(f=>({t:f.name, u:f.url, k:f.kind})),
-    extra: bk ? {t:bk.title, u:`${key}/vocabulary.html`} : null,
+    book:[...(px.book ? [{t:`${bk.title} – multimedia book`, u:px.book, k:'book'}] : []),
+          ...(px.practice ? [{t:`${bk.title} – Extra Practice`, u:px.practice, k:'practice'}] : []),
+          ...(b.files||[]).filter(f=>f.url).map(f=>({t:f.name, u:f.url, k:f.kind}))],
+    extra: bk && !px.practice ? {t:bk.title, u:`${key}/vocabulary.html`} : null,
     sections: order.filter(f=>groups[f]).map(f=>({k:f, label:sk(f).label, emoji:sk(f).emoji, items:groups[f]}))};
 }
 const cpOf = cid => (data.classPages||[]).find(x=>x.class_id===cid);
@@ -6832,7 +6870,7 @@ async function startClassPage(code){
   box.innerHTML = `<div class="cp-page">
     <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
     ${(d.tests||[]).length ? `<section class="cp-sec cp-tests"><h3>📝 Tests to do now</h3>${d.tests.map(t=>`<a class="cp-test" href="#t=${esc(t.code)}&u=${esc(projectRef())}"><b>${esc(t.title)}</b><small>${esc(fmtDate(t.date))}</small><span>Start ➜</span></a>`).join('')}</section>` : ''}
-    ${(d.book||[]).length || d.extra ? `<section class="cp-sec"><h3>📘 Coursebook</h3><div class="cp-row">${(d.book||[]).map(b=>`<a class="btn btn-outline" href="${esc(b.u)}" target="_blank" rel="noopener">${b.k==='book' ? '💻' : '🔗'} ${esc(b.t)}</a>`).join('')}
+    ${(d.book||[]).length || d.extra ? `<section class="cp-sec"><h3>📘 Coursebook</h3><div class="cp-row">${(d.book||[]).map(b=>`<a class="btn ${b.k==='practice' ? 'btn-primary' : 'btn-outline'}" href="${esc(b.u)}" target="_blank" rel="noopener">${b.k==='practice' ? '🎯' : b.k==='book' ? '💻' : '🔗'} ${esc(b.t)}</a>`).join('')}
       ${d.extra ? `<a class="btn btn-primary" href="${esc(d.extra.u)}" target="_blank" rel="noopener">✍️ ${esc(d.extra.t)} – vocabulary &amp; grammar practice</a>` : ''}</div></section>` : ''}
     ${(d.sections||[]).map(x=>`<section class="cp-sec"><h3>${esc(x.emoji||'')} ${esc(x.label||x.k)}</h3><div class="cp-grid">${x.items.map(tile).join('')}</div></section>`).join('')
       || '<p class="hint">Your teacher hasn’t added any apps yet.</p>'}
