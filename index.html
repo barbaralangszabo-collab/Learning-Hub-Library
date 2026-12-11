@@ -152,7 +152,8 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .band{background:var(--sk);border-radius:22px;padding:12px 14px 14px;border:1px solid color-mix(in srgb,var(--sk-ink) 12%,transparent)}
 .band-head{display:flex;align-items:center;gap:10px;margin:0 4px 10px;color:var(--sk-ink)}
 .band-head .emoji{font-size:1.25rem;line-height:1}
-.band-head .emoji img.wi{width:2.4em;height:2.4em;margin:-.45em 0;vertical-align:middle}
+/* sections are marked by their colour bar and title only: no icons on section headings or skill labels */
+.band-head .emoji,.group-head .emoji,.chip > span[aria-hidden="true"]:first-child,.mat-row > span[aria-hidden="true"]:first-child{display:none!important}
 .group-head .emoji img.wi{width:2.1em;height:2.1em;margin:-.3em 0;vertical-align:middle}
 .pioneer-sec .px-head h2{display:flex;align-items:center;gap:.35em}
 .pioneer-sec .px-head h2 img.wi{width:2.9em;height:2.9em;margin:-.55em 0}
@@ -1191,7 +1192,7 @@ body{background:var(--bg)!important}
 .band-head h3{color:var(--sk-ink)!important}
 .band{box-shadow:0 1px 2px rgba(31,42,51,.04),0 8px 20px -14px rgba(31,42,51,.18)!important}
 .tab,.levels,.panel,.class-tile,.hero{box-shadow:0 1px 2px rgba(31,42,51,.04),0 8px 20px -16px rgba(31,42,51,.16)!important}
-:root{--speaking:#DDF4F1;--speaking-ink:#17736C;--vocabulary:#FFEADF;--vocabulary-ink:#A85A2E;--grammar:#E6E9F8;--grammar-ink:#4A55A0;--listening:#DFEEFA;--listening-ink:#2565A0;--reading:#E0F3EA;--reading-ink:#2C7356;--writing:#FFF2D3;--writing-ink:#8E6508;--culture:#F3ECE4;--culture-ink:#7A5A44;--tests:#E8EDF2;--tests-ink:#4A5C70;}
+:root{--speaking:#DDF4F1;--speaking-ink:#17736C;--vocabulary:#FFEADF;--vocabulary-ink:#A85A2E;--grammar:#EEE7F9;--grammar-ink:#6A4FA3;--listening:#DFEEFA;--listening-ink:#2565A0;--reading:#E9F2DC;--reading-ink:#4F7034;--writing:#FFF2D3;--writing-ink:#8E6508;--culture:#F3ECE4;--culture-ink:#7A5A44;--tests:#F8E8EE;--tests-ink:#9A4F69;--general:#ECEFF2;--general-ink:#4E5D68;}
 /* ---------- shop-window library: wider page, bigger tiles, bolder names ---------- */
 .top-inner,.tabs,main,.rem-banner{max-width:1440px}
 .band{padding-bottom:16px}
@@ -7372,7 +7373,7 @@ const EMOJI_ICONS = {
 };
 const EMOJI_RE = new RegExp('(' + Object.keys(EMOJI_ICONS).map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')️?', 'gu');
 /* where the watercolour icons stay: main tabs, section headings, class hubs and dashboard heads */
-const ICON_KEEP = '.tab .em,.hub-emoji,.band-head .emoji,.group-head .emoji,.px-head h2,.hub-tile .e,.dash-head .e,.fallback,.brand';
+const ICON_KEEP = '.tab .em,.hub-emoji,.hub-tile .e,.dash-head .e,.fallback,.brand';
 const ICON_SKIP = new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','OPTION','SELECT','OPTGROUP','TITLE','NOSCRIPT','CODE','PRE']);
 function iconizeText(node){
   const t = node.nodeValue; EMOJI_RE.lastIndex = 0; if (!t || !EMOJI_RE.test(t)) return;
