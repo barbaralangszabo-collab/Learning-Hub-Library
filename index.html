@@ -1090,7 +1090,8 @@ body:has(#gateView:not([hidden]) > .loading) .site-foot{display:none}
 .band.covered .card-top{flex:1 1 300px;min-width:0;align-items:center;flex-wrap:wrap;row-gap:2px}
 .band.covered .card h4{font-size:1.02rem;margin:0;display:block!important;-webkit-line-clamp:unset;min-height:0!important;overflow:visible;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
 .band.covered .card-tags{flex:0 0 auto;max-width:none;justify-content:flex-start}
-.band.covered .card .url,.band.covered .card .notes{display:none}
+.band.covered .card .url{display:none}
+.band.covered .card .notes{order:2;flex:1 1 100%;margin:0;font-size:.85rem;-webkit-line-clamp:1}
 .band.covered .card-actions{flex:0 0 auto;margin:0}
 .band.covered .card .new-flag{position:static;order:-1}
 .fold-row{display:grid;grid-template-columns:minmax(200px,30%) 1fr;gap:14px;align-items:start}
@@ -3584,7 +3585,7 @@ function cardHTML(l){
     ${NO_COVER.has(l.subcategory) ? '' : thumbHTML(l.url, l.image, l.title, l.category, l.subcategory)}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tags.length?`<div class="card-tags">${tags.join('')}</div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
-    <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes || descFor(l))}</p>
+    <p class="notes" title="${esc(String(l.notes||'').trim() || descFor(l))}">${esc(String(l.notes||'').trim() || descFor(l))}</p>
     <div class="card-actions">
       <a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${icon('open')}Open</a>
       <span class="spacer"></span>
@@ -3642,15 +3643,23 @@ const APP_DESC = [
   [/happiness|emotions|education-c1|health-c1|technology-society/, 'Topic vocabulary and discussion'],
   [/trial-landing/, 'Trial lesson']
 ];
-const SKILL_DESC = {speaking:'Speaking practice', grammar:'Grammar practice', listening:'Listening practice', podcasts:'Podcast listening', vocabulary:'Vocabulary practice',
+const CAT_DESC = {'Films':'Film lesson with tasks', 'Summer Camp':'Summer camp material', 'Baking with Alice':'Baking-class English for children'};
+const SKILL_DESC = {'cae:mock':'CAE mock exam practice', presentation:'Presentation skills practice', hr:'HR English practice', office:'Office communication English',
+  jeweller:'Business English for jewellers', hairdresser:'Salon English for hairdressers', speaking:'Speaking practice', grammar:'Grammar practice', listening:'Listening practice', podcasts:'Podcast listening', vocabulary:'Vocabulary practice',
   reading:'Reading practice', writing:'Writing practice', 'cultural corner':'Culture and background', 'sample tests':'Exam-style practice test'};
 function descFor(l){
   const t = ((l.url||'') + ' ' + (l.title||'')).toLowerCase();
   for (const [re, d] of APP_DESC) if (re.test(t)) return d;
-  const s = String(l.subcategory || l.skill || '');
+  const s = String(l.subcategory || l.skill || ''), cat = String(l.category || '');
   if (SKILL_DESC[s]) return SKILL_DESC[s];
-  const S = SKILLS[s]; if (S && s.startsWith('ext:')) return S.label + ' resource';
-  return '';
+  if (CAT_DESC[cat]) return CAT_DESC[cat];
+  const S = SKILLS[s];
+  if (S && s.startsWith('ext:')) return S.label + ' resource';
+  if (S && s.startsWith('eng:')) return 'Engineering English: ' + S.label;
+  if (S && s !== 'general') return S.label + ' practice';
+  let d = ''; try { d = new URL(l.url).hostname.replace(/^www\./,''); } catch(e){}
+  if (d && !/barbaralangszabo|vercel\.app|github\.io/.test(d)) return 'Website: ' + d;
+  return cat ? cat + ' practice app' : 'Practice app';
 }
 const natTitle = (a,b)=>String(a.title||'').localeCompare(String(b.title||''), 'en', {numeric:true, sensitivity:'base'});
 /* keep app series (Part 1, 2, 3 …) together and in order, wherever they appear */
@@ -4880,7 +4889,7 @@ function stCardHTML(l, done){
     ${NO_COVER.has(l.skill) ? '' : thumbHTML(l.url, l.image, l.title, l.category || l.level, l.skill)}
     <div class="card-top"><h4>${esc(l.title)}</h4>${tag?`<div class="card-tags"><span class="tag">${esc(tag)}</span></div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
-    <p class="notes" title="${esc(l.notes||'')}">${esc(l.notes || descFor(l))}</p>
+    <p class="notes" title="${esc(String(l.notes||'').trim() || descFor(l))}">${esc(String(l.notes||'').trim() || descFor(l))}</p>
     <div class="card-actions"><a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${icon('open')}Open</a><span class="spacer"></span>
       ${pv?`<button type="button" class="btn-icon del" data-pv="remove" data-id="${esc(l.id)}" aria-label="Remove ${esc(l.title)} for this student" title="Remove for this student">${icon('trash')}</button>`:''}
       <label class="done-toggle"><input type="checkbox" data-st="tick" value="${esc(l.id)}" ${done.has(l.id)?'checked':''} ${pv?'disabled':''}>Done</label></div>
