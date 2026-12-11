@@ -155,7 +155,7 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .band-head .emoji img.wi{width:2.4em;height:2.4em;margin:-.45em 0;vertical-align:middle}
 .group-head .emoji img.wi{width:2.1em;height:2.1em;margin:-.3em 0;vertical-align:middle}
 .pioneer-sec .px-head h2{display:flex;align-items:center;gap:.35em}
-.pioneer-sec .px-head h2 img.wi{width:2em;height:2em;margin:-.3em 0}
+.pioneer-sec .px-head h2 img.wi{width:2.9em;height:2.9em;margin:-.55em 0}
 .band-head h3{margin:0;font-family:var(--script);font-weight:700;font-size:1.65rem;line-height:1.1}
 .band-head .n{font-family:var(--ui);font-weight:700;font-size:.8rem;background:color-mix(in srgb,var(--surface) 70%,transparent);border-radius:999px;padding:2px 9px}
 .band-head .add{margin-left:auto;border:1.5px solid color-mix(in srgb,var(--sk-ink) 30%,transparent);background:color-mix(in srgb,var(--surface) 75%,transparent);color:var(--sk-ink);border-radius:999px;padding:5px 12px;font-family:var(--ui);font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;gap:5px}
@@ -1218,6 +1218,7 @@ body{background:var(--bg)!important}
 .card-actions .btn img.wi.gi{width:1.6em;height:1.6em}
 .card-actions .btn-icon img.wi.gi{width:1.55em;height:1.55em}
 .card-actions{container-type:inline-size}
+.band.covered .card-actions{container-type:normal}
 @container (max-width:270px){.card-actions .btn{padding:5px 8px}.card-actions .btn-icon img.wi.gi{width:1.4em;height:1.4em}}
 .card-actions [data-action="give-link"] img.wi.gi,.card-actions [data-action="copy-link"] img.wi.gi{transform:scale(1.18)}
 .card-actions .btn-icon svg{width:1.15em;height:1.15em}
@@ -1300,7 +1301,7 @@ a.px-link:hover{border-color:var(--pc,#16A34A)}
 .nbadge::before{content:"";position:absolute;inset:7%;border-radius:50%;background:var(--bc)}
 .nbadge img{mix-blend-mode:multiply}
 .nbadge img{position:absolute;inset:0;width:100%;height:100%}
-.nbadge b{position:relative;font:700 1.35rem/1 Georgia,'Times New Roman',serif;color:#fff;margin-top:1px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.nbadge b{position:relative;font:700 1.35rem/1 Georgia,'Times New Roman',serif;color:var(--bt,#fff);margin-top:1px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .lrow .nbadge{top:2px;right:2px;width:22px;height:22px}
 /* every watercolour tile sits on one light cream gradient; the parts of a series (same picture) each get their own light shade */
 .thumb.cream{background:linear-gradient(160deg,#fffffe 0%,#fcfbf8 60%,#f6f4ef 100%)}
@@ -7395,7 +7396,17 @@ function seriesNums(arr){
 }
 /* the number badge takes a soft tone from its own picture, so it matches the watercolour */
 const BADGE_TONE = {};
-function badgeColour(img, b){
+/* your own colour choices for particular series (checked first) */
+const BADGE_FIXED = [
+  [/cae.*picture|picture.*cae/i, '#3BB8B0'],                          /* CAE picture discussion: turquoise */
+  [/cae.*speak/i, '#F4AE6A'],                                         /* CAE Speaking: lighter, warmer orange */
+  [/vocabulary\s*build\w*.*b1\s*[-–]\s*b2/i, '#9FDCC6', '#2D5E50'],  /* Vocabulary Builder Suite B1–B2: light mint */
+  [/vocabulary\s*build/i, '#5E9ED6'],                                 /* other Vocabulary Builder / Building suites (B2+ …): blue */
+  [/word[\s-]*formation/i, '#C27C5F']                                 /* Word formation: soft terracotta */
+];
+function badgeColour(img, b, titles){
+  b.style.removeProperty('--bt');
+  for (const [re, c, ink] of BADGE_FIXED) if (re.test(titles || '')){ b.style.setProperty('--bc', c); if (ink) b.style.setProperty('--bt', ink); return; }
   if (!img) return;
   const key = img.src.split('/').pop();
   const set = c => b.style.setProperty('--bc', c);
@@ -7451,7 +7462,7 @@ function decorateSeries(){
       if (b && b.dataset.n === key) return;
       if (!b){ b = document.createElement('span'); b.className = 'nbadge'; b.setAttribute('aria-hidden','true'); th.appendChild(b); }
       b.dataset.n = key;
-      badgeColour(th.querySelector(':scope > img'), b);
+      badgeColour(th.querySelector(':scope > img'), b, arr.map(x=>x.title).join(' | '));
       b.innerHTML = `<img src="icons/${n % 2 ? 'badge-blank2' : 'badge-blank'}.webp" alt=""><b>${n}</b>`;
     });
   }));
