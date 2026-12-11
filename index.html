@@ -1552,7 +1552,7 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
           </ol>
           <h4>How cheating is made difficult</h4>
           <ul>
-            <li><b>Locked mode:</b> if a student switches tab or app, leaves full screen or reloads the page, the questions disappear and the screen says <i>Test paused – raise your hand</i>. Only the teacher can let them go on, by typing the 4-digit <b>🔑 Unlock code</b> shown next to each test (every test has its own code).</li>
+            <li><b>Locked mode:</b> if a student switches tab or app, leaves full screen or reloads the page, the questions disappear and the screen says <i>Test paused – raise your hand</i>. Only the teacher can let them go on, by typing the 4-digit <b>🔑 Unlock code</b> shown next to each test. Every test has its own random code, kept in the Hub's database: it is not in the students' page, so they can't look it up, and after 5 wrong tries a laptop has to wait 10 minutes.</li>
             <li><b>Visible warning:</b> after the first time a student leaves the test, an orange frame stays around their screen until they hand in, so you can see it while walking around.</li>
             <li><b>Recorded:</b> every time a student leaves is counted and shown with their result as <i>⚠ left the test 2×</i>; hover over it to see when and how.</li>
             <li><b>Different order for everyone:</b> each student gets the questions and the answer options in their own mixed order, so neighbours can't copy.</li>
@@ -6889,7 +6889,14 @@ async function loadClassTests(){
     data.classPages = cpg.error ? null : (cpg.data || []);
     ctReady = true; data.classTests = a.data || []; data.classResults = b.data || []; ctLastLoad = new Date();
   } catch(e){}
+  await ctLoadPins();
 }
+// Unlock codes live in the database (hub_class_test_pins); only signed-in teachers can read them.
+let ctPins = {}, ctPinsDb = false;
+async function ctLoadPins(){
+  try { const r = await sb.rpc('class_test_pins'); if (!r.error){ ctPinsDb = true; ctPins = {}; (r.data||[]).forEach(x=>ctPins[x.code] = x.pin); } } catch(e){}
+}
+const ctPinShown = code => ctPinsDb ? (ctPins[code] || '…') : ctPin(code);
 let ctSyncing = false;
 async function ctSyncRosters(cid){
   if (ctSyncing || !ctReady) return;
@@ -7047,7 +7054,7 @@ function classTestsHTML(c){
       <button type="button" class="btn btn-outline btn-sm" data-action="ct-print" data-id="${esc(r.code)}" data-v="A" title="Paper version, group A (questions in a mixed order)">🖨 A</button>
       <button type="button" class="btn btn-outline btn-sm" data-action="ct-print" data-id="${esc(r.code)}" data-v="B" title="Paper version, group B (another order)">🖨 B</button>
       <button type="button" class="btn-icon del" data-action="ct-del" data-id="${esc(r.code)}" aria-label="Delete this class test and its results" title="Delete">${icon('trash')}</button>
-      <span class="ct-pin" title="If a student's test pauses (they left the test page), type this code on their laptop to let them go on">🔑 Unlock code <b>${ctPin(r.code)}</b></span>
+      <span class="ct-pin" title="If a student's test pauses (they left the test page), type this code on their laptop to let them go on">🔑 Unlock code <b>${ctPinShown(r.code)}</b></span>
       ${open ? `<div class="ct-res">${res.length ? `<table class="res-table"><thead><tr><th>Name</th><th>Result</th><th>Handed in</th><th></th></tr></thead><tbody>
           ${res.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td><span class="pct ${pctClass(x.percent)}">${x.percent}%</span> <small>(${x.correct}/${x.total})</small>${+(x.answers||{})._leaves ? ` <small class="ct-left" title="${esc((x.answers||{})._leavelog||'')}">⚠ left the test ${+(x.answers||{})._leaves}×</small>` : ''}</td><td>${esc(fmtDate(x.submitted_at))}</td>
             <td><button type="button" class="btn btn-outline btn-sm" data-action="ct-ans" data-id="${esc(r.code)}" data-k="${esc(x.name_key)}">${ctAns===r.code+'|'+x.name_key ? 'Hide answers' : 'Answers'}</button>
@@ -7081,7 +7088,7 @@ async function ctNew(){
   const row = {code:ctCode(), test_id:tid, class_id:akgClass, test_date:date, roster:classMembers(akgClass).map(s=>s.name)};
   try { await q(sb.from('hub_class_tests').insert(row), 'Could not give the test'); } catch(e){ return; }
   data.classTests.push({...row, released:false, is_open:true, created_at:new Date().toISOString()});
-  renderClasses(); copyText(ctLink(row.code), 'Test link copied – paste it to the class (e.g. in Classroom or an email)');
+  await ctLoadPins(); renderClasses(); copyText(ctLink(row.code), 'Test link copied – paste it to the class (e.g. in Classroom or an email)');
 }
 async function ctToggle(code, field){
   const r = (data.classTests||[]).find(x=>x.code===code); if (!r) return;
@@ -7274,10 +7281,22 @@ function ctLockShow(){
   if (!ov){ ov = document.createElement('div'); ov.id = 'ctLock'; document.body.appendChild(ov); }
   ov.innerHTML = `<div class="box"><h2>Test paused</h2><p><b>You left the test page.</b> Raise your hand – your teacher will type the code so you can go on.</p>
     <p class="hint">Times you left the test: <b>${lk.leaves||0}</b></p>
-    <form id="ctUnlock"><input id="ctPinIn" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="····" aria-label="Teacher's unlock code"> <button class="btn btn-primary" type="submit">Go on</button></form></div>`;
-  $('ctUnlock').addEventListener('submit', e=>{ e.preventDefault();
-    if ($('ctPinIn').value.trim() === ctPin(ct.code)){ const k = ctLockGet(); k.paused = false; ctLockSave(k); ct.lastLeave = Date.now(); ctFull(); ctLockShow(); }
-    else { $('ctPinIn').classList.add('bad'); $('ctPinIn').value = ''; } });
+    <form id="ctUnlock"><input id="ctPinIn" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="····" aria-label="Teacher's unlock code"> <button class="btn btn-primary" type="submit">Go on</button></form><p class="hint" id="ctPinMsg" aria-live="polite"></p></div>`;
+  $('ctUnlock').addEventListener('submit', async e=>{ e.preventDefault();
+    const inp = $('ctPinIn'), pin = inp.value.trim(), msg = $('ctPinMsg'), btn = e.submitter || $('ctUnlock').querySelector('button');
+    if (!/^\d{4}$/.test(pin)){ inp.classList.add('bad'); return; }
+    btn.disabled = true; msg.textContent = 'Checking…';
+    let ok = false, info = '';
+    try {
+      const r = await sb.rpc('class_test_unlock', {p_code: ct.code, p_name: ct.name, p_pin: pin});
+      if (r.error && /PGRST202|42883|Could not find the function/i.test((r.error.code||'') + ' ' + (r.error.message||''))) ok = pin === ctPin(ct.code); // database step not installed yet
+      else if (r.error) info = 'No connection – check the Wi-Fi and try again.';
+      else if (r.data === null) info = 'Too many wrong codes. Wait a few minutes, then try again.';
+      else ok = r.data === true;
+    } catch(_){ info = 'No connection – check the Wi-Fi and try again.'; }
+    btn.disabled = false;
+    if (ok){ const k = ctLockGet(); k.paused = false; ctLockSave(k); ct.lastLeave = Date.now(); ctFull(); ctLockShow(); }
+    else { inp.classList.add('bad'); inp.value = ''; msg.textContent = info || 'That code is not right.'; inp.focus(); } });
   setTimeout(()=>{ const i = $('ctPinIn'); if (i) i.focus(); }, 50);
 }
 function ctLockArm(){
