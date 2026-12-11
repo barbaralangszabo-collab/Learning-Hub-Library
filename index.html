@@ -5307,7 +5307,7 @@ const EXTRA_BOOKS = [
   {key:'pioneer-b1plus', title:'Pioneer B1+'}];
 const EXTRA_DEFAULT = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint'};
 /* Pioneer Extra Practice: one card per coursebook level – shown in the AKG library and used by the class pages.
-   book = the students' multimedia book link (paste it between the quotes), practice = the extra practice app */
+   practice = the extra practice app; book = an optional online book link (empty: not shown) */
 const PIONEER_SECTION = 'PIONEER';
 const PIONEER = {
   'pioneer-preint': {colour:'#16A34A', book:'', practice:'https://barbaralangszabo-collab.github.io/pioneer-extra-practice-pre-intermediate/'},
@@ -5319,10 +5319,10 @@ function pioneerHTML(){
     ? `<a class="px-link" href="${esc(url)}" target="_blank" rel="noopener"><span aria-hidden="true">${em}</span><span>${label}</span><span class="px-go">Open ↗</span></a>`
     : `<div class="px-link off"><span aria-hidden="true">${em}</span><span>${label}</span><span class="px-go">${off}</span></div>`;
   return `<section class="pioneer-sec"><div class="px-head"><h2>📘 Pioneer Extra Practice</h2>
-      <p>Everything for each Pioneer coursebook in one place: the students' multimedia book and the extra practice app. A class that uses a book gets both on its class page automatically.</p></div>
+      <p>The extra practice app for each Pioneer coursebook, in one place. A class that uses a book gets its app on the class page automatically.</p></div>
     <div class="px-grid">${EXTRA_BOOKS.map(b=>{ const p = PIONEER[b.key] || {}, used = pxUsedBy(b.key);
       return `<article class="px-card" style="--pc:${esc(p.colour||'#16A34A')}"><h3>${esc(b.title)}</h3>${used ? `<p class="px-used">Used by ${esc(used)}</p>` : '<p class="px-used">&nbsp;</p>'}
-        ${row('💻', 'Multimedia book', p.book, 'Link coming soon')}
+        ${p.book ? row('💻', 'Multimedia book', p.book, '') : ''}
         ${row('🎯', 'Extra Practice', p.practice, 'In preparation')}</article>`; }).join('')}</div></section>`;
 }
 const xmLoading = {};
