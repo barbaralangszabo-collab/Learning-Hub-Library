@@ -342,6 +342,27 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .lw-group summary{cursor:pointer;font-family:var(--ui);font-weight:700}
 .lw-group ul{margin:8px 0 2px;padding-left:18px}.lw-group li{margin:4px 0}
 .lw-group .btn-icon{vertical-align:middle}
+.lw-sum{text-align:center;font-family:var(--ui);color:var(--ink-soft);font-size:.88rem;margin:0 0 10px}
+.lw-card.done{cursor:default}.lw-next{font-family:var(--ui);font-size:.72rem;color:var(--ink-soft);margin-left:4px}.lw-next.due{color:#1f8f79;font-weight:800}
+.st-next{background:var(--surface);border:1px solid var(--line);border-left:5px solid #2bb59a;border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.st-next h3{margin:0 0 4px;font-size:1.05rem}.st-next .hint{margin:0 0 8px}
+.st-next-list{display:flex;flex-wrap:wrap;gap:8px}
+.st-next-a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-decoration:none;color:inherit;min-width:180px;position:relative;background:#fbfefd}
+.st-next-a span{font-family:var(--ui);font-size:.72rem;color:var(--ink-soft);font-weight:700}.st-next-a b{font-size:.92rem;padding-right:18px}.st-next-a svg{position:absolute;right:8px;top:8px;width:14px;height:14px}
+.st-next-a:hover{border-color:#2bb59a}
+.cprog summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.cprog summary::-webkit-details-marker{display:none}
+.cprog-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.cprog-weak{background:#fff7e0;border-radius:10px;padding:8px 12px;font-family:var(--ui);font-size:.88rem}
+.cprog-scroll{overflow-x:auto}.cprog-t{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:.8rem}
+.cprog-t th,.cprog-t td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:center;white-space:nowrap}.cprog-t tbody th{text-align:left;font-weight:700}
+.cprog-t thead th{font-size:.72rem;color:var(--ink-soft)}.cp-ok{color:#1f7a63;font-weight:800;background:#e8f7f1}.cp-low{color:#9a5a00;font-weight:800;background:#fff3dc}.cp-none{color:#b8c4c2}
+.cprog-avg th,.cprog-avg td{border-top:2px solid var(--line)}.cprog-h{margin:14px 0 6px;font-size:.95rem}
+.cprog-words{columns:2 260px;margin:0;padding-left:18px;font-size:.88rem}.cprog-words li{break-inside:avoid;margin:2px 0}.cprog-words .n{font-family:var(--ui);font-size:.72rem;color:#1f8f79;font-weight:800}
+.tm-ch{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tm-ch select{max-width:100%;flex:1 1 180px}
+.cp-route .cp-steps{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.cp-step{flex:0 0 210px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:4px}
+.cp-step.done{opacity:.6}.cp-step.now{border:2px solid #2bb59a;background:#f1fbf8}.cp-step .cp-tag{font-family:var(--ui);font-size:.72rem;font-weight:800;color:#1f8f79}
+.cp-step small{color:var(--ink-soft)}.cp-step a{font-size:.85rem;color:#1f7a63;font-weight:700}
 .lrow.is-done{opacity:.62}
 .lrow.is-done .ltitle{text-decoration:line-through}
 .dash-empty{margin:14px 4px;font-family:var(--ui);color:var(--ink-soft);font-size:.9rem}
@@ -2255,6 +2276,7 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
 
 <!-- the database library is kept in this repo (vendor/), so the hub works even where outside code sites are blocked; the online copy is only a fallback -->
 <script src="vendor/supabase.js"></script>
+<script src="shared/units.js"></script>
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"><\/script>');</script>
 <script>
 /* ================= YOUR DATABASE =================
@@ -3014,7 +3036,7 @@ function stHomeworkHTML(){
   const card = h => `<article class="hw-card${h.done ? ' done' : ''}${!h.done && h.due && h.due < today() ? ' late' : ''}">
       <div class="hw-top">${hwDueHTML(h.due, h.done)}<span class="set">${h.done ? '<span class="ok">✓ Done</span> · ' : ''}Set ${esc(hwDate(h.date))}</span></div>
       ${h.text ? `<p class="txt">${esc(h.text)}</p>` : ''}${writeHTML(h)}
-      ${h.links.length ? `<div class="hw-mat">${h.links.map(mat).join('')}</div>` : ''}
+      ${h.links.length || h.ch.length ? `<div class="hw-mat">${h.links.map(mat).join('')}${h.ch.map(c=>`<a href="${esc(c.u)}" target="_blank" rel="noopener noreferrer"><span class="t">${esc(c.t)}</span>${icon('open')}</a>`).join('')}</div>` : ''}
     </article>`;
   return `<section class="st-homework"><div class="hw-head"><h3>📚 Homework</h3>${open.length ? `<span class="hw-n">${open.length} to do</span>` : ''}</div>
     ${open.length ? `<div class="hw-grid">${open.map(card).join('')}</div>` : '<p class="hw-n">All done – nice work!</p>'}
@@ -3251,10 +3273,12 @@ function hwParse(body){
   const s = String(body||''), m = s.match(HW_MARK); let meta = {};
   if (m){ try { meta = JSON.parse(m[1]) || {}; } catch(e){ meta = {}; } }
   const write = meta.write && meta.write.k ? {k: meta.write.k==='topic' ? 'topic' : 'letter', t: String(meta.write.t||''), ty: String(meta.write.ty||'')} : null;
-  return {text: m ? s.slice(0, m.index).trim() : s.trim(), due: String(meta.due||'').slice(0,10), links: Array.isArray(meta.links) ? meta.links.filter(x=>x && x.id) : [], write};
+  return {text: m ? s.slice(0, m.index).trim() : s.trim(), due: String(meta.due||'').slice(0,10), links: Array.isArray(meta.links) ? meta.links.filter(x=>x && x.id) : [], write,
+    ch: Array.isArray(meta.ch) ? meta.ch.filter(x=>x && /^https?:/.test(x.u||'')) : []};
 }
-function hwCompose(text, due, links, write){
+function hwCompose(text, due, links, write, ch){
   const meta = {}; if (due) meta.due = due; if (links && links.length) meta.links = links.map(l=>({id:l.id, t:l.t||''}));
+  if (ch && ch.length) meta.ch = ch.map(c=>({u:c.u, t:c.t||''}));
   if (write && write.k) meta.write = {k:write.k, t:write.t||'', ...(write.ty ? {ty:write.ty} : {})};
   return Object.keys(meta).length ? (text ? text + '\n' : '') + '[[hw:' + JSON.stringify(meta) + ']]' : text;
 }
@@ -3408,7 +3432,7 @@ async function saveNote(e){
   const hwLinks = isHw ? hwSel.nhw.slice() : [], due = isHw ? $('nhwDue').value : '', write = isHw ? hwWriteGet() : null;
   if (write && !write.t) write.t = text.split('\n')[0].slice(0, 80);
   if (!text && !hwLinks.length && !write){ toast(isHw ? 'Write the homework or attach something from the library' : 'Write the note first'); return; }
-  const body = isHw ? hwCompose(text, due, hwLinks, write) : text;
+  const body = isHw ? hwCompose(text, due, hwLinks, write, noteEditing ? hwParse((data.notes.find(x=>x.id===noteEditing)||{}).body).ch : null) : text;
   const s_ = data.students.find(x=>x.id===notesStudent);
   const giveHw = async ()=>{ if (!isHw || !$('noteForStudent').checked || !hwLinks.length) return 0;
     try { return await hwGiveAccess(s_, hwLinks.map(l=>l.id)); } catch(err){ toast('Homework saved, but the material could not be added to the student\'s page'); return 0; } };
@@ -5681,6 +5705,7 @@ function renderStudentPage(){
     ${st.tab==='links' && stNewCorrections().length ? `<div class="st-alert"><span aria-hidden="true">✅</span><b>${stNewCorrections().length===1 ? 'Your teacher has sent you something new – a corrected piece of work or a file.' : `Your teacher has sent you ${stNewCorrections().length} new things – corrected work or files.`}</b><button type="button" class="btn btn-primary btn-sm" data-st="tab" data-tab="folder">Open My folder</button></div>` : ''}
     ${st.tab==='links' && stNewSet().size ? `<div class="st-alert"><span aria-hidden="true">✨</span><b>${plural(stNewSet().size,'new link')} since your last visit – look for the NEW labels.</b></div>` : ''}
     ${st.tab==='links' ? stHomeworkHTML() : ''}
+    ${st.tab==='links' ? stNextHTML() : ''}
     <div id="stBody">${st.tab==='links' ? stLinksHTML() : st.tab==='words' ? stWordsHTML() : st.tab==='tests' ? stTestsHTML() : (st.freshCorr = st.freshCorr || stOpenFolder(), stFolderHTML())}</div>`;
   if (st.tab==='folder' && !pv) stMarkCorrectionsSeen();
   else st.freshCorr = null;
@@ -5721,38 +5746,53 @@ function appProgHTML(url){
   const tot = Math.max(o.units, o.done), score = o.max ? ` · ${Math.round(100*o.pts/o.max)}%` : '';
   return `<div class="app-prog" title="Saved automatically by the app">${barHTML(o.done, tot||1)}<span>${tot ? `${o.done}/${tot} done` : `${o.done} done`}${score}</span></div>`;
 }
+/* spaced revision on this device: a word comes back after 1, 3 and 7 days; after that it counts as learnt */
+const WSR_KEY = 'lh_wsr', WSR_DAYS = [1, 3, 7];
+const wsrAll = () => { try { return JSON.parse(localStorage.getItem(WSR_KEY) || '{}') || {}; } catch(e){ return {}; } };
+const wsrPut = o => { try { localStorage.setItem(WSR_KEY, JSON.stringify(o)); } catch(e){} };
+const wsrOf = w => wsrAll()[String(w).toLowerCase()] || {b:0, due:''};
+const wsrDue = w => { const s = wsrOf(w); return !s.due || s.due <= today(); };
 function stWordsHTML(){
   const w = (st.app && st.app.words) || [];
-  if (!w.length) return `<div class="empty"><h3>No difficult words yet</h3><p>In the apps, press ⭐ next to a word you find difficult. It will appear here, so you can revise all of them before the exam.</p></div>`;
-  st.wi = Math.min(st.wi||0, w.length-1);
-  const c = w[st.wi], groups = {};
+  if (!w.length) return `<div class="empty"><h3>No difficult words yet</h3><p>In the apps, press ⭐ next to a word you find difficult. Words you get wrong in Topic Checks and exam texts come here too, so you can revise them before the exam.</p></div>`;
+  const due = w.filter(x=>wsrDue(x.word));
+  if (st.wDeck == null || st.wDeck.some(x=>!w.includes(x))) { st.wDeck = due.slice(); st.wi = 0; }
+  const deck = st.wDeck, c = deck[st.wi], groups = {};
   w.forEach(x=>{ (groups[x.app_title || 'Other'] = groups[x.app_title || 'Other'] || []).push(x); });
+  const box = x => { const s = wsrOf(x.word); return s.due && s.due > today() ? `<span class="lw-next">next: ${esc(hwDate(s.due))}</span>` : '<span class="lw-next due">due</span>'; };
   return `<section class="lw-wrap">
-    <div class="lw-card ${st.wflip?'flipped':''}" data-lw="flip" role="button" tabindex="0" aria-label="Flip the card">
-      <div class="lw-front"><span class="lw-n">${st.wi+1} / ${w.length}</span><b>${esc(c.word)}</b><small>Tap to see the meaning</small></div>
+    <p class="lw-sum"><b>${due.length}</b> to revise today · ${w.length} words in total · ✓ = back in 1, 3, then 7 days; after that it is learnt</p>
+    ${c ? `<div class="lw-card ${st.wflip?'flipped':''}" data-lw="flip" role="button" tabindex="0" aria-label="Flip the card">
+      <div class="lw-front"><span class="lw-n">${st.wi+1} / ${deck.length}</span><b>${esc(c.word)}</b><small>Say what it means, then tap to check</small></div>
       <div class="lw-back"><b>${esc(c.word)}</b><p>${esc(c.meaning||'')}</p>${c.example?`<p class="lw-ex">${esc(c.example)}</p>`:''}<small>${esc(c.app_title||'')}</small></div>
     </div>
-    <div class="lw-btns">
-      <button type="button" class="btn btn-outline btn-sm" data-lw="prev" ${st.wi?'':'disabled'}>← Previous</button>
-      <button type="button" class="btn btn-outline btn-sm" data-lw="shuffle">🔀 Shuffle</button>
-      ${pv?'':`<button type="button" class="btn btn-primary btn-sm" data-lw="known" data-w="${esc(c.word)}">✓ I know it now</button>`}
-      <button type="button" class="btn btn-outline btn-sm" data-lw="next" ${st.wi<w.length-1?'':'disabled'}>Next →</button>
-    </div>
-    ${Object.entries(groups).map(([g, xs])=>`<details class="lw-group" open><summary>${esc(g)} <span class="n">${xs.length}</span></summary>
-      <ul>${xs.map(x=>`<li><b>${esc(x.word)}</b> – ${esc(x.meaning||'')}${pv?'':` <button type="button" class="btn-icon del" data-lw="known" data-w="${esc(x.word)}" aria-label="Remove ${esc(x.word)}" title="Remove">${icon('trash')}</button>`}</li>`).join('')}</ul></details>`).join('')}
+    <div class="lw-btns">${pv ? `<button type="button" class="btn btn-outline btn-sm" data-lw="next">Next →</button>` :
+      `<button type="button" class="btn btn-outline btn-sm" data-lw="again">✗ Not yet</button><button type="button" class="btn btn-primary btn-sm" data-lw="knew" data-w="${esc(c.word)}">✓ I knew it</button>`}</div>`
+    : `<div class="lw-card done"><div><b>🎉 All done for today</b><small>Come back tomorrow – the words will be waiting at the right time.</small></div></div>
+       <div class="lw-btns"><button type="button" class="btn btn-outline btn-sm" data-lw="all">Practise all words anyway</button></div>`}
+    ${Object.entries(groups).map(([g, xs])=>`<details class="lw-group"><summary>${esc(g)} <span class="n">${xs.length}</span></summary>
+      <ul>${xs.map(x=>`<li><b>${esc(x.word)}</b> – ${esc(x.meaning||'')} ${box(x)}${pv?'':` <button type="button" class="btn-icon del" data-lw="known" data-w="${esc(x.word)}" aria-label="Remove ${esc(x.word)}" title="I know it – remove">${icon('trash')}</button>`}</li>`).join('')}</ul></details>`).join('')}
   </section>`;
 }
+async function stWordForget(word){
+  st.app.words = (st.app.words||[]).filter(x=>x.word!==word);
+  const o = wsrAll(); delete o[word.toLowerCase()]; wsrPut(o);
+  try { const loc = JSON.parse(localStorage.getItem('lh_words')||'[]').filter(x=>x.word.toLowerCase()!==word.toLowerCase()); localStorage.setItem('lh_words', JSON.stringify(loc)); } catch(e){}
+  try { await sb.rpc('lh_words_remove', {p_token: st.token, p_word: word}); } catch(e){}
+}
 async function stWordAction(t){
-  const w = (st.app && st.app.words) || [], a = t.dataset.lw;
+  const a = t.dataset.lw, deck = st.wDeck || [];
   if (a==='flip'){ st.wflip = !st.wflip; }
-  else if (a==='next'){ st.wi = Math.min((st.wi||0)+1, w.length-1); st.wflip = false; }
-  else if (a==='prev'){ st.wi = Math.max((st.wi||0)-1, 0); st.wflip = false; }
-  else if (a==='shuffle'){ for (let i=w.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [w[i],w[j]]=[w[j],w[i]]; } st.wi = 0; st.wflip = false; }
-  else if (a==='known' && !pv){
-    const word = t.dataset.w; st.app.words = w.filter(x=>x.word!==word); st.wflip = false;
-    try { const loc = JSON.parse(localStorage.getItem('lh_words')||'[]').filter(x=>x.word.toLowerCase()!==word.toLowerCase()); localStorage.setItem('lh_words', JSON.stringify(loc)); } catch(e){}
-    try { await sb.rpc('lh_words_remove', {p_token: st.token, p_word: word}); } catch(e){}
+  else if (a==='next'){ st.wi = (st.wi + 1) % Math.max(1, deck.length); st.wflip = false; }
+  else if (a==='all'){ st.wDeck = ((st.app && st.app.words) || []).slice(); st.wi = 0; st.wflip = false; }
+  else if (a==='again' && !pv){ const c = deck.splice(st.wi, 1)[0]; if (c){ deck.push(c); const o = wsrAll(); o[c.word.toLowerCase()] = {b:0, due:today()}; wsrPut(o); } if (st.wi >= deck.length) st.wi = 0; st.wflip = false; }
+  else if (a==='knew' && !pv){
+    const word = t.dataset.w, s = wsrOf(word), o = wsrAll();
+    deck.splice(st.wi, 1); if (st.wi >= deck.length) st.wi = 0; st.wflip = false;
+    if (s.b >= WSR_DAYS.length && s.due) { await stWordForget(word); toast(`“${word}” learnt – taken off your list 🎉`); }
+    else { o[word.toLowerCase()] = {b: s.b + 1, due: addDays(today(), WSR_DAYS[Math.min(s.b, WSR_DAYS.length-1)])}; wsrPut(o); }
   }
+  else if (a==='known' && !pv){ await stWordForget(t.dataset.w); st.wDeck = null; }
   pv ? renderPreview() : renderStudentPage();
 }
 document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('[data-lw]'); if (t && t.closest('#studentView')) stWordAction(t); });
@@ -6089,7 +6129,7 @@ function renderClasses(){
         : `<p class="band-empty">Nothing here yet.</p>`}
     </section>`; };
   if (ctReady){ ctSyncRosters(c.id); cpSync(c); }
-  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + classTestsHTML(c) + `<div class="class-cols">
+  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + classTestsHTML(c) + classProgressHTML(c) + `<div class="class-cols">
     <div class="class-panel">
       <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
@@ -6461,6 +6501,129 @@ async function saveClassList(e){
 }
 
 
+/* ================= exam app units (shared/units.js): chapter links, routes, class progress, "what next" ================= */
+const UNITS = window.LH_UNITS || {areas:{}, apps:[]};
+const AREA_IDS = Object.keys(UNITS.areas || {});
+const unitApp = id => UNITS.apps.find(a=>a.app===id);
+const unitUrl = (ap, u, step) => ap.url + '#unit=' + encodeURIComponent(u.id) + (step ? '&step=' + step : '');
+const lvlOfClass = c => /C1/i.test(c.level||'') ? 'c1' : /B2/i.test(c.level||'') ? 'b2' : 'b1';
+const pctOf = r => r && r.total ? Math.round(100 * (r.score||0) / r.total) : null;
+
+/* --- class progress (teacher, AKG class panel) --- */
+let cprog = {};
+function classProgressHTML(c){
+  if (ROLE && ROLE!=='owner') return '';
+  const P = cprog[c.id];
+  return `<details class="coursebook cprog" data-cprog="${esc(c.id)}" ${P && P.open ? 'open' : ''}><summary class="cb-head"><h3>📊 Class progress – ${esc(c.title)}</h3><span class="hint">Topic Checks, units done in the apps and the words the class finds hard</span></summary>
+    <div class="cprog-body">${P && P.html ? P.html : '<p class="hint">Open to load…</p>'}</div></details>`;
+}
+async function cprogLoad(cid){
+  const c = AKG_CLASSES.find(x=>x.id===cid); if (!c) return;
+  const P = cprog[cid] = cprog[cid] || {}; P.open = true;
+  const members = classMembers(cid), ids = members.map(s=>s.id);
+  if (!ids.length){ P.html = '<p class="band-empty">No students in this class yet.</p>'; cprogPaint(cid); return; }
+  P.html = '<p class="hint">Loading…</p>'; cprogPaint(cid);
+  let rows = [], words = [];
+  try {
+    const [a, b] = await Promise.all([sb.from('app_progress').select('student_id,app,unit,score,total,done,updated_at').in('student_id', ids),
+                                     sb.from('difficult_words').select('student_id,word,meaning').in('student_id', ids)]);
+    if (a.error){ P.html = '<p class="band-empty">The progress tables are not set up yet (run shared/setup-app-progress.sql in Supabase).</p>'; cprogPaint(cid); return; }
+    rows = a.data || []; words = b.data || [];
+  } catch(e){ P.html = '<p class="band-empty">Could not load progress.</p>'; cprogPaint(cid); return; }
+  const used = {}; rows.forEach(r=>{ const m = /^topic-checks-(b1|b2|c1)$/.exec(r.app); if (m) used[m[1]] = (used[m[1]]||0) + 1; });
+  const lv = P.lv || (Object.entries(used).sort((x,y)=>y[1]-x[1])[0] || [lvlOfClass(c)])[0], tcApp = 'topic-checks-' + lv;
+  const cell = (sid, area) => { const r = rows.find(x=>x.student_id===sid && x.app===tcApp && x.unit===area), p = pctOf(r);
+    return p==null ? '<td class="cp-none">–</td>' : `<td class="${p>=60?'cp-ok':'cp-low'}">${p}%</td>`; };
+  const avg = area => { const ps = ids.map(sid=>pctOf(rows.find(x=>x.student_id===sid && x.app===tcApp && x.unit===area))).filter(x=>x!=null); return ps.length ? Math.round(ps.reduce((a,b)=>a+b,0)/ps.length) : null; };
+  const last = sid => { const d = rows.filter(x=>x.student_id===sid).map(x=>x.updated_at).sort().pop(); return d ? fmtDate(String(d).slice(0,10)) : '–'; };
+  const doneN = sid => rows.filter(x=>x.student_id===sid && x.done).length;
+  const weak = AREA_IDS.map(a=>({a, v:avg(a)})).filter(x=>x.v!=null && x.v<60).sort((x,y)=>x.v-y.v);
+  const wc = {}; words.forEach(w=>{ const k = w.word.toLowerCase(); (wc[k] = wc[k] || {w:w.word, m:w.meaning, n:new Set()}).n.add(w.student_id); });
+  const top = Object.values(wc).filter(x=>x.n.size>1).sort((a,b)=>b.n.size-a.n.size).slice(0,20);
+  P.html = `<div class="cprog-tools"><span class="hint">Topic Checks level:</span>${['b1','b2','c1'].map(l=>`<button type="button" class="chip all" data-cprog-lv="${l}" data-c="${esc(cid)}" aria-pressed="${l===lv}">${l.toUpperCase()}</button>`).join('')}
+      <button type="button" class="btn btn-outline btn-sm" data-cprog-reload="${esc(cid)}">↻ Refresh</button></div>
+    ${weak.length ? `<p class="cprog-weak">⚠️ Revise as a class: ${weak.map(x=>`<b>${esc(UNITS.areas[x.a])}</b> (${x.v}%)`).join(', ')}</p>` : ''}
+    <div class="cprog-scroll"><table class="cprog-t"><thead><tr><th>Student</th>${AREA_IDS.map(a=>`<th title="${esc(UNITS.areas[a])}">${esc(UNITS.areas[a].replace('Science & technology','Sci & tech'))}</th>`).join('')}<th>Units done</th><th>Last active</th></tr></thead>
+      <tbody>${members.map(s=>`<tr><th>${esc(s.name)}</th>${AREA_IDS.map(a=>cell(s.id, a)).join('')}<td>${doneN(s.id)}</td><td>${esc(last(s.id))}</td></tr>`).join('')}
+      <tr class="cprog-avg"><th>Class average</th>${AREA_IDS.map(a=>{ const v = avg(a); return v==null ? '<td class="cp-none">–</td>' : `<td class="${v>=60?'cp-ok':'cp-low'}">${v}%</td>`; }).join('')}<td></td><td></td></tr></tbody></table></div>
+    <h4 class="cprog-h">⭐ Words several students find hard</h4>
+    ${top.length ? `<ul class="cprog-words">${top.map(x=>`<li><b>${esc(x.w)}</b> <span class="n">${x.n.size} students</span>${x.m ? ` – <small>${esc(x.m)}</small>` : ''}</li>`).join('')}</ul>` : '<p class="hint">No shared difficult words yet.</p>'}`;
+  P.lv = lv; cprogPaint(cid);
+}
+function cprogPaint(cid){ const box = document.querySelector(`[data-cprog="${CSS.escape(cid)}"] .cprog-body`); if (box && cprog[cid]) box.innerHTML = cprog[cid].html; }
+document.addEventListener('toggle', e=>{ const d = e.target; if (d && d.dataset && d.dataset.cprog){ const P = cprog[d.dataset.cprog] = cprog[d.dataset.cprog] || {}; P.open = d.open; if (d.open && !P.html) cprogLoad(d.dataset.cprog); } }, true);
+document.addEventListener('click', e=>{
+  const b = e.target.closest && e.target.closest('[data-cprog-lv],[data-cprog-reload]'); if (!b) return;
+  if (b.dataset.cprogLv){ const P = cprog[b.dataset.c] = cprog[b.dataset.c] || {}; P.lv = b.dataset.cprogLv; cprogLoad(b.dataset.c); }
+  else cprogLoad(b.dataset.cprogReload);
+});
+
+/* --- "what next" on the student page, from Topic Checks and the units they have done --- */
+function stNextHTML(){
+  if (!st.app || !UNITS.apps.length) return '';
+  const rows = st.app.rows || [], mine = new Map();
+  ((st.portal && st.portal.hubs) || []).forEach(h=>(h.links||[]).forEach(l=>mine.set(appKey(l.url), l)));
+  const has = ap => mine.has(appKey(ap.url)) || rows.some(r=>r.app===ap.app);
+  const myApps = UNITS.apps.filter(has); if (!myApps.length) return '';
+  const tcRows = rows.filter(r=>/^topic-checks-/.test(r.app)).sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
+  const cnt = {}; myApps.forEach(a=>{ cnt[a.level] = (cnt[a.level]||0) + 1; });
+  const lv = tcRows.length ? tcRows[0].app.slice(-2) : (Object.entries(cnt).filter(([l])=>l!=='A2').sort((a,b)=>b[1]-a[1])[0]||['b1'])[0].toLowerCase();
+  const LV = lv.toUpperCase(), tcApp = 'topic-checks-' + lv;
+  const best = a => { const rs = rows.filter(r=>r.app===tcApp && r.unit===a); return rs.length ? Math.max(...rs.map(pctOf)) : null; };
+  const scored = AREA_IDS.map(a=>({a, p:best(a)}));
+  const low = scored.filter(x=>x.p!=null && x.p<60).sort((x,y)=>x.p-y.p)[0];
+  const target = low || scored.find(x=>x.p==null);
+  if (!target) return `<section class="st-next"><h3>🧭 What next</h3><p>You have passed the Topic Check in every topic area at ${LV}. 🎉 Revise <b>My words</b>, or try the next level.</p></section>`;
+  const done = new Set(rows.filter(r=>r.done).map(r=>r.app+'|'+r.unit));
+  const order = ['Vocabulary Builder','Fluency Lab','Everyday Conversations','Word formation','Letter writing','Level Up'];
+  const sugg = [];
+  order.forEach(k=>myApps.filter(a=>a.kind===k && a.level===LV).forEach(ap=>{
+    const u = ap.units.find(u=>u.a===target.a && !done.has(ap.app+'|'+u.id)); if (u && sugg.filter(s=>s.ap.kind===k).length < 1 && sugg.length < 3) sugg.push({ap, u}); }));
+  const tc = UNITS.apps.find(a=>a.app===tcApp), base = ap => { const l = mine.get(appKey(ap.url)); return l ? l.url.replace(/#.*$/,'') : ap.url; };
+  const link = (ap, u, label) => `<a class="st-next-a" href="${esc(base(ap) + '#unit=' + encodeURIComponent(u.id))}" target="_blank" rel="noopener noreferrer"><span>${esc(label || ap.short)}</span><b>${esc(u.t)}</b>${icon('open')}</a>`;
+  const area = UNITS.areas[target.a];
+  return `<section class="st-next"><h3>🧭 What next: ${esc(area)}</h3>
+    <p class="hint">${target.p==null ? `You haven't done the ${esc(area)} Topic Check yet.` : `Your ${esc(area)} Topic Check: <b>${target.p}%</b> – let's bring it above 60%.`}</p>
+    <div class="st-next-list">${sugg.map(s=>link(s.ap, s.u)).join('')}${tc ? link(tc, tc.units.find(u=>u.id===target.a), target.p==null ? 'Then check yourself' : 'Then try the check again') : ''}</div></section>`;
+}
+
+/* --- the class route (done / now / next) for the class page, from the lesson planner --- */
+function cpRoute(cid){
+  const cur = cpOf(cid), keep = cur && cur.payload ? cur.payload.route || null : null;
+  if (!TM){ if (typeof tmLoad==='function' && sb) tmLoad(); return keep; }
+  const g = TM.groups.find(x=>x.cls===cid); if (!g) return null;
+  const rows = tmTimeline(g).rows.filter(r=>r.ses), t = today();
+  let k = rows.findIndex(r=>r.ses.date >= t && !tmL(g.id, r.lesson.id).closed); if (k < 0) k = rows.length;
+  const pick = r => ({t: r.lesson.title || 'Lesson ' + (r.i+1), d: r.ses.date,
+    items: tmItemsOf(g, r.lesson).filter(it=>it.url && it.k!=='plan' && it.k!=='print').map(it=>({t: it.t || it.url, u: it.url}))});
+  return {done: rows.slice(Math.max(0, k-3), k).map(pick), now: rows[k] ? pick(rows[k]) : null, next: rows.slice(k+1, k+3).map(pick)};
+}
+function cpSyncPlanned(){
+  if (typeof ctReady==='undefined' || !ctReady || !Array.isArray(data.classPages)) return;
+  AKG_CLASSES.forEach(c=>{ if (TM && TM.groups.some(g=>g.cls===c.id)) cpSync(c); });
+}
+
+/* --- a planner lesson as homework for every student of the group --- */
+async function tmHomework(gid, lid){
+  const g = tmG(gid); if (!g) return;
+  const tl = tmTimeline(g), k = tl.rows.findIndex(r=>r.lesson.id===lid); if (k < 0) return;
+  const lesson = tl.rows[k].lesson, students = g.cls ? classMembers(g.cls) : [];
+  if (!students.length){ toast('No students in this group yet'); return; }
+  const items = tmItemsOf(g, lesson).filter(it=>it.url && it.k!=='plan' && it.k!=='print');
+  if (!items.length){ toast('This lesson has no links to set – add an app chapter or a library item first'); return; }
+  const lib = [], ch = [];
+  items.forEach(it=>{ const l = data.links.find(x=>x.url===it.url); if (l) lib.push({id:l.id, t:l.title}); else ch.push({u:it.url, t:it.t || it.url}); });
+  const due = (tl.rows[k+1] && tl.rows[k+1].ses) ? tl.rows[k+1].ses.date : '';
+  const text = prompt(`Homework for ${g.name} (${students.length} students)${due ? ', due ' + hwDate(due) : ''}. Message (optional):`, lesson.title || '');
+  if (text === null) return;
+  const body = hwCompose(text.trim(), due, lib, null, ch);
+  const rowsIn = students.map(s=>({id:uid('note'), student_id:s.id, kind:'homework', body, note_date:today(), for_student:true, author_name: ROLE==='owner' ? ownerName() : (ME_ROW ? ME_ROW.name : '')}));
+  try { const r = await q(sb.from('hub_notes').insert(rowsIn).select(), 'Could not set the homework'); (r || rowsIn).forEach(n=>data.notes.unshift(n)); } catch(e){ return; }
+  if (lib.length) for (const s of students){ try { await hwGiveAccess(s, lib.map(x=>x.id)); } catch(e){} }
+  tmL(gid, lid).hw = today(); tmSave(); renderPlanner();
+  toast(`Homework set for ${plural(students.length,'student')}${due ? ' – due ' + hwDate(due) : ''}`);
+}
+
 /* ================= LESSON PLANNER (Tanmenet) – AKG groups, private to each teacher ================= */
 /* One row per teacher in hub_planner (Supabase, only the teacher can read or change it).
    Plans hold the lessons in order; a group follows a plan on the dates of its timetable,
@@ -6507,9 +6670,11 @@ async function tmLoad(){
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
   tmLoading = false;
   if (view==='planner') renderPlanner();
+  cpSyncPlanned();
 }
 function tmSave(){
   try { localStorage.setItem('lh_planner', JSON.stringify(TM)); } catch(e){}
+  clearTimeout(tmSave.cp); tmSave.cp = setTimeout(cpSyncPlanned, 1500);
   if (!tmReady || !tmUid) return;
   clearTimeout(tmSaveT);
   tmSaveT = setTimeout(async () => {
@@ -6570,6 +6735,7 @@ function tmCardHTML(g, row, opts={}){
     ${items.length ? `<ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it, {check:true})).join('')}</ul>` : '<p class="band-empty">Nothing on this card yet – add a lesson plan, digital material, a game or something to print.</p>'}
     <div class="tm-acts">
       <button type="button" class="btn btn-outline btn-sm" data-tm="edit-lesson" data-p="${g.plan}" data-l="${row.lesson.id}">✏️ Edit lesson</button>
+      ${g.cls ? `<button type="button" class="btn btn-outline btn-sm" data-tm="hw" data-g="${g.id}" data-l="${row.lesson.id}" title="Send this lesson's links to every student in ${esc(g.name)}">📚 ${tmL(g.id, row.lesson.id).hw ? 'Homework set ✓' : 'Set as homework'}</button>` : ''}
       ${st==='closed' ? `<button type="button" class="btn btn-outline btn-sm" data-tm="reopen" data-g="${g.id}" data-l="${row.lesson.id}">Reopen</button>`
         : `<button type="button" class="btn btn-sm" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}">✓ Close lesson</button>
            ${s ? `<button type="button" class="btn btn-outline btn-sm" data-tm="cancel" data-g="${g.id}" data-k="${esc(s.key)}">Cancelled – move all on</button>` : ''}`}
@@ -6668,8 +6834,19 @@ function tmDrawEditor(){
       <span class="tm-edbtns"><button type="button" class="btn-icon" data-tm="ed-up" data-k="${k}" aria-label="Move up" ${k?'':'disabled'}>▲</button>
       <button type="button" class="btn-icon del" data-tm="ed-del" data-k="${k}" aria-label="Remove">${icon('trash')}</button></span></div>`).join('') || '<p class="band-empty">No items yet.</p>'}</div>
     <div class="tm-acts">${['digital','game','test','print','plan'].map(v=>`<button type="button" class="btn btn-outline btn-sm" data-tm="ed-add" data-v="${v}">${TM_KINDS[v].em} ${TM_KINDS[v].label}</button>`).join('')}</div>
-    <div class="field"><label for="tmLib">📚 Add from the library</label><input id="tmLib" placeholder="Search your library…" autocomplete="off"><div id="tmLibRes" class="tm-libres"></div></div>`;
+    <div class="field"><label for="tmLib">📚 Add from the library</label><input id="tmLib" placeholder="Search your library…" autocomplete="off"><div id="tmLibRes" class="tm-libres"></div></div>
+    ${UNITS.apps.length ? `<div class="field"><label for="tmChApp">🧭 Add an app chapter</label><div class="tm-ch">
+      <select id="tmChApp" aria-label="App">${['A2','B1','B2','C1'].map(lv=>`<optgroup label="${lv}">${UNITS.apps.filter(a=>a.level===lv).map(a=>`<option value="${esc(a.app)}" ${a.app===(tmEdit.chApp||'')?'selected':''}>${esc(a.name)}</option>`).join('')}</optgroup>`).join('')}</select>
+      <select id="tmChUnit" aria-label="Unit"></select>
+      <select id="tmChStep" aria-label="Step"><option value="">Whole unit</option><option value="learn">1 Learn</option><option value="practise">2 Practise</option><option value="check">3 Check</option></select>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="chap">${icon('plus')}Add</button></div></div>` : ''}`;
+  tmChFill();
 }
+function tmChFill(){
+  const s = $('tmChApp'), u = $('tmChUnit'); if (!s || !u) return;
+  const ap = unitApp(s.value); u.innerHTML = ap ? ap.units.map(x=>`<option value="${esc(x.id)}">${esc(x.t)}${x.a && UNITS.areas[x.a] ? ' · ' + esc(UNITS.areas[x.a]) : ''}</option>`).join('') : '';
+}
+document.addEventListener('change', e=>{ if (e.target && e.target.id==='tmChApp'){ if (tmEdit) tmEdit.chApp = e.target.value; tmChFill(); } });
 function tmEdSync(){
   if (!tmEdit) return; const b = $('mTmBody'); if (!b) return;
   const t = $('tmLt'); if (t) tmEdit.title = t.value;
@@ -6758,6 +6935,9 @@ document.addEventListener('click', e=>{
   else if (a==='ed-add'){ tmEdSync(); tmEdit.items.push({id:tmId('i'), k:t.dataset.v, t:'', url:''}); tmDrawEditor(); }
   else if (a==='ed-del'){ tmEdSync(); tmEdit.items.splice(+t.dataset.k, 1); tmDrawEditor(); }
   else if (a==='ed-up'){ tmEdSync(); const k = +t.dataset.k; [tmEdit.items[k-1], tmEdit.items[k]] = [tmEdit.items[k], tmEdit.items[k-1]]; tmDrawEditor(); }
+  else if (a==='chap'){ tmEdSync(); const ap = unitApp($('tmChApp').value), u = ap && ap.units.find(x=>x.id===$('tmChUnit').value); if (!u) return; const stp = $('tmChStep').value;
+    tmEdit.chApp = ap.app; tmEdit.items.push({id:tmId('i'), k:'digital', t: ap.short + ' · ' + u.t + (stp ? ' (' + stp + ')' : ''), url: unitUrl(ap, u, stp)}); tmDrawEditor(); }
+  else if (a==='hw') tmHomework(t.dataset.g, t.dataset.l);
   else if (a==='lib'){ tmEdSync(); const l = data.links.find(x=>x.id===t.dataset.id); if (!l) return; tmEdit.items.push({id:tmId('i'), k:'digital', t:l.title, url:l.url}); tmDrawEditor(); }
   else if (a==='save'){
     if (tmClosing){ const ids = [...document.querySelectorAll('[data-tm-carry]')].filter(x=>x.checked).map(x=>x.dataset.tmCarry); const c = tmClosing; if (tmDoClose(c.gid, c.lid, ids) !== false){ tmClosing = null; closeAll(); } }
@@ -7703,7 +7883,8 @@ function classPagePayload(c){
           ...(px.practice ? [{t:`${bk.title} – Extra Practice`, u:px.practice, k:'practice'}] : []),
           ...(b.files||[]).filter(f=>f.url).map(f=>({t:f.name, u:f.url, k:f.kind}))],
     extra: bk && !px.practice ? {t:bk.title, u:`${key}/vocabulary.html`} : null,
-    sections: order.filter(f=>groups[f]).map(f=>({k:f, label:sk(f).label, emoji:sk(f).emoji, items:groups[f]}))};
+    sections: order.filter(f=>groups[f]).map(f=>({k:f, label:sk(f).label, emoji:sk(f).emoji, items:groups[f]})),
+    route: cpRoute(c.id)};
 }
 const cpOf = cid => (data.classPages||[]).find(x=>x.class_id===cid);
 const cpLink = code => appBase() ? appBase() + '#c=' + code + '&u=' + projectRef() : '';
@@ -7746,6 +7927,8 @@ async function startClassPage(code){
       <span class="cp-img">${it.p ? `<img src="${esc(it.p)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="cp-t">${esc(it.t)}</span></a>`;
   box.innerHTML = `<div class="cp-page">
     <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
+    ${d.route && (d.route.now || (d.route.next||[]).length || (d.route.done||[]).length) ? (()=>{ const R = d.route, L = (x, cls, tag) => `<div class="cp-step ${cls}"><span class="cp-tag">${tag}</span><b>${esc(x.t)}</b><small>${esc(fmtDate(x.d))}</small>${(x.items||[]).map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`).join('')}</div>`;
+      return `<section class="cp-sec cp-route"><h3>🧭 Our route</h3><div class="cp-steps">${(R.done||[]).map(x=>L(x,'done','✓ Done')).join('')}${R.now ? L(R.now,'now','▶ Now') : ''}${(R.next||[]).map(x=>L(x,'next','Next')).join('')}</div></section>`; })() : ''}
     ${(d.tests||[]).length ? `<section class="cp-sec cp-tests"><h3>📝 Tests to do now</h3>${d.tests.map(t=>`<a class="cp-test" href="#t=${esc(t.code)}&u=${esc(projectRef())}"><b>${esc(t.title)}</b><small>${esc(fmtDate(t.date))}</small><span>Start ➜</span></a>`).join('')}</section>` : ''}
     ${(d.book||[]).length || d.extra ? `<section class="cp-sec"><h3>📘 Coursebook</h3><div class="cp-row">${(d.book||[]).map(b=>`<a class="btn ${b.k==='practice' ? 'btn-primary' : 'btn-outline'}" href="${esc(b.u)}" target="_blank" rel="noopener">${b.k==='practice' ? '🎯' : b.k==='book' ? '💻' : '🔗'} ${esc(b.t)}</a>`).join('')}
       ${d.extra ? `<a class="btn btn-primary" href="${esc(d.extra.u)}" target="_blank" rel="noopener">✍️ ${esc(d.extra.t)} – vocabulary &amp; grammar practice</a>` : ''}</div></section>` : ''}

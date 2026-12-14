@@ -46,6 +46,7 @@
   var ov = document.createElement('div'); ov.id = 'wft'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   document.body.appendChild(btn); document.body.appendChild(ov);
   btn.onclick = function () { list(); ov.classList.add('on'); };
+  window.WFT_OPEN = function (id) { var i = LIST.findIndex(function (x) { return x.id === id; }); if (i < 0) return; ov.classList.add('on'); open(i); };
   ov.addEventListener('click', function (e) { if (e.target === ov) ov.classList.remove('on'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ov.classList.remove('on'); });
 

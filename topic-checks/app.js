@@ -148,4 +148,7 @@
   }
 
   home();
+  /* chapter link: …/topic-checks/b2/#unit=environment */
+  function deep() { var m = location.hash.match(/[#&]unit=([^&]+)/); if (m && AREAS.some(function (a) { return a[0] === decodeURIComponent(m[1]); })) start(decodeURIComponent(m[1])); }
+  deep(); window.addEventListener('hashchange', deep);
 })();

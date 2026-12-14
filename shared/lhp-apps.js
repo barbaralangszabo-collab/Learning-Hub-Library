@@ -26,6 +26,31 @@
     return b;
   }
 
+  /* ---------- chapter links: <app url>#unit=<id>&step=learn|practise|check ---------- */
+  css('#lhpBar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;border:1px solid #cfe9e2;border-radius:999px;padding:6px 8px 6px 14px;box-shadow:0 10px 28px -14px rgba(20,70,60,.5);font:600 .85rem/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#24343a;max-width:94vw}' +
+      '#lhpBar b{max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lhpBar button{border:1px solid #cfe9e2;background:#fff;border-radius:999px;padding:6px 11px;font:700 .8rem system-ui,sans-serif;cursor:pointer;color:#24343a}' +
+      '#lhpBar button.on{background:#2bb59a;border-color:#2bb59a;color:#fff}#lhpBar .x{border:0;background:none;font-size:1.05rem;padding:2px 6px}' +
+      '@media (max-width:600px){#lhpBar{top:auto;bottom:10px}}');
+  function skipHero() { var b = document.querySelector('.hero-start-btn'); if (b && b.offsetParent !== null) b.click(); }
+  function bar(unit, step, title, go) {
+    var el = document.getElementById('lhpBar'); if (!el) { el = document.createElement('div'); el.id = 'lhpBar'; document.body.appendChild(el); }
+    var S = [['learn', '1 Learn'], ['practise', '2 Practise'], ['check', '3 Check']];
+    el.innerHTML = '<span>📌</span><b title="' + String(title || '').replace(/"/g, '&quot;') + '">' + (title || 'This unit') + '</b>' +
+      S.map(function (s) { return '<button type="button" data-s="' + s[0] + '" class="' + (s[0] === (step || 'learn') ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') +
+      '<button type="button" class="x" aria-label="Close">×</button>';
+    el.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { var t2 = go(unit, b.dataset.s); bar(unit, b.dataset.s, t2 || title, go); }; });
+    el.querySelector('.x').onclick = function () { el.remove(); };
+  }
+  function deep(go) {
+    function run() {
+      var m = location.hash.match(/[#&]unit=([^&]+)/); if (!m) return;
+      var unit = decodeURIComponent(m[1]), step = (location.hash.match(/[#&]step=([a-z]+)/) || [])[1] || '';
+      setTimeout(function () { try { skipHero(); } catch (e) {} setTimeout(function () { try { var title = go(unit, step); bar(unit, step, title, go); } catch (e) {} }, 120); }, 150);
+    }
+    run(); window.addEventListener('hashchange', run);
+  }
+  function clickText(sel, label) { var b = Array.prototype.find.call(document.querySelectorAll(sel), function (x) { return x.textContent.trim().indexOf(label) === 0; }); if (b) b.click(); return !!b; }
+
   /* ---------------- Vocabulary Builder (exposes window.__vb and fires vb:change / vb:diff) ---------------- */
   if (window.__vb) {
     var V = window.__vb, D = V.data;
@@ -54,6 +79,13 @@
       Object.keys(dsnap).forEach(function (id) { var e = dsnap[id]; LHP.words.add({ word: e.w, meaning: e.d, example: e.e || '' }); });
       jset('lhp-bf-' + LHP.config.app, 1);
     }
+    deep(function (unit, step) {
+      var pos = D.units.findIndex(function (x) { return 't' + x.n === unit; }); if (pos < 0) return;
+      if (location.hash !== '#topic-' + (pos + 1)) location.hash = 'topic-' + (pos + 1);
+      var lab = { learn: '1 · Text', practise: '3 · Match', check: '4 · Complete' }[step];
+      if (lab) setTimeout(function () { clickText('#app button', lab); }, 250);
+      return (pos + 1) + '. ' + D.units[pos].title;
+    });
     return;
   }
 
@@ -107,6 +139,17 @@
     if (rcm) g.renderCategoryMenu = function () { var r = rcm.apply(this, arguments); markCats(); return r; };
     window.addEventListener('lhp:progress', markCats);
     setTimeout(markCats, 500);
+    deep(function (unit, step) {
+      var m;
+      if (unit.indexOf('cat-') === 0) {
+        var cat = cats.find(function (c) { return 'cat-' + slug(c) === unit; }); if (!cat) return;
+        g.switchTab(1); g.selectCategory(cat); window.currentExposureCat = cat;
+        if (step === 'check' || step === 'practise') g.startQuiz('topic');
+        return 'Step 1 · ' + cat;
+      }
+      if ((m = unit.match(/^passage-(\d+)$/))) { var i = +m[1] - 1; g.switchTab(2); try { eval('currentPassageIndex = ' + i); } catch (e) {} g.renderPassage(i); return 'Passage ' + (i + 1) + (passages[i] && passages[i].area ? ' · ' + passages[i].area : ''); }
+      if ((m = unit.match(/^collocations-(\d+)$/))) { var k = +m[1] - 1; g.switchTab(3); try { eval('currentSnapPage = ' + k); } catch (e) {} g.renderSnapPage(k); return 'Collocations ' + (k + 1); }
+    });
     return;
   }
 
@@ -143,6 +186,12 @@
       var rwc = get('renderWordCard');
       if (rwc) g.renderWordCard = function () { var r = rwc.apply(this, arguments); sb.paint(); return r; };
     }
+    deep(function (unit, step) {
+      var t = titles.find(function (x) { return 's' + num(x) === unit; }); if (!t) return;
+      g.loadTopic(t);
+      var task = { learn: 0, practise: 1, check: 3 }[step]; if (task != null) g.openTask(task);
+      return t;
+    });
     return;
   }
 
@@ -193,7 +242,16 @@
     }
     /* come back to the topic you were working on */
     var last = jget(LAST, null);
-    setTimeout(function () { try { if (last && TP.indexOf(last) >= 0 && last !== get('activeTopic')) g.selectTopic(last); else g.renderSidebar(); } catch (e) {} }, 0);
+    setTimeout(function () { try { if (/[#&]unit=/.test(location.hash)) return; if (last && TP.indexOf(last) >= 0 && last !== get('activeTopic')) g.selectTopic(last); else g.renderSidebar(); } catch (e) {} }, 0);
+    deep(function (unit, step) {
+      var i = +String(unit).replace(/^t/, '') - 1, name = TP[i]; if (!name) return;
+      g.selectTopic(name);
+      var q = !!get('isQuizMode');
+      if (step === 'check' && !q) g.toggleQuiz();
+      if (step !== 'check' && q) g.toggleQuiz();
+      if (step === 'practise') { var fc = document.getElementById('flashcard'); if (fc) fc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      return (i + 1) + '. ' + name;
+    });
     return;
   }
 
@@ -246,6 +304,14 @@
     if (rh) g.renderHub = function () { var r = rh.apply(this, arguments); badges(); return r; };
     window.WF_SAVE_TEXT = function (id, title, score, total) { LHP.save('text-' + id, { title: title, score: score, total: total, done: score >= Math.ceil(total * 0.7) }); };
     setTimeout(badges, 300);
+    deep(function (unit, step) {
+      if (unit.indexOf('text-') === 0) { if (window.WFT_OPEN) window.WFT_OPEN(unit.slice(5)); return 'Exam text'; }
+      var k = unit.replace(/^cat-/, ''); if (!CD[k]) return;
+      if (g.startHeroJourney && document.getElementById('hero-landing') && document.getElementById('hero-landing').offsetParent !== null) { try { g.startHeroJourney(); } catch (e) {} }
+      g.openCategory(k);
+      if (step === 'practise' || step === 'check') { try { g.goToTrainer(); } catch (e) {} }
+      return txt(CD[k].title);
+    });
     return;
   }
 
@@ -266,6 +332,13 @@
     if (lui) g.loadUI = function () { var r = lui.apply(this, arguments); markTasks(); return r; };
     window.addEventListener('lhp:progress', markTasks);
     setTimeout(markTasks, 300);
+    deep(function (unit, step) {
+      var m = String(unit).match(/^(formal|informal)-(\d+)$/); if (!m || !TS[m[1]][+m[2] - 1]) return;
+      var ss = document.getElementById('styleSelect'), ts = document.getElementById('taskSelect');
+      ss.value = m[1]; g.loadUI(); ts.value = String(+m[2] - 1); g.updateTask();
+      g.showTab({ learn: 'sample', practise: 'test', check: 'write' }[step] || 'write');
+      return TS[m[1]][+m[2] - 1][0];
+    });
     return;
   }
 })();
