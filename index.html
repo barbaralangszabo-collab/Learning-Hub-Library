@@ -6651,12 +6651,13 @@ const TM_KINDS = {
   wb:      {em:'📒', label:'Workbook'}};
 const TM_DEFAULT = () => ({v:1, start:'2027-01-04',
   off:[{d:'2027-03-15', t:'National holiday'}, {d:'2027-03-26', t:'Good Friday'}, {d:'2027-03-29', t:'Easter Monday'}, {d:'2027-05-17', t:'Whit Monday'}],
-  plans:[{id:'p-8', title:'8K Red & 8K Yellow', lessons:[]},
+  plans:[{id:'p-8', title:'8K Red – Pioneer B1+', lessons:[]},
+         {id:'p-8y', title:'8K Yellow – Pioneer Pre-Intermediate', lessons:[]},
          {id:'p-10', title:'10K – C1', lessons:[]},
          {id:'p-12', title:'12K – Érettségi & B2', lessons:[]}],
   groups:[
     {id:'g-8r', name:'8K Red', cls:'8k-red', em:'🔴', plan:'p-8', n:0, slots:[1,2,3,5].map(d=>({d, s:'08:20', e:'09:05', r:'402'}))},
-    {id:'g-8y', name:'8K Yellow', cls:'8k-yellow', em:'🟡', plan:'p-8', n:0, slots:[1,2,3,4,5].map(d=>({d, s:'09:15', e:'10:00', r:'402'}))},
+    {id:'g-8y', name:'8K Yellow', cls:'8k-yellow', em:'🟡', plan:'p-8y', n:0, slots:[1,2,3,4,5].map(d=>({d, s:'09:15', e:'10:00', r:'402'}))},
     {id:'g-10', name:'10K Yellow (C1)', cls:'10k-yellow', em:'🟨', plan:'p-10', n:0, slots:[{d:1,s:'11:00',e:'11:45',r:'301'},{d:2,s:'11:00',e:'11:45',r:'301'},{d:3,s:'11:00',e:'11:45',r:'301'},{d:5,s:'11:00',e:'11:45',r:'304'}]},
     {id:'g-12', name:'12K É & B2', cls:'12k', em:'🎓', plan:'p-12', n:0, slots:[2,3,4].map(d=>({d, s:'11:55', e:'12:40', r:''}))}],
   st:{}, prep:{}});
@@ -6679,6 +6680,7 @@ async function tmLoad(){
   try { const r = await sb.from('hub_planner').select('data').maybeSingle(); if (!r.error){ tmReady = true; row = r.data; } } catch(e){}
   let local = null; try { local = JSON.parse(localStorage.getItem('lh_planner') || 'null'); } catch(e){}
   TM = row && row.data && row.data.v ? row.data : (local && local.v ? local : TM_DEFAULT());
+  if (tmSplit8(TM)) tmSave();   /* older saves had one plan for both 8K groups */
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
   tmLoading = false;
   if (view==='planner') renderPlanner();
@@ -6694,6 +6696,21 @@ function tmSave(){
   }, 500);
 }
 
+/* 8K Red (Pioneer B1+) and 8K Yellow (Pioneer Pre-Intermediate) use different books, so each group has its own plan.
+   An older save with one shared plan is split: book lessons go to the group of that book, lessons without a book to both. */
+function tmSplit8(T){
+  const r = T.groups.find(g=>g.id==='g-8r'), y = T.groups.find(g=>g.id==='g-8y');
+  if (!r || !y || r.plan !== y.plan) return false;
+  const P = T.plans.find(p=>p.id===r.plan); if (!P) return false;
+  const bookOf = l => { for (const i of (l.items||[])){ if (i.book) return i.book; const m = /^(pioneer-preint|pioneer-b1plus)\//.exec(i.url||''); if (m) return m[1]; } return ''; };
+  const only = (l, bk) => ({...l, items:(l.items||[]).filter(i=>!i.book || i.book===bk)});
+  const Y = {id: T.plans.some(p=>p.id==='p-8y') ? tmId('p') : 'p-8y', title:'8K Yellow – Pioneer Pre-Intermediate',
+    lessons: P.lessons.filter(l=>bookOf(l)!=='pioneer-b1plus').map(l=>only(JSON.parse(JSON.stringify(l)), 'pioneer-preint'))};
+  P.lessons = P.lessons.filter(l=>bookOf(l)!=='pioneer-preint').map(l=>only(l, 'pioneer-b1plus'));
+  if (/8K Red & 8K Yellow/.test(P.title || '')) P.title = '8K Red – Pioneer B1+';
+  T.plans.splice(T.plans.indexOf(P) + 1, 0, Y); y.plan = Y.id;
+  return true;
+}
 /* the dates a group meets: its timetable from the start date, minus days off and cancelled lessons */
 function tmSessions(g){
   const st = tmS(g.id), off = new Set(TM.off.map(o=>o.d)), skip = new Set(st.skip), out = [];
