@@ -415,6 +415,55 @@ body.preview-mode .tabs,body.preview-mode .top-actions,body.preview-mode .stat-p
 .inbox-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow)}
 .inbox-row .t{flex:1;min-width:180px;font-family:var(--ui);font-weight:700}
 .inbox-row .t small{display:block;font-weight:600;color:var(--ink-soft);font-size:.8rem}
+.fold-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+.fold-tile{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px 14px 16px;box-shadow:var(--shadow);cursor:pointer;font-family:var(--ui);display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.fold-tile:hover{border-color:var(--mint)}
+.fold-tile.has-new{border:1.5px solid var(--blush-line);background:color-mix(in srgb,var(--blush-bg) 45%,var(--surface))}
+.fold-tile .nm{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:8px;padding-right:62px}
+.fold-tile .nm svg{width:20px;height:20px;color:var(--teal)}
+.fold-tile small{color:var(--ink-soft);font-weight:600;font-size:.8rem}
+.fold-tile .cnt{position:absolute;top:10px;right:10px}
+.new-pill{display:inline-block;background:var(--blush-bg);color:var(--blush-ink);border:1px solid var(--blush-line);border-radius:999px;padding:2px 10px;font-weight:800;font-size:.75rem;font-family:var(--ui);white-space:nowrap}
+.ok-pill{display:inline-block;background:var(--mint-soft);color:var(--teal);border-radius:999px;padding:2px 10px;font-weight:800;font-size:.75rem;font-family:var(--ui);white-space:nowrap}
+.inbox-row.click{cursor:pointer}
+.inbox-row.click:hover{border-color:var(--mint)}
+.inbox-row.is-new{border-left:5px solid var(--blush-line)}
+.corr-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--ui)}
+.corr-nav .sp{flex:1}
+.corr-head{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.corr-head h3{margin:0 0 4px;font-family:var(--ui);font-size:1.2rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.corr-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.corr-cols > div{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.corr-cols h4{margin:0 0 8px;font-family:var(--ui);font-size:.95rem;color:var(--teal)}
+.corr-cols .essay{max-height:none}
+.corr-cols textarea{min-height:240px}
+.corr-preview{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:var(--shadow);margin-top:14px}
+@media (max-width:860px){.corr-cols{grid-template-columns:1fr}}
+.fold-tabs{margin:0 0 14px;flex-wrap:wrap}
+.lib-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.lib-tools .search{flex:1;min-width:220px}
+.lib-list{display:flex;flex-direction:column;gap:10px}
+.lib-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.lib-card > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;font-family:var(--ui)}
+.lib-card > summary::-webkit-details-marker{display:none}
+.lib-card > summary .t{flex:1;font-weight:800;font-size:1.04rem}
+.lib-card > summary .t small{display:block;font-weight:600;color:var(--ink-soft);font-size:.8rem}
+.lib-card > summary::after{content:'›';font-size:1.4rem;color:var(--teal);transition:transform .2s}
+.lib-card[open] > summary::after{transform:rotate(90deg)}
+.lib-body{padding:0 18px 16px;display:flex;flex-direction:column;gap:10px}
+.lib-body h4{margin:4px 0 0;font-family:var(--ui);color:var(--teal);font-size:.92rem}
+.lib-text{max-height:none!important;font-size:1.05rem;line-height:1.75;margin:0!important}
+.lib-acts{display:flex;gap:8px;flex-wrap:wrap}
+.first-v summary{cursor:pointer;font-family:var(--ui);font-weight:700;font-size:.88rem;color:var(--ink-soft)}
+.grade-pill{background:var(--mint-soft);color:var(--teal-ink);border-radius:999px;padding:3px 11px;font-weight:800;font-size:.85rem;white-space:nowrap}
+.hw-write{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;background:var(--mint-soft);border-radius:12px;padding:8px 12px;margin-top:8px;font-family:var(--ui);font-size:.9rem}
+.st-new-card{border:2px solid var(--mint)!important;box-shadow:var(--mint-glow),var(--shadow)}
+.handin{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin:16px 0 16px}
+.handin > summary{list-style:none;cursor:pointer;padding:14px 18px;font-family:var(--ui);font-weight:800;color:var(--teal);display:flex;align-items:center;gap:8px}
+.handin > summary::-webkit-details-marker{display:none}
+.handin > summary::before{content:'+';display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;background:var(--mint);color:var(--teal-ink);font-size:1.1rem}
+.handin[open] > summary::before{content:'–'}
+.handin .upload-form{border:0;box-shadow:none;margin:0;padding-top:0}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .back{margin-bottom:12px}
 .seg{display:inline-flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;margin:4px 0 14px;box-shadow:var(--shadow)}
@@ -1652,7 +1701,7 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
     <div class="hero">
       <div class="page-head"><h2>✍️ Compositions</h2>
       <button class="btn btn-outline" data-action="refresh"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Check for new</button></div>
-      <p class="note-box">Everything your students have handed in. Open a student's folder to read, correct and send back.</p>
+      <p class="note-box">New work to correct is at the top, oldest first. Below are your students' folders – a pink badge shows how many new pieces are waiting in each.</p>
     </div>
     <div class="filter-row" id="inboxFilter"></div>
     <div class="sub-list" id="inboxList"></div>
@@ -1700,7 +1749,7 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
   <section class="view" id="view-folder" hidden>
     <button class="btn btn-outline back" data-action="folder-back">Back</button>
     <div class="hero"><div class="page-head"><h2><span aria-hidden="true">📕</span> <span id="folderTitle">Folder</span></h2></div>
-      <p class="note-box">Add your feedback, a grade, and a corrected version (edit the text or upload a file). Your student sees it as soon as you save.</p></div>
+      <p class="note-box">Two folders: Topics and Letters &amp; essays – new work is at the top. Open a composition to correct it: the student's work on the left, your correction on the right. Your student sees the corrected version in the same folder, marked NEW.</p></div>
     <div class="sub-list" id="folderList"></div>
   </section>
 </main>
@@ -1889,6 +1938,11 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
       <label class="pick-row" id="noteForStudentWrap" hidden><input type="checkbox" id="noteForStudent" checked><span class="t">Show this homework on the student's page</span></label>
       <div class="hw-extra" id="nhwExtra">
         <div class="field"><label for="nhwDue">Due date (optional)</label><input id="nhwDue" type="date"></div>
+        <div class="fields-3">
+          <div class="field"><label for="nhwWrite">Writing task – the student hands it in</label><select id="nhwWrite"><option value="">— no writing task —</option><option value="topic">📝 Topic composition</option><option value="letter">✉️ Letter or essay</option></select></div>
+          <div class="field" id="nhwWTWrap" hidden><label for="nhwWTitle">Title of the composition</label><input id="nhwWTitle" placeholder="e.g. My favourite holiday"></div>
+          <div class="field" id="nhwWTyWrap" hidden><label for="nhwWType">Type</label><select id="nhwWType"><option value="">—</option></select></div>
+        </div>
         <div class="field" style="margin-bottom:0"><label>Material from the library – the student gets access to it automatically</label>
           <div class="hw-chips" id="nhwChips"></div>
           <button type="button" class="btn btn-outline btn-sm" data-hwp="toggle" data-p="nhw" id="nhwToggle">Attach from library</button>
@@ -2324,7 +2378,7 @@ let data = {links:[],packages:[],students:[],progress:[],submissions:[]};
 let settings = {};
 let view = 'library', level = 'ALL', exam = 'ALL', skill = 'ALL';
 let pickSel = new Set(), inviteHub = null, shareIds = [], shareRows = [];
-let folderStudent = null, inboxFilter = 'submitted', folderReturn = 'students';
+let folderStudent = null, inboxFilter = 'submitted', folderReturn = 'students', corrSub = null, folderTab = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2923,16 +2977,24 @@ function lastNoteHTML(s){
 const fmtFt = (n, en) => en ? Number(n||0).toLocaleString('en-GB') + ' HUF' : Number(n||0).toLocaleString('hu-HU').replace(/ /g,' ') + ' Ft';
 
 /* ---------- student page: homework ---------- */
+const HW_SHOW = 5, HW_OPEN_DAYS = 28, HW_DONE_DAYS = 14;
 function stHomeworkHTML(){
   const hw = ((st.portal && st.portal.homework) || []).map(h=>({...h, ...hwParse(h.body)}));
-  const open = hw.filter(h=>!h.done).sort(hwSortOpen), done = hw.filter(h=>h.done).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0, 6);
+  /* only topical homework on the student page (max HW_SHOW tiles): open homework set in the last 4 weeks or still due,
+     and homework finished in the last 2 weeks. Older homework disappears from here but stays in your notes. */
+  const recentOpen = h => String(h.date||'') >= addDays(today(), -HW_OPEN_DAYS) || (h.due && h.due >= today());
+  const open = hw.filter(h=>!h.done && recentOpen(h)).sort(hwSortOpen).slice(0, HW_SHOW);
+  const done = hw.filter(h=>h.done && String(h.date||'') >= addDays(today(), -HW_DONE_DAYS)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0, Math.max(0, HW_SHOW - open.length) || 2);
   if (!open.length && !done.length) return '';
   const mine = new Map(((st.portal && st.portal.hubs) || []).flatMap(x=>x.links||[]).map(l=>[l.id, l]));
   const mat = a => { const l = mine.get(a.id);
     return l ? `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span class="t">${esc(l.title)}</span>${icon('open')}</a>` : `<span class="gone">${esc(a.t||'')}</span>`; };
+  const handed = h => h.write && (st.subs||[]).some(x=>!isTeacherFile(x) && sameTitle(x.title, h.write.t || h.text));
+  const writeHTML = h => !h.write ? '' : `<div class="hw-write"><span>✍️ ${h.write.k==='topic' ? 'Topic composition' : esc(h.write.ty || 'Letter / essay')}${h.write.t ? ': <b>' + esc(h.write.t) + '</b>' : ''}</span>
+      ${handed(h) ? '<span class="status done">Handed in ✓</span>' : (!h.done && !pv ? `<button type="button" class="btn btn-primary btn-sm" data-st="hw-write" data-k="${esc(h.write.k)}" data-t="${esc(h.write.t || h.text.split('\n')[0].slice(0,80))}" data-ty="${esc(h.write.ty)}">Write and hand it in</button>` : '')}</div>`;
   const card = h => `<article class="hw-card${h.done ? ' done' : ''}${!h.done && h.due && h.due < today() ? ' late' : ''}">
       <div class="hw-top">${hwDueHTML(h.due, h.done)}<span class="set">${h.done ? '<span class="ok">✓ Done</span> · ' : ''}Set ${esc(hwDate(h.date))}</span></div>
-      ${h.text ? `<p class="txt">${esc(h.text)}</p>` : ''}
+      ${h.text ? `<p class="txt">${esc(h.text)}</p>` : ''}${writeHTML(h)}
       ${h.links.length ? `<div class="hw-mat">${h.links.map(mat).join('')}</div>` : ''}
     </article>`;
   return `<section class="st-homework"><div class="hw-head"><h3>📚 Homework</h3>${open.length ? `<span class="hw-n">${open.length} to do</span>` : ''}</div>
@@ -3169,10 +3231,12 @@ const HW_MARK = /\s*\[\[hw:(\{[\s\S]*\})\]\]\s*$/;
 function hwParse(body){
   const s = String(body||''), m = s.match(HW_MARK); let meta = {};
   if (m){ try { meta = JSON.parse(m[1]) || {}; } catch(e){ meta = {}; } }
-  return {text: m ? s.slice(0, m.index).trim() : s.trim(), due: String(meta.due||'').slice(0,10), links: Array.isArray(meta.links) ? meta.links.filter(x=>x && x.id) : []};
+  const write = meta.write && meta.write.k ? {k: meta.write.k==='topic' ? 'topic' : 'letter', t: String(meta.write.t||''), ty: String(meta.write.ty||'')} : null;
+  return {text: m ? s.slice(0, m.index).trim() : s.trim(), due: String(meta.due||'').slice(0,10), links: Array.isArray(meta.links) ? meta.links.filter(x=>x && x.id) : [], write};
 }
-function hwCompose(text, due, links){
+function hwCompose(text, due, links, write){
   const meta = {}; if (due) meta.due = due; if (links && links.length) meta.links = links.map(l=>({id:l.id, t:l.t||''}));
+  if (write && write.k) meta.write = {k:write.k, t:write.t||'', ...(write.ty ? {ty:write.ty} : {})};
   return Object.keys(meta).length ? (text ? text + '\n' : '') + '[[hw:' + JSON.stringify(meta) + ']]' : text;
 }
 const hwText = body => hwParse(body).text;
@@ -3200,7 +3264,16 @@ function hwSortOpen(a, b){
 const hwSel = {nhw:[], chw:[]};
 const HW_PICK_MAX = 80;
 const hwPool = p => p==='chw' ? data.links.filter(l=>!akgSkip(l)) : data.links;
+function hwWriteSet(w){
+  if (!$('nhwWrite')) return;
+  if ($('nhwWType').options.length < 2) $('nhwWType').innerHTML = `<option value="">—</option>` + LETTER_TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
+  $('nhwWrite').value = w ? w.k : ''; $('nhwWTitle').value = w ? w.t : ''; $('nhwWType').value = w ? (w.ty||'') : ''; hwWriteChanged();
+}
+function hwWriteChanged(){ const k = $('nhwWrite').value; $('nhwWTWrap').hidden = !k; $('nhwWTyWrap').hidden = k!=='letter'; }
+const hwWriteGet = () => { const k = $('nhwWrite') && $('nhwWrite').value; return k ? {k, t:$('nhwWTitle').value.trim(), ty: k==='letter' ? $('nhwWType').value : ''} : null; };
+document.addEventListener('change', e=>{ if (e.target.id==='nhwWrite') hwWriteChanged(); });
 function hwResetPicker(p, links=[], due=''){
+  if (p==='nhw') hwWriteSet(null);
   hwSel[p] = links.map(l=>({id:l.id, t:l.t || (data.links.find(x=>x.id===l.id)||{}).title || ''}));
   $(p+'Due').value = due || ''; $(p+'Q').value = ''; $(p+'Pick').hidden = true;
   const levels = [...new Set(hwPool(p).map(exLevelOf))].sort((a,b)=>a.localeCompare(b,'hu'));
@@ -3281,7 +3354,7 @@ function noteHTML(n){
       ${n.kind==='homework' ? `<label class="tick"><input type="checkbox" data-note-done="${esc(n.id)}" ${n.done?'checked':''}> Done</label>` : ''}
       ${mine ? `<button type="button" class="btn-icon" data-notes="edit" data-id="${esc(n.id)}" aria-label="Edit note" title="Edit">${icon('edit')}</button>
       <button type="button" class="btn-icon del" data-notes="del" data-id="${esc(n.id)}" aria-label="Delete note" title="Delete">${icon('trash')}</button>` : ''}</div>
-    ${(()=>{ const h = hwParse(n.body); return `<p class="nb">${esc(h.text)}</p>${n.kind==='homework' ? hwDueHTML(h.due, n.done) + hwAttHTML(h.links) : ''}`; })()}
+    ${(()=>{ const h = hwParse(n.body); return `<p class="nb">${esc(h.text)}</p>${n.kind==='homework' ? hwDueHTML(h.due, n.done) + hwAttHTML(h.links) + (h.write ? `<span class="hw-att">✍️ Writing task: ${h.write.k==='topic' ? 'topic' : esc(h.write.ty || 'letter / essay')}${h.write.t ? ' – ' + esc(h.write.t) : ''}${data.submissions.some(x=>x.student_id===n.student_id && !isTeacherFile(x) && sameTitle(x.title, h.write.t)) ? ' · handed in ✓' : ''}</span>` : '') : ''}`; })()}
     ${n.kind==='homework' && n.for_student ? '<span class="tag">👁 on the student\'s page</span>' : ''}</article>`;
 }
 function renderNotes(){
@@ -3305,7 +3378,7 @@ function editNote(id){
   noteEditing = id;
   const h = hwParse(n.body);
   $('noteKind').value = n.kind; $('noteDate').value = String(n.note_date||today()).slice(0,10); $('noteBody').value = h.text;
-  hwResetPicker('nhw', h.links, h.due);
+  hwResetPicker('nhw', h.links, h.due); hwWriteSet(h.write);
   $('noteForStudent').checked = !!n.for_student; noteKindChanged();
   $('noteSave').textContent = 'Save changes'; $('noteCancelEdit').hidden = false;
   renderNotes(); $('noteBody').focus(); $('noteForm').scrollIntoView({block:'nearest', behavior:'smooth'});
@@ -3313,9 +3386,10 @@ function editNote(id){
 async function saveNote(e){
   e.preventDefault();
   const kind = $('noteKind').value, isHw = kind==='homework', text = $('noteBody').value.trim();
-  const hwLinks = isHw ? hwSel.nhw.slice() : [], due = isHw ? $('nhwDue').value : '';
-  if (!text && !hwLinks.length){ toast(isHw ? 'Write the homework or attach something from the library' : 'Write the note first'); return; }
-  const body = isHw ? hwCompose(text, due, hwLinks) : text;
+  const hwLinks = isHw ? hwSel.nhw.slice() : [], due = isHw ? $('nhwDue').value : '', write = isHw ? hwWriteGet() : null;
+  if (write && !write.t) write.t = text.split('\n')[0].slice(0, 80);
+  if (!text && !hwLinks.length && !write){ toast(isHw ? 'Write the homework or attach something from the library' : 'Write the note first'); return; }
+  const body = isHw ? hwCompose(text, due, hwLinks, write) : text;
   const s_ = data.students.find(x=>x.id===notesStudent);
   const giveHw = async ()=>{ if (!isHw || !$('noteForStudent').checked || !hwLinks.length) return 0;
     try { return await hwGiveAccess(s_, hwLinks.map(l=>l.id)); } catch(err){ toast('Homework saved, but the material could not be added to the student\'s page'); return 0; } };
@@ -4938,15 +5012,24 @@ function renderShare(){
 /* ================= compositions (teacher) ================= */
 const studentName = sid => data.students.find(s=>s.id===sid)?.name || 'Deleted student';
 function renderInbox(){
-  const filters = [['submitted','To correct'],['corrected','Corrected'],['all','All']];
-  $('inboxFilter').innerHTML = filters.map(([k,l])=>`<button class="exam-tab" data-action="inbox-filter" data-f="${k}" aria-pressed="${inboxFilter===k}">${l}<small>${data.submissions.filter(x=>k==='all'||x.status===k).length}</small></button>`).join('');
-  const rows = data.submissions.filter(x=>!isTeacherFile(x) && (inboxFilter==='all' || x.status===inboxFilter));
-  $('inboxList').innerHTML = rows.length ? rows.map(x=>`<div class="inbox-row">
-      <span class="t">${esc(x.title)}<small>${esc(studentName(x.student_id))} · handed in ${esc(fmtDate(x.created_at))}${x.corrected_at?' · corrected '+esc(fmtDate(x.corrected_at)):''}</small></span>
-      <span class="status ${x.status==='corrected'?'done':'new'}">${x.status==='corrected'?'Corrected':'To correct'}</span>
-      <button class="btn btn-primary btn-sm" data-action="open-folder" data-id="${esc(x.student_id)}" data-from="compositions">${icon('folder')}Open folder</button>
-    </div>`).join('')
-    : `<div class="empty"><h3>${inboxFilter==='submitted'?'Nothing to correct':'No compositions here yet'}</h3><p>When students hand in work from their page, it appears here.</p></div>`;
+  $('inboxFilter').innerHTML = '';
+  const subs = data.submissions.filter(x=>!isTeacherFile(x));
+  const todo = subs.filter(x=>x.status==='submitted').sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)));   /* oldest first */
+  const newList = todo.length ? `<h3 class="section-title">New – to correct <span class="new-pill">${todo.length}</span></h3>
+    <div class="sub-list" style="margin-bottom:22px">${todo.map(x=>`<div class="inbox-row click is-new" data-action="open-sub" data-id="${esc(x.id)}" data-from="compositions" role="button" tabindex="0">
+      <span class="t">${esc(x.title)}<small>${esc(studentName(x.student_id))} · ${esc(wTypeLabel(x))} · handed in ${esc(fmtDate(x.created_at))}</small></span>
+      <button type="button" class="btn btn-primary btn-sm" data-action="open-sub" data-id="${esc(x.id)}" data-from="compositions">Correct</button></div>`).join('')}</div>`
+    : `<div class="empty" style="margin-bottom:18px"><h3>Nothing new to correct ✓</h3><p>New compositions appear here as soon as a student hands them in.</p></div>`;
+  const ids = [...new Set(subs.map(x=>x.student_id))].filter(id=>data.students.some(s=>s.id===id));
+  const tiles = ids.map(id=>{ const mine = subs.filter(x=>x.student_id===id), n = mine.filter(x=>x.status==='submitted').length;
+      const last = mine.map(x=>String(x.created_at||'')).sort().pop() || '';
+      return {id, name:studentName(id), n, total:mine.length, last}; })
+    .sort((a,b)=>(b.n>0)-(a.n>0) || b.last.localeCompare(a.last));
+  const grid = tiles.length ? `<h3 class="section-title">Student folders</h3><div class="fold-grid">${tiles.map(t=>`<button type="button" class="fold-tile ${t.n?'has-new':''}" data-action="open-folder" data-id="${esc(t.id)}" data-from="compositions">
+      <span class="cnt">${t.n ? `<span class="new-pill">${t.n} new</span>` : '<span class="ok-pill">✓</span>'}</span>
+      <span class="nm">${icon('folder')}${esc(t.name)}</span>
+      <small>${plural(t.total, 'composition')}${t.last ? ' · last ' + esc(fmtDate(t.last)) : ''}</small></button>`).join('')}</div>` : '';
+  $('inboxList').innerHTML = newList + grid;
 }
 async function signedUrls(paths){
   paths = [...new Set(paths.filter(Boolean))];
@@ -4956,37 +5039,74 @@ async function signedUrls(paths){
   const map = {}; (d||[]).forEach(r=>{ if (r.signedUrl) map[r.path] = r.signedUrl; }); return map;
 }
 const fileLink = (url, name, label) => url ? `<a class="file-link" href="${esc(url)}" target="_blank" rel="noopener">${icon('file')}<span>${esc(label ? label+': ' : '')}${esc(name||'file')}</span></a>` : '';
+/* which folder a composition belongs in, kept at the end of student_note as [[w:{"k":"topic|letter","t":"Opinion essay"}]] */
+const W_MARK = /\s*\[\[w:(\{[^\]]*\})\]\]\s*$/;
+const LETTER_TYPES = ['Formal letter / email','Informal letter / email','Opinion essay','For and against essay','Article','Review','Report','Story','Other'];
+const KIND_LABEL = {topic:'📝 Topics', letter:'✉️ Letters & essays'};
+function wMeta(x){
+  const raw = String((x && x.student_note) || ''), m = raw.match(W_MARK); let o = {};
+  if (m){ try { o = JSON.parse(m[1]) || {}; } catch(e){ o = {}; } }
+  return {kind: o.k==='topic' ? 'topic' : 'letter', type: o.k==='topic' ? '' : String(o.t||''), note: (m ? raw.slice(0, m.index) : raw).trim()};
+}
+const wNote = (note, kind, type) => (note ? note + '\n' : '') + '[[w:' + JSON.stringify(kind==='topic' ? {k:'topic'} : (type ? {k:'letter', t:type} : {k:'letter'})) + ']]';
+const wTypeLabel = x => { const w = wMeta(x); return w.kind==='topic' ? 'Topic' : (w.type || 'Letter / essay'); };
+const sameTitle = (a, b) => String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
 const isTeacherFile = x => !x.file_path && (x.text_body===null || x.text_body===undefined || x.text_body==='') && !!x.corrected_path && !x.student_note && x.grade==='📎';
 async function renderFolder(){
   const s = data.students.find(x=>x.id===folderStudent);
   if (!s){ go(hubMode==='akg' ? 'classes' : 'students'); return; }
   $('folderTitle').textContent = s.name + "'s folder";
-  const subs = data.submissions.filter(x=>x.student_id===s.id && !isTeacherFile(x)), top = '';
-  if (!subs.length){ $('folderList').innerHTML = top + `<div class="empty"><h3>Nothing handed in yet</h3><p>${esc(firstName(s.name))} can hand in compositions from their own page.</p></div>`; return; }
-  $('folderList').innerHTML = top + `<div class="loading">Opening files…</div>`;
-  const urls = await signedUrls(subs.flatMap(x=>[x.file_path, x.corrected_path]));
-  $('folderList').innerHTML = top + subs.map(x=>`<article class="sub-card" data-sub="${esc(x.id)}">
-      <div class="row"><h3>${esc(x.title)}</h3><span class="status ${x.status==='corrected'?'done':'new'}">${x.status==='corrected'?'Corrected':'To correct'}</span></div>
+  const subs = data.submissions.filter(x=>x.student_id===s.id && !isTeacherFile(x))
+    .sort((a,b)=>(a.status==='submitted' ? 0 : 1) - (b.status==='submitted' ? 0 : 1) || String(b.created_at).localeCompare(String(a.created_at)));
+  const x = corrSub && subs.find(y=>y.id===corrSub);
+  if (!x){ corrSub = null;
+    if (!subs.length){ $('folderList').innerHTML = `<div class="empty"><h3>Nothing handed in yet</h3><p>${esc(firstName(s.name))} can hand in compositions from their own page.</p></div>`; return; }
+    if (!folderTab){ const nw = subs.find(y=>y.status==='submitted'); folderTab = nw ? wMeta(nw).kind : (subs.some(y=>wMeta(y).kind==='letter') ? 'letter' : 'topic'); }
+    const tabN = k => subs.filter(y=>wMeta(y).kind===k), tabNew = k => tabN(k).filter(y=>y.status==='submitted').length;
+    const tabs = `<div class="seg fold-tabs" role="tablist">${['topic','letter'].map(k=>`<button type="button" data-action="folder-tab" data-f="${k}" aria-pressed="${folderTab===k}">${KIND_LABEL[k]}${tabNew(k) ? ` <span class="new-pill">${tabNew(k)} new</span>` : ` (${tabN(k).length})`}</button>`).join('')}</div>`;
+    const shown = tabN(folderTab), n = tabNew(folderTab);
+    $('folderList').innerHTML = tabs + (!shown.length ? `<p class="hint">Nothing in this folder yet.</p>` : `<p class="hint">${n ? `<span class="new-pill">${n} new</span> to correct – they are at the top.` : 'Everything here is corrected ✓'}</p>`) + shown.map(y=>`<div class="inbox-row click ${y.status==='submitted'?'is-new':''}" data-action="open-sub" data-id="${esc(y.id)}" role="button" tabindex="0">
+        <span class="t">${esc(y.title)}<small>${esc(wTypeLabel(y))} · handed in ${esc(fmtDate(y.created_at))}${y.corrected_at?' · corrected '+esc(fmtDate(y.corrected_at)):''}${y.grade && y.grade!=='📎' ? ' · ' + esc(y.grade) : ''}</small></span>
+        <span class="status ${y.status==='corrected'?'done':'new'}">${y.status==='corrected'?'Corrected':'New – to correct'}</span>
+        <button type="button" class="btn ${y.status==='submitted'?'btn-primary':'btn-outline'} btn-sm" data-action="open-sub" data-id="${esc(y.id)}">${y.status==='submitted'?'Correct':'Open'}</button></div>`).join('');
+    return;
+  }
+  const nav = subs.filter(y=>wMeta(y).kind===wMeta(x).kind), todo = nav.filter(y=>y.status==='submitted'), i = nav.indexOf(x);
+  const prev = nav[i-1], next = nav[i+1];
+  $('folderList').innerHTML = `<div class="loading">Opening…</div>`;
+  const urls = await signedUrls([x.file_path, x.corrected_path]);
+  if (corrSub !== x.id) return;
+  const hasText = x.text_body !== null && x.text_body !== undefined && x.text_body !== '';
+  $('folderList').innerHTML = `<div class="corr-nav">
+      <button type="button" class="btn btn-outline btn-sm" data-action="open-sub" data-id="${esc(prev ? prev.id : '')}" ${prev?'':'disabled'}>‹ Previous</button>
+      <span class="sp hint" style="text-align:center;margin:0">${esc(KIND_LABEL[wMeta(x).kind])} · ${i+1} of ${nav.length}${todo.length ? ` · <span class="new-pill">${todo.length} to correct</span>` : ''}</span>
+      <button type="button" class="btn btn-outline btn-sm" data-action="open-sub" data-id="${esc(next ? next.id : '')}" ${next?'':'disabled'}>Next ›</button></div>
+    <article class="sub-card" data-sub="${esc(x.id)}" style="background:none;border:0;box-shadow:none;padding:0">
+    <div class="corr-head"><h3>${esc(x.title)} <span class="status ${x.status==='corrected'?'done':'new'}">${x.status==='corrected'?'Corrected – '+esc(firstName(s.name))+' can see it':'New – to correct'}</span></h3>
       <span class="meta">Handed in ${esc(fmtDate(x.created_at))}${x.corrected_at?' · corrected '+esc(fmtDate(x.corrected_at)):''}</span>
-      ${x.student_note?`<p class="quote">${esc(x.student_note)}</p>`:''}
-      ${x.text_body ? `<details ${x.status==='submitted'?'open':''}><summary>Student's text</summary><div class="essay">${esc(x.text_body)}</div></details>` : ''}
-      ${x.file_path && urls[x.file_path] ? `<div><a class="dl-btn soft" href="${esc(urls[x.file_path])}" target="_blank" rel="noopener" download>${icon('down')}Download ${esc(firstName(s.name))}'s file – ${esc(x.file_name||'file')}</a></div>` : ''}
-      <div class="correct-box">
-        <div class="field"><label for="fb-${esc(x.id)}">Feedback</label><textarea id="fb-${esc(x.id)}" rows="3" placeholder="What went well, what to work on…">${esc(x.feedback)}</textarea></div>
-        <div class="fields-3">
-          <div class="field"><label for="gr-${esc(x.id)}">Grade or score</label><input id="gr-${esc(x.id)}" value="${esc(x.grade)}" placeholder="e.g. 16/20 or B2"></div>
-          <div class="field"><label for="cf-${esc(x.id)}">Upload the corrected file (e.g. Word with tracked changes)</label><input id="cf-${esc(x.id)}" type="file"></div>
-        </div>
+      ${wMeta(x).note?`<p class="quote" style="margin-top:8px">${esc(firstName(s.name))}'s note: ${esc(wMeta(x).note)}</p>`:''}
+      <div class="fields-3" style="margin-top:10px"><div class="field" style="margin:0"><label for="wk-${esc(x.id)}">Folder</label><select id="wk-${esc(x.id)}" data-wk="${esc(x.id)}">${['topic','letter'].map(k=>`<option value="${k}" ${wMeta(x).kind===k?'selected':''}>${KIND_LABEL[k]}</option>`).join('')}</select></div>
+        <div class="field" style="margin:0" id="wtw-${esc(x.id)}" ${wMeta(x).kind==='topic'?'hidden':''}><label for="wt-${esc(x.id)}">Type</label><select id="wt-${esc(x.id)}"><option value="">—</option>${LETTER_TYPES.map(t=>`<option ${wMeta(x).type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div></div></div>
+    <div class="corr-cols">
+      <div><h4>${esc(firstName(s.name))}'s work</h4>
+        ${hasText ? `<div class="essay">${esc(x.text_body)}</div>` : ''}
+        ${x.file_path && urls[x.file_path] ? `<div style="margin-top:8px"><a class="dl-btn soft" href="${esc(urls[x.file_path])}" target="_blank" rel="noopener" download>${icon('down')}Download ${esc(x.file_name||'the file')}</a></div>` : ''}
+        ${!hasText && !x.file_path ? '<p class="hint">No text or file.</p>' : ''}</div>
+      <div><h4>Your correction</h4>
+        ${hasText ? `<div class="field"><label for="ct-${esc(x.id)}">Corrected version – edit the text directly</label><textarea id="ct-${esc(x.id)}" data-diff-src="${esc(x.id)}" rows="10">${esc(x.corrected_text ?? x.text_body)}</textarea></div>` : ''}
+        <div class="field"><label for="cf-${esc(x.id)}">${hasText ? 'Or upload' : 'Upload'} the corrected file (e.g. Word with tracked changes)</label><input id="cf-${esc(x.id)}" type="file"></div>
         ${x.corrected_path ? `<div class="field">${fileLink(urls[x.corrected_path], x.corrected_name, 'Your corrected file')}</div>` : ''}
-        ${x.text_body !== null && x.text_body !== undefined ? `<div class="field"><label for="ct-${esc(x.id)}">Corrected version – edit the student's text directly</label><textarea id="ct-${esc(x.id)}" data-diff-src="${esc(x.id)}" rows="8">${esc(x.corrected_text ?? x.text_body)}</textarea></div>
-        <div class="field"><label>What ${esc(firstName(s.name))} will see</label>${diffLegend()}<div class="essay cx" id="cxp-${esc(x.id)}">${diffHTML(x.text_body, x.corrected_text ?? x.text_body)}</div></div>` : ''}
+        <div class="field"><label for="fb-${esc(x.id)}">Feedback</label><textarea id="fb-${esc(x.id)}" rows="4" placeholder="What went well, what to work on…">${esc(x.feedback)}</textarea></div>
+        <div class="field"><label for="gr-${esc(x.id)}">Grade or score</label><input id="gr-${esc(x.id)}" value="${esc(x.grade)}" placeholder="e.g. 16/20 or B2"></div>
         <div class="modal-foot" style="justify-content:space-between">
           <button type="button" class="btn-icon del" data-action="del-sub" data-id="${esc(x.id)}" aria-label="Delete composition" title="Delete">${icon('trash')}</button>
           <button type="button" class="btn btn-primary" data-action="save-correction" data-id="${esc(x.id)}">${x.status==='corrected'?'Update correction':'Send correction'}</button>
-        </div>
-      </div>
-    </article>`).join('');
+        </div></div>
+    </div>
+    ${hasText ? `<div class="corr-preview"><h4 style="margin:0 0 6px;font-family:var(--ui);color:var(--teal)">What ${esc(firstName(s.name))} will see</h4>${diffLegend()}<div class="essay cx" id="cxp-${esc(x.id)}">${diffHTML(x.text_body, x.corrected_text ?? x.text_body)}</div></div>` : ''}
+    </article>`;
 }
+document.addEventListener('change', e=>{ const k = e.target.dataset && e.target.dataset.wk; if (k && $('wtw-'+k)) $('wtw-'+k).hidden = e.target.value==='topic'; });
 async function saveCorrection(id, btn){
   const x = data.submissions.find(y=>y.id===id); if (!x) return;
   const file = $('cf-'+id).files[0];
@@ -4995,6 +5115,7 @@ async function saveCorrection(id, btn){
   try {
     const patch = {feedback:$('fb-'+id).value.trim(), grade:$('gr-'+id).value.trim(), status:'corrected', corrected_at:new Date().toISOString()};
     const ct = $('ct-'+id); if (ct) patch.corrected_text = ct.value;
+    if ($('wk-'+id)) patch.student_note = wNote(wMeta(x).note, $('wk-'+id).value, $('wk-'+id).value==='letter' ? $('wt-'+id).value : '');
     if (file){
       const path = `${x.student_id}/corrected/${Date.now()}-${safeName(file.name)}`;
       await q(sb.storage.from('compositions').upload(path, file, {contentType:file.type||undefined}), 'Upload failed');
@@ -5004,7 +5125,11 @@ async function saveCorrection(id, btn){
     await q(sb.from('submissions').update(patch).eq('id', id));
     Object.assign(x, patch);
   } catch(e){ busy(btn,false); return; }
-  updateCounts(); toast('Correction sent'); renderFolder();
+  updateCounts();
+  const nxt = data.submissions.find(y=>y.student_id===x.student_id && y.id!==x.id && y.status==='submitted' && !isTeacherFile(y));
+  if (nxt){ corrSub = nxt.id; toast('Correction sent – here is the next one to correct'); }
+  else { corrSub = null; toast(`Correction sent – ${firstName(studentName(x.student_id))} can see it now`); }
+  renderFolder(); window.scrollTo(0,0);
 }
 async function deleteSubmission(id){
   const x = data.submissions.find(y=>y.id===id);
@@ -5015,7 +5140,7 @@ async function deleteSubmission(id){
     await q(sb.from('submissions').delete().eq('id', id));
   } catch(e){ return; }
   data.submissions = data.submissions.filter(y=>y.id!==id);
-  updateCounts(); if (!pv) renderFolder(); toast('Deleted');
+  corrSub = null; updateCounts(); if (!pv) renderFolder(); toast('Deleted');
 }
 
 /* ================= backup ================= */
@@ -5225,8 +5350,12 @@ document.addEventListener('click', e=>{
   else if (a==='inv-add-new') addInviteStudent();
   else if (a==='copy-share'){ const r=shareRows.find(x=>x.s.id===id); if (r) copyText(inviteText(r.s, r.url), `Invite for ${r.s.name} copied`); }
   else if (a==='copy-all-shares'){ const rows=shareRows.filter(r=>r.url); if (!rows.length){ toast('Add the app web address first'); return; } copyText(rows.map(r=>`${r.s.name}: ${r.url}`).join('\n\n'), 'All links copied'); }
-  else if (a==='open-folder'){ folderStudent = id; folderReturn = t.dataset.from || 'students'; go('folder'); window.scrollTo(0,0); }
-  else if (a==='folder-back') go(folderReturn);
+  else if (a==='folder-tab'){ folderTab = t.dataset.f; corrSub = null; renderFolder(); }
+  else if (a==='open-folder'){ folderStudent = id; corrSub = null; folderTab = null; folderReturn = t.dataset.from || 'students'; go('folder'); window.scrollTo(0,0); }
+  else if (a==='open-sub'){ const x = data.submissions.find(y=>y.id===id); if (!x) return;
+    if (view!=='folder'){ folderReturn = t.dataset.from || 'compositions'; }
+    folderStudent = x.student_id; corrSub = id; folderTab = wMeta(x).kind; if (view==='folder') renderFolder(); else go('folder'); window.scrollTo(0,0); }
+  else if (a==='folder-back'){ if (corrSub){ const cx = data.submissions.find(y=>y.id===corrSub); if (cx) folderTab = wMeta(cx).kind; corrSub = null; renderFolder(); window.scrollTo(0,0); } else go(folderReturn); }
   else if (a==='inbox-filter'){ inboxFilter = t.dataset.f; renderInbox(); }
   else if (a==='save-correction') saveCorrection(id, t);
   else if (a==='del-sub') deleteSubmission(id);
@@ -5336,6 +5465,13 @@ function stNewCorrections(){
   let last = ''; try { last = localStorage.getItem(stSeenKey()+'_corr') || ''; } catch(e){}
   return (st.subs||[]).filter(x=>x.status==='corrected' && x.corrected_at && (!last || x.corrected_at > last));
 }
+/* on opening My folder: remember what is new and open the folder it is in */
+function stOpenFolder(){
+  const fresh = stNewCorrections().filter(x=>!isTeacherFile(x)), set = new Set(fresh.map(x=>x.id));
+  if (fresh.length) st.ftab = wMeta(fresh[0]).kind;
+  else if (!st.ftab){ const mine = (st.subs||[]).filter(x=>!isTeacherFile(x) && x.status==='corrected'); st.ftab = mine.length ? wMeta(mine[0]).kind : 'drafts'; }
+  return set;
+}
 function stMarkCorrectionsSeen(){
   const newest = (st.subs||[]).map(x=>x.corrected_at||'').sort().pop();
   if (newest) try { localStorage.setItem(stSeenKey()+'_corr', newest); } catch(e){}
@@ -5426,9 +5562,13 @@ function stDashHandle(t){
 }
 function stDashSearch(e){ if (e.target.dataset?.st!=='search') return false; st.q = e.target.value; const box = $('stList'); if (box){ box.innerHTML = stListHTML(); fitGrids(box); } return true; }
 function stFolderHTML(){
+  const hk = st.hk==='topic' ? 'topic' : 'letter';
   const form = `<form class="upload-form" id="stUpload">
-      <h3>Hand in a composition</h3>
-      <div class="field"><label for="upTitle">Title</label><input id="upTitle" required placeholder="e.g. Letter of complaint – practice 2"></div>
+      <div class="field"><label>Which folder?</label><div class="seg" role="group" aria-label="Which folder?" style="margin:0">
+        <button type="button" data-st="hk" data-k="topic" aria-pressed="${hk==='topic'}">📝 Topic composition</button>
+        <button type="button" data-st="hk" data-k="letter" aria-pressed="${hk==='letter'}">✉️ Letter or essay</button></div></div>
+      <div class="fields-3"><div class="field"><label for="upTitle">Title</label><input id="upTitle" required placeholder="${hk==='topic' ? 'e.g. My favourite holiday' : 'e.g. Letter of complaint – hotel'}"></div>
+        <div class="field" ${hk==='topic'?'hidden':''}><label for="upType">Type</label><select id="upType"><option value="">— choose —</option>${LETTER_TYPES.map(t=>`<option>${esc(t)}</option>`).join('')}</select></div></div>
       <div class="seg" role="group" aria-label="How do you want to hand it in?">
         <button type="button" data-st="mode" data-mode="file" aria-pressed="${st.mode!=='text'}">Upload a file</button>
         <button type="button" data-st="mode" data-mode="text" aria-pressed="${st.mode==='text'}">Type it here</button>
@@ -5439,25 +5579,70 @@ function stFolderHTML(){
       <div class="modal-foot"><button type="submit" class="btn btn-primary">${icon('up')}Hand in</button></div>
     </form>`;
   const fromT = st.subs.filter(isTeacherFile), mine = st.subs.filter(x=>!isTeacherFile(x));
-  const tList = fromT.length ? `<h3 class="section-title">📎 From your teacher</h3><div class="sub-list">${fromT.map(x=>`<article class="sub-card from-teacher">
-      <div class="row"><h3>${esc(x.title)}</h3><span class="status done">New file</span></div>
-      <span class="meta">Sent ${esc(fmtDate(x.corrected_at || x.created_at))}</span>
-      ${x.feedback ? `<p class="quote">${esc(x.feedback)}</p>` : ''}
-      ${st.urls[x.corrected_path] ? `<div><a class="dl-btn" href="${esc(st.urls[x.corrected_path])}" target="_blank" rel="noopener" download>${icon('down')}Download ${esc(x.corrected_name||'the file')}</a></div>` : ''}
-    </article>`).join('')}</div>` : '';
-  const list = mine.length ? mine.map(x=>`<article class="sub-card">
-      <div class="row"><h3>${esc(x.title)}</h3><span class="status ${x.status==='corrected'?'done':'new'}">${x.status==='corrected'?'Corrected ✓':'Waiting for feedback'}</span></div>
-      <span class="meta">Handed in ${esc(fmtDate(x.created_at))}${x.corrected_at?' · corrected '+esc(fmtDate(x.corrected_at)):''}</span>
-      ${x.corrected_path && st.urls[x.corrected_path] ? `<div class="corr-box"><span class="lbl">✅ Your corrected version is ready</span><div><a class="dl-btn" href="${esc(st.urls[x.corrected_path])}" target="_blank" rel="noopener" download>${icon('down')}Download corrected version</a></div><small>Open it in Word and look at the tracked changes (Review → Track Changes) to see every correction.</small></div>` : ''}
-      ${x.status==='corrected' && (x.feedback || x.grade) ? `<div class="feedback">${x.grade?`<b>Grade: ${esc(x.grade)}</b><br>`:''}${esc(x.feedback).replace(/\n/g,'<br>')}</div>` : ''}
-      ${x.corrected_text && x.text_body && x.corrected_text !== x.text_body ? `<details open><summary>Your text with my corrections</summary>${diffLegend()}<div class="essay cx">${diffHTML(x.text_body, x.corrected_text)}</div></details>
-        <details><summary>Clean corrected version</summary><div class="essay corrected">${esc(x.corrected_text)}</div></details>`
-        : x.corrected_text ? `<details open><summary>Corrected version</summary><div class="essay corrected">${esc(x.corrected_text)}</div></details>` : ''}
-      ${x.text_body ? `<details><summary>My text</summary><div class="essay">${esc(x.text_body)}</div></details>` : ''}
-      ${x.file_path ? `<div>${fileLink(st.urls[x.file_path], x.file_name, 'My file')}</div>` : ''}
-      ${x.status==='submitted' ? `<div><button type="button" class="linkish" data-st="withdraw" data-id="${esc(x.id)}">Take it back</button></div>` : ''}
-    </article>`).join('') : `<div class="empty"><h3>Nothing handed in yet</h3><p>Hand in your first composition above. Your teacher's corrected version will appear here, with a big download button.</p></div>`;
-  return tList + form + `<h3 class="section-title">My compositions</h3><div class="sub-list">${list}</div>`;
+  const fresh = st.freshCorr || new Set();
+  const done = mine.filter(x=>x.status==='corrected'), waiting = mine.filter(x=>x.status!=='corrected');
+  const inK = k => done.filter(x=>wMeta(x).kind===k).sort((a,b)=>String(b.corrected_at||'').localeCompare(String(a.corrected_at||'')));
+  const nNew = k => inK(k).filter(x=>fresh.has(x.id)).length;
+  const tab = st.ftab || 'letter';
+  const tabs = `<div class="seg fold-tabs" role="tablist">
+      ${['topic','letter'].map(k=>`<button type="button" data-st="ftab" data-f="${k}" aria-pressed="${tab===k}">${KIND_LABEL[k]}${nNew(k) ? ` <span class="new-pill">${nNew(k)} new</span>` : ` (${inK(k).length})`}</button>`).join('')}
+      <button type="button" data-st="ftab" data-f="drafts" aria-pressed="${tab==='drafts'}">✍️ Hand in${waiting.length ? ` (${waiting.length} waiting)` : ''}</button></div>`;
+  if (tab==='drafts'){
+    const tList = fromT.length ? `<h3 class="section-title">📎 From your teacher</h3><div class="sub-list">${fromT.map(x=>`<article class="sub-card from-teacher" data-sid="${esc(x.id)}">
+        <div class="row"><h3>${esc(x.title)}</h3><span class="status done">File</span></div>
+        <span class="meta">Sent ${esc(fmtDate(x.corrected_at || x.created_at))}</span>
+        ${x.feedback ? `<p class="quote">${esc(x.feedback)}</p>` : ''}
+        ${st.urls[x.corrected_path] ? `<div><a class="dl-btn" href="${esc(st.urls[x.corrected_path])}" target="_blank" rel="noopener" download>${icon('down')}Download ${esc(x.corrected_name||'the file')}</a></div>` : ''}
+      </article>`).join('')}</div>` : '';
+    const wList = waiting.length ? `<h3 class="section-title">⏳ Waiting for feedback</h3><div class="sub-list">${waiting.map(x=>`<article class="sub-card" data-sid="${esc(x.id)}">
+        <div class="row"><h3>${esc(x.title)}</h3><span class="status new">Waiting for feedback</span></div>
+        <span class="meta">${esc(wMeta(x).kind==='topic' ? '📝 Topic' : '✉️ ' + (wMeta(x).type || 'Letter / essay'))} · handed in ${esc(fmtDate(x.created_at))}</span>
+        ${x.text_body ? `<details><summary>My text</summary><div class="essay">${esc(x.text_body)}</div></details>` : ''}
+        ${x.file_path ? `<div>${fileLink(st.urls[x.file_path], x.file_name, 'My file')}</div>` : ''}
+        <div><button type="button" class="linkish" data-st="withdraw" data-id="${esc(x.id)}">Take it back</button></div></article>`).join('')}</div>` : '';
+    return tabs + `<details class="handin" open><summary>Hand in a new composition</summary>${form}</details>` + wList + tList
+      + `<p class="hint">When your teacher has corrected your work, the corrected version goes into <b>${KIND_LABEL.topic}</b> or <b>${KIND_LABEL.letter}</b>, ready to read and study.</p>`;
+  }
+  let list = inK(tab);
+  const types = tab==='letter' ? [...new Set(list.map(x=>wMeta(x).type).filter(Boolean))] : [];
+  if (st.ftype && tab==='letter') list = list.filter(x=>wMeta(x).type===st.ftype);
+  const fq = String(st.fq||'').trim().toLowerCase();
+  if (fq) list = list.filter(x=>[x.title, x.corrected_text, x.text_body, x.feedback].some(v=>String(v||'').toLowerCase().includes(fq)));
+  const tools = inK(tab).length > 1 ? `<div class="lib-tools"><div class="search">${icon('search')}<label class="sr" for="stFq">Search my corrected work</label><input type="search" id="stFq" data-st="fq" placeholder="Search my corrected work…" value="${esc(st.fq||'')}"></div>
+      ${types.length > 1 ? `<div class="chips"><button type="button" class="chip all" data-st="ftype" data-t="" aria-pressed="${!st.ftype}">All</button>${types.map(t=>`<button type="button" class="chip" data-st="ftype" data-t="${esc(t)}" aria-pressed="${st.ftype===t}">${esc(t)}</button>`).join('')}</div>` : ''}</div>` : '';
+  const card = x => { const isNew = fresh.has(x.id), w = wMeta(x);
+    const changed = x.corrected_text && x.text_body && x.corrected_text !== x.text_body;
+    const clean = x.corrected_text || x.text_body || '';
+    return `<details class="lib-card ${isNew?'st-new-card':''}" data-sid="${esc(x.id)}" ${isNew || st.openLib===x.id ? 'open' : ''}>
+      <summary><span class="t">${esc(x.title)}<small>${esc(w.kind==='topic' ? 'Topic' : (w.type || 'Letter / essay'))} · corrected ${esc(fmtDate(x.corrected_at))}</small></span>${isNew ? '<span class="new-pill">NEW</span>' : ''}${x.grade ? `<span class="grade-pill">${esc(x.grade)}</span>` : ''}</summary>
+      <div class="lib-body">
+        ${x.feedback ? `<div class="feedback"><b>Feedback</b><br>${esc(x.feedback).replace(/\n/g,'<br>')}</div>` : ''}
+        ${clean ? `<h4>Corrected version</h4><div class="essay corrected lib-text">${esc(clean)}</div>` : ''}
+        ${x.corrected_path && st.urls[x.corrected_path] ? `<div><a class="dl-btn" href="${esc(st.urls[x.corrected_path])}" target="_blank" rel="noopener" download>${icon('down')}Download the corrected version</a><small class="hint" style="display:block">Open it in Word and look at the tracked changes (Review → Track Changes).</small></div>` : ''}
+        <div class="lib-acts">${clean ? `<button type="button" class="btn btn-outline btn-sm" data-st="print" data-id="${esc(x.id)}">🖨 Print / save as PDF</button>` : ''}</div>
+        ${changed || x.file_path ? `<details class="first-v"><summary>See my first version and the corrections</summary>
+          ${changed ? `${diffLegend()}<div class="essay cx">${diffHTML(x.text_body, x.corrected_text)}</div>` : ''}
+          ${x.file_path ? `<div style="margin-top:8px">${fileLink(st.urls[x.file_path], x.file_name, 'My first version')}</div>` : ''}</details>` : ''}
+      </div></details>`; };
+  const body = list.length ? `<div class="lib-list">${list.map(card).join('')}</div>`
+    : inK(tab).length ? '<p class="hint">Nothing matches.</p>'
+    : `<div class="empty"><h3>No corrected ${tab==='topic' ? 'topic compositions' : 'letters or essays'} yet</h3><p>Hand in your work under <b>✍️ Hand in</b>. When it is corrected, the corrected version appears here to read and study.</p></div>`;
+  return tabs + tools + body;
+}
+function stPrint(id){
+  const x = st.subs.find(y=>y.id===id); if (!x) return;
+  const w = window.open('', '_blank'); if (!w){ toast('Allow pop-ups to print'); return; }
+  const name = (st.portal && st.portal.student && st.portal.student.name) || '';
+  w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(x.title)}</title><style>
+    body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 24px;color:#1b2a33;line-height:1.7}
+    h1{font-size:1.6rem;margin:0 0 4px} .m{font-family:Arial,sans-serif;color:#5b6b75;font-size:.9rem;margin-bottom:22px}
+    .fb{font-family:Arial,sans-serif;background:#eef7f4;border-left:4px solid #49E8CC;padding:10px 14px;margin:0 0 22px;font-size:.95rem}
+    .t{white-space:pre-wrap;font-size:1.08rem} @media print{body{margin:0}}</style></head><body>
+    <h1>${esc(x.title)}</h1><div class="m">${esc(name)} · ${esc(wTypeLabel(x))} · corrected ${esc(fmtDate(x.corrected_at))}${x.grade ? ' · ' + esc(x.grade) : ''}</div>
+    ${x.feedback ? `<div class="fb"><b>Feedback:</b> ${esc(x.feedback).replace(/\n/g,'<br>')}</div>` : ''}
+    <div class="t">${esc(x.corrected_text || x.text_body || '')}</div>
+    <script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script></body></html>`);
+  w.document.close();
 }
 function renderStudentPage(){
   const name = firstName(st.portal.student?.name);
@@ -5475,8 +5660,9 @@ function renderStudentPage(){
     ${st.tab==='links' && stNewCorrections().length ? `<div class="st-alert"><span aria-hidden="true">✅</span><b>${stNewCorrections().length===1 ? 'Your teacher has sent you something new – a corrected piece of work or a file.' : `Your teacher has sent you ${stNewCorrections().length} new things – corrected work or files.`}</b><button type="button" class="btn btn-primary btn-sm" data-st="tab" data-tab="folder">Open My folder</button></div>` : ''}
     ${st.tab==='links' && stNewSet().size ? `<div class="st-alert"><span aria-hidden="true">✨</span><b>${plural(stNewSet().size,'new link')} since your last visit – look for the NEW labels.</b></div>` : ''}
     ${st.tab==='links' ? stHomeworkHTML() : ''}
-    <div id="stBody">${st.tab==='links' ? stLinksHTML() : st.tab==='tests' ? stTestsHTML() : stFolderHTML()}</div>`;
+    <div id="stBody">${st.tab==='links' ? stLinksHTML() : st.tab==='tests' ? stTestsHTML() : (st.freshCorr = st.freshCorr || stOpenFolder(), stFolderHTML())}</div>`;
   if (st.tab==='folder' && !pv) stMarkCorrectionsSeen();
+  else st.freshCorr = null;
   requestAnimationFrame(()=>fitGrids($('studentView')));
 }
 async function stLoadFolder(){
@@ -5495,7 +5681,8 @@ async function stTick(linkId, on, box){
 async function stUpload(e){
   e.preventDefault();
   const btn = e.submitter, title = $('upTitle').value.trim(), note = $('upNote').value.trim();
-  const row = {student_id:st.sid, title, student_note:note};
+  const kind = st.hk==='topic' ? 'topic' : 'letter';
+  const row = {student_id:st.sid, title, student_note:wNote(note, kind, kind==='letter' ? ($('upType')?.value || '') : '')};
   if (st.mode==='text'){
     const text = $('upText').value.trim(); if (!text){ toast('Write or paste your composition first'); return; }
     row.text_body = text;
@@ -5509,7 +5696,7 @@ async function stUpload(e){
   }
   busy(btn, true, 'Handing in…');
   try { await q(sb.from('submissions').insert(row)); } catch(err){ busy(btn,false); return; }
-  await stLoadFolder(); renderStudentPage(); toast('Handed in — your teacher can see it now');
+  st.ftab = 'drafts'; await stLoadFolder(); renderStudentPage(); toast('Handed in — your teacher can see it now');
 }
 async function stWithdraw(id){
   const x = st.subs.find(y=>y.id===id);
@@ -5524,14 +5711,21 @@ function bindStudentEvents(){
   $('studentView').addEventListener('click', e=>{
     const t = e.target.closest('[data-st]'); if (!t) return;
     if (t.dataset.st==='tab'){ st.tab = t.dataset.tab; renderStudentPage(); }
-    else if (t.dataset.st==='mode'){ st.mode = t.dataset.mode; const keep = $('upTitle')?.value || ''; renderStudentPage(); $('upTitle').value = keep; }
+    else if (t.dataset.st==='mode'){ st.mode = t.dataset.mode; const keep = $('upTitle')?.value || '', ty = $('upType')?.value || ''; renderStudentPage(); $('upTitle').value = keep; if ($('upType')) $('upType').value = ty; }
     else if (t.dataset.st==='withdraw') stWithdraw(t.dataset.id);
+    else if (t.dataset.st==='ftab'){ st.ftab = t.dataset.f; st.ftype = ''; st.fq = ''; renderStudentPage(); }
+    else if (t.dataset.st==='ftype'){ st.ftype = t.dataset.t; renderStudentPage(); }
+    else if (t.dataset.st==='print') stPrint(t.dataset.id);
+    else if (t.dataset.st==='hk'){ const keep = $('upTitle')?.value || ''; st.hk = t.dataset.k; renderStudentPage(); if ($('upTitle')) $('upTitle').value = keep; }
+    else if (t.dataset.st==='hw-write'){ st.tab = 'folder'; st.ftab = 'drafts'; st.hk = t.dataset.k==='topic' ? 'topic' : 'letter'; renderStudentPage();
+      if ($('upTitle')){ $('upTitle').value = t.dataset.t || ''; if ($('upType') && t.dataset.ty) $('upType').value = t.dataset.ty; $('upTitle').scrollIntoView({behavior:'smooth', block:'center'}); } }
     else if (t.dataset.st==='test-open'){ st.testOpen = t.dataset.id; renderStudentPage(); window.scrollTo(0,0); }
     else if (t.dataset.st==='test-back'){ st.testOpen = null; renderStudentPage(); }
     else if (t.dataset.st==='test-submit') stSubmitTest(t);
     else if (stDashHandle(t)) renderStudentPage();
   });
   $('studentView').addEventListener('input', e=>{ if (!pv) stDashSearch(e); });
+  $('studentView').addEventListener('input', e=>{ if (e.target.dataset && e.target.dataset.st==='fq'){ st.fq = e.target.value; const pos = e.target.selectionStart; renderStudentPage(); const f = $('stFq'); if (f){ f.focus(); f.setSelectionRange(pos, pos); } } });
   $('studentView').addEventListener('change', e=>{ const t = e.target; if (t.dataset.st==='tick') stTick(t.value, t.checked, t); if (t.dataset.ta) stSaveAnswer(t); });
   $('studentView').addEventListener('input', e=>{ if (e.target.dataset && e.target.dataset.ta) stSaveAnswer(e.target); });
   $('studentView').addEventListener('submit', e=>{ if (e.target.id==='stUpload') stUpload(e); });
@@ -7661,8 +7855,7 @@ function renderPreview(){
   v.querySelectorAll('input[data-st="tick"]').forEach(b=>{ b.disabled = true; });
   v.querySelector('#stUpload')?.remove();
   v.querySelectorAll('[data-st="withdraw"]').forEach(b=>{ b.outerHTML = `<button type="button" class="linkish" data-pv="del-sub" data-id="${esc(b.dataset.id)}">🗑 Delete this file</button>`; });
-  const order = [...st.subs.filter(isTeacherFile), ...st.subs.filter(x=>!isTeacherFile(x))];
-  v.querySelectorAll('#stBody .sub-card').forEach((c,i)=>{ const x = order[i]; if (x && x.status!=='submitted' && !c.querySelector('[data-pv="del-sub"]')) c.insertAdjacentHTML('beforeend', `<div><button type="button" class="linkish" data-pv="del-sub" data-id="${esc(x.id)}">🗑 Delete</button></div>`); });
+  v.querySelectorAll('#stBody .sub-card, #stBody .lib-card .lib-body').forEach(c=>{ const x = st.subs.find(y=>y.id===(c.dataset.sid || c.closest('[data-sid]')?.dataset.sid)); if (x && x.status!=='submitted' && !c.querySelector('[data-pv="del-sub"]')) c.insertAdjacentHTML('beforeend', `<div><button type="button" class="linkish" data-pv="del-sub" data-id="${esc(x.id)}">🗑 Delete</button></div>`); });
 }
 /* keep the Student view in step after a change made from it */
 function refreshPreview(sid){
