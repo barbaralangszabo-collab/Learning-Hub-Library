@@ -329,6 +329,19 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .lact{display:flex;align-items:center;gap:2px}
 .lact .btn{padding:6px 12px;font-size:.8rem}
 .lact .done-toggle{padding:4px 6px}
+.app-prog{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-family:var(--ui);font-weight:700;font-size:.74rem;color:var(--ink-soft)}
+.app-prog .bar{flex:1;min-width:60px}
+.lw-wrap{max-width:720px;margin:10px auto 30px}
+.lw-card{position:relative;min-height:190px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 22px -14px rgba(30,60,70,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px}
+.lw-card .lw-back{display:none}.lw-card.flipped .lw-front{display:none}.lw-card.flipped .lw-back{display:block}
+.lw-card b{display:block;font-size:1.7rem;margin-bottom:6px}.lw-card small{color:var(--ink-soft);font-family:var(--ui);font-size:.8rem}
+.lw-card .lw-n{position:absolute;top:12px;left:16px;font-family:var(--ui);font-size:.75rem;color:var(--ink-soft)}
+.lw-card .lw-ex{font-style:italic;color:var(--ink-soft)}
+.lw-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 20px}
+.lw-group{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:8px 0}
+.lw-group summary{cursor:pointer;font-family:var(--ui);font-weight:700}
+.lw-group ul{margin:8px 0 2px;padding-left:18px}.lw-group li{margin:4px 0}
+.lw-group .btn-icon{vertical-align:middle}
 .lrow.is-done{opacity:.62}
 .lrow.is-done .ltitle{text-decoration:line-through}
 .dash-empty{margin:14px 4px;font-family:var(--ui);color:var(--ink-soft);font-size:.9rem}
@@ -2366,6 +2379,12 @@ const APP_LINKS = [
   {id:'ek-orderup', title:'Order Up! Restaurant role-play', url:'https://barbaralangszabo-collab.github.io/Order-Up/',
    category:'Junior', subcategory:'speaking', notes:'British-English restaurant role-play: Learn Dishes, Roleplay, Mystery Guest and Memory Game.'},  {id:'gh-level-up-b2-plus', title:'Level Up! – B2+', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/level-up-b2-plus/',
    category:'B2', subcategory:'vocabulary', notes:'B2+ adjectives in 12 topics: everyday word → richer word, registers, passages, collocations and a Check yourself quiz.'},
+  {id:'gh-topic-checks-b1', title:'Topic Checks – B1', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/topic-checks/b1/',
+   category:'B1', subcategory:'sample tests', notes:'15-minute check for each topic area: vocabulary, gap-fill and a word formation text. New questions every time.'},
+  {id:'gh-topic-checks-b2', title:'Topic Checks – B2', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/topic-checks/b2/',
+   category:'B2', subcategory:'sample tests', notes:'15-minute check for each topic area: vocabulary, gap-fill and a word formation text. New questions every time.'},
+  {id:'gh-topic-checks-c1', title:'Topic Checks – C1', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/topic-checks/c1/',
+   category:'C1', subcategory:'sample tests', notes:'15-minute check for each topic area: vocabulary, gap-fill and a word formation text. New questions every time.'},
   {id:'gh-popcorn-english', title:'Popcorn English – Christmas film lessons', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/film-lessons/',
    category:'B1', subcategory:'cultural corner', notes:'Film lessons for the weeks before a break, grades 7–12 (A2–C1): Muppet Christmas Carol, The Christmas Chronicles, Elf, Klaus, Red One, Spirited – 3 × 45 min each.'},
   {id:'gh-popcorn-english-films', title:'Popcorn English – Christmas film lessons', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/film-lessons/index.html',
@@ -5484,6 +5503,7 @@ function stCardHTML(l, done){
     <div class="card-top"><h4>${esc(l.title)}</h4>${tag?`<div class="card-tags"><span class="tag">${esc(tag)}</span></div>`:''}</div>
     <p class="url">${esc(domain(l.url))}</p>
     <p class="notes" title="${esc(String(l.notes||'').trim() || descFor(l))}">${esc(String(l.notes||'').trim() || descFor(l))}</p>
+    ${appProgHTML(l.url)}
     <div class="card-actions"><a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${icon('open')}Open</a><span class="spacer"></span>
       ${pv && partnerReady ? `<button type="button" class="btn-icon" data-pv="hw-link" data-id="${esc(l.id)}" aria-label="Set ${esc(l.title)} as homework" title="Set as homework">${icon('hw')}</button>` : ''}
       ${pv?`<button type="button" class="btn-icon del" data-pv="remove" data-id="${esc(l.id)}" aria-label="Remove ${esc(l.title)} for this student" title="Remove for this student">${icon('trash')}</button>`:''}
@@ -5653,6 +5673,7 @@ function renderStudentPage(){
         <div class="seg" role="tablist">
           <button type="button" data-st="tab" data-tab="links" aria-pressed="${st.tab==='links'}">My links</button>
           ${!pv && st.tests && st.tests.length ? `<button type="button" data-st="tab" data-tab="tests" aria-pressed="${st.tab==='tests'}">My tests${st.tests.filter(x=>!x.result).length ? ` <span class="badge-n">${st.tests.filter(x=>!x.result).length}</span>` : ''}</button>` : ''}
+          ${(st.app && st.app.words && st.app.words.length) || st.tab==='words' ? `<button type="button" data-st="tab" data-tab="words" aria-pressed="${st.tab==='words'}">My words <span class="n">${(st.app && st.app.words || []).length}</span></button>` : ''}
           <button type="button" data-st="tab" data-tab="folder" aria-pressed="${st.tab==='folder'}">My folder${stNewCorrections().length ? ` <span class="badge-n">${stNewCorrections().length} new</span>` : (st.subs.length?` (${st.subs.length})`:'')}</button>
         </div>
       </div>
@@ -5660,7 +5681,7 @@ function renderStudentPage(){
     ${st.tab==='links' && stNewCorrections().length ? `<div class="st-alert"><span aria-hidden="true">✅</span><b>${stNewCorrections().length===1 ? 'Your teacher has sent you something new – a corrected piece of work or a file.' : `Your teacher has sent you ${stNewCorrections().length} new things – corrected work or files.`}</b><button type="button" class="btn btn-primary btn-sm" data-st="tab" data-tab="folder">Open My folder</button></div>` : ''}
     ${st.tab==='links' && stNewSet().size ? `<div class="st-alert"><span aria-hidden="true">✨</span><b>${plural(stNewSet().size,'new link')} since your last visit – look for the NEW labels.</b></div>` : ''}
     ${st.tab==='links' ? stHomeworkHTML() : ''}
-    <div id="stBody">${st.tab==='links' ? stLinksHTML() : st.tab==='tests' ? stTestsHTML() : (st.freshCorr = st.freshCorr || stOpenFolder(), stFolderHTML())}</div>`;
+    <div id="stBody">${st.tab==='links' ? stLinksHTML() : st.tab==='words' ? stWordsHTML() : st.tab==='tests' ? stTestsHTML() : (st.freshCorr = st.freshCorr || stOpenFolder(), stFolderHTML())}</div>`;
   if (st.tab==='folder' && !pv) stMarkCorrectionsSeen();
   else st.freshCorr = null;
   requestAnimationFrame(()=>fitGrids($('studentView')));
@@ -5669,6 +5690,73 @@ async function stLoadFolder(){
   st.subs = await q(sb.from('submissions').select('*').order('created_at',{ascending:false}), 'Could not load your folder');
   st.urls = await signedUrls(st.subs.flatMap(x=>[x.file_path, x.corrected_path]));
 }
+/* ================= progress the apps save themselves (shared/lh-progress.js) and "My difficult words" ================= */
+const appKey = u => { try { const x = new URL(u, location.href); const k = (x.origin + x.pathname.replace(/index\.html?$/i,'')).toLowerCase(); return k.endsWith('/') ? k : k + '/'; } catch(e){ return ''; } };
+async function stLoadAppProgress(){
+  let rows = [], words = [];
+  try {
+    if (pv){
+      const a = await sb.from('app_progress').select('*').eq('student_id', pv.sid);
+      const b = await sb.from('difficult_words').select('*').eq('student_id', pv.sid).order('created_at',{ascending:false});
+      rows = a.data || []; words = b.data || [];
+    } else if (st.token){
+      const [a, b] = await Promise.all([sb.rpc('lh_progress_get', {p_token: st.token}), sb.rpc('lh_words_get', {p_token: st.token})]);
+      rows = a.data || []; words = b.data || [];
+    }
+  } catch(e){}
+  const byUrl = {};
+  rows.forEach(r=>{ const k = appKey(r.app_url||''); if (!k) return;
+    const o = byUrl[k] = byUrl[k] || {done:0, units:0, scored:0, pts:0, max:0, last:0};
+    if (r.done) o.done++;
+    o.units = Math.max(o.units, r.units_total||0);
+    if (r.total){ o.scored++; o.pts += r.score||0; o.max += r.total; }
+    o.last = Math.max(o.last, Date.parse(r.updated_at)||0); });
+  st.app = {byUrl, words, rows};
+  if (!pv){ try { const loc = JSON.parse(localStorage.getItem('lh_words')||'[]'), seen = new Set(loc.map(x=>x.word.toLowerCase()));
+    words.forEach(w=>{ if (!seen.has(w.word.toLowerCase())) loc.push({word:w.word, meaning:w.meaning||'', example:w.example||'', app:w.app, app_title:w.app_title, t:Date.parse(w.created_at)||0}); });
+    localStorage.setItem('lh_words', JSON.stringify(loc)); } catch(e){} }
+}
+function appProgHTML(url){
+  const o = st.app && st.app.byUrl[appKey(url)]; if (!o) return '';
+  const tot = Math.max(o.units, o.done), score = o.max ? ` · ${Math.round(100*o.pts/o.max)}%` : '';
+  return `<div class="app-prog" title="Saved automatically by the app">${barHTML(o.done, tot||1)}<span>${tot ? `${o.done}/${tot} done` : `${o.done} done`}${score}</span></div>`;
+}
+function stWordsHTML(){
+  const w = (st.app && st.app.words) || [];
+  if (!w.length) return `<div class="empty"><h3>No difficult words yet</h3><p>In the apps, press ⭐ next to a word you find difficult. It will appear here, so you can revise all of them before the exam.</p></div>`;
+  st.wi = Math.min(st.wi||0, w.length-1);
+  const c = w[st.wi], groups = {};
+  w.forEach(x=>{ (groups[x.app_title || 'Other'] = groups[x.app_title || 'Other'] || []).push(x); });
+  return `<section class="lw-wrap">
+    <div class="lw-card ${st.wflip?'flipped':''}" data-lw="flip" role="button" tabindex="0" aria-label="Flip the card">
+      <div class="lw-front"><span class="lw-n">${st.wi+1} / ${w.length}</span><b>${esc(c.word)}</b><small>Tap to see the meaning</small></div>
+      <div class="lw-back"><b>${esc(c.word)}</b><p>${esc(c.meaning||'')}</p>${c.example?`<p class="lw-ex">${esc(c.example)}</p>`:''}<small>${esc(c.app_title||'')}</small></div>
+    </div>
+    <div class="lw-btns">
+      <button type="button" class="btn btn-outline btn-sm" data-lw="prev" ${st.wi?'':'disabled'}>← Previous</button>
+      <button type="button" class="btn btn-outline btn-sm" data-lw="shuffle">🔀 Shuffle</button>
+      ${pv?'':`<button type="button" class="btn btn-primary btn-sm" data-lw="known" data-w="${esc(c.word)}">✓ I know it now</button>`}
+      <button type="button" class="btn btn-outline btn-sm" data-lw="next" ${st.wi<w.length-1?'':'disabled'}>Next →</button>
+    </div>
+    ${Object.entries(groups).map(([g, xs])=>`<details class="lw-group" open><summary>${esc(g)} <span class="n">${xs.length}</span></summary>
+      <ul>${xs.map(x=>`<li><b>${esc(x.word)}</b> – ${esc(x.meaning||'')}${pv?'':` <button type="button" class="btn-icon del" data-lw="known" data-w="${esc(x.word)}" aria-label="Remove ${esc(x.word)}" title="Remove">${icon('trash')}</button>`}</li>`).join('')}</ul></details>`).join('')}
+  </section>`;
+}
+async function stWordAction(t){
+  const w = (st.app && st.app.words) || [], a = t.dataset.lw;
+  if (a==='flip'){ st.wflip = !st.wflip; }
+  else if (a==='next'){ st.wi = Math.min((st.wi||0)+1, w.length-1); st.wflip = false; }
+  else if (a==='prev'){ st.wi = Math.max((st.wi||0)-1, 0); st.wflip = false; }
+  else if (a==='shuffle'){ for (let i=w.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [w[i],w[j]]=[w[j],w[i]]; } st.wi = 0; st.wflip = false; }
+  else if (a==='known' && !pv){
+    const word = t.dataset.w; st.app.words = w.filter(x=>x.word!==word); st.wflip = false;
+    try { const loc = JSON.parse(localStorage.getItem('lh_words')||'[]').filter(x=>x.word.toLowerCase()!==word.toLowerCase()); localStorage.setItem('lh_words', JSON.stringify(loc)); } catch(e){}
+    try { await sb.rpc('lh_words_remove', {p_token: st.token, p_word: word}); } catch(e){}
+  }
+  pv ? renderPreview() : renderStudentPage();
+}
+document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('[data-lw]'); if (t && t.closest('#studentView')) stWordAction(t); });
+document.addEventListener('keydown', e=>{ const t = e.target.closest && e.target.closest('[data-lw="flip"]'); if (t && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); stWordAction(t); } });
 async function stTick(linkId, on, box){
   box.disabled = true;
   try {
@@ -7830,7 +7918,9 @@ async function viewAsStudent(id){
   st.urls = {}; st.tab = 'links'; st.hub = null; st.skill = 'ALL'; st.show = 'all'; st.q = '';
   document.body.classList.add('preview-mode');
   $('teacherMain').hidden = true; $('studentView').hidden = false;
+  st.app = {byUrl:{}, words:[], rows:[]};
   renderPreview(); window.scrollTo(0,0);
+  stLoadAppProgress().then(()=>{ if (pv && pv.sid===s.id && (st.tab==='links' || st.tab==='words')) renderPreview(); });
   st.urls = await signedUrls(st.subs.flatMap(x=>[x.file_path, x.corrected_path]));
   if (pv && st.tab==='folder') renderPreview();
 }
@@ -7903,11 +7993,13 @@ async function startStudent(token){
   }
   const claim = await sb.rpc('claim_student', {p_token: token});
   if (claim.error){ gate(`<h2>This link doesn't work any more</h2><p>Your teacher may have sent you a new one. Please ask them for your latest link.</p>`); return; }
-  st.sid = claim.data;
+  st.sid = claim.data; st.token = token;
+  try { localStorage.setItem('lh_student_token', JSON.stringify(token)); } catch(e){}
   try {
     st.portal = sortPortal(await q(sb.rpc('student_portal'), 'Could not load your page'));
     await stLoadFolder();
     await stLoadTests();
+    await stLoadAppProgress();
   } catch(e){ gate(`<h2>Something went wrong</h2><p>Check your internet connection and reload the page.</p>`); return; }
   $('gateView').hidden = true; $('studentView').hidden = false;
   document.title = 'Piece of Cake Learning Hub – ' + (st.portal.student?.name || '');
@@ -8069,10 +8161,25 @@ document.addEventListener('click', e=>{
   window.location.assign(href);
 }, true);
 /* own apps opened from the hub skip their landing page (the app reads ?from=hub) */
+const OWN_APP_HOSTS = /^(barbaralangszabo-collab\.github\.io|everyday-conversations-b1-1\.vercel\.app|everyday-conversations-b2-1-pvzx\.vercel\.app|everyday-conversations-children-a1\.vercel\.app|fluency-lab-1-b1\.vercel\.app|fluency-lab-b1plus-part2\.vercel\.app|word-formation-exam-practice-b1\.vercel\.app|words-formation-b2\.vercel\.app)$/i;
+function withStudentToken(href){
+  try {
+    if (typeof pv!=='undefined' && pv) return href;
+    if (!st || !st.token || !document.body.classList.contains('student-mode')) return href;
+    const u = new URL(href, location.href);
+    if (!OWN_APP_HOSTS.test(u.hostname) || u.searchParams.has('lht')) return href;
+    if (/^\/learning-hub-library\/?(index\.html)?$/i.test(u.pathname)) return href;
+    u.searchParams.set('lht', st.token); return u.toString();
+  } catch(e){ return href; }
+}
 function hubAppUrl(href){
+  const out = hubAppUrl0(href);
+  return withStudentToken(out);
+}
+function hubAppUrl0(href){
   try {
     const u = new URL(href, location.href);
-    if (u.hostname !== 'barbaralangszabo-collab.github.io' || (/^\/learning-hub/i.test(u.pathname) && !/\/(level-up-b2-plus|film-lessons)/i.test(u.pathname)) || u.searchParams.has('from')) return href;
+    if (u.hostname !== 'barbaralangszabo-collab.github.io' || (/^\/learning-hub/i.test(u.pathname) && !/\/(level-up-b2-plus|film-lessons|topic-checks)/i.test(u.pathname)) || u.searchParams.has('from')) return href;
     u.searchParams.set('from', 'hub'); return u.toString();
   } catch(e){ return href; }
 }
