@@ -6712,20 +6712,21 @@ function tmSplit8(T){
   return true;
 }
 /* Harder (B1) vocabulary for each Pioneer Pre-Intermediate module – the 8K Yellow group found the book's vocabulary easy.
+   Only Vocabulary Builder B1 + Topic Check B1 (two apps the group gets used to); Fluency Lab and Level Up stay exam-prep apps.
    [app, unit] from shared/units.js; spread over the module's lessons in the plan, Topic Check on the last one. */
 const PX_VOCAB = {'pioneer-preint': {
-  1:[['vb-part2','t22'],['vb-part3','t302'],['vb-part2','t23'],['topic-checks-b1','economy']],
-  2:[['vb-part1','t12'],['level-up-b1plus','cat-emotions-moods'],['fluency-lab-b1-part1','t1'],['topic-checks-b1','family']],
-  3:[['vb-part3','t301'],['vb-part3','t41'],['fluency-lab-b1-part2','t10'],['topic-checks-b1','free-time']],
-  4:[['vb-part1','t9'],['fluency-lab-b1-part2','t6'],['topic-checks-b1','society']],
-  5:[['vb-part3','t46'],['vb-part3','t47'],['vb-part3','t50'],['fluency-lab-b1-part1','t6'],['topic-checks-b1','travel']],
-  6:[['vb-part3','t54'],['vb-part3','t55'],['fluency-lab-b1-part2','t1'],['topic-checks-b1','science-technology']],
-  7:[['vb-part1','t20'],['fluency-lab-b1-part1','t5'],['level-up-b1plus','cat-importance-priority'],['topic-checks-b1','lifestyle']],
-  8:[['vb-part3','t42'],['vb-part3','t43'],['fluency-lab-b1-part2','t2'],['fluency-lab-b1-part2','t3']],
-  9:[['vb-part2','t35'],['vb-part2','t37'],['fluency-lab-b1-part1','t2'],['topic-checks-b1','work']],
-  10:[['vb-part1','t58'],['vb-part1','t59'],['level-up-b1plus','cat-size-scale-quantity'],['fluency-lab-b1-part1','t3'],['topic-checks-b1','environment']],
-  11:[['vb-part1','t5'],['vb-part3','t45'],['fluency-lab-b1-part1','t8']],
-  12:[['vb-part1','t11'],['level-up-b1plus','cat-personal-character-attitude'],['fluency-lab-b1-part2','t9']]}};
+  1:[['vb-part2','t22'],['vb-part3','t302'],['topic-checks-b1','economy']],
+  2:[['vb-part1','t12'],['vb-part1','t13'],['topic-checks-b1','family']],
+  3:[['vb-part3','t301'],['vb-part3','t41'],['topic-checks-b1','free-time']],
+  4:[['vb-part1','t9'],['vb-part1','t59'],['topic-checks-b1','society']],
+  5:[['vb-part3','t46'],['vb-part3','t47'],['topic-checks-b1','travel']],
+  6:[['vb-part3','t54'],['vb-part3','t55'],['topic-checks-b1','science-technology']],
+  7:[['vb-part1','t20'],['topic-checks-b1','lifestyle']],
+  8:[['vb-part3','t42'],['vb-part3','t43']],
+  9:[['vb-part2','t35'],['vb-part2','t37'],['topic-checks-b1','work']],
+  10:[['vb-part1','t58'],['vb-part1','t6'],['topic-checks-b1','environment']],
+  11:[['vb-part1','t5'],['vb-part3','t45']],
+  12:[['vb-part1','t11'],['vb-part1','t14']]}};
 /* the Pioneer module a planner lesson belongs to (extra-material link, workbook part or title such as "5a …") */
 function pxModOf(l, key){
   for (const i of (l.items||[])){
@@ -6740,6 +6741,8 @@ function pxVocabAdd(p, key){
   let n = 0;
   Object.keys(map).forEach(mod=>{
     const ls = p.lessons.filter(l=>pxModOf(l, key)===+mod); if (!ls.length) return;
+    const want = new Set(map[mod].map(([app, uid])=>{ const ap = unitApp(app), u = ap && ap.units.find(x=>x.id===uid); return u ? unitUrl(ap, u, '') : ''; }));
+    ls.forEach(l=>{ const k = (l.items||[]).length; l.items = (l.items||[]).filter(i=>!i.xv || want.has(i.url)); if (l.items.length !== k) n++; });   /* chapters taken off the list */
     const have = new Set(ls.flatMap(l=>(l.items||[]).map(i=>i.url)));
     map[mod].forEach(([app, uid], j)=>{
       const ap = unitApp(app), u = ap && ap.units.find(x=>x.id===uid); if (!u) return;
@@ -7032,7 +7035,7 @@ document.addEventListener('click', e=>{
     const p = tmP(t.dataset.p), v = pxVocabAdd(p, 'pioneer-preint');
     const mods = Object.keys(PX_VOCAB['pioneer-preint']).filter(m=>!p.lessons.some(l=>pxModOf(l, 'pioneer-preint')===+m));
     tmSave(); renderPlanner();
-    toast((v ? `${v} extra vocabulary chapters added` : 'The extra vocabulary is already in the plan') + (mods.length ? ` · modules ${mods[0]}–${mods[mods.length-1]} get theirs when their lessons are added` : ''));
+    toast((v ? 'Extra vocabulary updated' : 'The extra vocabulary is already in the plan') + (mods.length ? ` · modules ${mods[0]}–${mods[mods.length-1]} get theirs when their lessons are added` : ''));
   }
   else if (a==='close') tmOpenClose(g, t.dataset.l);
   else if (a==='reopen'){ const L = tmL(g, t.dataset.l); if (!confirm('Reopen this lesson? Items already carried over to the next lesson stay there.')) return; delete L.closed; tmSave(); renderPlanner(); }
