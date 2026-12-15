@@ -923,6 +923,10 @@ body.partner-mode [data-action="move-local"], body.partner-mode .owner-only{disp
 table.lessons td small{display:block}
 table.lessons td:first-child{min-width:140px}
 table.lessons td{white-space:normal}
+.cap-box{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999}
+.daypick{display:flex;flex-wrap:wrap;gap:6px}
+.daypick label{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--line, #d9e2e0);border-radius:999px;cursor:pointer;font-weight:600;font-size:.88rem}
+.daypick input{width:16px;height:16px;accent-color:var(--teal)}
 .lcount{white-space:nowrap}
 .lcount{display:inline-flex;align-items:center;gap:6px}
 .lcount b{min-width:1.6em;text-align:center;font-size:1.05rem}
@@ -1953,6 +1957,9 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
         <div class="field"><label for="lStart">First lesson</label><input id="lStart" type="date"></div>
         <div class="field"><label for="lEnd">Last lesson (if stopped)</label><input id="lEnd" type="date"></div>
       </div>
+      <div class="field" id="lDaysWrap" hidden><label>Lesson days</label><div class="daypick" id="lDays">
+        <label><input type="checkbox" value="1"><span>Mon</span></label><label><input type="checkbox" value="2"><span>Tue</span></label><label><input type="checkbox" value="3"><span>Wed</span></label><label><input type="checkbox" value="4"><span>Thu</span></label><label><input type="checkbox" value="5"><span>Fri</span></label><label><input type="checkbox" value="6"><span>Sat</span></label><label><input type="checkbox" value="0"><span>Sun</span></label>
+      </div></div>
       <p class="hint" id="lDaysHint"></p>
       <p class="err" id="lErr" role="alert"></p>
       <div class="modal-foot"><button type="button" class="btn btn-outline del-left" id="lDelete" hidden>Remove</button><button type="button" class="btn btn-outline" data-action="close">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
@@ -2287,6 +2294,37 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
    Paste the two values from Supabase → Project Settings → API (see the setup guide). */
 const SUPABASE_URL      = 'https://qvyqmmmhslrimnozmhha.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_0yLz6cSdEZe4Pe7y9GKxUA_fAcsvmrO';
+/* CAPTCHA (Cloudflare Turnstile) for sign-ins. Empty key = off.
+   To switch on: put the Turnstile SITE key here, publish, THEN switch on CAPTCHA in
+   Supabase (Authentication → Attack Protection) with the SECRET key. Order matters:
+   if Supabase asks for a captcha before the page sends one, nobody can log in. */
+const CAPTCHA_SITE_KEY = '';
+let capLoad = null, capWidget = null, capWait = null;
+function capScript(){
+  return capLoad = capLoad || new Promise((ok, bad)=>{
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+    s.onload = ok; s.onerror = ()=>{ capLoad = null; bad(new Error('Could not load the security check. Check your internet connection and reload.')); };
+    document.head.appendChild(s);
+  });
+}
+/* returns a one-time token for the next sign-in call, or undefined when CAPTCHA is off */
+async function captchaToken(){
+  if (!CAPTCHA_SITE_KEY) return undefined;
+  await capScript();
+  let box = document.getElementById('capBox');
+  if (!box){ box = document.createElement('div'); box.id = 'capBox'; box.className = 'cap-box'; document.body.appendChild(box); }
+  return new Promise((ok, bad)=>{
+    capWait = {ok, bad};
+    if (capWidget === null){
+      capWidget = turnstile.render(box, {sitekey: CAPTCHA_SITE_KEY, execution:'execute', appearance:'interaction-only',
+        callback: t=>{ const w = capWait; capWait = null; if (w) w.ok(t); },
+        'error-callback': ()=>{ const w = capWait; capWait = null; if (w) w.bad(new Error('The security check failed. Please reload the page and try again.')); }});
+    } else turnstile.reset(capWidget);
+    turnstile.execute(capWidget);
+  });
+}
+const capOpts = async (extra={}) => { const t = await captchaToken(); return t ? {...extra, captchaToken:t} : extra; };
 
 /* ================= configuration ================= */
 const OLD_STORE_KEY = 'englishkola_hub_data';     // the offline version's browser storage
@@ -3908,6 +3946,8 @@ function openLesson(id){
   $('lRate').value = L ? L.rate : ''; $('lUnit').value = L ? L.unit : 'lesson'; $('lHours').value = L ? String(L.hours) : '1';
   $('lCut').value = L ? (L.partner_cut || 1000) : 1000;
   $('lPerWeek').value = L ? String(Number(L.per_week)) : '1';
+  const ld = L ? lessonDays(L) : [];
+  document.querySelectorAll('#lDays input').forEach(c=>{ c.checked = ld.includes(Number(c.value)); });
   $('lBilling').value = L && L.billing==='bundle3' ? 'bundle3' : 'monthly';
   $('lStart').value = L ? String(L.start_date||'').slice(0,10) : isoOf(new Date());
   $('lEnd').value = L && L.end_date ? String(L.end_date).slice(0,10) : '';
@@ -3926,22 +3966,29 @@ function lessonFormChanged(){
   const pw = Number($('lPerWeek').value), v = $('lStart').value;
   const wd = v ? new Date(v+'T00:00:00').toLocaleDateString('en-GB', {weekday:'long'}) : '';
   $('lBillHint').textContent = $('lBilling').value==='bundle3' ? 'The 3-month periods follow the student\'s 3-month bundle start date (or the first lesson date if there is no bundle).' : '';
-  $('lDaysHint').textContent = !wd ? '' : pw===0.5 ? `Counted automatically: every other ${wd}.` : pw===1 ? `Counted automatically: every ${wd}.` : `Counted automatically: ${pw} lessons in every week (each ${wd} counts as a week).`;
+  /* twice or three times a week: tick the weekdays, so breaks, month ends and the last lesson are counted day by day */
+  $('lDaysWrap').hidden = !(pw >= 2);
+  const picked = lessonPickedDays(), names = WEEKDAYS.filter(x=>picked.includes(x[0])).map(x=>x[1]).join(', ');
+  $('lDaysHint').textContent = !wd ? '' : pw===0.5 ? `Counted automatically: every other ${wd}.` : pw===1 ? `Counted automatically: every ${wd}.`
+    : picked.length===pw ? `Counted automatically: every ${names}.` : `Tick ${pw} lesson days (now: ${picked.length}).`;
 }
+const lessonPickedDays = () => [...document.querySelectorAll('#lDays input:checked')].map(c=>Number(c.value));
 async function saveLesson(e){
   e.preventDefault();
   const me = meId(), L = lessonEditing, sv = $('lStudent').value;
   const st = sv && sv!=='__name' ? data.students.find(s=>String(s.id)===sv) : null;
   const name = st ? st.name : $('lName').value.trim();
   if (!name){ $('lErr').textContent = 'Choose a student or type a name.'; return; }
+  const pw = Number($('lPerWeek').value)||1, picked = pw >= 2 ? lessonPickedDays() : [];
+  if (pw >= 2 && picked.length !== pw){ $('lErr').textContent = `Tick exactly ${pw} lesson days.`; return; }
   const w = $('lWho').value;
   let teacher = me, collector = me;
   if (w.startsWith('mut:')){ if (ROLE==='owner') collector = w.slice(4); else teacher = 'owner'; }
   if (L && L.teacher!==me){ teacher = L.teacher; collector = L.collector; }
   const row = {id: L ? L.id : uid('les'), student_id: st ? String(st.id) : null, student_name: name, teacher, collector,
     rate: Number($('lRate').value)||0, unit: $('lUnit').value, hours: Number($('lHours').value)||1,
-    partner_cut: teacher!==collector ? (Number($('lCut').value)||0) : 0, per_week: Number($('lPerWeek').value)||1,
-    days: '', billing: $('lBilling').value,
+    partner_cut: teacher!==collector ? (Number($('lCut').value)||0) : 0, per_week: pw,
+    days: picked.join(','), billing: $('lBilling').value,
     start_date: $('lStart').value || isoOf(new Date()), end_date: $('lEnd').value || null};
   if (L && L.teacher!==me){ ['rate','unit','hours','partner_cut','billing'].forEach(k=>{ row[k] = L[k]; }); }
   busy(e.submitter, true);
@@ -8294,8 +8341,8 @@ async function startStudent(token){
   sb = supabase.createClient(projectUrl, SUPABASE_ANON_KEY, {auth:{storageKey:'lh-student', persistSession:true, detectSessionInUrl:false}});
   let {data:{session}} = await sb.auth.getSession();
   if (!session){
-    const r = await sb.auth.signInAnonymously();
-    if (r.error){ gate(`<h2>Can't open your page</h2><p>Please tell your teacher: "anonymous sign-ins" need to be switched on in the database settings.</p>`); return; }
+    let r; try { r = await sb.auth.signInAnonymously({options: await capOpts()}); } catch(err){ r = {error:err}; }
+    if (r.error){ gate(`<h2>Can't open your page</h2><p>${/captcha|security check/i.test(r.error.message||'') ? 'The security check did not work. Please reload the page and try again.' : 'Please tell your teacher: "anonymous sign-ins" need to be switched on in the database settings.'}</p>`); return; }
   }
   const claim = await sb.rpc('claim_student', {p_token: token});
   if (claim.error){ gate(`<h2>This link doesn't work any more</h2><p>Your teacher may have sent you a new one. Please ask them for your latest link.</p>`); return; }
@@ -8327,14 +8374,14 @@ function showLogin(msg){
     </form>`);
   $('loginForm').addEventListener('submit', async e=>{
     e.preventDefault(); busy(e.submitter, true, 'Logging in…');
-    const {error} = await sb.auth.signInWithPassword({email:$('lgEmail').value.trim(), password:$('lgPass').value});
+    let error; try { ({error} = await sb.auth.signInWithPassword({email:$('lgEmail').value.trim(), password:$('lgPass').value, options: await capOpts()})); } catch(err){ error = err; }
     busy(e.submitter, false);
     if (error){ $('lgErr').textContent = error.message === 'Invalid login credentials' ? 'Wrong email or password.' : error.message; return; }
     enterTeacher();
   });
   $('lgForgot').addEventListener('click', async ()=>{
     const email = $('lgEmail').value.trim(); if (!email){ $('lgErr').textContent = 'Type your email first.'; return; }
-    const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: appBase() || undefined});
+    let error; try { ({error} = await sb.auth.resetPasswordForEmail(email, await capOpts({redirectTo: appBase() || undefined}))); } catch(err){ error = err; }
     $('lgErr').textContent = error ? error.message : 'Check your inbox for a reset link.';
   });
 }
