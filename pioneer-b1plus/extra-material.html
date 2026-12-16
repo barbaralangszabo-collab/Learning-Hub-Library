@@ -143,7 +143,7 @@ function renderNav(){
   $('nav').innerHTML = P.modules.map(m => `<h3>${m.icon} Module ${m.n}: ${esc(m.title)}</h3>` + m.lessons.map(l =>
     `<button type="button" data-l="${l.id}" aria-current="${l.id===cur.id}">${l.code} · ${esc(l.title)}<small>${ppOf(l)}</small></button>`).join('')
     + (m.grammar ? `<button type="button" data-l="${m.grammar.id}" aria-current="${m.grammar.id===cur.id}">✏️ Grammar<small>${esc(m.grammar.title)}</small></button>` : '')).join('')
-    + `<p class="soon">Modules 2–12: coming next</p>`;
+    + `<p class="soon">Other modules: coming next</p>`;
 }
 function render(){
   renderNav();
@@ -280,7 +280,7 @@ $('pClose').onclick = closeGame;
 $('pFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('proj').requestFullscreen && $('proj').requestFullscreen();
 document.addEventListener('keydown', e => {
   if (!G) return;
-  if (e.key === 'Escape' && !document.fullscreenElement) closeGame();
+  if (e.key === 'Escape' && !document.fullscreenElement){ closeGame(); return; }
   if (G.kind === 'flash' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); $('flip').click(); }
   if (G.kind === 'flash' && e.key === 'ArrowLeft'){ G.show = false; G.i = Math.max(0, G.i - 1); drawGame(); }
 });

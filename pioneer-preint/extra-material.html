@@ -280,7 +280,7 @@ $('pClose').onclick = closeGame;
 $('pFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('proj').requestFullscreen && $('proj').requestFullscreen();
 document.addEventListener('keydown', e => {
   if (!G) return;
-  if (e.key === 'Escape' && !document.fullscreenElement) closeGame();
+  if (e.key === 'Escape' && !document.fullscreenElement){ closeGame(); return; }
   if (G.kind === 'flash' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); $('flip').click(); }
   if (G.kind === 'flash' && e.key === 'ArrowLeft'){ G.show = false; G.i = Math.max(0, G.i - 1); drawGame(); }
 });
