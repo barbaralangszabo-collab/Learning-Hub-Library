@@ -2946,7 +2946,7 @@ async function loadAll(){
   /* profile fields + diary need the update SQL; the app keeps working without it */
   let diary = {error:true}, cols = {error:true};
   /* everything else loads at the same time, not one after the other */
-  const rest = Promise.all([loadPartnerData(), loadTests(), loadClassTests(), loadColleagues(), loadFeedback()]);
+  const rest = Promise.all([loadPartnerData(), loadTests(), loadClassTests(), loadColleagues(), loadFeedback(), window.LHPaperTests ? LHPaperTests.load(true) : null]);
   try {
     [diary, cols] = await Promise.all([
       sb.from('diary').select('*').order('entry_date'),
@@ -6185,7 +6185,7 @@ function renderClasses(){
         : `<p class="band-empty">Nothing here yet.</p>`}
     </section>`; };
   if (ctReady){ ctSyncRosters(c.id); cpSync(c); }
-  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + classTestsHTML(c) + classProgressHTML(c) + `<div class="class-cols">
+  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + (typeof paperTestsHTML==='function' ? paperTestsHTML(c) : '') + classTestsHTML(c) + classProgressHTML(c) + `<div class="class-cols">
     <div class="class-panel">
       <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
@@ -7763,7 +7763,7 @@ let ctLastLoad = null;
 async function ctRefresh(btn, quiet){
   if (btn) busy(btn, true, 'Loading…');
   const before = (data.classResults||[]).length;
-  await loadClassTests();
+  await Promise.all([loadClassTests(), window.LHPaperTests ? LHPaperTests.load(true) : null]);
   if (btn) busy(btn, false);
   if (hubMode==='akg' && view==='classes') renderClasses();
   const n = (data.classResults||[]).length - before;
@@ -8697,6 +8697,9 @@ new MutationObserver(muts=>{
 iconize(document.body); plainButtons(document.body); scheduleSeries();
 addEventListener('resize', scheduleSeries);
 </script>
+<script src="vendor/qrcode.js"></script>
+<script src="shared/test-sheets.js"></script>
+<script src="shared/paper-tests.js"></script>
 <footer class="site-foot">Piece of Cake Learning Hub · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
 <script>
 /* keep the footer at the bottom of the window when a page is short */
