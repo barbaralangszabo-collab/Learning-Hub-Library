@@ -1167,12 +1167,12 @@ lessons:[
    {t:3,s:'Exit ticket',d:'Exit ticket: your best piece of advice in one sentence starting “If I were you…”.'}]}
 ]});
 
-/* Module 10 (At your service). Words from the Study Companion word list (MM Publications); lesson pages not yet checked in the IWB book (Chrome unavailable 18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
+/* Module 10 (At your service). Words from the Study Companion word list (MM Publications); pages checked in the IWB book 115–126 (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
 window.EXTRA['pioneer-b1plus'].modules.push({n:10, title:'At your service', icon:'🛎️',
 grammar:{id:'10g',title:'Clauses of result and purpose · Causative Form',rules:['Result: so + adjective/adverb + that (It was so hot that we stayed inside); such + (a/an) + adjective + noun + that (It was such a nice day that…); so much / so many / so little / so few + noun + that.','Result linkers: as a result, therefore, consequently – usually at the start of a new sentence, followed by a comma.','Purpose: to / in order to / so as to + bare infinitive (We left early to catch the train). Negative: in order not to / so as not to.','Purpose: so that + can / could / will / would (I wrote it down so that I wouldn’t forget). for + -ing / noun shows what something is used for (a card for paying online).','Causative: have + object + past participle – someone else does it for us (I had my hair cut). It works in every tense: I’m having my car repaired / We’ll have the room painted.','get + object + past participle means the same, more informally (You should get your eyes tested). Questions and negatives use do / did: Did you have your bike repaired?'],items:[{s:'The room was ___ dirty that we asked for another one.',a:['so'],o:['so','such']},{s:'It was ___ a long journey that we fell asleep on the bus.',a:['such'],o:['such','so']},{s:'There were ___ many guests that the hotel ran out of towels.',a:['so'],o:['so','such']},{s:'The waiter was ___ rude that nobody left a tip.',a:['so'],o:['so','such']},{s:'They are ___ friendly people that we go back every summer.',a:['such'],o:['such','so']},{s:'We booked early ___ get a cheaper room.',a:['to','in order to'],o:['to','for']},{s:'I set two alarms ___ I wouldn’t miss the flight.',a:['so that'],o:['so that','in order to']},{s:'We spoke quietly so as ___ (wake) the baby.',a:['not to wake'],o:['not to wake','to not wake']},{s:'This card is only for ___ (pay) in shops.',a:['paying'],o:['paying','to pay']},{s:'The flight was cancelled. As a ___, we spent the night at the airport.',a:['result'],o:['result','consequence of']},{s:'I ___ (have / my hair / cut) yesterday.',a:['had my hair cut'],o:['had my hair cut','cut my hair had']},{s:'We’re ___ (have / the kitchen / paint) next week.',a:['having the kitchen painted'],o:['having the kitchen painted','painting the kitchen had']},{s:'You should ___ (get / your eyes / test).',a:['get your eyes tested'],o:['get your eyes tested','get tested your eyes']},{s:'Where do you have your bike ___ (repair)?',a:['repaired'],o:['repaired','repair']},{s:'She has just ___ (have / her phone screen / replace).',a:['had her phone screen replaced'],o:['had her phone screen replaced','had replaced her phone screen']},{s:'Did you ___ (have / your photo / take) for the new passport?',a:['have your photo taken'],o:['have your photo taken','had your photo taken']},{s:'The hotel ___ (have / the pool / clean) every morning.',a:['has the pool cleaned'],o:['has the pool cleaned','has cleaned the pool']},{s:'We ___ (get / the documents / translate) last month.',a:['got the documents translated'],o:['got the documents translated','got translated the documents']},{s:'I’m going to ___ (have / my coat / dry-clean) before the trip.',a:['have my coat dry-cleaned'],o:['have my coat dry-cleaned','have dry-cleaned my coat']},{s:'Grandma doesn’t cook – she ___ (have / her meals / deliver).',a:['has her meals delivered'],o:['has her meals delivered','delivers her meals']}]},
 lessons:[
-{ id:'10a-1', code:'10a', pages:'115–117', title:'Hostel rules',
-  topic:'The service sector; staying in hostels and hotels: rules, regulations and services for guests; a guest questionnaire',
+{ id:'10a-1', code:'10a', pages:'115–117', title:'Welcome to our hotel',
+  topic:'The service sector; welcome letters from a beach hotel and a youth hostel: services, facilities, rules and regulations for guests',
   words:[
   {e:'at your service',h:'szolgálatára, rendelkezésére',x:'The hotel staff are always at your service.'},
   {e:'chairman',h:'elnök',x:'The chairman opened the company meeting.'},
@@ -1396,7 +1396,7 @@ lessons:[
    {t:3,s:'Exit ticket',d:'Exit ticket: one thing your group compromised on.'}]},
 
 { id:'10b-2', code:'10b', pages:'124–126', title:'Writing a report',
-  topic:'Report: evaluating a shopping centre (amenities, food court, decor, prices) with an aim, findings and recommendations; Module 10 review',
+  topic:'Report (formal, for a superior): a hotel’s location, facilities and service for a travel agency; then a report evaluating a shopping centre (amenities, food court, decor); Module 10 review',
   words:[
   {e:'aim (n.)',h:'cél',a:'aim',x:'The aim of the report is to compare two shopping centres.'},
   {e:'amenity',h:'szolgáltatás',a:'amenities',x:'The hotel has excellent amenities, including a spa.'},
@@ -1414,10 +1414,10 @@ lessons:[
   {e:'taste (n.)',h:'ízlés',a:'taste',x:'The decor shows the owner’s good taste.'}],
   questions:['Where do you usually go shopping? Why?','What amenities should a good shopping centre have?','Are you a choosy shopper?','Who decides what you buy – you, your parents or your peers?','How could your local shopping centre be improved?','Do you prefer shopping online or in a shopping centre?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Students rate their local shopping centre from 1 to 5 for food, shops, prices and atmosphere.'},
+   {t:5,s:'Warm-up',d:'If you were looking for a hotel, what information would you want? Students list ideas under Location / Facilities / Service.'},
    {t:8,s:'Vocabulary in',d:'Flash cards for the report words: aim, evaluate, amenities, food court, decor, choosy, peer, supervise, at your disposal.'},
    {t:10,s:'Game: Quiz Show',d:'Quiz Show of 10a-1 – 10b-1 as a review of the module.'},
-   {t:12,s:'Writing',d:'Pairs plan a report on a shopping centre or café: aim – what is good – what is not – recommendations. They write the introduction and one section; the full report (140–190 words) is homework.'},
+   {t:12,s:'Writing',d:'Pairs plan a formal report on a hotel or a shopping centre with headings: Introduction (aim) – Location – Facilities – Service – Conclusion (recommendation). They write the introduction and one section; the full report (140–190 words) is homework.'},
    {t:7,s:'Practice',d:'Worksheet (print, 1 per student).'},
    {t:3,s:'Exit ticket',d:'Exit ticket: one recommendation for your school canteen.'}]}
 ]});
