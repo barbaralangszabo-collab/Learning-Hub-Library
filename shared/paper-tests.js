@@ -4,7 +4,8 @@
    Nothing with answers is stored in this public file: the keys are read from the database after sign-in.
    Needs: index.html (sb, q, toast, esc, plural, fmtDate, today, classMembers, AKG_CLASSES, renderClasses, ROLE),
           shared/test-sheets.js (LHSheets) + vendor/qrcode.js.
-   Step 1 (this file): new weekly test from the bank → check the draft → save → print test sheets / key. */
+   Step 1 (this file): new weekly test from the bank → check the draft → save → print test sheets / key.
+   Step 2 (shared/paper-results.js): scan the answer sheets, results, corrected copies, Kréta list. */
 (function(){
   const BOOK = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint'};
   const BOOK_TITLE = {'pioneer-b1plus':'Pioneer B1+', 'pioneer-preint':'Pioneer Pre-Intermediate'};
@@ -243,8 +244,10 @@
       <span class="ct-date">${esc(fmtDate(t.test_date))}</span>
       <span class="ct-title"><b>${esc(t.title)}</b><small>${(t.papers && t.papers.A || []).length} questions · ${esc((t.covers||[]).join(', ') || '–')}
         · ${res.length ? `${res.length} of ${n} scanned${avg!==null ? ' · average ' + avg + '%' : ''}` : (t.printed_at ? 'printed' : 'not printed yet')}</small></span>
-      <button type="button" class="btn btn-primary btn-sm" data-pt="print" data-id="${esc(t.id)}" title="Question papers A and B + one named answer sheet per student">🖨 Print test sheets</button>
+      <button type="button" class="btn ${res.length ? 'btn-outline' : 'btn-primary'} btn-sm" data-pt="print" data-id="${esc(t.id)}" title="Question papers A and B + one named answer sheet per student">🖨 Print test sheets</button>
       <button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="Answer key for you (A and B) – for checking by hand if needed">🗝 Key</button>
+      <button type="button" class="btn ${res.length || t.printed_at ? 'btn-primary' : 'btn-outline'} btn-sm" data-pr="scan" data-id="${esc(t.id)}" title="Photograph the answer sheets – marked automatically">📷 Scan</button>
+      <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}" title="Scores, grades, not written yet, most-missed questions, corrected copies, Kréta list">📊 Results${res.some(r=>!r.confirmed) ? ' ⚠' : ''}</button>
       <button type="button" class="btn-icon del" data-pt="del" data-id="${esc(t.id)}" aria-label="Delete this test" title="Delete">${typeof icon==='function' ? icon('trash') : '✕'}</button>
     </div>`;
   }
@@ -317,6 +320,6 @@
   .pt .btn-icon{vertical-align:middle}`;
   document.head.appendChild(css);
 
-  window.LHPaperTests = {sectionHTML, load, _state:S, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
+  window.LHPaperTests = {sectionHTML, load, openPrint, clsOf, rerender, _state:S, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
   window.paperTestsHTML = sectionHTML;
 })();
