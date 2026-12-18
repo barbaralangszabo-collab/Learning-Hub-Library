@@ -244,7 +244,7 @@ function drawGame(){
     $('endt').onclick = endTurn;
   } else if (g.kind === 'mystery'){
     const word = headword(w), letters = [...word];
-    if (g.shown == null){ g.shown = 0; clearInterval(g.t); g.t = setInterval(() => { g.shown++; const sp = $('pBody').querySelectorAll('.letters span'); const order = g.order; if (order && g.shown <= order.length){ sp[order[g.shown-1]].textContent = letters[order[g.shown-1]]; } else clearInterval(g.t); }, 2200); g.order = shuffle(letters.map((c, i) => c === ' ' || c === '-' || c === '’' ? -1 : i).filter(i => i >= 0)); }
+    if (g.shown == null){ g.shown = 0; clearInterval(g.t); const tid = g.t = setInterval(() => { if (G !== g || g.t !== tid){ clearInterval(tid); return; } g.shown++; const sp = $('pBody').querySelectorAll('.letters span'); const order = g.order; const el = order && g.shown <= order.length ? sp[order[g.shown-1]] : null; if (el) el.textContent = letters[order[g.shown-1]]; else clearInterval(tid); }, 2200); g.order = shuffle(letters.map((c, i) => c === ' ' || c === '-' || c === '’' ? -1 : i).filter(i => i >= 0)); }
     X.textContent = `${g.i % g.words.length + 1} / ${g.words.length}`;
     B.innerHTML = `<div class="letters">${letters.map((c, i) => c === ' ' ? '<span class="sp"></span>' : `<span>${c === '-' || c === '’' ? c : (g.order.indexOf(i) < g.shown && g.order.indexOf(i) >= 0 ? esc(c) : '')}</span>`).join('')}</div>
       <p id="hint" class="mid hu" style="visibility:hidden">${esc(w.h)}</p>
