@@ -21,7 +21,8 @@
   const $ = id => document.getElementById(id);
   const owner = () => typeof ROLE==='undefined' || !ROLE || ROLE==='owner';
   const clsOf = cid => AKG_CLASSES.find(c=>c.id===cid) || {id:cid, title:cid};
-  const rerender = () => { if (typeof renderClasses==='function' && typeof hubMode!=='undefined' && hubMode==='akg') renderClasses(); };
+  const rerender = () => { if (typeof renderClasses==='function' && typeof hubMode!=='undefined' && hubMode==='akg') renderClasses();
+    if (typeof renderPlanner==='function' && typeof TM!=='undefined' && TM && document.getElementById('plannerBody')) renderPlanner(); };
   const shuffle = (a, rnd=Math.random) => { a = a.slice(); for (let i=a.length-1; i>0; i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
   const newId = () => { const a = new Uint8Array(7); crypto.getRandomValues(a); return 'w' + Array.from(a, b=>'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join(''); };
   const lessonSort = (a, b) => String(a).localeCompare(String(b), 'en', {numeric:true});
@@ -45,14 +46,15 @@
     rerender();
   }
   async function loadBank(book){
-    if (S.bank[book] || S.bankLoading[book]) return;
-    S.bankLoading[book] = true;
+    if (S.bank[book]) return;
+    if (S.bankLoading[book]) return S.bankLoading[book];
+    let done; S.bankLoading[book] = new Promise(r=>done = r);
     try {
       const r = await sb.from('hub_qbank').select('*').eq('book', book).eq('active', true);
       if (!r.error) S.bank[book] = r.data || [];
       else toast('Could not load the question bank: ' + r.error.message);
     } catch(e){}
-    S.bankLoading[book] = false;
+    S.bankLoading[book] = false; done();
     /* a form opened before the bank arrived: tick the lessons from the planner now */
     const f = S.form; if (f && f.auto && BOOK[f.cid]===book && S.bank[book]){ f.auto = false;
       if (!f.covers.length){ f.covers = plannerCovers(f.cid, f.date, book); f.fromPlanner = f.covers.length > 0; } }
@@ -63,20 +65,22 @@
 
   /* ---------- which lessons a new test covers ---------- */
   const lessonsOfBank = book => [...new Set((S.bank[book]||[]).map(i=>i.lesson))].sort(lessonSort);
-  function testedLessons(cid, exceptId){
+  function testedLessons(cid, exceptId, kind='weekly'){
     const m = new Map();
-    testsOf(cid).filter(t=>t.id!==exceptId && t.kind==='weekly').forEach(t=>(t.covers||[]).forEach(l=>{ if (!m.has(l)) m.set(l, t.test_date); }));
+    testsOf(cid).filter(t=>t.id!==exceptId && t.kind===kind).forEach(t=>(t.covers||[]).forEach(l=>{ if (!m.has(l)) m.set(l, t.test_date); }));
     return m;   // lesson tag → date of the first test that covered it
   }
-  /* from the lesson planner: lessons closed (taught) before the test, without the last one before the test day
-     (the lesson the day before is not tested yet), and not tested before */
-  function plannerCovers(cid, date, book){
+  /* from the lesson planner: lessons closed (taught) before the test, without the lessons of the day before the test
+     (not tested yet – e.g. a Friday test covers Monday–Wednesday; a Monday test covers the Friday before too).
+     weekly: lessons not in an earlier weekly test · monthly: lessons not in an earlier monthly test */
+  const dayBefore = iso => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - 1); return isoOf(d); };
+  function plannerCovers(cid, date, book, kind='weekly'){
     try {
       if (typeof TM==='undefined' || !TM || typeof tmTimeline!=='function') return [];
       const g = TM.groups.find(x=>x.cls===cid); if (!g) return [];
-      const rows = tmTimeline(g).rows.filter(r=>r.ses && r.ses.date < date).sort((a,b)=>a.ses.date.localeCompare(b.ses.date));
-      rows.pop();
-      const tags = new Set(lessonsOfBank(book)), done = testedLessons(cid), out = new Set();
+      const cut = dayBefore(date);
+      const rows = tmTimeline(g).rows.filter(r=>r.ses && r.ses.date < cut);
+      const tags = new Set(lessonsOfBank(book)), done = testedLessons(cid, null, kind), out = new Set();
       rows.filter(r=>tmL(g.id, r.lesson.id).closed).forEach(r=>{
         const cand = [r.lesson.title || ''];
         (r.lesson.items||[]).forEach(i=>{ const m = /#([^#]+)$/.exec(i.url||''); if (m) cand.push(decodeURIComponent(m[1])); });
@@ -164,22 +168,23 @@
     S.tests.push(saved || row); S.form = null; rerender();
     toast(`${title} saved – now print the test sheets`);
   }
-  function openPrint(html){
-    const w = window.open('', '_blank'); if (!w){ toast('Allow pop-ups for this page to print'); return null; }
+  /* w: a window opened earlier (straight from the click, so pop-up blockers allow it) */
+  function openPrint(html, w){
+    w = w && !w.closed ? w : window.open('', '_blank'); if (!w){ toast('Allow pop-ups for this page to print'); return null; }
     w.document.open(); w.document.write(html.replace('</body>', '<script>window.onload=()=>setTimeout(()=>print(),400)<\/script></body>')); w.document.close();
     return w;
   }
-  async function printSheets(id){
-    const t = S.tests.find(x=>x.id===id); if (!t) return;
+  async function printSheets(id, w){
+    const t = S.tests.find(x=>x.id===id); if (!t){ if (w) w.close(); return; }
     if (!window.LHSheets || !window.qrcode){ toast('The printing tools did not load – reload the page'); return; }
     const students = classMembers(t.class_id).map(s=>({id:s.id, name:s.name}));
-    if (!students.length){ toast('Add the students to this class first – every answer sheet carries a name'); return; }
+    if (!students.length){ if (w) w.close(); toast('Add the students to this class first – every answer sheet carries a name'); return; }
     /* per student, down the class list: their question paper, then their named answer sheet (A, B, A, B …),
        so the pile can be handed out as it comes from the printer */
     const base = {testId:t.id, title:t.title, className:clsOf(t.class_id).title.replace(/ Group$/,''), date:fmtDate(t.test_date)};
     const html = LHSheets.page(students.map((s, i)=>{ const v = i % 2 && t.papers.B ? 'B' : 'A';
       return LHSheets.questionPaper({...base, version:v, items:t.papers[v]}) + LHSheets.answerSheet({...base, version:v, student:s, n:t.papers[v].length}); }).join(''), t.title);
-    if (!openPrint(html)) return;
+    if (!openPrint(html, w)) return;
     toast(`${plural(students.length,'student')}: question paper + named answer sheet each – print one-sided, at 100% (no “fit to page”).`);
     if (!t.printed_at){ try { await sb.from('hub_paper_tests').update({printed_at:new Date().toISOString()}).eq('id', t.id); t.printed_at = new Date().toISOString(); rerender(); } catch(e){} }
   }
@@ -205,6 +210,25 @@
     S.tests = S.tests.filter(x=>x.id!==id); S.results = S.results.filter(r=>r.test_id!==id); rerender();
   }
   const defaultTitle = cid => `Weekly test ${testsOf(cid).filter(t=>t.kind==='weekly').length + 1}`;
+
+  /* from the planner: make the weekly test of a date from the lessons marked as taught, save it and print it.
+     w = print window opened straight from the click. */
+  async function autoWeekly(cid, date, w){
+    const book = BOOK[cid]; if (!book){ if (w) w.close(); return null; }
+    await loadBank(book);
+    if (!S.bank[book] || !S.bank[book].length){ if (w) w.close(); toast('The question bank is empty – run the bank SQL in Supabase'); return null; }
+    const covers = plannerCovers(cid, date, book);
+    if (!covers.length){ if (w) w.close(); toast('No taught lessons to test yet – close the lessons you have taught (✓ Close lesson) first'); return null; }
+    const items = build(cid, book, covers);
+    if (!items.length){ if (w) w.close(); toast('No unused questions left in these lessons'); return null; }
+    const title = defaultTitle(cid), id = newId();
+    const row = {id, class_id:cid, kind:'weekly', title, test_date:date, status:'ready', covers:covers.slice().sort(lessonSort), papers:papers(items), weight:100};
+    let saved;
+    try { saved = await q(sb.from('hub_paper_tests').insert(row).select().single(), 'Could not save the test'); } catch(e){ if (w) w.close(); return null; }
+    S.tests.push(saved || row); rerender();
+    await printSheets(id, w);
+    return saved || row;
+  }
 
   /* ---------- the section in the class hub ---------- */
   function formHTML(c, book){
@@ -320,6 +344,7 @@
   .pt .btn-icon{vertical-align:middle}`;
   document.head.appendChild(css);
 
-  window.LHPaperTests = {sectionHTML, load, openPrint, clsOf, rerender, _state:S, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
+  window.LHPaperTests = {sectionHTML, load, openPrint, clsOf, rerender, _state:S, BOOK, BOOK_TITLE, loadBank, plannerCovers, testedLessons,
+    testsOf, autoWeekly, printSheets, lessonSort, shuffle, catOf, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
   window.paperTestsHTML = sectionHTML;
 })();

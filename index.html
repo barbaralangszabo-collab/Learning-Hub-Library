@@ -6185,7 +6185,7 @@ function renderClasses(){
         : `<p class="band-empty">Nothing here yet.</p>`}
     </section>`; };
   if (ctReady){ ctSyncRosters(c.id); cpSync(c); }
-  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + (typeof paperTestsHTML==='function' ? paperTestsHTML(c) : '') + classTestsHTML(c) + classProgressHTML(c) + `<div class="class-cols">
+  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + (typeof paperTestsHTML==='function' ? paperTestsHTML(c) : '') + (window.LHMonthly ? LHMonthly.sectionHTML(c) : '') + classTestsHTML(c) + classProgressHTML(c) + `<div class="class-cols">
     <div class="class-panel">
       <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
@@ -6873,6 +6873,7 @@ function tmCardHTML(g, row, opts={}){
      ${st==='closed' ? '<span class="tm-st ok">✓ closed</span>' : st==='due' ? '<span class="tm-st due">to close</span>' : st==='today' ? '<span class="tm-st today">today</span>' : ''}</div>`;
   return `<article class="tm-card st-${st}">${head}
     <h4><span class="tm-no">${row.i+1}.</span> ${esc(row.lesson.title || 'Lesson ' + (row.i+1))}</h4>
+    ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
     ${items.length ? `<ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it, {check:true})).join('')}</ul>` : '<p class="band-empty">Nothing on this card yet – add a lesson plan, digital material, a game or something to print.</p>'}
     <div class="tm-acts">
       <button type="button" class="btn btn-outline btn-sm" data-tm="edit-lesson" data-p="${g.plan}" data-l="${row.lesson.id}">✏️ Edit lesson</button>
@@ -6944,6 +6945,7 @@ function tmSettingsHTML(){
       <div class="field"><label>Group</label><input data-tm-f="name" data-g="${g.id}" value="${esc(g.name)}"></div>
       <div class="field"><label>Plan</label><select data-tm-f="plan" data-g="${g.id}">${TM.plans.map(p=>`<option value="${p.id}" ${p.id===g.plan?'selected':''}>${esc(p.title)}</option>`).join('')}</select></div>
       <div class="field"><label>Students (for printing)</label><input type="number" min="0" data-tm-f="n" data-g="${g.id}" value="${tmCount(g) || ''}" placeholder="${g.cls && classMembers(g.cls).length ? classMembers(g.cls).length+' in the class' : 'number'}"></div>
+      ${window.LHMonthly && LHMonthly.isTestGroup(g) ? `<div class="field"><label>Weekly test day</label><select data-tm-f="testDay" data-g="${g.id}">${[1,2,3,4,5].map(d=>`<option value="${d}" ${d===(+g.testDay||5)?'selected':''}>${['','Monday','Tuesday','Wednesday','Thursday','Friday'][d]}</option>`).join('')}</select><small class="hint">The planner shows “📝 Weekly test” on this day (or the last lesson before it that week).</small></div>` : ''}
       <div class="field"><label>Lessons (one per line: day start-end room)</label><textarea rows="5" data-tm-f="slots" data-g="${g.id}">${esc(slotTxt(g))}</textarea></div>
     </div>`).join('')}</div>
     <div class="field" style="max-width:260px"><label for="tmStart">First teaching day</label><input type="date" id="tmStart" data-tm-f="start" value="${esc(TM.start)}"></div>
@@ -7126,6 +7128,7 @@ document.addEventListener('change', e=>{
       if (f==='name') g.name = t.value.trim() || g.name;
       else if (f==='plan') g.plan = t.value;
       else if (f==='n') g.n = +t.value || 0;
+      else if (f==='testDay') g.testDay = +t.value || 5;
       else if (f==='slots'){
         const days = {mon:1, tue:2, wed:3, thu:4, fri:5, h:1, k:2, sze:3, cs:4, p:5};
         const slots = t.value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{ const m = x.match(/^([a-zé]+)\.?\s+(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})\s*(.*)$/i); if (!m) return null;
@@ -8054,7 +8057,7 @@ function classPagePayload(c){
           ...(b.files||[]).filter(f=>f.url).map(f=>({t:f.name, u:f.url, k:f.kind}))],
     extra: bk && !px.practice ? {t:bk.title, u:`${key}/vocabulary.html`} : null,
     sections: order.filter(f=>groups[f]).map(f=>({k:f, label:sk(f).label, emoji:sk(f).emoji, items:groups[f]})),
-    route: cpRoute(c.id)};
+    route: cpRoute(c.id), exams: window.LHMonthly ? LHMonthly.scopeFor(c.id) : []};
 }
 const cpOf = cid => (data.classPages||[]).find(x=>x.class_id===cid);
 const cpLink = code => appBase() ? appBase() + '#c=' + code + '&u=' + projectRef() : '';
@@ -8097,6 +8100,7 @@ async function startClassPage(code){
       <span class="cp-img">${it.p ? `<img src="${esc(it.p)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="cp-t">${esc(it.t)}</span></a>`;
   box.innerHTML = `<div class="cp-page">
     <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
+    ${window.LHMonthly ? LHMonthly.examsHTML(d) : ''}
     ${d.route && (d.route.now || (d.route.next||[]).length || (d.route.done||[]).length) ? (()=>{ const R = d.route, L = (x, cls, tag) => `<div class="cp-step ${cls}"><span class="cp-tag">${tag}</span><b>${esc(x.t)}</b><small>${esc(fmtDate(x.d))}</small>${(x.items||[]).map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`).join('')}</div>`;
       return `<section class="cp-sec cp-route"><h3>🧭 Our route</h3><div class="cp-steps">${(R.done||[]).map(x=>L(x,'done','✓ Done')).join('')}${R.now ? L(R.now,'now','▶ Now') : ''}${(R.next||[]).map(x=>L(x,'next','Next')).join('')}</div></section>`; })() : ''}
     ${(d.tests||[]).length ? `<section class="cp-sec cp-tests"><h3>📝 Tests to do now</h3>${d.tests.map(t=>`<a class="cp-test" href="#t=${esc(t.code)}&u=${esc(projectRef())}"><b>${esc(t.title)}</b><small>${esc(fmtDate(t.date))}</small><span>Start ➜</span></a>`).join('')}</section>` : ''}
@@ -8703,6 +8707,7 @@ addEventListener('resize', scheduleSeries);
 <script src="shared/sheet-scanner.js"></script>
 <script src="shared/paper-tests.js"></script>
 <script src="shared/paper-results.js"></script>
+<script src="shared/paper-monthly.js"></script>
 <footer class="site-foot">Piece of Cake Learning Hub · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>
 <script>
 /* keep the footer at the bottom of the window when a page is short */
