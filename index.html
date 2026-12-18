@@ -6728,6 +6728,7 @@ async function tmLoad(){
   let local = null; try { local = JSON.parse(localStorage.getItem('lh_planner') || 'null'); } catch(e){}
   TM = row && row.data && row.data.v ? row.data : (local && local.v ? local : TM_DEFAULT());
   if (tmSplit8(TM)) tmSave();   /* older saves had one plan for both 8K groups */
+  if (tmFirstLessons(TM)) tmSave();   /* spring 2027: the getting-to-know lesson goes first in every group's plan (once) */
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
   tmLoading = false;
   if (view==='planner') renderPlanner();
@@ -6741,6 +6742,22 @@ function tmSave(){
   tmSaveT = setTimeout(async () => {
     try { await q(sb.from('hub_planner').upsert([{owner:tmUid, data:TM, updated_at:new Date().toISOString()}]), 'Could not save the lesson planner'); } catch(e){}
   }, 500);
+}
+
+/* Spring term 2027: each AKG group starts with a "Getting to know each other" lesson (first-lessons/extra-material.html).
+   Added once at the top of each group's plan; if you delete it later it does not come back (T.firstLessons). */
+const TM_FIRST = {'g-8r':'gk-8r', 'g-8y':'gk-8y', 'g-10':'gk-10', 'g-12':'gk-12'};
+function tmFirstLessons(T){
+  if (T.firstLessons) return false;
+  T.firstLessons = 1;
+  T.groups.forEach(g=>{ const lid = TM_FIRST[g.id], P = T.plans.find(p=>p.id===g.plan); if (!lid || !P) return;
+    const url = `first-lessons/extra-material.html#${lid}`;
+    if (P.lessons.some(l=>(l.items||[]).some(i=>i.url===url))) return;
+    P.lessons.unshift({id:tmId('l'), title:'Getting to know each other', items:[
+      {id:tmId('i'), k:'plan', t:'First lesson: names, interests, goals – speaking and writing sample'},
+      {id:tmId('i'), k:'digital', t:`Extra material: Getting to know each other (${g.name})`, url},
+      {id:tmId('i'), k:'print', t:'Print before the lesson: speaking cards (1 set per pair) + About me tickets (1 per student)'}]}); });
+  return true;
 }
 
 /* 8K Red (Pioneer B1+) and 8K Yellow (Pioneer Pre-Intermediate) use different books, so each group has its own plan.
