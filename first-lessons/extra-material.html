@@ -154,14 +154,14 @@ function render(){
     ['explain','🔥 Hot seat','One player sits with their back to the board; the team explains the words in 60 s.'],
     ['mystery','🔤 Mystery Word','Letters appear one by one – buzz in!'],
     ...(l.collocations ? [['sort','🧩 Collocation Sort','Put each phrase in the right column.']] : []),
-    ['caller','🎱 Bingo caller','Calls the Hungarian meanings for the printed bingo cards.']];
+    ['caller','🎱 Bingo caller','Calls the Hungarian meanings for the printed bingo cards.']].filter(g => l.words.length >= 16 || !['caller','mystery'].includes(g[0]));
   const prints = [
     ['plan','📝 Lesson plan','1 copy for you', 1],
     ['ws','📄 Worksheet + key',`${n} student copies + 1 key`, n + 1],
     ['bingo','🎱 Bingo cards',`${n} different cards (2 per page)`, Math.ceil(n / 2)],
     ['cards','✂️ Explain-it cards',`${groups} set${groups>1?'s':''} (1 per group of 4)`, groups * 2],
     ['speak','💬 Speaking cards',`${pairs} set${pairs>1?'s':''} (1 per pair)`, pairs],
-    ['exit','🎟️ Exit tickets',`${n} tickets (4 per page)`, Math.ceil(n / 4)]];
+    ['exit', l.exit ? '🎟️ About me cards' : '🎟️ Exit tickets',`${n} cards (4 per page)`, Math.ceil(n / 4)]].filter(p => l.words.length >= 16 || !['bingo','cards'].includes(p[0]));
   $('main').innerHTML = `
   <section><div class="lt"><h2>${l.code} · ${esc(l.title)}</h2><span class="pages">${esc(ppOf(l))}</span></div><p class="topic">${esc(l.topic)}</p></section>
   <section><h3>45-minute lesson plan</h3><table class="plan">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table></section>
@@ -290,7 +290,7 @@ const bingoPool = l => { const seen = new Set(); return l.words.filter(w => { co
 function head(title, l, name = true){ return `<h2>${esc(title)}</h2><div class="sub">${esc(P.book)} · ${l.code} · ${esc(l.title)}${l.pages ? ' · pp. ' + l.pages : ''}</div>${name ? '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>' : ''}`; }
 function worksheet(l, key){
   const r = rng(l.id + 'ws'), pool = shuffle(l.words.filter(w => !w.col && ans(w).toLowerCase().slice(0,3) === bankword(w).toLowerCase().slice(0,3)), r);
-  const m = pool.slice(0, 8), gap = pool.slice(8, 16), hus = shuffle(m, r), letters = 'abcdefgh';
+  const half = pool.length >= 16 ? 8 : Math.ceil(pool.length / 2), m = pool.slice(0, half), gap = pool.slice(half, half + 8), hus = shuffle(m, r), letters = 'abcdefgh';
   let h = head(key ? 'Answer key' : 'Vocabulary practice', l, !key);
   h += `<h4>A. Match the English words with their Hungarian meanings.</h4><div class="mtab">${m.map((w, i) => `<div>${i+1}. ${esc(headword(w))} ${key ? `<b>– ${letters[hus.indexOf(w)]}</b>` : '___'}</div><div>${letters[i]}) ${esc(hus[i].h)}</div>`).join('')}</div>`;
   h += `<h4>B. Complete the sentences with the words in the box. Change the form if necessary.</h4><div class="bank">${shuffle(gap, r).map(w => esc(bankword(w))).join(' &nbsp;·&nbsp; ')}</div>
