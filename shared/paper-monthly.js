@@ -556,8 +556,7 @@
         else PT().loadBank(book);
         out.push(`<div class="tm-test"><span><b>📝 Weekly test (15 min)</b><small>${esc(cov)} · not the lessons of the day before</small></span>
           <span class="tm-tb"><button type="button" class="btn btn-sm" data-mt="weekly" data-c="${esc(cid)}" data-d="${esc(d)}" title="Makes the test from the lessons closed in the planner, saves it and prints the named sheets">🖨 Print sheets</button>
-          <button type="button" class="btn btn-outline btn-sm" data-mt="check" data-c="${esc(cid)}" data-d="${esc(d)}" title="See and change the questions first (class hub)">✏️ Check first</button>
-          <button type="button" class="linkish" data-mt="skip" data-g="${esc(g.id)}" data-d="${esc(d)}">no test this week</button></span></div>`);
+</span></div>`);
       }
     }
     return out.join('');

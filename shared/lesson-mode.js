@@ -209,7 +209,7 @@
         <p style="margin:8px 0 0;font-size:.85rem;color:#5b6b67;text-align:center">← → steps · Space timer · the class sees the step and the timer</p></div>` : ''}
       ${d && d.l.pages ? `<div class="box"><h3>📖 Student's Book</h3><p style="margin:0">${d.l.kind === 'practice' ? 'Practice lesson – the book is not needed.' : 'pp. ' + esc2(d.l.pages)}</p></div>` : ''}
       ${printBox()}
-      <div class="box"><h3>Today</h3><ul>${other.map(i => `<li><label><input type="checkbox" data-lmdone="${i.id}" ${L.done[i.id] ? 'checked' : ''}> ${(kinds[i.k] || {em:'•'}).em} ${i.url ? `<a href="${esc2(i.url)}" target="_blank" rel="noopener">${esc2(i.t || i.url)}</a>` : esc2(i.t)}</label></li>`).join('') || '<li>–</li>'}</ul></div>
+      <div class="box"><h3>On the lesson card</h3><ul>${other.map(i => `<li>${(kinds[i.k] || {em:'•'}).em} ${i.url ? `<a href="${esc2(i.url)}" target="_blank" rel="noopener">${esc2(i.t || i.url)}</a>` : esc2(i.t)}</li>`).join('') || '<li>–</li>'}</ul></div>
       <div class="box"><h3>📒 Homework</h3><ul>${wb.map(i => `<li>${esc2(i.t)}</li>`).join('') || '<li>No workbook exercises on this lesson.</li>'}</ul></div>
       <div class="box"><h3>Next lesson</h3><p style="margin:0">${LM.next ? esc2(LM.next.lesson.title || '') + (LM.next.ses ? ' · ' + tmFmt(LM.next.ses.date) : '') : '–'}</p></div>
       <button class="btn" type="button" id="lmFin" style="width:100%">✓ Finish lesson</button>`;
@@ -224,7 +224,6 @@
       const x = plan()[si], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : '');
       const msg = k === 'gquiz' && gram ? {cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null} : {cmd:'game', kind:k};
       if (LM.here){ post(msg); toast('On the projector (display window)'); } else openInline(k, msg.range); });
-    document.querySelectorAll('[data-lmdone]').forEach(c => c.onchange = () => { const L2 = tmL(g.id, l.id); if (c.checked) L2.done[c.dataset.lmdone] = 1; else delete L2.done[c.dataset.lmdone]; tmSave(); });
     $$('lmHwOk') && ($$('lmHwOk').onclick = () => { try { tmL(g.id, l.id).hwChecked = 1; tmSave(); } catch(e){} draw(); });
     $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});

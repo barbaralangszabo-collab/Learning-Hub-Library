@@ -5546,7 +5546,7 @@ document.addEventListener('click', e=>{
   else if (a==='export') exportBackup();
   else if (a==='move-local') moveLocal();
   else if (a==='logout'){ sb.auth.signOut().then(()=>location.reload()); }
-  else if (a==='close'){ closeAll(); if (typeof tmEdit!=='undefined'){ tmEdit = null; tmClosing = null; } }
+  else if (a==='close'){ closeAll(); if (typeof tmEdit!=='undefined') tmEdit = null; }
 });
 /* close a window by clicking the dark background – but not when you were selecting text in a field and let go outside it */
 document.querySelectorAll('.overlay').forEach(o=>{
@@ -7132,6 +7132,7 @@ function tmMoreHTML(g, row, st){
     ${st!=='closed' && s ? b('cancel', '🚫 Cancelled – move all on', `data-k="${esc(s.key)}"`) : ''}
     ${s ? `<button type="button" data-tm="today-print" data-d="${esc(s.date)}">🖨 Print for ${esc(tmFmt(s.date))}</button>` : ''}
     ${b('log', L.logged ? '📋 Copy the Kréta topic again' : '📋 Copy the topic for Kréta')}
+    ${s && window.LHMonthly && LHMonthly.isTestGroup(g) && LHMonthly.weeklyDateOf(g, s.date, true)===s.date && !(tmS(g.id).noTest || []).includes(tmMonday(s.date)) ? `<button type="button" data-mt="skip" data-g="${g.id}" data-d="${esc(s.date)}">🚫 No weekly test this week</button>` : ''}
   </div></details>`;
 }
 function tmCardHTML(g, row, opts={}){
@@ -7144,7 +7145,7 @@ function tmCardHTML(g, row, opts={}){
     ${pages ? `<p class="tm-pages">📖 ${esc(pages)}${L.hw ? ' · 📚 homework set' : ''}</p>` : L.hw ? '<p class="tm-pages">📚 homework set</p>' : ''}
     ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
     ${tmLeftHTML(g, row, st)}${tmHwHTML(g, row, st)}
-    ${items.length ? `<details class="tm-what"><summary>What’s on the card (${items.length})</summary><ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it, {check:true})).join('')}</ul></details>` : '<p class="band-empty">Nothing on this card yet – ⋯ → Edit the lesson.</p>'}
+    ${items.length ? `<details class="tm-what"><summary>What’s on the card (${items.length})</summary><ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it)).join('')}</ul></details>` : '<p class="band-empty">Nothing on this card yet – ⋯ → Edit the lesson.</p>'}
     <div class="tm-acts">
       ${st==='closed' ? '' : `<button type="button" class="btn btn-sm" data-tm="start" data-g="${g.id}" data-l="${row.lesson.id}" title="Teach from the lesson screen: plan, timer, book references, games on the projector">▶ Start</button>
         <button type="button" class="btn btn-outline btn-sm" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}" title="Closes the lesson, moves what you didn't reach to the next one, sets the workbook homework and updates the class page">✓ Finish</button>`}
@@ -7293,19 +7294,8 @@ function tmEdSave(){
 }
 
 /* ---------- closing a lesson ---------- */
-let tmClosing = null;
-function tmOpenClose(gid, lid, opts={}){
-  const g = tmG(gid), p = tmP(g.plan), lesson = p.lessons.find(x=>x.id===lid), L = tmL(gid, lid);
-  const all = tmItemsOf(g, lesson), left = all.filter(it=>!L.done[it.id]);
-  /* only ask when you tick items off on the card and some were not ticked; from the lesson screen the book steps were asked about already */
-  if (!left.length || opts.fromLesson || !all.some(it=>L.done[it.id])){ tmDoClose(gid, lid, [], opts.note); return; }
-  tmClosing = {gid, lid};
-  $('mTmTitle').textContent = 'Move these to the next lesson?';
-  $('mTmBody').innerHTML = `<p class="tm-sum">These items were not ticked off. The ticked ones move on to the next lesson (marked <b>↪ carried over</b>); the rest is dropped.</p>
-    <ul class="tm-items">${left.map(it=>`<li class="tm-it"><label><input type="checkbox" data-tm-carry="${esc(it.id)}" checked> ${(TM_KINDS[it.k]||TM_KINDS.plan).em} ${esc(it.t||it.url||'')}</label></li>`).join('')}</ul>`;
-  $('mTmSave').textContent = '✓ Finish lesson';
-  openModal('mTm');
-}
+/* ✓ Finish: closes straight away (the lesson screen has already asked about the book steps you didn't reach) */
+function tmOpenClose(gid, lid, opts={}){ tmDoClose(gid, lid, [], opts.note); }
 function tmDoClose(gid, lid, carryIds, note){
   const g = tmG(gid), p = tmP(g.plan), idx = p.lessons.findIndex(x=>x.id===lid), lesson = p.lessons[idx], L = tmL(gid, lid);
   const all = tmItemsOf(g, lesson), moving = all.filter(it=>carryIds.includes(it.id));
@@ -7467,9 +7457,8 @@ function tdAutoWeekly(){
 function tdGuideHTML(){
   return `<details class="td-guide" ${tdGuideOpen ? 'open' : ''} id="tdGuide"><summary>❓ How the school day goes in the hub</summary>
     <h4>☕ In the morning</h4><ol>
-      <li><b>🔑 Check the book</b> – if the ELT-HU login page appears, sign in; both Pioneer books then work all day.</li>
       <li><b>🖨 Print for today</b> – one print job per book, in timetable order, with the right number of copies.</li>
-      <li>In the classroom: <b>🎬 Ready for class</b> opens the display window for the projector, a second tap opens the book at the right module.</li>
+      <li>In the classroom: <b>🎬 Ready for class</b> opens the display window for the projector, a second tap opens the book at the right module (if the ELT-HU login page appears, sign in – both Pioneer books then work all day).</li>
       <li>On a test day the weekly test is already made: <b>👀 Questions</b> to look at it, <b>🖨 Print sheets</b> for the named answer sheets.</li></ol>
     <h4>🏫 In class</h4><ol>
       <li><b>▶ Start</b> opens the lesson screen: steps with timer, book pages, games for the projector. Steps marked ⏭ can be skipped.</li>
@@ -7563,7 +7552,6 @@ function renderToday(){
         ${(()=>{ const st = scanTest(); return st ? `<button type="button" class="btn ${st.test_date===t ? 'btn-primary' : 'btn-outline'} td-scan" data-pr="scan" data-id="${esc(st.id)}" title="${esc(st.title || '')} – ${esc(fmtDate(st.test_date))}">👁️ Scan answer sheets</button>` : ''; })()}
         ${tdReadyHTML(d)}
         <button type="button" class="btn" data-tm="today-print" data-d="${esc(d)}">🖨 Print for ${d===t ? 'today' : esc(tmFmt(d))}</button>
-        <button type="button" class="btn btn-outline" data-tm="book-check">🔑 Check the book</button>
         <button type="button" class="btn btn-outline" data-action="go" data-view="planner">📆 This week</button></div></div>
     ${rows.length ? `<div class="td-list">${rows.map(x=>tdLessonHTML(x.g, x.r)).join('')}</div>` : '<p class="band-empty">No lessons in the next four weeks – check the timetable in the 📆 Lesson planner.</p>'}
     ${tdTomorrowHTML(d, rows)}
@@ -7618,9 +7606,6 @@ document.addEventListener('click', e=>{
     toast((v ? 'Extra vocabulary updated' : 'The extra vocabulary is already in the plan') + (mods.length ? ` · modules ${mods[0]}–${mods[mods.length-1]} get theirs when their lessons are added` : ''));
   }
   else if (a==='start'){ if (window.LHLesson) LHLesson.open(g, t.dataset.l); }
-  else if (a==='book-check'){ const u = 'https://hu.elt-eu.com/iwb/Pioneer-Pre-Intermediate-IWB-HTML-2023-12/MainMenu.html'; let w = null; try { w = window.open(u, 'lhBook'); } catch(e){}
-    try { sessionStorage.setItem('lhBookAt', u); } catch(e){}
-    toast(w ? 'Book opened – if you see the ELT-HU login page, sign in there now; both Pioneer books then work all day' : 'Allow pop-ups for the hub to open the book'); }
   else if (a==='today-print') tmDayPrint(t.dataset.d);
   else if (a==='close') tmOpenClose(g, t.dataset.l);
   else if (a==='reopen'){ const L = tmL(g, t.dataset.l); if (!confirm('Reopen this lesson? Items already carried over to the next lesson stay there.')) return; delete L.closed; tmSave(); renderPlanner(); }
@@ -7650,8 +7635,7 @@ document.addEventListener('click', e=>{
   else if (a==='ready') tdReady(t);
   else if (a==='lib'){ tmEdSync(); const l = data.links.find(x=>x.id===t.dataset.id); if (!l) return; tmEdit.items.push({id:tmId('i'), k:'digital', t:l.title, url:l.url}); tmDrawEditor(); }
   else if (a==='save'){
-    if (tmClosing){ const ids = [...document.querySelectorAll('[data-tm-carry]')].filter(x=>x.checked).map(x=>x.dataset.tmCarry); const c = tmClosing; if (tmDoClose(c.gid, c.lid, ids) !== false){ tmClosing = null; closeAll(); } }
-    else if (tmEdit) tmEdSave();
+    if (tmEdit) tmEdSave();
   }
 });
 document.addEventListener('change', e=>{
