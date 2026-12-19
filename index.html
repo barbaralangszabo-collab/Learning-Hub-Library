@@ -1570,6 +1570,10 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
 /* ☀️ Today screen (AKG start page), simpler lesson cards, class hub tabs (20 Dec 2026) */
 body:not(.mode-akg) #tab-today{display:none!important}
 #tab-colleagues{display:none!important}
+body.mode-akg #tab-library{order:9}
+body.mode-akg #tab-tests{order:8}
+body.mode-akg #tab-library .lib-name{font-size:0}
+body.mode-akg #tab-library .lib-name::after{content:'Materials';font-size:1rem}
 body:not(.mode-akg) .akg-only,body.colleague-mode .akg-only{display:none!important}
 .akg-only{font-size:1.1rem}
 /* compact week */
@@ -1668,7 +1672,7 @@ body:not(.mode-akg) .akg-only,body.colleague-mode .akg-only{display:none!importa
 </header>
 <nav class="tabs" role="tablist" id="tabs" hidden>
   <button class="tab" role="tab" id="tab-today" aria-selected="false" data-action="go" data-view="today"><span class="em" aria-hidden="true">☀️</span>Today</button>
-  <button class="tab" role="tab" id="tab-library" aria-selected="true" data-action="go" data-view="library"><span class="em" aria-hidden="true">🔗</span>Link library <span class="sr">(<span id="c-links">0</span>)</span></button>
+  <button class="tab" role="tab" id="tab-library" aria-selected="true" data-action="go" data-view="library"><span class="em" aria-hidden="true">🔗</span><span class="lib-name">Link library</span> <span class="sr">(<span id="c-links">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-hubs" aria-selected="false" data-action="go" data-view="hubs"><span class="em" aria-hidden="true">🏫</span>Class hubs <span class="sr">(<span id="c-hubs">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-students" aria-selected="false" data-action="go" data-view="students"><span class="em" aria-hidden="true">🎓</span>Students <span class="sr">(<span id="c-stds">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-classes" aria-selected="false" data-action="go" data-view="classes"><span class="em" aria-hidden="true">🏫</span>Classes</button>
@@ -6296,9 +6300,10 @@ function renderClasses(){
   const TABS = [['lessons','📘 Lessons'],['tests','📝 Tests'],['students','🎓 Students'],['page','🌐 Class page']];
   if (!TABS.some(x=>x[0]===clsTab)) clsTab = 'lessons';
   const part = {
-    lessons: () => `<div id="clsPlan">${clsPlanHTML()}</div>` + courseBookHTML(c) + `<div class="class-cols one">
+    lessons: () => `<div id="clsPlan">${clsPlanHTML()}</div>
+    <details class="cls-fold" data-clsfold="mats" ${clsFold.mats ? 'open' : ''}><summary>📚 Coursebook and class materials (apps, worksheets, links for ${esc(c.title)})</summary>${courseBookHTML(c)}<div class="class-cols one">
     <div class="class-mats">${show.map(band).join('')}</div>
-  </div>`,
+  </div></details>`,
     tests: () => (typeof paperTestsHTML==='function' ? paperTestsHTML(c) : '') + (window.LHMonthly ? LHMonthly.sectionHTML(c) : '')
       + `<details class="cls-fold" data-clsfold="ct" ${clsFold.ct ? 'open' : ''}><summary>🖥 Online class tests (module tests), combined results and grade bands</summary>${classTestsHTML(c)}</details>` + classProgressHTML(c),
     students: () => `<div class="class-cols one">
@@ -7343,8 +7348,12 @@ function tmDoClose(gid, lid, carryIds, note){
     moving.forEach(it=>N.carry.push({id:tmId('c'), k:it.k, t:it.t, url:it.url||'', cp:it.cp||'', note:it.note||'', fromTitle:it.carried ? it.fromTitle : (lesson.title || 'Lesson '+(idx+1))}));
   }
   L.closed = 1; L.closedAt = today(); L.moved = moving.map(it=>it.id);
+  /* 📋 the Kréta topic goes on the clipboard with ✓ Finish – paste it into the class log */
+  let kreta = false;
+  try { const row = tmTimeline(g).rows.find(r=>r.lesson.id===lid);
+    if (row && navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(tmLogText(g, row)).then(()=>{ L.logged = today(); tmSave(); if (view==='today') renderToday(); }).catch(()=>setTimeout(()=>toast('The Kréta topic could not be copied – use 📋 Kréta topic on the lesson'), 2500)); kreta = true; } } catch(e){}
   tmSave(); renderPlanner();
-  tmAfterClose(gid, lid, [note, moving.length ? `${moving.length} item${moving.length>1?'s':''} carried over` : ''].filter(Boolean));
+  tmAfterClose(gid, lid, [note, moving.length ? `${moving.length} item${moving.length>1?'s':''} carried over` : '', kreta ? 'Kréta topic copied – paste it into the class log' : ''].filter(Boolean));
   return true;
 }
 /* after ✓ Finish: workbook homework for the class (once), then the class page (route + next weekly test) */
@@ -7502,7 +7511,7 @@ function tdGuideHTML(){
       <li><b>▶ Start</b> opens the lesson screen: steps with timer, book pages, games for the projector. Steps marked ⏭ can be skipped.</li>
       <li><b>✓ Finish lesson</b> does the rest: book steps you didn’t reach move to the next lesson (you’re asked), the workbook homework goes to the class, the class page updates.</li>
       <li>The lesson starts with <b>📒 Check the homework</b> when homework was set last time.</li>
-      <li>After ✓ Finish: <b>📋 Kréta topic</b> copies the lesson topic for the Kréta class log (lessons not copied yet are listed at the bottom of Today).</li>
+      <li><b>✓ Finish</b> also copies the lesson topic – paste it into the Kréta class log (📋 Kréta topic copies it again; lessons not copied yet are listed at the bottom of Today).</li>
       <li>Something changed? <b>⋯</b> → edit the lesson, set the homework, cancelled lesson (everything moves on).</li></ol>
     <h4>📝 On test days</h4><ol>
       <li>The test is made two days before from the lessons you finished – nothing to do.</li>

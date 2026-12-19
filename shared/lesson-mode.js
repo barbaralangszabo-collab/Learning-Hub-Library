@@ -195,7 +195,9 @@
     /* 📒 homework set last lesson: check it first */
     let hwc = null; try { hwc = typeof tmHwCheckOf === 'function' ? tmHwCheckOf(g, LM.row) : null; } catch(e){}
     const hwBox = !hwc ? '' : `<div class="lmprev lmhw"><div class="pv"><span>📒 Check the homework from ${esc2(hwc.from)}: ${esc2(hwc.list.join(' · '))}</span>${hwc.done ? '<b>✓ checked</b>' : '<button class="chip" type="button" id="lmHwOk">✓ checked</button>'}</div></div>`;
-    $$('lmMain').innerHTML = banner + hwBox + prevBox + (p.length ? p.map((x, k) => {
+    /* first time only: how the lesson screen works */
+    let tip = ''; try { if (!localStorage.getItem('lh_lm_tip')) tip = `<div class="lmtip">👋 <b>How it works:</b> ← → or the clicker moves between steps · Space starts the step timer · ▶ opens a game or the book on the projector · ✓ Finish lesson at the end (homework, next lesson, class page and the Kréta topic follow) <button class="chip" type="button" id="lmTipOk">Got it</button></div>`; } catch(e){}
+    $$('lmMain').innerHTML = tip + banner + hwBox + prevBox + (p.length ? p.map((x, k) => {
         const ref = bookRef(x), gs = gamesOf(x), rm = REMIND.filter(([re]) => re.test(x.d)).map(r => r[1]);
         return `<div class="st ${k === LM.i ? 'now' : k < LM.i ? 'done' : ''}" data-lmst="${k}"><div class="h"><span class="mn">${x.t} min</span><b>${esc2(x.s)}</b>${x.o ? '<span class="opt" title="Can be dropped when time is short">⏭ can skip</span>' : ''}</div>
           <div class="d">${esc2(x.d)}</div>
@@ -224,6 +226,7 @@
       const msg = k === 'gquiz' && gram ? {cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null} : {cmd:'game', kind:k};
       if (LM.here){ post(msg); toast('On the projector'); } else openInline(k, msg.range); });
     $$('lmHwOk') && ($$('lmHwOk').onclick = () => { try { tmL(g.id, l.id).hwChecked = 1; tmSave(); } catch(e){} draw(); });
+    $$('lmTipOk') && ($$('lmTipOk').onclick = () => { try { localStorage.setItem('lh_lm_tip', '1'); } catch(e){} draw(); });
     $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});
   }
