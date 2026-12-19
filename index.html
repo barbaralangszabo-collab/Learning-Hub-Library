@@ -6980,7 +6980,8 @@ function tmCardHTML(g, row, opts={}){
       <button type="button" class="btn btn-outline btn-sm" data-tm="edit-lesson" data-p="${g.plan}" data-l="${row.lesson.id}">✏️ Edit lesson</button>
       ${g.cls ? `<button type="button" class="btn btn-outline btn-sm" data-tm="hw" data-g="${g.id}" data-l="${row.lesson.id}" title="Send this lesson's workbook exercises and links to every student in ${esc(g.name)}">📚 ${tmL(g.id, row.lesson.id).hw ? 'Homework set ✓' : 'Set as homework'}</button>` : ''}
       ${st==='closed' ? `<button type="button" class="btn btn-outline btn-sm" data-tm="reopen" data-g="${g.id}" data-l="${row.lesson.id}">Reopen</button>`
-        : `<button type="button" class="btn btn-sm" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}">✓ Close lesson</button>
+        : `<button type="button" class="btn btn-sm" data-tm="start" data-g="${g.id}" data-l="${row.lesson.id}" title="Teach from the lesson screen: plan, timer, book references, games on the projector">▶ Start lesson</button>
+           <button type="button" class="btn btn-outline btn-sm" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}">✓ Close lesson</button>
            ${s ? `<button type="button" class="btn btn-outline btn-sm" data-tm="cancel" data-g="${g.id}" data-k="${esc(s.key)}">Cancelled – move all on</button>` : ''}`}
     </div></article>`;
 }
@@ -7188,6 +7189,7 @@ document.addEventListener('click', e=>{
     tmSave(); renderPlanner();
     toast((v ? 'Extra vocabulary updated' : 'The extra vocabulary is already in the plan') + (mods.length ? ` · modules ${mods[0]}–${mods[mods.length-1]} get theirs when their lessons are added` : ''));
   }
+  else if (a==='start'){ if (window.LHLesson) LHLesson.open(g, t.dataset.l); }
   else if (a==='close') tmOpenClose(g, t.dataset.l);
   else if (a==='reopen'){ const L = tmL(g, t.dataset.l); if (!confirm('Reopen this lesson? Items already carried over to the next lesson stay there.')) return; delete L.closed; tmSave(); renderPlanner(); }
   else if (a==='cancel'){
@@ -8808,6 +8810,7 @@ addEventListener('resize', scheduleSeries);
 <script src="vendor/jsqr.js"></script>
 <script src="shared/sheet-scanner.js"></script>
 <script src="shared/paper-tests.js"></script>
+<script src="shared/lesson-mode.js"></script>
 <script src="shared/paper-results.js"></script>
 <script src="shared/paper-monthly.js"></script>
 <footer class="site-foot">Piece of Cake Learning Hub · Developed by Barbara Láng-Szabó · English teacher &amp; digital learning content developer</footer>

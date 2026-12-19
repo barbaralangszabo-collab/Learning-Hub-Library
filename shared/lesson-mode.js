@@ -1,0 +1,158 @@
+/* Learning Hub – lesson screen (19 Dec 2026).
+   ▶ Start lesson on a planner card opens it. Barbara's laptop shows the plan (current step, timer, book references, games),
+   the projector shows two windows: the multimedia book (IWB, own window "lhBook") and the hub's display window
+   ("lhShow" = <book>/extra-material.html#<lesson>/show), driven over BroadcastChannel 'lh-lesson'.
+   ✓ Finish lesson closes the lesson in the planner (carry-over dialog). Needs index.html's planner globals (TM, tmG, tmP, tmL …). */
+(function(){
+  const IWB = {'pioneer-b1plus':'https://hu.elt-eu.com/iwb/Pioneer-B1plus-IWB-HTML-2023-12/MainMenu.html',
+               'pioneer-preint':'https://hu.elt-eu.com/iwb/Pioneer-Pre-Intermediate-IWB-HTML-2023-12/MainMenu.html'};
+  const GAMES = [[/Grammar Quiz Show/i,'gquiz','✏️ Grammar Quiz Show'],[/Flash cards/i,'flash','🃏 Flash cards'],[/(?<!Grammar )Quiz Show/i,'quiz','🏆 Quiz Show'],
+    [/Hot seat/i,'explain','🔥 Hot seat'],[/Collocation Sort/i,'sort','🧩 Collocation Sort'],[/Mystery Word/i,'mystery','🔍 Mystery Word'],[/bingo/i,'caller','🎱 Bingo caller']];
+  const REMIND = [[/speaking cards/i,'🗣️ speaking cards'],[/worksheet/i,'📝 worksheet'],[/exit ticket|About me/i,'🎟️ exit tickets'],[/bingo cards/i,'🎱 bingo cards'],[/laptop|Extra Practice app/i,'💻 laptops: Extra Practice app']];
+  let ch = null; try { ch = new BroadcastChannel('lh-lesson'); } catch(e){}
+  let LM = null, shown = false;
+  const $$ = id => document.getElementById(id);
+  const esc2 = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const post = m => { try { ch && ch.postMessage(Object.assign({key:LM.key, id:LM.lid}, m)); } catch(e){} };
+
+  /* the extra-material lesson behind a planner lesson: key + id from its link (…/extra-material.html#6a-1) */
+  function linkOf(lesson){
+    for (const i of (lesson.items || [])){ const m = /^([a-z0-9-]+)\/extra-material\.html#([^/]+)$/.exec(decodeURIComponent(i.url || '')); if (m) return {key:m[1], id:m[2]}; }
+    return null;
+  }
+  function dataLesson(key, id){
+    const d = window.EXTRA && window.EXTRA[key]; if (!d) return null;
+    for (const m of d.modules){ const l = m.lessons.find(x => x.id === id); if (l) return {l, mod:m}; }
+    return null;
+  }
+  const bookRef = p => { if (p.b) return p.b;   /* a step's Student's Book reference: its own (b) or a page mentioned in the text */
+    const m = /\(((?:p|pp)\. ?\d{2,3}(?:–\d{2,3})?(?:, (?:task|ex\.) ?[A-H](?:–[A-H])?)?)\)/.exec(p.d) || /\b((?:p|pp)\. \d{2,3}(?:–\d{2,3})?)/.exec(p.d);
+    return m ? 'SB ' + m[1] : ''; };
+
+  function open(gid, lid){
+    const g = tmG(gid), P = tmP(g.plan), lesson = P.lessons.find(x => x.id === lid); if (!lesson) return;
+    const rows = tmTimeline(g).rows, k = rows.findIndex(r => r.lesson.id === lid), row = rows[k], next = rows[k + 1];
+    const ln = linkOf(lesson);
+    LM = {g, lesson, row, next, ln, key: ln ? ln.key : '', lid: ln ? ln.id : '', i:0, left:0, run:false, t:null, d:null};
+    if (ln && !window.EXTRA?.[ln.key]?.practiceAdded && typeof xmLessons === 'function') xmLessons(ln.key);   /* loads data + key words + practice lessons */
+    if (!$$('lm')) build();
+    $$('lm').classList.add('on'); document.body.style.overflow = 'hidden'; shown = true;
+    waitData(0);
+  }
+  function waitData(n){
+    if (!shown) return;
+    const d = LM.ln ? dataLesson(LM.ln.key, LM.ln.id) : null;
+    if (LM.ln && !d && n < 30){ $$('lmMain').innerHTML = '<p class="band-empty">Loading the lesson…</p>'; setTimeout(() => waitData(n + 1), 300); return; }
+    LM.d = d; LM.left = d && d.l.plan ? d.l.plan[0].t * 60 : 0; draw(); sendStep();
+    ping();
+  }
+  function build(){
+    const css = document.createElement('style');
+    css.textContent = `#lm{position:fixed;inset:0;z-index:300;background:#F5FBF9;display:none;flex-direction:column;font-size:16px}
+#lm.on{display:flex}#lm .lmh{display:flex;align-items:center;gap:10px;padding:10px 18px;background:#fff;border-bottom:1px solid #dfeee9;flex-wrap:wrap}
+#lm .lmh h2{margin:0;font-size:1.25rem;flex:1;min-width:240px}#lm .lmh small{color:#5b6b67;font-weight:600}
+#lm .lmb{flex:1;display:grid;grid-template-columns:1fr 330px;gap:16px;padding:16px 18px;overflow:hidden}
+#lm .lms{overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+#lm .st{background:#fff;border:2px solid transparent;border-radius:16px;padding:10px 16px;cursor:pointer;color:#5b6b67}
+#lm .st .h{display:flex;gap:12px;align-items:baseline}#lm .st .h b{color:#12312b;font-size:1.05rem}#lm .st .mn{font-weight:800;color:#0f766e;min-width:62px}
+#lm .st .d{margin:4px 0 0 74px;display:none}#lm .st .x{margin:6px 0 0 74px;display:flex;flex-wrap:wrap;gap:6px}
+#lm .st.now{border-color:#0f766e;color:#12312b;box-shadow:0 6px 22px rgba(15,118,110,.08)}#lm .st.now .d{display:block;font-size:1.2rem;line-height:1.45}#lm .st.now .h b{font-size:1.35rem}
+#lm .st.done{opacity:.5}
+#lm .chip{border:1.5px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:4px 12px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+#lm .chip.bk{background:#0f766e;color:#fff}#lm .chip.rm{border-style:dashed;color:#5b6b67;border-color:#a7c4bd;cursor:default;font-weight:600}
+#lm .side{overflow:auto;display:flex;flex-direction:column;gap:12px}#lm .box{background:#fff;border-radius:16px;padding:12px 14px}
+#lm .box h3{margin:0 0 8px;font-size:1rem}#lm .tmr{font-size:2.6rem;font-weight:800;text-align:center;color:#0f766e}#lm .tmr.up{color:#dc2626}
+#lm .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#lm ul{margin:0;padding-left:18px}#lm li{margin:3px 0}
+#lm .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#cbd5d1;margin-right:6px}#lm .dot.ok{background:#16a34a}
+@media (max-width:900px){#lm .lmb{grid-template-columns:1fr;overflow:auto}}`;
+    document.head.appendChild(css);
+    const el = document.createElement('div'); el.id = 'lm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Lesson screen');
+    el.innerHTML = `<div class="lmh"><h2 id="lmT"></h2>
+      <button class="btn btn-outline btn-sm" type="button" id="lmShow"><span class="dot" id="lmDot"></span>Projector: display window</button>
+      <button class="btn btn-outline btn-sm" type="button" id="lmBook">📖 Open the book</button>
+      <button class="btn btn-outline btn-sm" type="button" id="lmBlank" title="Students see only the lesson title and the timer">⬜ Clear the projector</button>
+      <button class="btn btn-sm" type="button" id="lmX">✕ Exit</button></div>
+      <div class="lmb"><div class="lms" id="lmMain"></div><div class="side" id="lmSide"></div></div>`;
+    document.body.appendChild(el);
+    $$('lmX').onclick = exit;
+    $$('lmShow').onclick = openShow;
+    $$('lmBook').onclick = () => openBook();
+    $$('lmBlank').onclick = () => post({cmd:'blank'});
+    document.addEventListener('keydown', e => {
+      if (!shown || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); go(LM.i + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(LM.i - 1); }
+      else if (e.key === ' '){ e.preventDefault(); toggle(); }
+      else if (e.key === 'Escape' && !$$('mTm')?.classList.contains('show')) exit();
+    });
+    if (ch) ch.addEventListener('message', e => { const m = e.data || {}; if (m.cmd === 'here' && LM && m.key === LM.key){ const first = !LM.here; LM.here = Date.now(); dot(); if (first && shown) sendStep(); } });
+    setInterval(tick, 1000);
+  }
+  function ping(){ LM.here = 0; dot(); post({cmd:'ping'}); }
+  function dot(){ const d = $$('lmDot'); if (d) d.classList.toggle('ok', !!(LM && LM.here)); }
+  function openShow(){
+    if (!LM.key){ toast('This lesson has no extra material to show'); return; }
+    const url = `${LM.key}/extra-material.html#${encodeURIComponent(LM.lid)}/show`;
+    let w = null; try { w = window.open('', 'lhShow'); } catch(e){}
+    if (!w){ toast('Allow pop-ups for the hub to open the display window'); return; }
+    let same = false; try { same = w.location.pathname.endsWith(`/${LM.key}/extra-material.html`); } catch(e){}
+    if (!same) w.location.href = url; else { post({cmd:'blank'}); sendStep(); }
+    LM.here = 0; dot(); setTimeout(ping, 1500);
+    toast('Drag the display window to the projector and press ⛶ Full screen there');
+  }
+  function openBook(ref){
+    const url = IWB[LM.key]; if (ref) post({cmd:'book', text:ref});
+    if (!url) return;
+    let w = null; try { w = window.open('', 'lhBook'); } catch(e){}
+    if (!w){ toast('Allow pop-ups for the hub to open the book'); return; }
+    let blank = false; try { blank = !w.location.href || w.location.href === 'about:blank'; } catch(e){ blank = false; }   /* other origin = the book is already open there */
+    if (blank) w.location.href = url;
+    try { w.focus(); } catch(e){}
+  }
+  const plan = () => (LM.d && LM.d.l.plan) || [];
+  function go(k){ const p = plan(); if (!p.length) return; LM.i = Math.max(0, Math.min(p.length - 1, k)); LM.left = p[LM.i].t * 60; draw(); sendStep(); }
+  function toggle(){ LM.run = !LM.run; draw(); sendStep(); }
+  function tick(){ if (!shown || !LM || !LM.run) return; LM.left--; const el = $$('lmTm'); if (el) paintTimer(el); }
+  function paintTimer(el){ const s = Math.abs(LM.left); el.textContent = (LM.left < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('up', LM.left < 0); }
+  function sendStep(){ const p = plan()[LM.i]; if (!p) return; post({cmd:'step', title:p.s, left:LM.left, until:LM.run ? Date.now() + LM.left * 1000 : null, book:p.b || ''}); }
+  function gamesOf(p){
+    const txt = p.s + ' ' + p.d, out = [], have = new Set();
+    GAMES.forEach(([re, kind, label]) => { if (re.test(txt) && !have.has(kind)){ have.add(kind); out.push({kind, label}); } });
+    if (have.has('gquiz')) { const q = out.findIndex(x => x.kind === 'quiz'); if (q >= 0 && !/(?<!Grammar )Quiz Show/.test(txt.replace(/Grammar Quiz Show/g, ''))) out.splice(q, 1); }
+    return out;
+  }
+  function draw(){
+    const g = LM.g, l = LM.lesson, d = LM.d, s = LM.row && LM.row.ses;
+    $$('lmT').innerHTML = `${esc2(g.em || '')} ${esc2(g.name)} · ${esc2(l.title || 'Lesson')} <small>${s ? tmFmt(s.date) + (s.slot ? ' · ' + s.slot.s + (s.slot.r ? ' · room ' + esc2(s.slot.r) : '') : '') : ''}</small>`;
+    const p = plan();
+    const gram = d && d.mod.grammar ? d.mod.grammar.id : '';
+    $$('lmMain').innerHTML = p.length ? p.map((x, k) => {
+        const ref = bookRef(x), gs = gamesOf(x), rm = REMIND.filter(([re]) => re.test(x.d)).map(r => r[1]);
+        return `<div class="st ${k === LM.i ? 'now' : k < LM.i ? 'done' : ''}" data-lmst="${k}"><div class="h"><span class="mn">${x.t} min</span><b>${esc2(x.s)}</b></div>
+          <div class="d">${esc2(x.d)}</div>
+          ${ref || gs.length || rm.length ? `<div class="x">${ref ? `<button class="chip bk" type="button" data-lmbk="${esc2(ref)}">📖 ${esc2(ref)}</button>` : ''}${gs.map(z => `<button class="chip" type="button" data-lmg="${z.kind}">${z.label}</button>`).join('')}${rm.map(z => `<span class="chip rm">${esc2(z)}</span>`).join('')}</div>` : ''}</div>`; }).join('')
+      : `<p class="band-empty">${LM.ln ? 'This lesson has no lesson plan.' : 'This lesson has no extra-material plan – use its items on the right.'}</p>`;
+    const L = tmL(g.id, l.id), items = typeof tmItemsOf === 'function' ? tmItemsOf(g, l) : (l.items || []);
+    const wb = items.filter(i => i.k === 'wb'), other = items.filter(i => i.k !== 'wb' && i.k !== 'plan');
+    const kinds = typeof TM_KINDS !== 'undefined' ? TM_KINDS : {};
+    $$('lmSide').innerHTML = `
+      ${p.length ? `<div class="box"><h3>⏱ ${esc2(p[LM.i].s)}</h3><div class="tmr" id="lmTm"></div>
+        <div class="row"><button class="btn btn-outline btn-sm" type="button" id="lmPrev">◀</button><button class="btn btn-sm" type="button" id="lmRun">${LM.run ? '⏸ Pause' : '▶ Start'}</button><button class="btn btn-outline btn-sm" type="button" id="lmNext">▶▶ Next step</button></div>
+        <p style="margin:8px 0 0;font-size:.85rem;color:#5b6b67;text-align:center">← → steps · Space timer · the class sees the step and the timer</p></div>` : ''}
+      ${d && d.l.pages ? `<div class="box"><h3>📖 Student's Book</h3><p style="margin:0">${d.l.kind === 'practice' ? 'Practice lesson – the book is not needed.' : 'pp. ' + esc2(d.l.pages)}</p></div>` : ''}
+      <div class="box"><h3>Today</h3><ul>${other.map(i => `<li><label><input type="checkbox" data-lmdone="${i.id}" ${L.done[i.id] ? 'checked' : ''}> ${(kinds[i.k] || {em:'•'}).em} ${i.url ? `<a href="${esc2(i.url)}" target="_blank" rel="noopener">${esc2(i.t || i.url)}</a>` : esc2(i.t)}</label></li>`).join('') || '<li>–</li>'}</ul></div>
+      <div class="box"><h3>📒 Homework</h3><ul>${wb.map(i => `<li>${esc2(i.t)}</li>`).join('') || '<li>No workbook exercises on this lesson.</li>'}</ul></div>
+      <div class="box"><h3>Next lesson</h3><p style="margin:0">${LM.next ? esc2(LM.next.lesson.title || '') + (LM.next.ses ? ' · ' + tmFmt(LM.next.ses.date) : '') : '–'}</p></div>
+      <button class="btn" type="button" id="lmFin" style="width:100%">✓ Finish lesson</button>`;
+    const tm = $$('lmTm'); if (tm) paintTimer(tm);
+    $$('lmPrev') && ($$('lmPrev').onclick = () => go(LM.i - 1)); $$('lmNext') && ($$('lmNext').onclick = () => go(LM.i + 1)); $$('lmRun') && ($$('lmRun').onclick = toggle);
+    document.querySelectorAll('[data-lmst]').forEach(e => e.onclick = ev => { if (ev.target.closest('button')) return; go(+e.dataset.lmst); });
+    document.querySelectorAll('[data-lmbk]').forEach(b => b.onclick = () => openBook(b.dataset.lmbk));
+    document.querySelectorAll('[data-lmg]').forEach(b => b.onclick = () => { const k = b.dataset.lmg; if (k === 'gquiz' && gram){ const x = plan()[LM.i], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : ''); post({cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null}); } else post({cmd:'game', kind:k}); if (!LM.here) toast('Open the display window first (top right)'); });
+    document.querySelectorAll('[data-lmdone]').forEach(c => c.onchange = () => { const L2 = tmL(g.id, l.id); if (c.checked) L2.done[c.dataset.lmdone] = 1; else delete L2.done[c.dataset.lmdone]; tmSave(); });
+    $$('lmFin').onclick = () => { const gid = g.id, lid = l.id; exit(); tmOpenClose(gid, lid); };
+    const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});
+  }
+  function exit(){ shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function' && view === 'planner') renderPlanner(); }
+  window.LHLesson = {open};
+})();

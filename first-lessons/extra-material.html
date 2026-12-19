@@ -45,6 +45,13 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:22px}
 /* projector */
 #proj{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column}
 #proj.on{display:flex}
+body.show header,body.show .wrap,body.show footer{display:none!important}
+#showScr{display:none}body.show #showScr{display:flex;position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:40px;text-align:center;background:var(--bg)}
+#showScr h1{font-size:clamp(2rem,5vw,4.2rem);margin:0;color:var(--ink)}#showScr .st{font-size:clamp(1.4rem,3vw,2.4rem);color:var(--mint-d);font-weight:800}
+#showScr .bk{font-size:clamp(1.6rem,4vw,3.4rem);font-weight:800;background:#fff;border:4px solid var(--mint-d);border-radius:26px;padding:18px 34px;display:none}
+#showScr .tm{font-size:clamp(1.6rem,4vw,3rem);font-weight:800;color:var(--soft)}#showScr .tm.up{color:#dc2626}
+#showScr .fs{position:fixed;right:18px;bottom:18px}
+
 .pv{width:min(1500px,100%);text-align:left;display:flex;flex-direction:column;gap:10px;align-self:stretch;margin:0 auto}
 .pv .st{display:grid;grid-template-columns:120px 300px 1fr;gap:20px;padding:14px 22px;border-radius:18px;font-size:1.35rem;line-height:1.45;color:var(--soft);cursor:pointer;border:2px solid transparent}
 .pv .st b{color:var(--ink)}.pv .st .mn{font-weight:800;color:var(--mint-d)}
@@ -134,7 +141,7 @@ document.getElementById('bookTitle').textContent = '👋 First lessons · Gettin
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const lessons = P.modules.flatMap(m => [...m.lessons.map(l => ({...l, mod:m})), ...(m.grammar ? [{...m.grammar, gram:true, code:'Module ' + m.n + ' grammar ·', pages:'', mod:m}] : [])]);
-const hashId = () => decodeURIComponent(location.hash.slice(1)).split('/')[0], wantPlan = () => /\/plan$/.test(decodeURIComponent(location.hash));   /* #6a-1/plan opens the plan full size */
+const hashId = () => decodeURIComponent(location.hash.slice(1)).split('/')[0], wantPlan = () => /\/plan$/.test(decodeURIComponent(location.hash));   /* #6a-1/show = display window for the projector */   /* #6a-1/plan opens the plan full size */
 let cur = lessons.find(l => l.id === hashId()) || lessons[0];
 addEventListener('hashchange', () => { const l = lessons.find(x => x.id === hashId()); if (l){ cur = l; render(); if (wantPlan()) openPlan(0); } });
 /* seeded shuffle so a worksheet and its key always match */
@@ -378,6 +385,34 @@ function doPrint(kind){
 }
 render();
 if (wantPlan() && cur.plan) openPlan(0);
+
+/* ---------- display window for the projector (#<lesson>/show), driven by the hub's lesson screen ---------- */
+const SHOW = /\/show$/.test(decodeURIComponent(location.hash));
+if (SHOW){
+  document.body.classList.add('show');
+  const S = {until:null, left:null};
+  const scr = document.createElement('div'); scr.id = 'showScr';
+  scr.innerHTML = '<h1 id="shT"></h1><div class="st" id="shS"></div><div class="tm" id="shM"></div><div class="bk" id="shB"></div><button class="btn o fs" type="button" id="shF">⛶ Full screen</button>';
+  document.body.appendChild(scr);
+  const title = () => { $('shT').textContent = (cur.kind === 'review' || cur.gram ? '' : cur.code + ' · ') + cur.title; };
+  title();
+  $('shF').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  setInterval(() => { const el = $('shM'); if (S.until){ const s = Math.round((S.until - Date.now()) / 1000), a = Math.abs(s);
+      el.textContent = (s < 0 ? '⏰ +' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); el.classList.toggle('up', s < 0); }
+    else el.textContent = S.left != null ? Math.floor(S.left / 60) + ':' + String(S.left % 60).padStart(2, '0') : ''; }, 500);
+  try {
+    const ch = new BroadcastChannel('lh-lesson');
+    ch.onmessage = e => { const m = e.data || {}; if (m.key && m.key !== BOOK) return;
+      if (m.id){ const l = lessons.find(x => x.id === m.id); if (l && l !== cur){ cur = l; render(); title(); } }
+      if (m.cmd === 'game'){ $('shB').style.display = 'none'; openGame(m.kind); if (m.range && cur.items){ G.words = shuffle(cur.items.slice(m.range[0] - 1, m.range[1])); G.i = 0; drawGame(); } }
+      else if (m.cmd === 'blank'){ if (G) closeGame(); $('proj').classList.remove('on'); }
+      else if (m.cmd === 'book'){ if (G) closeGame(); $('proj').classList.remove('on'); $('shB').textContent = '📖 ' + m.text; $('shB').style.display = m.text ? 'block' : 'none'; }
+      else if (m.cmd === 'step'){ $('shS').textContent = m.title || ''; S.until = m.until || null; S.left = m.left; if (!m.book) $('shB').style.display = 'none'; else { $('shB').textContent = '📖 ' + m.book; $('shB').style.display = 'block'; } }
+      else if (m.cmd === 'ping') ch.postMessage({cmd:'here', key:BOOK, id:cur.id});
+    };
+    ch.postMessage({cmd:'here', key:BOOK, id:cur.id});
+  } catch(e){}
+}
 </script>
 </body>
 </html>
