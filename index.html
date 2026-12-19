@@ -1564,7 +1564,14 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
 .tm-week .tm-badge,.tm-list .tm-badge{font-size:.85rem}
 
 /* ☀️ Today screen (AKG start page), simpler lesson cards, class hub tabs (20 Dec 2026) */
-body:not(.mode-akg) #tab-today{display:none!important}
+body:not(.mode-akg) #tab-today,body:not(.mode-akg) #tab-colleagues{display:none!important}
+.scan-fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;display:none;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;background:#0E7A6A;color:#fff;font:800 1.05rem var(--ui,inherit);box-shadow:0 8px 24px rgba(14,122,106,.4);cursor:pointer}
+.scan-fab.show{display:inline-flex}
+.scan-fab .eye{font-size:1.35rem;line-height:1}
+.td-scan{font-size:1.05rem}
+@media (min-width:821px){.scan-fab.show{display:none}}
+.col-extra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.col-extra b{margin-right:4px}
 .td-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 16px}
 .td-head h2{margin:0;flex:1 1 260px}
 .td-head h2 small{display:block;font-size:.95rem;font-weight:600;color:var(--ink-soft)}
@@ -1632,6 +1639,7 @@ body:not(.mode-akg) #tab-today{display:none!important}
   <button class="tab" role="tab" id="tab-hubs" aria-selected="false" data-action="go" data-view="hubs"><span class="em" aria-hidden="true">🏫</span>Class hubs <span class="sr">(<span id="c-hubs">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-students" aria-selected="false" data-action="go" data-view="students"><span class="em" aria-hidden="true">🎓</span>Students <span class="sr">(<span id="c-stds">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-classes" aria-selected="false" data-action="go" data-view="classes"><span class="em" aria-hidden="true">🏫</span>Classes</button>
+  <button class="tab" role="tab" id="tab-colleagues" aria-selected="false" data-action="go" data-view="colleagues"><span class="em" aria-hidden="true">👥</span>Colleagues</button>
   <button class="tab" role="tab" id="tab-planner" aria-selected="false" data-action="go" data-view="planner"><span class="em" aria-hidden="true">📆</span>Lesson planner</button>
   <button class="tab" role="tab" id="tab-tests" aria-selected="false" data-action="go" data-view="tests"><span class="em" aria-hidden="true">📝</span>Tests</button>
   <button class="tab" role="tab" id="tab-myclasses" aria-selected="false" data-action="go" data-view="myclasses"><span class="em" aria-hidden="true">🏫</span>My classes</button>
@@ -1642,6 +1650,7 @@ body:not(.mode-akg) #tab-today{display:none!important}
 </nav>
 
 <!-- LOGIN / SETUP / MESSAGES -->
+<button type="button" class="scan-fab" id="scanFab" data-pr="scan" aria-label="Scan answer sheets"><span class="eye" aria-hidden="true">👁️</span>Scan</button>
 <button type="button" class="home-fab" id="homeFab" aria-label="Go to the home page"><span class="h" aria-hidden="true">🏠</span>Home</button>
 <main id="gateView"><div class="loading">Loading…</div></main>
 
@@ -1771,6 +1780,10 @@ body:not(.mode-akg) #tab-today{display:none!important}
 
   <!-- LESSON PLANNER -->
   <section class="view" id="view-today" hidden><div id="todayBody"></div></section>
+  <section class="view" id="view-colleagues" hidden>
+    <div class="hero"><div class="page-head"><h2>👥 AKG colleagues</h2></div>
+      <p class="note-box">This is separate from your classes: nothing about your students, planner or class pages is shared here. Colleagues log in on this page and see <b>the coursebooks' extra material</b> (lesson plans, games, worksheets) and <b>your tests</b>.</p></div>
+    <div id="colleaguesBody"></div></section>
   <section class="view" id="view-planner" hidden>
     <div class="hero">
       <div class="page-head"><h2>📅 Lesson planner</h2></div>
@@ -4076,13 +4089,14 @@ document.addEventListener('input', e=>{ if (e.target.id==='lStart') lessonFormCh
 document.addEventListener('submit', e=>{ if (e.target.id==='lessonForm') saveLesson(e); });
 
 /* ================= navigation ================= */
-const VIEWS = ['today','library','hubs','students','classes','planner','tests','myclasses','diary','compositions','folder','sales','lessons'];
+const VIEWS = ['today','colleagues','library','hubs','students','classes','planner','tests','myclasses','diary','compositions','folder','sales','lessons'];
 function go(v){
   applyMode(); updateBackupBanner(); try { updateCounts(); } catch(e){}
   if (hubMode==='akg' && AKG_HIDDEN_VIEWS.includes(v)) v = 'classes';
   if (hubMode!=='akg' && v==='classes') v = 'students';
   if ((hubMode!=='akg' || ROLE!=='owner') && v==='planner') v = hubMode==='akg' ? 'classes' : 'students';
   if ((hubMode!=='akg' || ROLE!=='owner') && v==='today') v = hubMode==='akg' ? 'classes' : 'library';
+  if (ROLE!=='owner' && v==='colleagues') v = 'library';
   if (ROLE==='colleague' && !['library','tests'].includes(v)) v = 'library';
   if (v==='myclasses') v = 'library';
   if (v!=='library' && selecting){ selecting = false; selected = new Set(); updateSelBar(); }
@@ -4098,6 +4112,7 @@ function go(v){
   if (v==='classes') renderClasses();
   if (v==='planner') renderPlanner();
   if (v==='today') renderToday();
+  if (v==='colleagues') $('colleaguesBody').innerHTML = colleaguesHTML();
   if (v==='tests') renderTests();
   if (v==='myclasses') renderMyClasses();
   if (v==='diary') renderDiary();
@@ -4105,6 +4120,17 @@ function go(v){
   if (v==='folder') renderFolder();
   if (v==='sales') renderSales();
   if (v==='lessons') renderLessons();
+  try { updateScanFab(); } catch(e){}
+  colExtra();
+}
+/* colleagues: the coursebooks' extra material at the top of the library */
+function colExtra(){
+  let box = $('colExtra');
+  if (ROLE!=='colleague' || view!=='library'){ if (box) box.hidden = true; return; }
+  if (!box){ box = document.createElement('div'); box.id = 'colExtra'; box.className = 'col-extra'; const lib = $('view-library'); lib.parentNode.insertBefore(box, lib); }
+  box.hidden = false;
+  box.innerHTML = `<b>📘 Extra material:</b>${EXTRA_BOOKS.map(b=>`<a class="btn btn-outline btn-sm" href="${esc(b.key)}/extra-material.html" target="_blank" rel="noopener">${esc(b.title)}</a>`).join('')}
+    <a class="btn btn-outline btn-sm" href="first-lessons/extra-material.html" target="_blank" rel="noopener">First lessons</a>`;
 }
 function rerender(){ updateCounts(); go(view); }
 
@@ -6244,7 +6270,7 @@ function renderClasses(){
   const part = {
     lessons: () => courseBookHTML(c) + `<div class="class-cols one">
     <div class="class-mats">${show.map(band).join('')}</div>
-  </div>` + colleaguesHTML(),
+  </div>`,
     tests: () => (typeof paperTestsHTML==='function' ? paperTestsHTML(c) : '') + (window.LHMonthly ? LHMonthly.sectionHTML(c) : '')
       + `<details class="cls-fold" data-clsfold="ct" ${clsFold.ct ? 'open' : ''}><summary>🖥 Online class tests (module tests), combined results and grade bands</summary>${classTestsHTML(c)}</details>` + classProgressHTML(c),
     students: () => `<div class="class-cols one">
@@ -7317,7 +7343,7 @@ function tmDayPrint(d, tries = 0){
 
 /* ================= ☀️ TODAY – the AKG start page: today's lessons in timetable order =================
    Morning: 🔑 book sign-in, 🖨 print for today. In class: ▶ Start, ✓ Finish. Test days: the weekly test is made
-   by itself two days before (from the lessons you finished), so the lesson shows 🖨 Print sheets, 📷 Scan, 📋 Kréta. */
+   by itself two days before (from the lessons you finished), so the lesson shows 🖨 Print sheets, 👁️ Scan, 📋 Kréta. */
 const tdAuto = {};
 let tdGuideOpen = false;
 function tdRowsOn(d){
@@ -7411,13 +7437,26 @@ function tdGuideHTML(){
       <li>Something changed? <b>⋯</b> → edit the lesson, set the homework, cancelled lesson (everything moves on).</li></ol>
     <h4>📝 On test days</h4><ol>
       <li>The test is made two days before from the lessons you finished – nothing to do.</li>
-      <li>After the lesson: <b>📷 Scan</b> the answer sheets with your phone → <b>📊 Results</b> → <b>📋 Kréta</b> copies the grades.</li></ol>
+      <li>After the lesson, on your phone: <b>👁️ Scan</b> (top of Today, or the round button bottom left) → photograph the answer sheets → <b>📊 Results</b> → <b>📋 Kréta</b> copies the grades.</li></ol>
     <h4>📅 Once a month</h4><ol>
       <li>A week before the monthly test it shows up here: <b>✏️ Check the draft</b>, <b>🖨 Print papers</b>, after the test <b>📊 Points</b> → Kréta.</li>
       <li>No monthly test planned for a while? <b>➕ Make the draft</b> appears here.</li></ol>
     <h4>🗓 Now and then</h4><ol>
       <li><b>📆 Lesson planner</b> – the whole week, days off, timetable. <b>🏫 Classes</b> – students, test results, the class page link.</li></ol>
   </details>`;
+}
+/* 👁️ the scanner: the latest weekly test of the last two weeks (a sheet of another test is saved to its own test by its QR code) */
+function scanTest(){
+  const PT = window.LHPaperTests; if (!PT || PT._state.ready!==true) return null;
+  const t = today(), from = tmAddDays(t, -14);
+  return PT._state.tests.filter(x=>x.kind==='weekly' && x.test_date <= t && x.test_date >= from).sort((a, b)=>String(b.test_date).localeCompare(String(a.test_date)))[0] || null;
+}
+function updateScanFab(){
+  const f = $('scanFab'); if (!f) return;
+  const ok = ROLE==='owner' && hubMode==='akg' && ['today','classes'].includes(view) && !document.body.classList.contains('student-mode') && !document.querySelector('.overlay:not([hidden])');
+  const t = ok ? scanTest() : null;
+  f.classList.toggle('show', !!t);
+  if (t){ f.dataset.id = t.id; f.title = 'Scan the answer sheets – ' + (t.title || '') + ' (' + fmtDate(t.test_date) + ')'; }
 }
 function renderToday(){
   const box = $('todayBody'); if (!box) return;
@@ -7428,6 +7467,7 @@ function renderToday(){
   const off = (TM.off.find(o=>o.d===t) || {}).t;
   box.innerHTML = `<div class="td-head"><h2>☀️ ${head}<small>${esc(new Date(d+'T12:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}))}${d!==t ? ` · no lessons today${off ? ' (' + esc(off) + ')' : ''}` : ''}</small></h2>
       <div class="td-tools">
+        ${(()=>{ const st = scanTest(); return st ? `<button type="button" class="btn ${st.test_date===t ? 'btn-primary' : 'btn-outline'} td-scan" data-pr="scan" data-id="${esc(st.id)}" title="${esc(st.title || '')} – ${esc(fmtDate(st.test_date))}">👁️ Scan answer sheets</button>` : ''; })()}
         <button type="button" class="btn" data-tm="today-print" data-d="${esc(d)}">🖨 Print for ${d===t ? 'today' : esc(tmFmt(d))}</button>
         <button type="button" class="btn btn-outline" data-tm="book-check">🔑 Check the book</button>
         <button type="button" class="btn btn-outline" data-action="go" data-view="planner">📆 This week</button></div></div>
@@ -7436,6 +7476,7 @@ function renderToday(){
     ${tdOpenHTML(d)}
     ${tdGuideHTML()}`;
   const gd = $('tdGuide'); if (gd) gd.addEventListener('toggle', ()=>{ tdGuideOpen = gd.open; });
+  updateScanFab();
 }
 
 /* ---------- events ---------- */
@@ -7564,7 +7605,7 @@ async function loadColleagues(){
 function colleaguesHTML(){
   if (ROLE!=='owner') return '';
   return `<section class="class-panel colleagues"><h3>👥 AKG colleagues</h3>
-    <p class="hint" style="margin:0">Colleagues see your library and your tests.</p>
+    <p class="hint" style="margin:0">Colleagues see your link library, the coursebooks' extra material and your tests – never your classes, students or planner.</p>
     ${colleaguesReady ? `${(data.colleagues||[]).map(c=>`<div class="row-c"><span><b>${esc(c.name||'')}</b> · ${esc(c.email)}</span>
         <button type="button" class="btn-icon del" data-action="col-del" data-id="${esc(c.email)}" aria-label="Remove ${esc(c.name||c.email)}" title="Remove">${icon('trash')}</button></div>`).join('') || '<p class="hint" style="margin:0">No colleagues yet.</p>'}
       <form id="colForm"><input id="colName" placeholder="Name" required autocomplete="off"><input id="colEmail" type="email" placeholder="Their email (the one they log in with)" required autocomplete="off">
@@ -7582,14 +7623,14 @@ async function addColleague(e){
   busy(e.submitter, true);
   try { await q(sb.from('hub_colleagues').upsert(row), 'Could not add the colleague'); } catch(err){ busy(e.submitter, false); return; }
   busy(e.submitter, false);
-  data.colleagues = (data.colleagues||[]).filter(c=>c.email!==row.email).concat([row]); renderClasses();
+  data.colleagues = (data.colleagues||[]).filter(c=>c.email!==row.email).concat([row]); go(view);
   toast(`${row.name || row.email} added – now create their login in Supabase (Authentication → Users → Add user)`);
 }
 async function removeColleague(email){
   const c = (data.colleagues||[]).find(x=>x.email===email);
   if (!confirm(`Remove ${c && c.name ? c.name : email}? They can't open the library any more (their login stays in Supabase; delete it there if you like).`)) return;
   try { await q(sb.from('hub_colleagues').delete().eq('email', email)); } catch(e){ return; }
-  data.colleagues = data.colleagues.filter(x=>x.email!==email); renderClasses(); toast('Colleague removed');
+  data.colleagues = data.colleagues.filter(x=>x.email!==email); go(view); toast('Colleague removed');
 }
 document.addEventListener('submit', e=>{ if (e.target.id==='colForm') addColleague(e); });
 document.addEventListener('click', e=>{ const t = e.target.closest('[data-action="col-del"]'); if (t) removeColleague(t.dataset.id); });
@@ -7626,12 +7667,12 @@ function feedbackHTML(){
 async function setFeedbackStatus(id, status){
   const r = await sb.from('hub_feedback').update({status}).eq('id', id);
   if (r.error){ toast('Could not save'); return; }
-  const f = (data.feedback||[]).find(x=>x.id===id); if (f) f.status = status; renderClasses();
+  const f = (data.feedback||[]).find(x=>x.id===id); if (f) f.status = status; go(view);
 }
 async function deleteFeedback(id){
   if (!confirm('Delete this feedback?')) return;
   const r = await sb.from('hub_feedback').delete().eq('id', id); if (r.error){ toast('Could not delete'); return; }
-  data.feedback = data.feedback.filter(x=>x.id!==id); renderClasses();
+  data.feedback = data.feedback.filter(x=>x.id!==id); go(view);
 }
 document.addEventListener('submit', e=>{ if (e.target.id==='fbForm') sendFeedback(e); });
 document.addEventListener('change', e=>{ const id = e.target.dataset && e.target.dataset.fbstatus; if (id) setFeedbackStatus(id, e.target.value); });
@@ -8874,6 +8915,7 @@ function atHome(){
   return (view==='library' || (view==='today' && hubMode==='akg')) && !document.querySelector('.overlay:not([hidden])');
 }
 function updateFab(){
+  try { updateScanFab(); } catch(e){}
   const fab = $('homeFab'); if (!fab) return;
   const gate = !$('gateView').hidden, sel = $('selBar') && !$('selBar').hidden && !document.body.classList.contains('student-mode');
   const modal = !!document.querySelector('.overlay:not([hidden])');

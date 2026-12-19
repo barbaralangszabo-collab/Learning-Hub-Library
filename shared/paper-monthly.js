@@ -543,7 +543,7 @@
       if (t){ const res = S().results.filter(r=>r.test_id===t.id).length;
         out.push(`<div class="tm-test"><span><b>📝 Weekly test (15 min)</b><small>${esc(t.title)} · ${esc((t.covers||[]).join(', '))}${res ? ` · ${res} scanned` : t.printed_at ? ' · printed' : ' · not printed yet'}</small></span>
           <span class="tm-tb"><button type="button" class="btn ${t.printed_at ? 'btn-outline' : ''} btn-sm" data-pt="print" data-id="${esc(t.id)}">🖨 Print sheets</button>
-          <button type="button" class="btn btn-outline btn-sm" data-pr="scan" data-id="${esc(t.id)}">📷 Scan</button>
+          <button type="button" class="btn btn-outline btn-sm" data-pr="scan" data-id="${esc(t.id)}">👁️ Scan</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}">📊 Results${S().results.some(r=>r.test_id===t.id && !r.confirmed) ? ' ⚠' : ''}</button>
           ${res ? `<button type="button" class="btn btn-outline btn-sm" data-pr="kreta-open" data-id="${esc(t.id)}">📋 Kréta</button>` : `<button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="The questions with the answers">👀 Questions</button>`}</span></div>`);
       } else if (skipped){

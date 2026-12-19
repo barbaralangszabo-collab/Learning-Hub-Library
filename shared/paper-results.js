@@ -272,7 +272,7 @@
     let h = `<p class="pr-sub"><b>${esc(t.title)}</b> · ${esc(clsTitle(t))} · ${esc(fmtDate(t.test_date))} · ${n} questions</p>
       <p class="pr-sum"><b>${R.rows.length} of ${mem.length}</b> written${avg!==null ? ` · average <b>${avg}%</b>` : ''}${dist ? ` · grades ${dist}` : ''}</p>
       <div class="pr-row">
-        <button type="button" class="btn btn-primary" data-pr="scan" data-id="${esc(t.id)}">📷 Scan sheets</button>
+        <button type="button" class="btn btn-primary" data-pr="scan" data-id="${esc(t.id)}">👁️ Scan sheets</button>
         <button type="button" class="btn btn-outline" data-pr="corrected" ${canPrint ? '' : 'disabled'} title="One A4 per student: every question with their answer, ✓/✗ and the correct answer">🖨 Print corrected copies</button>
         <button type="button" class="btn btn-outline" data-pr="kreta">📋 Kréta list</button></div>
       ${open.length ? `<p class="pr-warn">${plural(open.length, 'sheet')} still ${open.length===1?'has':'have'} rows to check (⚠ below) – corrected copies can be printed once every sheet is checked.</p>`
