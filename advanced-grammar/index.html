@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Grammar Practice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Comfortaa:wght@600;700&display=swap');
+:root{
+  --mint:#49E8CC; --mint-2:#2E8D79; --mint-tint:#E0FBF6; --mint-line:#BFEFE3;
+  --lav:#8E7FD6; --lav-tint:#EFECFB;
+  --bg:#FAFCFB; --card:#fff; --line:#E8EFEC; --text:#2F3B38; --muted:#7A8B87;
+  --ok:#2E9B73; --ok-bg:#E4F6EE; --bad:#C96A63; --bad-bg:#FBEAE8;
+  --r:16px; --shadow:0 6px 18px rgba(40,80,70,.06); --fs:16px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+body.big{--fs:21px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(135deg,#49E8CC 0%,#2E7B8D 100%);color:#fff;padding:22px 20px 18px}
+.wrap{max-width:980px;margin:0 auto}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-family:Comfortaa,sans-serif;font-size:1.55rem;margin:0;cursor:pointer}
+header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+.hbtn{margin-left:auto;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem}
+main{padding:18px 16px 70px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
+.unit{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;text-align:left;color:var(--text)}
+.unit:hover{border-color:var(--mint)}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--mint-2);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-right:8px}
+.unit h3{display:inline;font-size:1.1rem}
+.meta{color:var(--muted);font-size:.84rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--text);font-size:.92rem}
+.pill.on{background:var(--mint-2);border-color:var(--mint-2);color:#fff}
+.pill.sub.on{background:var(--lav);border-color:var(--lav)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-top:14px}
+.card h3{margin:0 0 6px;font-size:1.08rem;color:var(--mint-2)}
+.ex{margin:8px 0 0;padding-left:18px}.ex li{margin:3px 0;font-style:italic}
+.item{border-bottom:1px solid var(--line);padding:12px 0}
+.item:last-child{border-bottom:0}
+.qn{font-weight:800;color:var(--lav);margin-right:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:600}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+input.gap{border:0;border-bottom:2px solid var(--mint-line);background:var(--mint-tint);padding:3px 8px;border-radius:6px 6px 0 0;min-width:150px;outline:none}
+input.gap:focus{border-bottom-color:var(--mint-2)}
+input.gap.ok{background:var(--ok-bg);border-bottom-color:var(--ok)}
+input.gap.bad{background:var(--bad-bg);border-bottom-color:var(--bad)}
+.kw{display:inline-block;background:var(--lav-tint);color:var(--lav);font-weight:800;border-radius:6px;padding:1px 8px;margin:4px 0;letter-spacing:.04em}
+.fb{font-size:.86rem;margin-top:6px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-weight:800;background:var(--mint-2);color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--text)}
+.btn.small{padding:5px 11px;font-size:.85rem;border-radius:9px}
+.score{font-family:Comfortaa,sans-serif;font-weight:700;font-size:1.1rem;color:var(--mint-2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;margin:5px 0;font-size:.92rem}
+.chk .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff;flex:none}
+.chk.on .box{background:var(--ok);border-color:var(--ok)}
+.done{color:var(--mint-2);font-weight:800}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2F3B38;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.result{background:var(--mint-tint);border:1px solid var(--mint-line);border-radius:12px;padding:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1 id="home">Advanced Grammar Practice</h1><p>B2+ / C1 · Piece of Cake</p></div>
+  <button class="hbtn" id="bigBtn" title="Bigger text for the projector">⛶ Projector</button>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+const U = window.AG_UNITS;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800);}
+
+/* ---------- answer checking: contractions, apostrophes, case, punctuation ---------- */
+function variants(s){
+  s=' '+String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”()]/g,' ')+' ';
+  s=s.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'cannot').replace(/\bshan't\b/g,'shall not')
+     .replace(/(\w)n't\b/g,'$1 not').replace(/'ll\b/g,' will').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/\bi'm\b/g,'i am')
+     .replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim();
+  if(!/'d\b/.test(s)) return [s];
+  return [s.replace(/'d\b/g,' would').replace(/\s+/g,' ').trim(), s.replace(/'d\b/g,' had').replace(/\s+/g,' ').trim()];
+}
+function correct(input, answers){
+  const iv=variants(input); if(!iv[0]) return false;
+  return answers.some(a=>variants(a).some(av=>iv.includes(av)));
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- progress ---------- */
+const PK='agp:progress';
+function prog(){try{return JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){return{}}}
+function setProg(id,v){const p=prog();p[id]=v;try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
+function report(unit,part,score,total){
+  const id=unit.id+'-'+part;
+  const best=Math.max(score,(prog()[id]||{}).score||0);
+  setProg(id,{score:best,total:total});
+  if(window.LHP) LHP.save(id,{title:'Unit '+(U.indexOf(unit)+1)+' '+unit.title+' – '+PARTNAMES[part],score:score,total:total,done:score/total>=0.6});
+}
+const PARTNAMES={mc:'Choose the answer',vf:'Verb forms',kw:'Key word transformations',ow:'One word',ec:'Correct or incorrect?',use:'Use it',check:'Unit test'};
+
+/* ---------- views ---------- */
+const S={unit:null,tab:'learn',ex:'mc'};
+function home(){
+  S.unit=null;
+  const p=prog();
+  $('app').innerHTML=`<p class="meta">Choose a unit. Each unit: <b>Learn</b> the rules, <b>Practise</b> five exercise types, <b>Use it</b> in your own sentences, then take the <b>Unit test</b>.</p>
+  <div class="units">${U.map((u,i)=>{const t=p[u.id+'-check'];return `<button class="unit" data-u="${u.id}"><span class="num">${i+1}</span><h3>${esc(u.title)}</h3>
+   <div class="meta" style="margin-top:8px">${esc(u.block)}</div>
+   <div class="meta">${t?`<span class="done">Unit test: ${t.score}/${t.total}</span>`:'Not started'}</div></button>`}).join('')}</div>`;
+  history.replaceState(null,'',location.pathname+location.search);
+}
+function openUnit(id,tab){
+  S.unit=U.find(u=>u.id===id); if(!S.unit) return home();
+  S.tab=tab||'learn'; render();
+}
+function render(){
+  const u=S.unit,i=U.indexOf(u);
+  const tabs=[['learn','📘 Learn'],['practise','✏️ Practise'],['use','💬 Use it'],['check','✅ Unit test']];
+  let h=`<div class="row"><button class="btn ghost small" id="back">← All units</button><span class="meta">${esc(u.block)}</span></div>
+   <h2 style="margin:12px 0 0"><span class="num">${i+1}</span>${esc(u.title)}</h2>
+   <div class="tabs">${tabs.map(([k,l])=>`<button class="pill ${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="view"></div>`;
+  $('app').innerHTML=h;
+  $('back').onclick=home;
+  ({learn:viewLearn,practise:viewPractise,use:viewUse,check:viewCheck})[S.tab]();
+  history.replaceState(null,'',location.pathname+location.search+'#unit='+u.id+'&step='+(S.tab==='practise'?'practise':S.tab));
+}
+function viewLearn(){
+  const u=S.unit;
+  $('view').innerHTML=u.learn.map(c=>`<div class="card"><h3>${c.h}</h3><div>${c.p}</div><ul class="ex">${c.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')+
+   `<div class="row" style="margin-top:16px"><button class="btn" data-tab="practise">Start practising →</button></div>`;
+}
+
+/* ----- item renderers (shared by practice and test) ----- */
+function itemHTML(it,type,n,test){
+  const kind=type||it.t;
+  if(kind==='mc'){
+    const opts=shuffle(it.o.map((o,j)=>({o,j})));
+    return `<div class="item" data-k="mc"><span class="qn">${n}</span>${esc(it.q)}
+      <div class="opts">${opts.map(x=>`<button class="opt" data-j="${x.j}" data-a="${it.a}">${esc(x.o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+  }
+  if(kind==='vf'||kind==='ow'){
+    const parts=it.q.split('___');
+    return `<div class="item" data-k="typed" data-a="${esc(JSON.stringify(it.a))}"><span class="qn">${n}</span>${esc(parts[0])}<input class="gap" autocomplete="off" spellcheck="false" ${kind==='ow'?'style="min-width:90px"':''}>${esc(parts[1]||'')}
+      ${test?'':'<button class="btn small ghost chkbtn">Check</button>'}<div class="fb"></div></div>`;
+  }
+  if(kind==='kw'){
+    return `<div class="item" data-k="typed" data-a="${esc(JSON.stringify(it.a))}"><span class="qn">${n}</span>${esc(it.s)}<br><span class="kw">${esc(it.k)}</span><br>
+      ${esc(it.b)} <input class="gap" autocomplete="off" spellcheck="false" placeholder="2–5 words"> ${esc(it.c)}
+      ${test?'':'<button class="btn small ghost chkbtn">Check</button>'}<div class="fb"></div></div>`;
+  }
+  if(kind==='ec'){
+    return `<div class="item" data-k="ec" data-ok="${it.ok}" data-fix="${esc(it.fix)}"><span class="qn">${n}</span><i>${esc(it.s)}</i>
+      <div class="opts"><button class="opt" data-v="true">✓ Correct</button><button class="opt" data-v="false">✗ Incorrect</button></div><div class="fb"></div></div>`;
+  }
+}
+/* marks one item; returns true/false, or null if not answered */
+function mark(el,show){
+  const k=el.dataset.k,fb=el.querySelector('.fb');
+  if(k==='typed'){
+    const inp=el.querySelector('input'),v=inp.value.trim(); if(!v) return null;
+    const ans=JSON.parse(el.dataset.a),ok=correct(v,ans);
+    if(show){inp.className='gap '+(ok?'ok':'bad');fb.className='fb '+(ok?'ok':'bad');fb.textContent=ok?'✓ Correct':'✗ Answer: '+ans[0];}
+    el.dataset.res=ok; return ok;
+  }
+  return el.dataset.res===undefined?null:el.dataset.res==='true';
+}
+function pickOption(btn,show){
+  const el=btn.closest('.item'); if(el.dataset.res!==undefined && show) return;
+  el.querySelectorAll('.opt').forEach(b=>{b.classList.remove('ok','bad','sel');b.removeAttribute('style');});
+  let ok;
+  if(el.dataset.k==='mc') ok=btn.dataset.j===btn.dataset.a;
+  else ok=btn.dataset.v===el.dataset.ok;
+  el.dataset.res=ok;
+  if(show){
+    btn.classList.add(ok?'ok':'bad');
+    if(el.dataset.k==='mc'&&!ok) el.querySelector(`.opt[data-j="${btn.dataset.a}"]`).classList.add('ok');
+    const fb=el.querySelector('.fb');fb.className='fb '+(ok?'ok':'bad');
+    fb.textContent=el.dataset.k==='ec'?(ok?'✓ ':'✗ ')+el.dataset.fix:(ok?'✓ Correct':'✗ Not quite');
+  }else{btn.classList.add('ok');btn.style.background='var(--lav-tint)';btn.style.borderColor='var(--lav)';btn.style.color='var(--lav)';}
+}
+
+function viewPractise(){
+  const u=S.unit,p=prog();
+  const ex=['mc','vf','kw','ow','ec'];
+  $('view').innerHTML=`<div class="tabs">${ex.map(k=>`<button class="pill sub ${S.ex===k?'on':''}" data-ex="${k}">${PARTNAMES[k]}${p[u.id+'-'+k]?' <span>✓</span>':''}</button>`).join('')}</div>
+   <div class="card" id="exbox"></div>`;
+  const items=u[S.ex];
+  const intro={mc:'Choose the correct answer.',vf:'Put the verb in brackets into the correct form.',kw:'Complete the second sentence so that it means the same as the first. Use the word in capitals without changing it. Write 2–5 words.',ow:'Write ONE word in each gap.',ec:'Is the sentence correct or incorrect?'}[S.ex];
+  $('exbox').innerHTML=`<p class="meta" style="margin-top:0">${intro} Press Enter or Check after each answer.</p>`+items.map((it,i)=>itemHTML(it,S.ex,i+1,false)).join('')+
+    `<div class="row" style="margin-top:12px"><span class="score" id="exScore"></span><button class="btn ghost small" id="again">↺ Try again</button></div>`;
+  $('again').onclick=()=>viewPractise();
+  updateExScore();
+}
+function updateExScore(){
+  const box=$('exbox'); if(!box) return;
+  const els=[...box.querySelectorAll('.item')]; const res=els.map(e=>e.dataset.res);
+  const answered=res.filter(r=>r!==undefined).length, right=res.filter(r=>r==='true').length;
+  $('exScore').textContent=`${right} / ${els.length} correct`+(answered<els.length?` · ${els.length-answered} left`:'');
+  if(answered===els.length && !box.dataset.saved){box.dataset.saved=1;report(S.unit,S.ex,right,els.length);toast('Saved ✓ '+right+'/'+els.length);}
+}
+
+function viewUse(){
+  const u=S.unit,k='agp:use:'+u.id;let saved='';try{saved=localStorage.getItem(k)||''}catch(e){}
+  $('view').innerHTML=`<div class="card"><h3>Speak</h3><p>${esc(u.use.speak)}</p></div>
+   <div class="card"><h3>Write</h3><p>${esc(u.use.prompt)}</p>
+   <textarea id="useTxt" placeholder="Write your sentences here…">${esc(saved)}</textarea>
+   <div id="useChk">${u.use.tasks.map((t,i)=>`<div class="chk" data-i="${i}"><span class="box">✓</span>${esc(t.label)}</div>`).join('')}</div>
+   <p class="meta">The app only looks for the patterns – your teacher checks the grammar and the meaning.</p></div>`;
+  const ta=$('useTxt');
+  const run=()=>{
+    const txt=ta.value.toLowerCase().replace(/[’‘]/g,"'");let n=0;
+    u.use.tasks.forEach((t,i)=>{const on=new RegExp(t.re,'i').test(txt);if(on)n++;document.querySelector(`#useChk .chk[data-i="${i}"]`).classList.toggle('on',on);});
+    try{localStorage.setItem(k,ta.value)}catch(e){}
+    if(n===u.use.tasks.length && !ta.dataset.saved){ta.dataset.saved=1;report(u,'use',n,n);toast('All four patterns found ✓');}
+  };
+  ta.addEventListener('input',run);run();
+}
+
+function viewCheck(){
+  const u=S.unit,items=u.check;
+  $('view').innerHTML=`<div class="card"><p class="meta" style="margin-top:0">${items.length} questions, mixed types. Answer everything, then press <b>Finish the test</b>. For key word transformations write 2–5 words and keep the word in capitals.</p>
+   <div id="tbox">${items.map((it,i)=>itemHTML(it,null,i+1,true)).join('')}</div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="finish">Finish the test</button></div><div id="tres"></div></div>`;
+  $('finish').onclick=()=>{
+    const els=[...document.querySelectorAll('#tbox .item')];
+    const empty=els.filter(e=>mark(e,false)===null).length;
+    if(empty && !confirmEmpty(empty)) return;
+    let right=0;
+    els.forEach(e=>{
+      const k=e.dataset.k;
+      if(k==='typed'){if(mark(e,true))right++; else if(!e.querySelector('input').value.trim()){const fb=e.querySelector('.fb');fb.className='fb bad';fb.textContent='✗ Answer: '+JSON.parse(e.dataset.a)[0];}}
+      else{
+        const sel=e.querySelector('.opt.ok');e.dataset.res=undefined;delete e.dataset.res;
+        if(sel){sel.removeAttribute('style');sel.classList.remove('ok');pickOption(sel,true);if(e.dataset.res==='true')right++;}
+        else{const fb=e.querySelector('.fb');fb.className='fb bad';fb.textContent='✗ No answer';if(k==='mc'){const a=e.querySelector('.opt').dataset.a;e.querySelector(`.opt[data-j="${a}"]`).classList.add('ok');}}
+      }
+      e.querySelectorAll('input,button').forEach(x=>x.disabled=true);
+    });
+    report(u,'check',right,els.length);
+    const pc=Math.round(100*right/els.length);
+    $('tres').innerHTML=`<div class="result"><div class="score">${right} / ${els.length} · ${pc}%</div>
+      <p class="meta" style="margin:4px 0 0">${pc>=88?'Excellent – this unit is yours.':pc>=63?'Good. Look at the red answers and revise those rules in Learn.':'Go back to Learn and Practise, then try the test again.'}</p>
+      <div class="row" style="margin-top:10px"><button class="btn ghost small" data-tab="check">↺ Take it again</button><button class="btn ghost small" data-tab="learn">📘 Learn</button></div></div>`;
+    $('finish').disabled=true;
+  };
+}
+let emptyWarned=false;
+function confirmEmpty(n){ if(emptyWarned) return true; emptyWarned=true; toast(n+' question(s) are still empty – press Finish again to submit anyway.'); setTimeout(()=>emptyWarned=false,6000); return false; }
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||b.disabled) return;
+  if(b.dataset.u) openUnit(b.dataset.u);
+  else if(b.dataset.tab){S.tab=b.dataset.tab;render();}
+  else if(b.dataset.ex){S.ex=b.dataset.ex;viewPractise();}
+  else if(b.classList.contains('opt')){const test=!!b.closest('#tbox');pickOption(b,!test);if(!test)updateExScore();}
+  else if(b.classList.contains('chkbtn')){mark(b.closest('.item'),true);updateExScore();}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('gap')&&!e.target.closest('#tbox')){mark(e.target.closest('.item'),true);updateExScore();
+    const all=[...document.querySelectorAll('#exbox input.gap')],i=all.indexOf(e.target);if(all[i+1])all[i+1].focus();}
+});
+$('home').onclick=home;
+$('bigBtn').onclick=()=>document.body.classList.toggle('big');
+
+/* chapter links from the hub: #unit=u1&step=learn|practise|check|use */
+function fromHash(){
+  const m=location.hash.match(/unit=(u\d+)/),s=location.hash.match(/step=(learn|practise|practice|use|check)/);
+  if(m&&U.some(u=>u.id===m[1])){openUnit(m[1],s?(s[1]==='practice'?'practise':s[1]):'learn');return true;}
+  return false;
+}
+if(!fromHash()) home();
+window.addEventListener('hashchange',()=>{if(!fromHash())home();});
+</script>
+<script src="https://barbaralangszabo-collab.github.io/Learning-Hub-Library/shared/lh-progress.js"></script>
+<script>if(window.LHP)LHP.init({app:'advanced-grammar',title:'Advanced Grammar Practice',units:window.AG_UNITS.length*7});</script>
+</body>
+</html>

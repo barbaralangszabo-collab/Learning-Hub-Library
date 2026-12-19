@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1 Exam Trainer – Speaking (LanguageCert format)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Comfortaa:wght@600;700&display=swap');
+:root{
+  --mint:#49E8CC; --mint-2:#2E8D79; --mint-tint:#E0FBF6; --mint-line:#BFEFE3;
+  --coral:#F08A72; --coral-tint:#FDEDE8;
+  --bg:#FAFCFB; --card:#FFFFFF; --line:#E8EFEC;
+  --text:#2F3B38; --muted:#7A8B87;
+  --r:16px; --shadow:0 6px 18px rgba(40,80,70,.06);
+  --fs:16px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+body.big{--fs:22px}
+button{font:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,#49E8CC 0%,#2E7B8D 100%);color:#fff;padding:22px 20px 18px}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-family:Comfortaa,sans-serif;font-size:1.55rem;margin:0}
+header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+.wrap{max-width:1060px;margin:0 auto}
+.hbtn{margin-left:auto;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem}
+main{padding:18px 16px 60px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--text);font-size:.92rem}
+.pill.on{background:var(--mint-2);border-color:var(--mint-2);color:#fff}
+.lbl{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-top:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.partinfo{background:var(--mint-tint);border:1px solid var(--mint-line);border-radius:12px;padding:10px 14px;font-size:.9rem}
+.q{font-size:1.45rem;font-weight:700;margin:14px 0 8px;line-height:1.35}
+.meta{color:var(--muted);font-size:.85rem}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800;margin-right:6px}
+.t-formal{background:#E8EEF9;color:#3B5B9A}.t-neutral{background:#EEF1F0;color:#56645F}.t-informal{background:var(--coral-tint);color:#B5533D}
+.t-start{background:var(--mint-tint);color:var(--mint-2)}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;background:var(--mint-2);color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--text)}
+.btn.coral{background:var(--coral)}
+.timer{font-family:Comfortaa,sans-serif;font-size:2.6rem;font-weight:700;text-align:center;margin:6px 0}
+.timer.warn{color:#C9893A}.timer.end{color:#C96A63}
+.tlabel{text-align:center;color:var(--muted);font-size:.85rem;font-weight:700}
+.bar{height:8px;background:#EEF3F1;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s linear}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+.lang h4{margin:12px 0 4px;font-size:.88rem;color:var(--mint-2)}
+.lang p{margin:0;font-size:.88rem;color:#45524E}
+.map{position:relative;height:330px;margin-top:10px}
+.map .c,.map .n{position:absolute;transform:translate(-50%,-50%);text-align:center;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:10px;font-weight:700;font-size:.85rem}
+.map .c{width:170px;height:110px;border-radius:50%;background:var(--mint-tint);border:2px solid var(--mint);left:50%;top:50%;font-size:.95rem}
+.map .n{width:128px;height:72px;border-radius:40px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:600px){.map{height:auto}.map svg{display:none}.map .c,.map .n{position:static;transform:none;width:auto;height:auto;border-radius:12px;margin:6px 0}}
+.followups li{margin:4px 0}
+.hidden{display:none!important}
+.score{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:.88rem}
+.stars button{border:0;background:none;font-size:1.25rem;color:#D5DEDB;padding:0 1px}
+.stars button.on{color:#F2B84B}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin:4px 0}
+.done{color:var(--mint-2);font-weight:800}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2F3B38;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.interlocutor{background:#FFF9EE;border:1px dashed #E8C98A;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.92rem}
+.overview table{width:100%;border-collapse:collapse;font-size:.9rem}
+.overview td,.overview th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.overview th{color:var(--mint-2)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>C1 Exam Trainer · Speaking</h1><p>LanguageCert C1 format · Parts 1–4 · Piece of Cake</p></div>
+  <button class="hbtn" id="bigBtn" title="Bigger text for the projector">⛶ Projector</button>
+</div></header>
+<main><div class="wrap">
+
+  <div class="lbl">Topic</div>
+  <div class="row" id="topics"></div>
+  <div class="lbl">Exam part</div>
+  <div class="row" id="parts"></div>
+
+  <div class="grid">
+    <section class="card" id="task"></section>
+    <aside>
+      <div class="card">
+        <div class="tlabel" id="tLabel">Timer</div>
+        <div class="timer" id="tNum">0:30</div>
+        <div class="bar"><i id="tBar"></i></div>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="tGo">▶ Start</button>
+          <button class="btn ghost" id="tReset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="card lang" id="lang"></div>
+      <div class="card" id="peer">
+        <b>Examiner for a day</b>
+        <p class="meta" style="margin:4px 0 10px">Your partner rates you after the task (1–4 stars).</p>
+        <div class="score" id="crit"></div>
+        <div class="lbl">C1 power structures I used</div>
+        <div id="power"></div>
+        <div class="row" style="margin-top:10px"><button class="btn ghost" id="clearPeer">Clear</button></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="card overview" id="overview">
+    <b>The Speaking exam at a glance</b>
+    <p class="meta">One candidate with one examiner (the interlocutor), about 15 minutes. Each part is worth the same marks.</p>
+    <table>
+      <tr><th>Part</th><th>What you do</th><th>Tips</th></tr>
+      <tr><td>1</td><td>Answer questions about yourself and your ideas.</td><td>About 30 seconds per answer: answer, then add a reason or an example. No one-word answers, no learnt speeches.</td></tr>
+      <tr><td>2</td><td>Role-play short real-life situations (4–6 turns). Sometimes the examiner starts, sometimes you do.</td><td>Listen to who you are and who the examiner is. Match the register: formal, neutral or informal.</td></tr>
+      <tr><td>3</td><td>Discuss a topic with the examiner and reach a decision.</td><td>Ask questions, react to what you hear, agree and disagree politely. There is no wrong decision.</td></tr>
+      <tr><td>4</td><td>30 seconds to prepare, then talk about a topic for about 2 minutes. Then answer follow-up questions.</td><td>Structure your talk (first of all… as for… to sum up…). Longer, more developed answers than in Part 1.</td></tr>
+    </table>
+  </section>
+</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ CONTENT (all original, written for Piece of Cake) ============ */
+const TOPICS = [
+ {id:'people', name:'People & relationships'},
+ {id:'education', name:'Education'},
+ {id:'daily', name:'Daily life'}
+];
+const PARTS = [
+ {n:1, name:'Part 1 · Interview'},
+ {n:2, name:'Part 2 · Role play'},
+ {n:3, name:'Part 3 · Discussion'},
+ {n:4, name:'Part 4 · Long turn'}
+];
+
+const P1 = {
+ people:[
+  'Who in your family are you most like, and in what way?',
+  'What do you value most in a friend?',
+  'Do you find it easy to make new friends? Why or why not?',
+  'How have your friendships changed since primary school?',
+  'Is it possible to stay close to someone you rarely see in person?',
+  'What kind of behaviour gets on your nerves?',
+  'Do you think first impressions are usually right?',
+  'How do you usually sort out an argument with a friend?'
+ ],
+ education:[
+  'What do you enjoy most about your school, and what would you change?',
+  'Which school subject do you think will be the most useful in your future?',
+  'Do you prefer studying alone or with other people? Why?',
+  'How do you prepare for an important test?',
+  'Should students have a say in what they learn at school?',
+  'Would you consider studying abroad? Why or why not?',
+  'What makes a lesson memorable for you?',
+  'Is homework still necessary when everything can be looked up online?'
+ ],
+ daily:[
+  'What does a typical weekday look like for you?',
+  'Are you a morning person or a night owl?',
+  'How much time do you spend on your phone a day – and is it too much?',
+  'Which part of your daily routine would you happily get rid of?',
+  'How do you usually unwind after a busy day?',
+  'Do you help with the housework? Which jobs do you do?',
+  'How do you get to school, and what do you do on the way?',
+  'What small habit has made a big difference in your life?'
+ ]
+};
+
+/* Part 2: who:'ex' = the examiner starts (reads the line), who:'you' = the candidate starts */
+const P2 = {
+ people:[
+  {who:'ex', reg:'informal', role:'I am your friend.', line:'You look really upset. Did something happen with Anna at the party?', next:['Show surprise and ask for details.','Suggest talking to Anna.','Accept or reject the advice.']},
+  {who:'ex', reg:'neutral', role:'I am your neighbour.', line:'Sorry to bother you, but your new puppy has been barking every night this week. I can hardly sleep.', next:['Ask what the candidate is going to do about it.','Suggest a solution of your own.','Agree on a plan.']},
+  {who:'ex', reg:'formal', role:'I am your class teacher.', line:'I have noticed that you and Dani have stopped working together. Is everything all right?', next:['Ask how this affects the project.','Offer to help or to change the groups.','Thank the student and close the conversation.']},
+  {who:'you', reg:'informal', role:'I am your cousin. You want me to come with you to a family dinner you are dreading. You start.', next:['Ask why the candidate is dreading it.','Hesitate – you have other plans.','Finally agree on a condition.']},
+  {who:'you', reg:'formal', role:'I am the organiser of a mentoring programme. You would like to become a mentor for younger students. You start.', next:['Ask about the candidate\'s experience.','Explain that mentors need to give two hours a week.','Ask when the candidate could start.']},
+  {who:'you', reg:'informal', role:'I am your friend. You forgot my birthday last week. You start.', next:['Pretend you did not care at first.','Admit you were a bit hurt.','Accept the apology and suggest a way to make up for it.']}
+ ],
+ education:[
+  {who:'ex', reg:'informal', role:'I am your friend.', line:'I\'m thinking of leaving the school orchestra. Do you think I\'m making a mistake?', next:['Explain that you have too little time.','React to the candidate\'s advice.','Ask what the candidate would do.']},
+  {who:'ex', reg:'formal', role:'I am your teacher.', line:'Your essay is very similar to one I found online. Can you explain that?', next:['Ask where the candidate got the ideas.','Explain what plagiarism means for the mark.','Offer a second chance with a deadline.']},
+  {who:'ex', reg:'neutral', role:'I am your parent.', line:'Your report has arrived. Your maths mark has dropped quite a lot this term.', next:['Ask what went wrong.','Suggest private lessons.','Agree on a plan together.']},
+  {who:'you', reg:'formal', role:'I am the school librarian. You need to borrow a book that can only be used in the library. You start.', next:['Explain the rule.','Ask why the candidate needs it at home.','Offer an alternative (photocopy, e-book, weekend loan).']},
+  {who:'you', reg:'neutral', role:'I work in the office of an exchange programme. You want information about studying in Ireland for a term. You start.', next:['Ask about the candidate\'s age and level of English.','Mention the cost and the deadline.','Offer to send the application form.']},
+  {who:'you', reg:'informal', role:'I am your classmate. You missed yesterday\'s lessons and you need my notes. You start.', next:['Say your notes are a bit messy.','Ask for something in return.','Agree on when and how to share them.']}
+ ],
+ daily:[
+  {who:'ex', reg:'informal', role:'I am your brother/sister.', line:'You\'ve been in the bathroom for forty minutes! Some of us have to get ready too!', next:['Refuse to wait any longer.','Suggest a timetable for the mornings.','Agree – or keep arguing.']},
+  {who:'ex', reg:'formal', role:'I am a shop assistant.', line:'I\'m afraid we can\'t give you a refund without a receipt.', next:['Offer a voucher instead.','Ask when and how the candidate paid.','Agree to call the manager.']},
+  {who:'ex', reg:'neutral', role:'I am a bus driver.', line:'Sorry, this ticket isn\'t valid on this line.', next:['Explain which ticket is needed.','Say the candidate has to get off or pay.','React to the candidate\'s explanation.']},
+  {who:'you', reg:'formal', role:'I am the manager of a gym. You want to cancel your membership before the end of the contract. You start.', next:['Explain the cancellation fee.','Ask for the reason.','Offer a cheaper membership instead.']},
+  {who:'you', reg:'informal', role:'I am your friend. You want to change our Saturday plans because of a family event. You start.', next:['Show you are disappointed.','Suggest another day.','Agree on the new plan.']},
+  {who:'you', reg:'neutral', role:'I am the receptionist at a dentist\'s. You need to change your appointment. You start.', next:['Ask for the candidate\'s name and the original time.','Offer two new times that are not ideal.','Confirm the new appointment.']}
+ ]
+};
+
+const P3 = {
+ people:[
+  {q:'What makes a friendship last?', n:['shared interests','honesty','spending time together','similar values','a sense of humour','giving each other space'], aim:'Agree on the two most important factors and the least important one.'},
+  {q:'What causes tension between generations?', n:['technology','music and fashion','attitudes to work','money','privacy','social media'], aim:'Decide which one causes the most tension in families today.'}
+ ],
+ education:[
+  {q:'How could schools prepare students better for life?', n:['managing money','first aid','cooking','public speaking','coding','looking after mental health'], aim:'Choose two subjects you would add to the timetable.'},
+  {q:'How can students cope with exam stress?', n:['a study timetable','exercise','enough sleep','study groups','fewer tests','talking to someone'], aim:'Decide which two would work best for students your age.'}
+ ],
+ daily:[
+  {q:'How can teenagers use their time better?', n:['screen-time limits','to-do lists','a part-time job','a hobby','a regular sleep routine','less time commuting'], aim:'Agree on the most useful change and the least realistic one.'},
+  {q:'What makes a neighbourhood a good place to live?', n:['green spaces','public transport','safety','local shops','community events','peace and quiet'], aim:'Decide on the two most important things for a young family.'}
+ ]
+};
+
+const P4 = {
+ people:[
+  {t:'The role of grandparents in family life today', f:['How often do young people see their grandparents nowadays?','What can grandparents teach that parents cannot?','Should grandparents help with childcare?','How will families look in 30 years?']},
+  {t:'Online friendships versus real-life friendships', f:['Can you really trust someone you have only met online?','Why do some people find it easier to open up online?','What are the risks of online friendships?','Will online friendships replace real ones?']},
+  {t:'Peer pressure among teenagers', f:['In what situations do teenagers feel the most pressure?','Can peer pressure ever be positive?','How can parents help?','Is peer pressure stronger now than in the past?']}
+ ],
+ education:[
+  {t:'The advantages and disadvantages of online learning', f:['What did you miss most when lessons were online?','Which subjects can be learnt well online?','Is online learning fair for everyone?','What will schools look like in the future?']},
+  {t:'Should school start later in the morning?', f:['What time do you think school should start? Why?','How does lack of sleep affect students?','What problems would a later start cause?','Who should decide about the timetable?']},
+  {t:'Learning a foreign language: at school or with a private teacher?', f:['Where did you learn most of your English?','What can a private teacher offer that a school cannot?','Is it worth learning a language that few people speak?','Will translation apps make language learning unnecessary?']}
+ ],
+ daily:[
+  {t:'How technology has changed our daily routines', f:['Which device could you not live without?','What do people do less because of technology?','Do smartphones save time or waste it?','Should there be phone-free times at home?']},
+  {t:'Finding a balance between school and free time', f:['How much free time do students really need?','What happens if the balance is wrong?','Who is responsible for students\' workload?','How do you plan your week?']},
+  {t:'Living in a city versus living in the countryside', f:['Where would you like to live in ten years?','What do city people miss most?','Is it easier to make friends in a small place?','How could villages attract young people?']}
+ ]
+};
+
+const LANG = {
+ 1:[
+  ['Buying time',"That's an interesting question… · I've never really thought about it, but… · Let me think…"],
+  ['Asking for clarification',"Sorry, I didn't quite catch that. Could you repeat it, please? · Do you mean…?"],
+  ['Adding a reason or example',"The main reason is that… · For instance… · To give you an example…"]
+ ],
+ 2:[
+  ['Formal',"I'm afraid… · I was wondering whether… · Would it be possible to…? · I do apologise for…"],
+  ['Informal',"I'm really sorry, I totally forgot! · Any chance you could…? · No worries! · Fair enough."],
+  ['Keeping it going',"How about…? · What if we…? · I see your point, but… · That sounds great, thanks."]
+ ],
+ 3:[
+  ['Opinion',"As far as I'm concerned… · I'd say that… · To my mind…"],
+  ['Agreeing / disagreeing',"That's a fair point. · I see what you mean, but… · I'm not entirely convinced that…"],
+  ['Involving the examiner',"What do you think? · Would you agree that…? · How about you?"],
+  ['Reaching a decision',"So shall we go for…? · If we have to choose, I'd go with… · Let's settle on…"]
+ ],
+ 4:[
+  ['Opening',"I'd like to talk about… · This is a topic that affects…"],
+  ['Structuring',"First of all… · Turning to… · As for… · Another point worth mentioning is…"],
+  ['Contrast',"On the other hand… · Even so… · Having said that…"],
+  ['Closing',"To sum up… · All in all… · That's why I believe…"]
+ ]
+};
+const PARTINFO = {
+ 1:'Answer each question in about <b>30 seconds</b>: give an answer, then add a reason, an example or a comment.',
+ 2:'Short role plays of <b>4–6 turns</b>. Check who starts and choose the right register. Pair work: one student is the examiner.',
+ 3:'Discuss the topic with the examiner and <b>reach a decision</b>. Ask questions and react – you do not have to cover every prompt.',
+ 4:'<b>30 seconds</b> to prepare, then talk for about <b>2 minutes</b>. Then answer the follow-up questions.'
+};
+const CRIT = ['Task fulfilment & coherence','Grammar: range & accuracy','Vocabulary: range & accuracy','Pronunciation, intonation & fluency'];
+const POWER = ['used to / would (past habits)','a conditional (If I had… I would…)','I wish… / If only…','a past modal (must have, might have, should have)','a cleft sentence (What I like most is…)','inversion (Not only… / Never have I…)','the passive','The fact that… / It is said that…'];
+
+/* ============ STATE ============ */
+const S = {topic:'people', part:1, idx:{}, phase:'idle'};
+function key(){return S.topic+'-'+S.part;}
+function list(){return ({1:P1,2:P2,3:P3,4:P4})[S.part][S.topic];}
+function cur(){const l=list();const i=(S.idx[key()]||0)%l.length;return l[i];}
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800);}
+
+/* ============ PROGRESS (Learning Hub) ============ */
+function doneMap(){try{return JSON.parse(localStorage.getItem('c1spk:done')||'{}')}catch(e){return{}}}
+function markDone(){
+  const d=doneMap();const k=key();d[k]=(d[k]||0)+1;
+  try{localStorage.setItem('c1spk:done',JSON.stringify(d))}catch(e){}
+  const t=TOPICS.find(x=>x.id===S.topic).name+' – Speaking Part '+S.part;
+  if(window.LHP) LHP.save('speaking-'+S.topic+'-p'+S.part,{title:t,done:true,score:d[k],total:list().length});
+  renderPills();toast('Saved ✓');
+}
+
+/* ============ RENDER ============ */
+function renderPills(){
+  const d=doneMap();
+  $('topics').innerHTML=TOPICS.map(t=>`<button class="pill ${t.id===S.topic?'on':''}" data-t="${t.id}">${t.name}</button>`).join('');
+  $('parts').innerHTML=PARTS.map(p=>`<button class="pill ${p.n===S.part?'on':''}" data-p="${p.n}">${p.name}${d[S.topic+'-'+p.n]?' <span class="done">✓</span>':''}</button>`).join('');
+}
+function nav(){
+  const l=list(),i=(S.idx[key()]||0)%l.length;
+  return `<div class="row" style="margin-top:16px">
+    <button class="btn ghost" data-act="prev">← Previous</button>
+    <span class="meta">${i+1} / ${l.length}</span>
+    <button class="btn ghost" data-act="next">Next →</button>
+    <button class="btn ghost" data-act="rand">🎲 Random</button>
+    <button class="btn" data-act="done" style="margin-left:auto">✓ Done</button></div>`;
+}
+function renderTask(){
+  const it=cur();let h=`<div class="partinfo">${PARTINFO[S.part]}</div>`;
+  if(S.part===1){
+    h+=`<div class="q">${esc(it)}</div><p class="meta">Start the timer when you start answering. Aim for about 30 seconds.</p>`;
+  }else if(S.part===2){
+    const tag=`<span class="tag t-${it.reg}">${it.reg}</span><span class="tag t-start">${it.who==='ex'?'The examiner starts':'You start'}</span>`;
+    h+=`<div style="margin-top:12px">${tag}</div><div class="q">${esc(it.role)}</div>`;
+    if(it.who==='ex') h+=`<p class="meta">The examiner says:</p><div class="q" style="font-size:1.2rem;font-weight:600;color:var(--mint-2)">“${esc(it.line)}”</div>`;
+    h+=`<button class="btn ghost" data-act="ic">👁 Examiner's card (for your partner)</button>
+        <div class="interlocutor hidden" id="ic"><b>Examiner: keep the conversation going (4–6 turns)</b><ul class="tight">${it.next.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  }else if(S.part===3){
+    const pos=[[50,9],[88,30],[88,72],[50,91],[12,72],[12,30]];
+    h+=`<div class="q">${esc(it.q)}</div><p><b>Your task:</b> ${esc(it.aim)}</p>
+      <div class="map"><svg>${pos.map(p=>`<line x1="50%" y1="50%" x2="${p[0]}%" y2="${p[1]}%" stroke="#CFE9E2" stroke-width="2"/>`).join('')}</svg>
+      <div class="c">${esc(it.q)}</div>${it.n.map((x,i)=>`<div class="n" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${esc(x)}</div>`).join('')}</div>`;
+  }else{
+    h+=`<div class="q">${esc(it.t)}</div>
+      <div class="row"><button class="btn" data-act="prep">⏱ 30 s preparation</button><button class="btn coral" data-act="talk">🎤 2-minute talk</button></div>
+      <button class="btn ghost" data-act="fu" style="margin-top:12px">Follow-up questions</button>
+      <ol class="followups hidden" id="fu">${it.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+  }
+  $('task').innerHTML=h+nav();
+  $('lang').innerHTML='<b>Useful language</b>'+LANG[S.part].map(([a,b])=>`<h4>${a}</h4><p>${esc(b)}</p>`).join('');
+  setTimer(S.part===1?30:S.part===2?120:S.part===3?240:30, S.part===1?'Answer':S.part===2?'Role play':S.part===3?'Discussion':'Preparation');
+}
+function renderPeer(){
+  $('crit').innerHTML=CRIT.map((c,i)=>`<span>${c}</span><span class="stars" data-c="${i}">${[1,2,3,4].map(n=>`<button data-s="${n}">★</button>`).join('')}</span>`).join('');
+  $('power').innerHTML=POWER.map((p,i)=>`<label class="chk"><input type="checkbox" data-pw="${i}"> ${esc(p)}</label>`).join('');
+}
+function render(){renderPills();renderTask();}
+
+/* ============ TIMER ============ */
+let T={total:30,left:30,run:false,h:null,label:''};
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function paintT(){
+  $('tNum').textContent=fmt(T.left);$('tLabel').textContent=T.label;
+  $('tBar').style.width=(100*(T.total-T.left)/T.total)+'%';
+  $('tNum').className='timer'+(T.left===0?' end':T.left<=10?' warn':'');
+  $('tGo').textContent=T.run?'⏸ Pause':'▶ Start';
+}
+function setTimer(sec,label){clearInterval(T.h);T={total:sec,left:sec,run:false,h:null,label:label};paintT();}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.15;o.start();o.stop(a.currentTime+.35);}catch(e){}}
+function toggleT(){
+  if(T.run){clearInterval(T.h);T.run=false;paintT();return;}
+  if(T.left===0)T.left=T.total;
+  T.run=true;T.h=setInterval(()=>{T.left--;if(T.left<=0){T.left=0;clearInterval(T.h);T.run=false;beep();}paintT();},1000);paintT();
+}
+
+/* ============ EVENTS ============ */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){S.topic=b.dataset.t;render();}
+  else if(b.dataset.p){S.part=+b.dataset.p;render();}
+  else if(b.dataset.act){
+    const a=b.dataset.act,k=key(),n=list().length;
+    if(a==='next'){S.idx[k]=((S.idx[k]||0)+1)%n;renderTask();}
+    if(a==='prev'){S.idx[k]=((S.idx[k]||0)-1+n)%n;renderTask();}
+    if(a==='rand'){let r;do{r=Math.floor(Math.random()*n)}while(n>1&&r===(S.idx[k]||0));S.idx[k]=r;renderTask();}
+    if(a==='done')markDone();
+    if(a==='ic')$('ic').classList.toggle('hidden');
+    if(a==='fu')$('fu').classList.toggle('hidden');
+    if(a==='prep'){setTimer(30,'Preparation');toggleT();}
+    if(a==='talk'){setTimer(120,'Long turn');toggleT();}
+  }
+  else if(b.dataset.s){const box=b.parentElement,v=+b.dataset.s;[...box.children].forEach((x,i)=>x.classList.toggle('on',i<v));}
+});
+$('tGo').onclick=toggleT;
+$('tReset').onclick=()=>setTimer(T.total,T.label);
+$('clearPeer').onclick=renderPeer;
+$('bigBtn').onclick=()=>document.body.classList.toggle('big');
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();toggleT();}});
+
+/* chapter links from the hub: #unit=education&part=2 */
+function fromHash(){
+  const m=location.hash.match(/unit=([a-z]+)/),p=location.hash.match(/part=([1-4])/);
+  if(m&&TOPICS.some(t=>t.id===m[1]))S.topic=m[1];
+  if(p)S.part=+p[1];
+}
+fromHash();window.addEventListener('hashchange',()=>{fromHash();render();});
+renderPeer();render();
+</script>
+<script src="https://barbaralangszabo-collab.github.io/Learning-Hub-Library/shared/lh-progress.js"></script>
+<script>if(window.LHP)LHP.init({app:'c1-speaking',title:'C1 Exam Trainer – Speaking',units:12});</script>
+</body>
+</html>
