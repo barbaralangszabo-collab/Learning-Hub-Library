@@ -34,7 +34,8 @@
     const g = tmG(gid), P = tmP(g.plan), lesson = P.lessons.find(x => x.id === lid); if (!lesson) return;
     const rows = tmTimeline(g).rows, k = rows.findIndex(r => r.lesson.id === lid), row = rows[k], next = rows[k + 1];
     const ln = linkOf(lesson);
-    LM = {g, lesson, row, next, ln, key: ln ? ln.key : '', lid: ln ? ln.id : '', i:0, left:0, run:false, t:null, d:null};
+    const prev = k > 0 ? rows[k - 1] : null;
+    LM = {g, lesson, row, next, prev, ln, key: ln ? ln.key : '', lid: ln ? ln.id : '', i:0, left:0, run:false, t:null, d:null};
     if (ln && !window.EXTRA?.[ln.key]?.practiceAdded && typeof xmLessons === 'function') xmLessons(ln.key);   /* loads data + key words + practice lessons */
     if (!$$('lm')) build();
     $$('lm').classList.add('on'); document.body.style.overflow = 'hidden'; shown = true;
@@ -44,7 +45,10 @@
     if (!shown) return;
     const d = LM.ln ? dataLesson(LM.ln.key, LM.ln.id) : null;
     if (LM.ln && !d && n < 30){ $$('lmMain').innerHTML = '<p class="band-empty">Loading the lesson…</p>'; setTimeout(() => waitData(n + 1), 300); return; }
-    LM.d = d; LM.left = d && d.l.plan ? d.l.plan[0].t * 60 : 0; draw(); sendStep();
+    LM.d = d;
+    const L = tmL(LM.g.id, LM.lesson.id), stop = +L.stop || 0;   /* where we stopped: reopening the lesson goes back to that step */
+    if (d && d.l.plan && stop > 0 && stop < d.l.plan.length && !L.closed) LM.i = stop;
+    LM.left = d && d.l.plan ? d.l.plan[LM.i].t * 60 : 0; draw(); sendStep();
     ping();
   }
   function build(){
@@ -62,6 +66,7 @@
 #lm .chip{border:1.5px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:4px 12px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
 #lm .chip.bk{background:#0f766e;color:#fff}#lm .chip.wb{border-color:#b45309;color:#92400e;cursor:default}
 #lm .opt{margin-left:auto;font-size:.8rem;font-weight:800;color:#b45309;background:#fef3c7;border-radius:999px;padding:2px 10px;white-space:nowrap}
+#lm .lmprev{background:#eef7ff;border:1.5px solid #9cc7ee;border-radius:14px;padding:8px 14px;color:#123a5e}#lm .lmprev .pv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}#lm .lmprev .pv>span:first-child{font-weight:700;flex:1;min-width:180px}
 #lm .lmtip{background:#fff7e6;border:1.5px solid #f5c26b;color:#7c4a03;border-radius:14px;padding:8px 14px;font-weight:600}#lm .lmtip.test{background:#fde8e8;border-color:#f19999;color:#8a1c1c}#lm .chip.rm{border-style:dashed;color:#5b6b67;border-color:#a7c4bd;cursor:default;font-weight:600}
 #lm .side{overflow:auto;display:flex;flex-direction:column;gap:12px}#lm .box{background:#fff;border-radius:16px;padding:12px 14px}
 #lm .box h3{margin:0 0 8px;font-size:1rem}#lm .tmr{font-size:2.6rem;font-weight:800;text-align:center;color:#0f766e}#lm .tmr.up{color:#dc2626}
@@ -119,7 +124,17 @@
     if (ref && n) toast(`Book: Module ${n} – turn to ${ref.replace(/^SB /, '')}`);
   }
   const plan = () => (LM.d && LM.d.l.plan) || [];
-  function go(k){ const p = plan(); if (!p.length) return; LM.i = Math.max(0, Math.min(p.length - 1, k)); LM.left = p[LM.i].t * 60; draw(); sendStep(); }
+  function go(k){ const p = plan(); if (!p.length) return; LM.i = Math.max(0, Math.min(p.length - 1, k)); LM.left = p[LM.i].t * 60; draw(); sendStep();
+    try { tmL(LM.g.id, LM.lesson.id).stop = LM.i; clearTimeout(go.t); go.t = setTimeout(tmSave, 1500); } catch(e){} }
+  /* book steps from the last lesson that were not reached (saved there by ✓ Finish lesson) */
+  const fromPrev = () => { if (!LM.prev) return []; try { return tmL(LM.g.id, LM.prev.lesson.id).left || []; } catch(e){ return []; } };
+  /* ✓ Finish lesson: the book steps after the current one (and anything still open from the last lesson) move on */
+  function saveLeft(){
+    const p = plan(), own = p.slice(LM.i + 1).filter(x => x.b && !/Homework|Exit ticket/i.test(x.s)).map(x => ({s:x.s, b:x.b, t:x.t, o:x.o ? 1 : 0, from:LM.lesson.title || ''}));
+    const all = [...fromPrev(), ...own];
+    try { const L = tmL(LM.g.id, LM.lesson.id); if (all.length) L.left = all; else delete L.left; tmSave(); } catch(e){}
+    return all.length;
+  }
   function toggle(){ LM.run = !LM.run; draw(); sendStep(); }
   function tick(){ if (!shown || !LM || !LM.run) return; LM.left--; const el = $$('lmTm'); if (el) paintTimer(el); }
   function paintTimer(el){ const s = Math.abs(LM.left); el.textContent = (LM.left < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('up', LM.left < 0); }
@@ -140,7 +155,10 @@
     const banner = !p.length || (!optMin && !testToday) ? '' : testToday
       ? `<div class="lmtip test">📝 <b>Weekly test today – it takes the last 15 minutes.</b> ${optMin ? `Skip the steps marked ⏭ (${optMin} min)${optMin < 15 ? ' and shorten the longest step' : ''}.` : 'Shorten the longest steps.'}</div>`
       : `<div class="lmtip">⏭ Short on time? The steps marked “can skip” can go (${optMin} min).</div>`;
-    $$('lmMain').innerHTML = banner + (p.length ? p.map((x, k) => {
+    const fp = fromPrev();
+    const prevBox = !fp.length ? '' : `<div class="lmprev"><b>↪ Not reached last lesson${LM.prev && LM.prev.lesson.title ? ' (' + esc2(LM.prev.lesson.title) + ')' : ''} – fit them in or set them as homework:</b>
+      ${fp.map((x, j) => `<div class="pv"><span>${esc2(x.s)}${x.o ? ' <span class="opt">⏭ can skip</span>' : ''}</span><button class="chip bk" type="button" data-lmbk="${esc2(x.b)}">📖 ${esc2(x.b)}</button><button class="chip" type="button" data-lmpv="${j}" title="Done – remove it from the list">✓ done</button></div>`).join('')}</div>`;
+    $$('lmMain').innerHTML = banner + prevBox + (p.length ? p.map((x, k) => {
         const ref = bookRef(x), gs = gamesOf(x), rm = REMIND.filter(([re]) => re.test(x.d)).map(r => r[1]);
         return `<div class="st ${k === LM.i ? 'now' : k < LM.i ? 'done' : ''}" data-lmst="${k}"><div class="h"><span class="mn">${x.t} min</span><b>${esc2(x.s)}</b>${x.o ? '<span class="opt" title="Can be dropped when time is short">⏭ can skip</span>' : ''}</div>
           <div class="d">${esc2(x.d)}</div>
@@ -162,9 +180,10 @@
     $$('lmPrev') && ($$('lmPrev').onclick = () => go(LM.i - 1)); $$('lmNext') && ($$('lmNext').onclick = () => go(LM.i + 1)); $$('lmRun') && ($$('lmRun').onclick = toggle);
     document.querySelectorAll('[data-lmst]').forEach(e => e.onclick = ev => { if (ev.target.closest('button')) return; go(+e.dataset.lmst); });
     document.querySelectorAll('[data-lmbk]').forEach(b => b.onclick = () => openBook(b.dataset.lmbk));
+    document.querySelectorAll('[data-lmpv]').forEach(b => b.onclick = () => { try { const L = tmL(LM.g.id, LM.prev.lesson.id); (L.left || []).splice(+b.dataset.lmpv, 1); if (!(L.left || []).length) delete L.left; tmSave(); } catch(e){} draw(); });
     document.querySelectorAll('[data-lmg]').forEach(b => b.onclick = () => { const k = b.dataset.lmg; if (k === 'gquiz' && gram){ const x = plan()[LM.i], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : ''); post({cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null}); } else post({cmd:'game', kind:k}); if (!LM.here) toast('Open the display window first (top right)'); });
     document.querySelectorAll('[data-lmdone]').forEach(c => c.onchange = () => { const L2 = tmL(g.id, l.id); if (c.checked) L2.done[c.dataset.lmdone] = 1; else delete L2.done[c.dataset.lmdone]; tmSave(); });
-    $$('lmFin').onclick = () => { const gid = g.id, lid = l.id; exit(); tmOpenClose(gid, lid); };
+    $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid); if (n) toast(`${n} book step${n > 1 ? 's' : ''} not reached – ${n > 1 ? 'they show' : 'it shows'} at the top of the next lesson`); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});
   }
   function exit(){ shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function' && view === 'planner') renderPlanner(); }

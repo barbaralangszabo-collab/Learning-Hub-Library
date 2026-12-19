@@ -483,6 +483,28 @@
       return {t:t.title, d:t.test_date, from:addDays(t.test_date, -7), lessons:cov.map(l=>({c:l, t:lessonTitle(book, l)})), grammar:gram,
               parts:(t.draft && t.draft.parts || []).map(p=>p.title), pts:+t.max_points || null}; });
   }
+  /* the coming weekly test on the students' class page: date + lessons (saved test, or the lessons closed so far) */
+  function weeklyFor(cid){
+    const keep = () => { try { const cp = (data.classPages||[]).find(x=>x.class_id===cid); return cp && cp.payload ? cp.payload.weekly || null : null; } catch(e){ return null; } };
+    const book = BOOK(cid); if (!book || typeof TM==='undefined' || !TM) return keep();
+    const g = TM.groups.find(x=>x.cls===cid); if (!g) return null;
+    if (!PT() || S().ready!==true) return keep();
+    const t0 = today(); let d = weeklyDateOf(g, t0);
+    if (!d || d < t0) d = weeklyDateOf(g, addDays(tmMonday(t0), 7));
+    if (!d) return null;
+    if (monthlyOf(cid).some(t=>t.test_date===d)) return null;
+    const saved = S().tests.find(x=>x.class_id===cid && x.kind==='weekly' && x.test_date===d);
+    if (!saved && !S().bank[book]){ PT().loadBank(book).then(()=>syncPage(cid)); return keep(); }
+    const cov = (saved ? (saved.covers||[]) : PT().plannerCovers(cid, d, book)).slice().sort(PT().lessonSort);
+    if (!(window.EXTRA && window.EXTRA[book] && window.EXTRA[book].modules.length)){ loadExtra(book).then(()=>syncPage(cid)); return keep(); }
+    return {d, final:!!saved, lessons:cov.map(l=>({c:l, t:lessonTitle(book, l)}))};
+  }
+  function weeklyHTML(d){
+    const w = d.weekly; if (!w || !w.d || w.d < today()) return '';
+    return `<section class="cp-sec cp-exam"><h3>📝 Weekly test – ${esc(fmtDate(w.d))}</h3>
+      <p class="hint" style="margin:0 0 6px">20 multiple-choice questions, 15 minutes. ${w.final ? 'It covers these lessons:' : (w.lessons||[]).length ? 'So far it covers these lessons – this week’s lessons are added as we go (not the lesson the day before the test):' : 'It covers the lessons of this week, except the lesson the day before.'}</p>
+      ${(w.lessons||[]).length ? `<ul>${w.lessons.map(l=>`<li><b>${esc(l.c)}</b> ${esc(l.t||'')}</li>`).join('')}</ul>` : ''}</section>`;
+  }
   function examsHTML(d){
     const now = today(), list = (d.exams||[]).filter(x=>x.from <= now && x.d >= now);
     if (!list.length) return '';
@@ -655,5 +677,5 @@
     .mt .mt-r{grid-template-columns:1fr 120px 40px 28px} .mt .mt-r>span:nth-child(2){display:none} }`;
   document.head.appendChild(css);
 
-  window.LHMonthly = {sectionHTML, plannerStrip, scopeFor, examsHTML, isTestGroup, weeklyDateOf, _M:M, _build:buildDraft, _paper:paperHTML, _grade:grade, _minFor:minFor};
+  window.LHMonthly = {sectionHTML, plannerStrip, scopeFor, weeklyFor, weeklyHTML, examsHTML, isTestGroup, weeklyDateOf, _M:M, _build:buildDraft, _paper:paperHTML, _grade:grade, _minFor:minFor};
 })();

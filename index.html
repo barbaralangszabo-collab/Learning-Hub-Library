@@ -363,6 +363,7 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .cp-step{flex:0 0 210px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:4px}
 .cp-step.done{opacity:.6}.cp-step.now{border:2px solid #2bb59a;background:#f1fbf8}.cp-step .cp-tag{font-family:var(--ui);font-size:.72rem;font-weight:800;color:#1f8f79}
 .cp-step small{color:var(--ink-soft)}.cp-step a{font-size:.85rem;color:#1f7a63;font-weight:700}
+.tm-left{margin:4px 0 6px;font-size:.85rem;font-weight:700;color:#123a5e;background:#eef7ff;border-radius:8px;padding:4px 8px}
 .cp-step .cp-hw{font-size:.82rem;font-weight:700;color:#92400e;background:#fef3c7;border-radius:8px;padding:3px 7px}
 .lrow.is-done{opacity:.62}
 .lrow.is-done .ltitle{text-decoration:line-through}
@@ -6659,8 +6660,8 @@ function cpRoute(cid){
   const rows = tmTimeline(g).rows.filter(r=>r.ses), t = today();
   let k = rows.findIndex(r=>r.ses.date >= t && !tmL(g.id, r.lesson.id).closed); if (k < 0) k = rows.length;
   /* students never get the teacher's extra-material page (lesson plan, keys): it becomes the book's vocabulary & grammar portal */
-  const stu = it => { const m = /^([a-z0-9-]+)\/extra-material\.html(?:#|$)/.exec(decodeURIComponent(it.url || ''));
-    return m ? {t:'Words and grammar of the lesson (vocabulary portal)', u:`${m[1]}/vocabulary.html`} : {t: it.t || it.url, u: it.url}; };
+  const stu = it => { const m = /^([a-z0-9-]+)\/extra-material\.html(?:#([^/]*))?/.exec(decodeURIComponent(it.url || ''));
+    return m ? {t:'Words and grammar of the lesson', u:`${m[1]}/vocabulary.html${m[2] ? '#' + encodeURIComponent(m[2]) : ''}`} : {t: it.t || it.url, u: it.url}; };
   const pick = r => { const all = tmItemsOf(g, r.lesson), seen = new Set();
     return {t: r.lesson.title || 'Lesson ' + (r.i+1), d: r.ses.date,
       items: all.filter(it=>it.url && it.k!=='plan' && it.k!=='print').map(stu).filter(x=>!seen.has(x.u) && seen.add(x.u)),
@@ -6981,6 +6982,8 @@ function tmCardHTML(g, row, opts={}){
   return `<article class="tm-card st-${st}">${head}
     <h4><span class="tm-no">${row.i+1}.</span> ${esc(row.lesson.title || 'Lesson ' + (row.i+1))}</h4>
     ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
+    ${(()=>{ if (st==='closed' || !row.i) return ''; const pr = tmTimeline(g).rows.find(r=>r.i===row.i-1), left = pr ? (tmL(g.id, pr.lesson.id).left || []) : [];
+      return left.length ? `<p class="tm-left">↪ Not reached last lesson: ${left.map(x=>esc(x.b)).join(' · ')}</p>` : ''; })()}
     ${items.length ? `<ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it, {check:true})).join('')}</ul>` : '<p class="band-empty">Nothing on this card yet – add a lesson plan, digital material, a game or something to print.</p>'}
     <div class="tm-acts">
       <button type="button" class="btn btn-outline btn-sm" data-tm="edit-lesson" data-p="${g.plan}" data-l="${row.lesson.id}">✏️ Edit lesson</button>
@@ -7009,7 +7012,10 @@ function tmWeekHTML(){
   return `<div class="tm-weekbar"><button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="-7" aria-label="Previous week">◀</button>
       <b>Week of ${esc(new Date(mon+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}</b>
       <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="7" aria-label="Next week">▶</button>
-      <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="0">This week</button></div>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="0">This week</button>
+      <span style="flex:1"></span>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="today-print" data-d="${esc(days.includes(today()) ? today() : days[0])}" title="Everything to print for the day's lessons, in timetable order">🖨 Print for the day</button>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="book-check" title="Opens the multimedia book: if it shows the ELT-HU login page, sign in before class">🔑 Check the book sign-in</button></div>
     <div class="tm-week">${days.map(dayHTML).join('')}</div>`;
 }
 function tmGroupsHTML(){
@@ -7153,8 +7159,59 @@ function tmDoClose(gid, lid, carryIds){
     moving.forEach(it=>N.carry.push({id:tmId('c'), k:it.k, t:it.t, url:it.url||'', cp:it.cp||'', note:it.note||'', fromTitle:it.carried ? it.fromTitle : (lesson.title || 'Lesson '+(idx+1))}));
   }
   L.closed = 1; L.closedAt = today(); L.moved = moving.map(it=>it.id);
-  tmSave(); renderPlanner(); toast(moving.length ? `Lesson closed – ${moving.length} item${moving.length>1?'s':''} carried over` : 'Lesson closed');
+  tmSave(); renderPlanner(); clearTimeout(tmDoClose.cp); tmDoClose.cp = setTimeout(()=>{ try { cpSyncPlanned(); } catch(e){} }, 800);   /* class page: route + next weekly test */ toast(moving.length ? `Lesson closed – ${moving.length} item${moving.length>1?'s':''} carried over` : 'Lesson closed');
   return true;
+}
+
+/* ---------- 🖨 Print for the day: everything the day's lessons need, one print job per book, in timetable order ---------- */
+const DP_KINDS = {ws:'Worksheet + key', gws:'Grammar worksheet + key', speak:'Speaking cards', exit:'Exit tickets', bingo:'Bingo cards', cards:'Explain-it cards'};
+function dpKindsOf(plan){
+  const txt = (plan || []).map(p=>p.s + ' ' + p.d).join(' '), k = [];
+  if (/grammar worksheet/i.test(txt)) k.push('gws');
+  if (/worksheet/i.test(txt.replace(/grammar worksheet/gi, ''))) k.push('ws');
+  if (/speaking cards/i.test(txt)) k.push('speak');
+  if (/bingo cards/i.test(txt)) k.push('bingo');
+  if (/explain-it cards/i.test(txt)) k.push('cards');
+  if (/exit ticket|About me card/i.test(txt)) k.push('exit');
+  return k;
+}
+function tmDayPrint(d, tries = 0){
+  const rows = [];
+  TM.groups.forEach(g=>tmTimeline(g).rows.forEach(r=>{ if (r.ses && r.ses.date===d) rows.push({g, r}); }));
+  rows.sort((a, b)=>a.r.ses.slot.s < b.r.ses.slot.s ? -1 : 1);
+  if (!rows.length){ toast('No lessons on ' + tmFmt(d)); return; }
+  const linkOf = lesson => { for (const i of (lesson.items || [])){ const m = /^([a-z0-9-]+)\/extra-material\.html#([^/]+)$/.exec(decodeURIComponent(i.url || '')); if (m) return {key:m[1], id:m[2]}; } return null; };
+  const keys = [...new Set(rows.map(x=>linkOf(x.r.lesson)).filter(Boolean).map(x=>x.key))];
+  const waiting = keys.filter(k=>!xmLessons(k) && xmLoading[k]!=='none');
+  if (waiting.length && tries < 20){ if (!tries) toast('Loading the lesson material…'); setTimeout(()=>tmDayPrint(d, tries + 1), 400); return; }
+  const jobs = {}, lines = [];
+  rows.forEach(({g, r})=>{
+    const ln = linkOf(r.lesson), n = tmCount(g), own = tmItemsOf(g, r.lesson).filter(it=>it.k==='print' && !(ln && /^Print: (worksheet|bingo cards)/i.test(it.t || '')));   /* the planner's own reminders for the extra material are in the job already */
+    let l = null; if (ln && window.EXTRA && window.EXTRA[ln.key]) for (const m of EXTRA[ln.key].modules){ const x = m.lessons.find(y=>y.id===ln.id); if (x){ l = x; break; } }
+    const ks = l ? dpKindsOf(l.plan) : [];
+    if (l && ks.length) (jobs[ln.key] = jobs[ln.key] || []).push(`${ln.id}:${ks.join(',')}${n ? '@' + n : ''}`);
+    const test = window.LHMonthly && LHMonthly.isTestGroup(g) && LHMonthly.weeklyDateOf(g, d)===d;
+    lines.push(`<li><b>${esc(r.ses.slot.s)} ${esc(g.em || '')} ${esc(g.name)}</b> – ${esc(r.lesson.title || 'Lesson')}${n ? ` <small>(${n} students)</small>` : ''}<br>
+      ${ks.length ? ks.map(k=>`<span class="tm-badge">${esc(DP_KINDS[k])}</span>`).join(' ') : '<small>Nothing from the extra material.</small>'}
+      ${own.map(it=>`<span class="tm-badge">✋ ${esc(it.t || 'print item')}${it.cp ? ' ×' + esc(it.cp) : ''}</span>`).join(' ')}
+      ${test ? '<br><small>📝 Weekly test today – print the named sheets with <b>🖨 Print sheets</b> on the lesson card.</small>' : ''}</li>`);
+  });
+  const titleOf = k => (EXTRA_BOOKS.find(b=>b.key===k) || {}).title || (k==='first-lessons' ? 'First lessons' : k);
+  const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'mDayPrint';
+  ov.innerHTML = `<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mDayPrintT">
+    <div class="modal-head"><h3 id="mDayPrintT">🖨 Print for ${esc(tmFmt(d))}</h3><button class="btn-icon" type="button" data-dp="x" aria-label="Close">✕</button></div>
+    <ul style="padding-left:18px;line-height:1.6">${lines.join('')}</ul>
+    <p class="hint">One print job per book, in timetable order, with the right number of copies for each group. Items marked ✋ are your own – print them yourself.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${Object.keys(jobs).map(k=>`<button type="button" class="btn" data-dp="${esc(k)}">🖨 Print ${esc(titleOf(k))} (${jobs[k].length} lesson${jobs[k].length>1?'s':''})</button>`).join('') || '<span class="hint">Nothing to print from the extra material.</span>'}
+      <button type="button" class="btn btn-outline" data-dp="x">Close</button></div></div>`;
+  document.body.appendChild(ov);
+  const close = () => ov.remove();
+  ov.addEventListener('click', e=>{ const b = e.target.closest('[data-dp]'); if (e.target===ov) return close(); if (!b) return;
+    if (b.dataset.dp==='x') return close();
+    const w = window.open(`${b.dataset.dp}/extra-material.html#print/${encodeURIComponent(jobs[b.dataset.dp].join(';'))}`, '_blank');
+    if (!w) toast('Allow pop-ups for the hub to print'); else { b.disabled = true; b.textContent = '✓ ' + b.textContent.replace(/^🖨 /, ''); } });
+  ov.addEventListener('keydown', e=>{ if (e.key==='Escape') close(); });
+  ov.querySelector('[data-dp]').focus();
 }
 
 /* ---------- events ---------- */
@@ -7196,6 +7253,10 @@ document.addEventListener('click', e=>{
     toast((v ? 'Extra vocabulary updated' : 'The extra vocabulary is already in the plan') + (mods.length ? ` · modules ${mods[0]}–${mods[mods.length-1]} get theirs when their lessons are added` : ''));
   }
   else if (a==='start'){ if (window.LHLesson) LHLesson.open(g, t.dataset.l); }
+  else if (a==='book-check'){ const u = 'https://hu.elt-eu.com/iwb/Pioneer-Pre-Intermediate-IWB-HTML-2023-12/MainMenu.html'; let w = null; try { w = window.open(u, 'lhBook'); } catch(e){}
+    try { sessionStorage.setItem('lhBookAt', u); } catch(e){}
+    toast(w ? 'Book opened – if you see the ELT-HU login page, sign in there now; both Pioneer books then work all day' : 'Allow pop-ups for the hub to open the book'); }
+  else if (a==='today-print') tmDayPrint(t.dataset.d);
   else if (a==='close') tmOpenClose(g, t.dataset.l);
   else if (a==='reopen'){ const L = tmL(g, t.dataset.l); if (!confirm('Reopen this lesson? Items already carried over to the next lesson stay there.')) return; delete L.closed; tmSave(); renderPlanner(); }
   else if (a==='cancel'){
@@ -8167,7 +8228,7 @@ function classPagePayload(c){
           ...(b.files||[]).filter(f=>f.url).map(f=>({t:f.name, u:f.url, k:f.kind}))],
     extra: bk && !px.practice ? {t:bk.title, u:`${key}/vocabulary.html`} : null,
     sections: order.filter(f=>groups[f]).map(f=>({k:f, label:sk(f).label, emoji:sk(f).emoji, items:groups[f]})),
-    route: cpRoute(c.id), exams: window.LHMonthly ? LHMonthly.scopeFor(c.id) : []};
+    route: cpRoute(c.id), exams: window.LHMonthly ? LHMonthly.scopeFor(c.id) : [], weekly: window.LHMonthly && LHMonthly.weeklyFor ? LHMonthly.weeklyFor(c.id) : null};
 }
 const cpOf = cid => (data.classPages||[]).find(x=>x.class_id===cid);
 const cpLink = code => appBase() ? appBase() + '#c=' + code + '&u=' + projectRef() : '';
@@ -8210,7 +8271,7 @@ async function startClassPage(code){
       <span class="cp-img">${it.p ? `<img src="${esc(it.p)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="cp-t">${esc(it.t)}</span></a>`;
   box.innerHTML = `<div class="cp-page">
     <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
-    ${window.LHMonthly ? LHMonthly.examsHTML(d) : ''}
+    ${window.LHMonthly ? (LHMonthly.weeklyHTML ? LHMonthly.weeklyHTML(d) : '') + LHMonthly.examsHTML(d) : ''}
     ${d.route && (d.route.now || (d.route.next||[]).length || (d.route.done||[]).length) ? (()=>{ const R = d.route, L = (x, cls, tag) => `<div class="cp-step ${cls}"><span class="cp-tag">${tag}</span><b>${esc(x.t)}</b><small>${esc(fmtDate(x.d))}</small>${(x.items||[]).map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`).join('')}${(x.hw||[]).length && cls!=='next' ? `<span class="cp-hw">📒 Workbook: ${esc(x.hw.join(' · ').replace(/^WB /, '').replace(/ · WB /g, ' · '))}</span>` : ''}</div>`;
       return `<section class="cp-sec cp-route"><h3>🧭 Our route</h3><div class="cp-steps">${(R.done||[]).map(x=>L(x,'done','✓ Done')).join('')}${R.now ? L(R.now,'now','▶ Now') : ''}${(R.next||[]).map(x=>L(x,'next','Next')).join('')}</div></section>`; })() : ''}
     ${(d.tests||[]).length ? `<section class="cp-sec cp-tests"><h3>📝 Tests to do now</h3>${d.tests.map(t=>`<a class="cp-test" href="#t=${esc(t.code)}&u=${esc(projectRef())}"><b>${esc(t.title)}</b><small>${esc(fmtDate(t.date))}</small><span>Start ➜</span></a>`).join('')}</section>` : ''}

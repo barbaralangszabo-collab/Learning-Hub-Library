@@ -356,10 +356,10 @@ function bingoCard(l, k){
   const pool = bingoPool(l), pick = shuffle(pool).slice(0, 16);
   return `<div class="bcard"><div class="t">BINGO · ${l.code} ${esc(l.title)} · card ${k}</div><table>${[0,1,2,3].map(r => `<tr>${pick.slice(r*4, r*4+4).map(w => `<td>${esc(headword(w))}</td>`).join('')}</tr>`).join('')}</table><div style="font-size:9pt;margin-top:2mm">Name: ____________________</div></div>`;
 }
-function doPrint(kind){
-  const l = cur, n = nStud(); let html = '';
+function printHTML(kind, l, n){ let html = '';
   if (kind === 'gws'){
-    const g = cur, items = shuffle(g.items, rng(g.id));
+    const g = l.gram ? l : lessons.find(x => x.gram && x.mod.n === l.mod.n); if (!g) return '';
+    const items = shuffle(g.items, rng(g.id));
     const ws = key => `<div class="pg"><h2>${key ? 'Answer key' : 'Grammar practice'}</h2><div class="sub">${esc(P.book)} · Module ${g.mod.n} · ${esc(g.title)}</div>${key ? '' : '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>'}
       <h4>Complete the sentences with the correct form of the verbs in brackets.</h4><ol style="line-height:2.1">${items.map(it => `<li>${key ? (it.two ? esc(it.s).replace(/___/, `<b><u>${esc(it.two[0])}</u></b>`).replace(/___/, `<b><u>${esc(it.two[1])}</u></b>`) : esc(it.s).replace(/___/, `<b><u>${esc(it.a[0])}</u></b>`)) : esc(it.s).replace(/___/g, '__________')}</li>`).join('')}</ol></div>`;
     html = Array(n).fill(ws(false)).join('') + ws(true);
@@ -380,10 +380,23 @@ function doPrint(kind){
     const t = l.exit ? `<div><b>About me · ${l.code}</b><br>Name: ____________________<br>${l.exit.map(q => esc(q) + '<br>__________________________________').join('<br>')}</div>` : `<div><b>Exit ticket · ${l.code} ${esc(l.title)}</b><br>Name: ____________________<br>3 new words I learnt today:<br>1. ____________________<br>2. ____________________<br>3. ____________________<br>My sentence with one of them:<br>__________________________________<br>__________________________________<br>Today was: 😀 🙂 😐</div>`;
     for (let i = 0; i < n; i += 4) html += `<div class="pg"><div class="tix">${Array(Math.min(4, n - i)).fill(t).join('')}</div></div>`;
   }
-  $('print').innerHTML = html;
-  setTimeout(() => window.print(), 50);
+  return html;
+}
+function doPrint(kind){ $('print').innerHTML = printHTML(kind, cur, nStud()); setTimeout(() => window.print(), 50); }
+/* one print job for a whole day (the hub's planner: 🖨 Print for the day): #print/<lesson>:<kinds>@<students>;… */
+function batchPrint(){
+  if (!/^print\//.test(decodeURIComponent(location.hash.slice(1)))) return;
+  let html = '';
+  decodeURIComponent(location.hash.slice(1)).slice(6).split(';').forEach(p => {
+    const [id, rest = ''] = p.split(':'), [ks = '', nn] = rest.split('@'), l = lessons.find(x => x.id === id); if (!l) return;
+    const n = Math.max(1, Math.min(40, parseInt(nn) || nStud()));
+    ks.split(',').filter(Boolean).forEach(k => { if (['bingo','cards'].includes(k) && typeof bingoPool === 'function' && bingoPool(l).length < 16) return; html += printHTML(k, l, n); });
+  });
+  $('print').innerHTML = html || '<div class="pg"><p>Nothing to print.</p></div>';
+  setTimeout(() => window.print(), 600);
 }
 render();
+batchPrint();
 if (wantPlan() && cur.plan) openPlan(0);
 
 /* ---------- display window for the projector (#<lesson>/show), driven by the hub's lesson screen ---------- */

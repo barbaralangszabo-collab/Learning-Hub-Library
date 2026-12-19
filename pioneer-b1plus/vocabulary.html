@@ -155,6 +155,13 @@ $('tLearn').onclick = () => setMode('learn'); $('tPrac').onclick = () => setMode
 $('back').onclick = () => { view = 'lessons'; $('rules').classList.add('hidden'); $('tLearn').classList.remove('hidden'); menu(); };
 document.addEventListener('keydown', e => { if ($('app').classList.contains('hidden') || e.target === $('inp')) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === ' ' && mode === 'learn'){ e.preventDefault(); $('flip').click(); } });
 menu();
+/* deep link from the class page: vocabulary.html#4a opens lesson 4a (a practice lesson #4ap opens its book lesson, #4r the module) */
+function deep(){
+  const id = decodeURIComponent(location.hash.slice(1)).split('/')[0]; if (!id) return;
+  const r = /^(\d+)r$/.exec(id); if (r){ const m = P.modules.find(x => x.n == r[1]); if (m){ mod = m; view = 'lessons'; menu(); } return; }
+  for (const m of P.modules){ const l = m.lessons.find(x => x.id === id || x.id + 'p' === id); if (l){ mod = m; view = 'lessons'; start(`${l.code} · ${l.title}${l.pages ? ' (pp. ' + l.pages + ')' : ''}`, l.words); return; } }
+}
+deep(); addEventListener('hashchange', deep);
 </script>
 </body>
 </html>
