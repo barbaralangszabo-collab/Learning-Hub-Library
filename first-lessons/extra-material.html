@@ -57,6 +57,7 @@ body.show header,body.show .wrap,body.show footer{display:none!important}
 .pv .st b{color:var(--ink)}.pv .st .mn{font-weight:800;color:var(--mint-d)}
 .pv .st.now{background:#fff;border-color:var(--mint-d);color:var(--ink);font-size:1.75rem;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 .pv .st.done{opacity:.45}
+body.embed{overflow:hidden}body.embed>*:not(#proj){visibility:hidden}
 .stp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .stp button{border:1px solid var(--mint-d);background:#fff;color:var(--mint-d);border-radius:999px;padding:5px 12px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
 .stp button:hover{background:var(--mint-d);color:#fff}
@@ -440,6 +441,16 @@ function batchPrint(){
 render();
 batchPrint();
 if (wantPlan() && cur.plan) openPlan(0);
+/* #<lesson>/game/<kind>[/<from>-<to>] opens one game straight away – the hub's lesson screen shows it inside the lesson flow */
+const GAME_ROUTE = /\/game\/([a-z]+)(?:\/(\d+)-(\d+))?$/.exec(decodeURIComponent(location.hash));
+if (GAME_ROUTE){
+  const inHub = window.parent !== window;
+  if (inHub) document.body.classList.add('embed');
+  openStepGame(GAME_ROUTE[1], GAME_ROUTE[2] ? {d:`sentences ${GAME_ROUTE[2]}–${GAME_ROUTE[3]}`} : null);
+  const close0 = closeGame;
+  closeGame = function(){ close0(); if (inHub) try { parent.postMessage({lh:'close-game'}, location.origin); } catch(e){} };
+  $('pClose').onclick = closeGame;
+}
 
 /* ---------- display window for the projector (#<lesson>/show), driven by the hub's lesson screen ---------- */
 const SHOW = /\/show$/.test(decodeURIComponent(location.hash));

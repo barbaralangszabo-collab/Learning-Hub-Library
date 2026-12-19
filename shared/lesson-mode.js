@@ -66,6 +66,8 @@
 #lm .chip{border:1.5px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:4px 12px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
 #lm .chip.bk{background:#0f766e;color:#fff}#lm .chip.wb{border-color:#b45309;color:#92400e;cursor:default}
 #lm .opt{margin-left:auto;font-size:.8rem;font-weight:800;color:#b45309;background:#fef3c7;border-radius:999px;padding:2px 10px;white-space:nowrap}
+#lm #lmGame{position:fixed;inset:0;z-index:10;background:#0b2a26}#lm #lmGame iframe{width:100%;height:100%;border:0;display:block}
+#lm .prt{display:flex;flex-direction:column;gap:6px}#lm .prt .chip{text-decoration:none;text-align:left}#lm .prt .chip.all{background:#0f766e;color:#fff;border-color:#0f766e}
 #lm .lmprev{background:#eef7ff;border:1.5px solid #9cc7ee;border-radius:14px;padding:8px 14px;color:#123a5e}#lm .lmprev .pv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}#lm .lmprev .pv>span:first-child{font-weight:700;flex:1;min-width:180px}
 #lm .lmtip{background:#fff7e6;border:1.5px solid #f5c26b;color:#7c4a03;border-radius:14px;padding:8px 14px;font-weight:600}#lm .lmtip.test{background:#fde8e8;border-color:#f19999;color:#8a1c1c}#lm .chip.rm{border-style:dashed;color:#5b6b67;border-color:#a7c4bd;cursor:default;font-weight:600}
 #lm .side{overflow:auto;display:flex;flex-direction:column;gap:12px}#lm .box{background:#fff;border-radius:16px;padding:12px 14px}
@@ -88,6 +90,7 @@
     $$('lmBlank').onclick = () => post({cmd:'blank'});
     document.addEventListener('keydown', e => {
       if (!shown || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+      if ($$('lmGame')){ if (e.key === 'Escape') closeInline(); return; }   /* a game is open on top of the flow */
       if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); go(LM.i + 1); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(LM.i - 1); }
       else if (e.key === ' '){ e.preventDefault(); toggle(); }
@@ -137,6 +140,34 @@
     try { const L = tmL(LM.g.id, LM.lesson.id); if (all.length) L.left = all; else delete L.left; tmSave(); } catch(e){}
     return all.length;
   }
+  /* a game right here, on top of the lesson flow (no display window needed – e.g. the projector mirrors the laptop) */
+  function openInline(kind, range){
+    if (!LM.key){ toast('This lesson has no extra material'); return; }
+    closeInline();
+    const box = document.createElement('div'); box.id = 'lmGame';
+    box.innerHTML = `<iframe title="Game" allow="fullscreen" src="${LM.key}/extra-material.html#${encodeURIComponent(LM.lid)}/game/${kind}${range ? '/' + range[0] + '-' + range[1] : ''}"></iframe>`;
+    $$('lm').appendChild(box);
+    try { box.querySelector('iframe').focus(); } catch(e){}
+  }
+  function closeInline(){ const b = $$('lmGame'); if (b) b.remove(); }
+  window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.lh === 'close-game') closeInline(); });
+  /* 🖨 the lesson's printables, from the lesson flow: one print job each (or all), copies for the group */
+  const PR_KINDS = {plan:'📝 Lesson plan (1 copy)', ws:'📄 Worksheet + key', gws:'✏️ Grammar worksheet + key', speak:'💬 Speaking cards', exit:'🎟️ Exit tickets', bingo:'🎱 Bingo cards', cards:'✂️ Explain-it cards'};
+  function printBox(){
+    const d = LM.d; if (!LM.key || !d || !plan().length) return '';
+    let n = 0; try { n = tmCount(LM.g) || 0; } catch(e){}
+    let need = []; try { need = typeof dpKindsOf === 'function' ? dpKindsOf(plan()) : []; } catch(e){}
+    const many = (d.l.words || []).length >= 16;
+    const all = ['ws', ...(d.mod && d.mod.grammar ? ['gws'] : []), 'speak', 'exit', ...(many ? ['bingo', 'cards'] : [])];
+    const order = [...need.filter(k => all.includes(k)), ...all.filter(k => !need.includes(k))];
+    const url = list => `${LM.key}/extra-material.html#print/${encodeURIComponent(LM.lid + ':' + list.join(',') + (n ? '@' + n : ''))}`;
+    const a = (k, cls = '') => `<a class="chip ${cls}" href="${url([k])}" target="_blank" rel="noopener">${PR_KINDS[k] || k}${need.includes(k) ? ' ★' : ''}</a>`;
+    const want = need.filter(k => all.includes(k));
+    return `<div class="box"><h3>🖨 Print${n ? ` · ${n} students` : ''}</h3><div class="prt">
+      ${want.length ? `<a class="chip all" href="${url(want)}" target="_blank" rel="noopener">🖨 Everything for today ★</a>` : ''}
+      ${order.map(k => a(k)).join('')}${a('plan')}</div>
+      ${want.length ? '<p style="margin:6px 0 0;font-size:.8rem;color:#5b6b67">★ = used in this lesson plan</p>' : ''}</div>`;
+  }
   function toggle(){ LM.run = !LM.run; draw(); sendStep(); }
   function tick(){ if (!shown || !LM || !LM.run) return; LM.left--; const el = $$('lmTm'); if (el) paintTimer(el); }
   function paintTimer(el){ const s = Math.abs(LM.left); el.textContent = (LM.left < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('up', LM.left < 0); }
@@ -177,6 +208,7 @@
         <div class="row"><button class="btn btn-outline btn-sm" type="button" id="lmPrev">◀</button><button class="btn btn-sm" type="button" id="lmRun">${LM.run ? '⏸ Pause' : '▶ Start'}</button><button class="btn btn-outline btn-sm" type="button" id="lmNext">▶▶ Next step</button></div>
         <p style="margin:8px 0 0;font-size:.85rem;color:#5b6b67;text-align:center">← → steps · Space timer · the class sees the step and the timer</p></div>` : ''}
       ${d && d.l.pages ? `<div class="box"><h3>📖 Student's Book</h3><p style="margin:0">${d.l.kind === 'practice' ? 'Practice lesson – the book is not needed.' : 'pp. ' + esc2(d.l.pages)}</p></div>` : ''}
+      ${printBox()}
       <div class="box"><h3>Today</h3><ul>${other.map(i => `<li><label><input type="checkbox" data-lmdone="${i.id}" ${L.done[i.id] ? 'checked' : ''}> ${(kinds[i.k] || {em:'•'}).em} ${i.url ? `<a href="${esc2(i.url)}" target="_blank" rel="noopener">${esc2(i.t || i.url)}</a>` : esc2(i.t)}</label></li>`).join('') || '<li>–</li>'}</ul></div>
       <div class="box"><h3>📒 Homework</h3><ul>${wb.map(i => `<li>${esc2(i.t)}</li>`).join('') || '<li>No workbook exercises on this lesson.</li>'}</ul></div>
       <div class="box"><h3>Next lesson</h3><p style="margin:0">${LM.next ? esc2(LM.next.lesson.title || '') + (LM.next.ses ? ' · ' + tmFmt(LM.next.ses.date) : '') : '–'}</p></div>
@@ -191,12 +223,12 @@
       if (si !== LM.i) go(si);
       const x = plan()[si], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : '');
       const msg = k === 'gquiz' && gram ? {cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null} : {cmd:'game', kind:k};
-      if (LM.here) post(msg); else { openShow(); setTimeout(() => post(msg), 2200); } });
+      if (LM.here){ post(msg); toast('On the projector (display window)'); } else openInline(k, msg.range); });
     document.querySelectorAll('[data-lmdone]').forEach(c => c.onchange = () => { const L2 = tmL(g.id, l.id); if (c.checked) L2.done[c.dataset.lmdone] = 1; else delete L2.done[c.dataset.lmdone]; tmSave(); });
     $$('lmHwOk') && ($$('lmHwOk').onclick = () => { try { tmL(g.id, l.id).hwChecked = 1; tmSave(); } catch(e){} draw(); });
     $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});
   }
-  function exit(){ shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function' && (view === 'planner' || view === 'today')) renderPlanner(); }
+  function exit(){ closeInline(); shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function' && (view === 'planner' || view === 'today')) renderPlanner(); }
   window.LHLesson = {open, IWB};
 })();
