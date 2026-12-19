@@ -7,13 +7,14 @@
    Step 1 (this file): new weekly test from the bank → check the draft → save → print test sheets / key.
    Step 2 (shared/paper-results.js): scan the answer sheets, results, corrected copies, Kréta list. */
 (function(){
-  const BOOK = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint'};
-  const BOOK_TITLE = {'pioneer-b1plus':'Pioneer B1+', 'pioneer-preint':'Pioneer Pre-Intermediate'};
+  const BOOK = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint', '12k':'matura-12k'};
+  const BOOK_TITLE = {'pioneer-b1plus':'Pioneer B1+', 'pioneer-preint':'Pioneer Pre-Intermediate', 'matura-12k':'12K Matura'};
   /* 20 questions: 8K Red ≈ 9 vocabulary + 2 prepositions/phrasal verbs + 7 grammar + 2 review;
      8K Yellow ≈ 6 vocabulary + 4 harder B1 words + 2 prepositions + 6 grammar + 2 review.
      Missing parts (e.g. no grammar that week, nothing to review yet) are filled from the week's other questions. */
   const MIX = {'pioneer-b1plus': {vocab:9, b1:0, prep:2, grammar:7, review:2},
-               'pioneer-preint': {vocab:6, b1:4, prep:2, grammar:6, review:2}};
+               'pioneer-preint': {vocab:6, b1:4, prep:2, grammar:6, review:2},
+               'matura-12k': {vocab:10, b1:0, prep:2, grammar:6, review:2}};   /* 12K: the previous week's unit, test on Tuesday */
   const CAT_LABEL = {vocab:'vocabulary', b1:'B1 word', prep:'preposition', grammar:'grammar', review:'review'};
   const N = 20;
 

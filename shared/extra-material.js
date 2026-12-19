@@ -1,12 +1,12 @@
 /* Extra-material page engine, shared by pioneer-b1plus/, pioneer-preint/ and first-lessons/ extra-material.html.
    Each page sets window.XM = {book, iwb, first, title} and loads its data files before this script. */
-const XM = window.XM || {}, BOOK = XM.book, P = window.EXTRA[BOOK], FIRST = !!XM.first;
+const XM = window.XM || {}, BOOK = XM.book, P = window.EXTRA[BOOK], FIRST = !!XM.first, ML = P.modLabel || 'Module';
 document.title = P.book + ' Extra Material';
 const ppOf = l => (FIRST && l.level) || (l.pages ? 'pp. ' + l.pages : 'lesson ' + l.code);
 document.getElementById('bookTitle').textContent = XM.title || ('📘 ' + P.book + ' · Extra Material'); document.getElementById('footName').textContent = P.book + ' Extra Material';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const lessons = P.modules.flatMap(m => [...m.lessons.map(l => ({...l, mod:m})), ...(m.grammar ? [{...m.grammar, gram:true, code:'Module ' + m.n + ' grammar ·', pages:'', mod:m}] : [])]);
+const lessons = P.modules.flatMap(m => [...m.lessons.map(l => ({...l, mod:m})), ...(m.grammar ? [{...m.grammar, gram:true, code:ML + ' ' + m.n + ' grammar ·', pages:'', mod:m}] : [])]);
 const hashId = () => decodeURIComponent(location.hash.slice(1)).split('/')[0], wantPlan = () => /\/plan$/.test(decodeURIComponent(location.hash));   /* #6a-1/show = display window for the projector */   /* #6a-1/plan opens the plan full size */
 let cur = lessons.find(l => l.id === hashId()) || lessons[0];
 addEventListener('hashchange', () => { const l = lessons.find(x => x.id === hashId()); if (l){ cur = l; render(); if (wantPlan()) openPlan(0); } });
@@ -48,17 +48,20 @@ function render(){
     ['bingo','🎱 Bingo cards',`${n} different cards (2 per page)`, Math.ceil(n / 2)],
     ['cards','✂️ Explain-it cards',`${groups} set${groups>1?'s':''} (1 per group of 4)`, groups * 2],
     ['speak','💬 Speaking cards',`${pairs} set${pairs>1?'s':''} (1 per pair)`, pairs],
-    ['exit', l.exit ? '🎟️ About me cards' : '🎟️ Exit tickets',`${n} ${l.exit ? 'cards' : 'tickets'} (4 per page)`, Math.ceil(n / 4)]].filter(p => bingoPool(l).length >= 16 || !['bingo','cards'].includes(p[0]));
+    ['exit', l.exit ? '🎟️ About me cards' : '🎟️ Exit tickets',`${n} ${l.exit ? 'cards' : 'tickets'} (4 per page)`, Math.ceil(n / 4)],
+    ...(l.roles ? [['roles','🎭 Role-play cards',`${pairs} set${pairs>1?'s':''} (1 per pair: candidate + examiner)`, pairs]] : [])].filter(p => bingoPool(l).length >= 16 || !['bingo','cards'].includes(p[0]));
   $('main').innerHTML = `
   <section><div class="lt"><h2>${l.kind==='review' ? '' : l.code + ' · '}${esc(l.title)}</h2><span class="pages">${FIRST ? esc(ppOf(l)) : l.kind==='review' ? 'End of Module ' + esc(l.code) : (l.kind==='practice' ? 'Practice · coursebook ' : 'Coursebook ') + ppOf(l)}</span></div><p class="topic">${esc(l.topic)}</p></section>
-  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📽 Show on the projector</button></h3><table class="plan">${l.plan.map((p, k) => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}${stepBtns(l, p, k, games.map(g => g[0]))}</td></tr>`).join('')}</table></section>
+  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📽 Show on the projector</button></h3><table class="plan">${l.plan.map((p, k) => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}${stepBtns(l, p, k, [...games.map(g => g[0]), ...(l.task ? ['task'] : [])])}</td></tr>`).join('')}</table></section>
   <section><h3>🎬 Games to project</h3><div class="grid">${games.map(g => `<button type="button" class="tile" data-game="${g[0]}"><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div></section>
   <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid">${prints.map(p => `<button type="button" class="tile" data-print="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span><br><span class="n">${p[3]} page${p[3]>1?'s':''}</span></button>`).join('')}</div></section>
+  ${l.task ? `<section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">✍️ Writing task <button class="btn" type="button" data-game="task">📽 Project the task</button></h3><p class="topic" style="white-space:pre-line;margin:0">${esc(l.task)}</p></section>` : ''}
+  ${l.roles ? `<section><h3>🎭 Role plays (print the cards above)</h3>${l.roles.map((r, k) => `<p class="topic" style="margin:0 0 10px"><b>${k + 1}. ${esc(r.t)}</b><br>Candidate: ${r.c.map(esc).join(' · ')}<br><i>Examiner: ${esc(r.x)}</i></p>`).join('')}</section>` : ''}
   <section><h3>Words in this lesson (${l.words.length})</h3>${keyList(l).length ? `<p class="topic" style="margin:0 0 10px">★ = the ${keyWords(l).length} key words – the class games (flash cards, Quiz Show, Hot seat, Mystery Word) use only these. The full list is in the Extra Practice app.</p>` : ''}<ul class="words">${l.words.map(w => `<li>${keyList(l).includes(w.e) ? '★ ' : ''}<b>${esc(w.e)}</b> – <i>${esc(w.h)}</i></li>`).join('')}</ul></section>`;
 }
 function renderGrammar(){
   const g = cur, n = nStud();
-  $('main').innerHTML = `<section><div class="lt"><h2>Module ${g.mod.n} grammar</h2><span class="pages">${esc(g.title)}</span></div></section>
+  $('main').innerHTML = `<section><div class="lt"><h2>${ML} ${g.mod.n} grammar</h2><span class="pages">${esc(g.title)}</span></div></section>
   <section><h3>Rules in a nutshell</h3><ul>${g.rules.map(r => `<li style="margin:6px 0">${esc(r)}</li>`).join('')}</ul></section>
   <section><h3>🎬 Game to project</h3><div class="grid"><button type="button" class="tile" data-game="gquiz"><b>🏆 Grammar Quiz Show</b><span>Team A vs Team B: choose the right verb form.</span></button></div></section>
   <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid"><button type="button" class="tile" data-print="gws"><b>📄 Grammar worksheet + key</b><span>${n} student copies + 1 key</span><br><span class="n">${n + 1} pages</span></button></div></section>
@@ -82,13 +85,14 @@ function openGame(kind){
   const l = cur, words = shuffle(l.words ? (kind === 'caller' ? l.words : keyWords(l)) : l.items);
   G = {kind, i:0, words};
   if (kind === 'gquiz') G.words = shuffle(cur.items);
-  $('pTitle').textContent = {gquiz:'Grammar Quiz Show', flash:'Flash cards', quiz:'Quiz Show', explain:'Hot seat', mystery:'Mystery Word', sort:'Collocation Sort', caller:'Bingo caller'}[kind] + ' · ' + l.code + ' ' + l.title;
+  $('pTitle').textContent = {task:'Writing task', gquiz:'Grammar Quiz Show', flash:'Flash cards', quiz:'Quiz Show', explain:'Hot seat', mystery:'Mystery Word', sort:'Collocation Sort', caller:'Bingo caller'}[kind] + ' · ' + l.code + ' ' + l.title;
   $('proj').classList.add('on'); drawGame();
 }
 function drawGame(){
   if (G && G.kind === 'plan'){ drawPlan(); return; }
   const g = G, w = g.words[g.i % g.words.length], B = $('pBody'), X = $('pExtra');
   X.innerHTML = '';
+  if (g.kind === 'task'){ B.innerHTML = `<div class="mid" style="text-align:left;white-space:pre-line;max-width:1100px;margin:0 auto;line-height:1.5">${esc(cur.task || '')}</div>`; return; }
   if (g.kind === 'flash'){
     X.textContent = `${g.i % g.words.length + 1} / ${g.words.length}`;
     B.innerHTML = `<div class="big">${esc(headword(w))}</div><div id="back" style="visibility:${g.show?'visible':'hidden'}"><p class="mid hu">${esc(w.h)}</p><p class="mid sent">${esc(w.x)}</p></div>
@@ -166,7 +170,7 @@ function drawGame(){
 }
 function endTurn(){ clearInterval(G.t); G.running = false; G.left = 60; team.turn = team.turn === 'A' ? 'B' : 'A'; G.i++; drawGame(); }
 /* ▶ each plan step opens its own projector material, so you go down the list as the lesson follows */
-const STEP_GAMES = [[/Grammar Quiz Show/i,'gquiz'],[/Flash cards/i,'flash'],[/(?<!Grammar )Quiz Show/i,'quiz'],[/Hot seat/i,'explain'],[/Collocation Sort/i,'sort'],[/Mystery Word/i,'mystery'],[/bingo/i,'caller']];
+const STEP_GAMES = [[/Project the task|Writing Task \d/i,'task'],[/Grammar Quiz Show/i,'gquiz'],[/Flash cards/i,'flash'],[/(?<!Grammar )Quiz Show/i,'quiz'],[/Hot seat/i,'explain'],[/Collocation Sort/i,'sort'],[/Mystery Word/i,'mystery'],[/bingo/i,'caller']];
 const STEP_IWB = XM.iwb || '';
 const gramOf = l => l.gram ? l : lessons.find(x => x.gram && x.mod && l.mod && x.mod.n === l.mod.n) || null;
 function stepGamesOf(l, p, have){
@@ -210,7 +214,7 @@ document.addEventListener('keydown', e => {
   if (G.kind === 'flash' && e.key === 'ArrowLeft'){ G.show = false; G.i = Math.max(0, G.i - 1); drawGame(); }
 });
 /* ---------- the lesson plan, full size on screen (📺) – steps, timer, games ---------- */
-const GAME_NAMES = {flash:'🃏 Flash cards', quiz:'🏆 Quiz Show', explain:'🔥 Hot seat', mystery:'🔍 Mystery Word', sort:'🧩 Collocation Sort', caller:'🎱 Bingo caller', gquiz:'✏️ Grammar Quiz Show'};
+const GAME_NAMES = {task:'✍️ Writing task', flash:'🃏 Flash cards', quiz:'🏆 Quiz Show', explain:'🔥 Hot seat', mystery:'🔍 Mystery Word', sort:'🧩 Collocation Sort', caller:'🎱 Bingo caller', gquiz:'✏️ Grammar Quiz Show'};
 let PV = null;
 function openPlan(step){
   const l = cur; if (!l.plan) return;
@@ -266,8 +270,8 @@ function printHTML(kind, l, n){ let html = '';
   if (kind === 'gws'){
     const g = l.gram ? l : lessons.find(x => x.gram && x.mod.n === l.mod.n); if (!g) return '';
     const items = shuffle(g.items, rng(g.id));
-    const ws = key => `<div class="pg"><h2>${key ? 'Answer key' : 'Grammar practice'}</h2><div class="sub">${esc(P.book)} · Module ${g.mod.n} · ${esc(g.title)}</div>${key ? '' : '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>'}
-      <h4>Complete the sentences with the correct form of the verbs in brackets.</h4><ol style="line-height:2.1">${items.map(it => `<li>${key ? (it.two ? esc(it.s).replace(/___/, `<b><u>${esc(it.two[0])}</u></b>`).replace(/___/, `<b><u>${esc(it.two[1])}</u></b>`) : esc(it.s).replace(/___/, `<b><u>${esc(it.a[0])}</u></b>`)) : esc(it.s).replace(/___/g, '__________')}</li>`).join('')}</ol></div>`;
+    const ws = key => `<div class="pg"><h2>${key ? 'Answer key' : 'Grammar practice'}</h2><div class="sub">${esc(P.book)} · ${ML} ${g.mod.n} · ${esc(g.title)}</div>${key ? '' : '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>'}
+      <h4>${esc(g.ins || 'Complete the sentences with the correct form of the verbs in brackets.')}</h4><ol style="line-height:2.1">${items.map(it => `<li>${key ? (it.two ? esc(it.s).replace(/___/, `<b><u>${esc(it.two[0])}</u></b>`).replace(/___/, `<b><u>${esc(it.two[1])}</u></b>`) : esc(it.s).replace(/___/, `<b><u>${esc(it.a[0])}</u></b>`)) : esc(it.s).replace(/___/g, '__________')}</li>`).join('')}</ol></div>`;
     html = Array(n).fill(ws(false)).join('') + ws(true);
   } else if (kind === 'plan'){
     html = `<div class="pg">${head('Lesson plan – 45 minutes', l, false)}<p><b>Topic:</b> ${esc(l.topic)}</p><table class="plan" style="font-size:11pt">${l.plan.map(p => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}</td></tr>`).join('')}</table>
@@ -282,6 +286,9 @@ function printHTML(kind, l, n){ let html = '';
   } else if (kind === 'speak'){
     const g = Math.ceil(n / 2);
     for (let s = 1; s <= g; s++) html += `<div class="pg"><div class="set">Speaking cards · ${l.code} · set ${s} of ${g}</div><div class="cut q">${l.questions.map(q => `<div>${esc(q)}<small>${l.code} ${esc(l.title)}</small></div>`).join('')}</div></div>`;
+  } else if (kind === 'roles'){
+    const g = Math.ceil(n / 2), card = (r, k, who) => `<div><b>${who === 'c' ? '🧑‍🎓 Candidate' : '🧑‍🏫 Examiner'} · Role play ${k + 1}: ${esc(r.t)}</b><br>${who === 'c' ? '<ul style="margin:6px 0 0 18px;padding:0">' + r.c.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : esc(r.x)}<small>${l.code} ${esc(l.title)}</small></div>`;
+    if (l.roles) for (let s = 1; s <= g; s++) html += `<div class="pg"><div class="set">Role-play cards · ${l.code} · set ${s} of ${g} · cut along the lines</div><div class="cut q roles">${l.roles.map((r, k) => card(r, k, 'c') + card(r, k, 'x')).join('')}</div></div>`;
   } else if (kind === 'exit'){
     const t = l.exit ? `<div><b>About me · ${l.code}</b><br>Name: ____________________<br>${l.exit.map(q => esc(q) + '<br>__________________________________').join('<br>')}</div>` : `<div><b>Exit ticket · ${l.code} ${esc(l.title)}</b><br>Name: ____________________<br>3 new words I learnt today:<br>1. ____________________<br>2. ____________________<br>3. ____________________<br>My sentence with one of them:<br>__________________________________<br>__________________________________<br>Today was: 😀 🙂 😐</div>`;
     for (let i = 0; i < n; i += 4) html += `<div class="pg"><div class="tix">${Array(Math.min(4, n - i)).fill(t).join('')}</div></div>`;

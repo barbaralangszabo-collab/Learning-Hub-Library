@@ -113,6 +113,8 @@ body.embed{overflow:hidden}body.embed>*:not(#proj){visibility:hidden}
 .cut div{border-right:1px dashed #888;border-bottom:1px dashed #888;height:31mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3mm;font-size:16pt;font-weight:800}
 .cut div small{font-size:9pt;font-weight:600;color:#666;margin-top:1mm}
 .cut.q div{font-size:12.5pt;font-weight:700;height:45mm}
+.cut.roles div{height:auto;min-height:62mm;align-items:flex-start;justify-content:flex-start;text-align:left;font-size:11pt;font-weight:600;line-height:1.45}
+.cut.roles div small{align-self:flex-end;margin-top:auto}
 .tix{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,125mm);border-top:1px dashed #888;border-left:1px dashed #888}
 .tix div{border-right:1px dashed #888;border-bottom:1px dashed #888;padding:5mm;font-size:11pt;line-height:2.1}
 .set{font-size:9pt;color:#666;text-align:right;margin-bottom:2mm}
