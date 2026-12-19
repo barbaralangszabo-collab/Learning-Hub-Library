@@ -1248,7 +1248,11 @@ body.ct-flag::after{content:"";position:fixed;inset:0;border:8px solid #f59e0b;p
 .st-score{font-family:var(--ui);font-size:1.15rem;background:var(--surface);border:1.5px solid var(--mint);border-radius:18px;padding:14px 16px;margin:0 0 12px}
 /* ---------- AKG colleagues: library and tests only, read-only ---------- */
 body.colleague-mode #tabs .tab:not(#tab-library):not(#tab-tests):not(#tab-myclasses){display:none!important}
-#tab-myclasses{display:none!important}
+body:not(.colleague-mode) #tab-myclasses{display:none!important}
+.my-tests{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px;background:var(--surface)}
+.my-tests h4{margin:0 0 8px}
+.my-tests .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.my-tests textarea{width:100%;min-height:140px;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
 .class-tile.new-tile{border-style:dashed;align-items:center;justify-content:center;color:var(--teal-ink);font-weight:700;flex-direction:row}
 .my-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
 .my-head h3{margin:0;font-size:1.5rem;flex:1}
@@ -1782,7 +1786,7 @@ body:not(.mode-akg) #tab-today,body:not(.mode-akg) #tab-colleagues{display:none!
   <section class="view" id="view-today" hidden><div id="todayBody"></div></section>
   <section class="view" id="view-colleagues" hidden>
     <div class="hero"><div class="page-head"><h2>👥 AKG colleagues</h2></div>
-      <p class="note-box">This is separate from your classes: nothing about your students, planner or class pages is shared here. Colleagues log in on this page and see <b>the coursebooks' extra material</b> (lesson plans, games, worksheets) and <b>your tests</b>.</p></div>
+      <p class="note-box">This is separate from your classes: nothing about your students, planner or class pages is shared here. Colleagues log in on this page and see <b>the coursebooks' extra material</b> (lesson plans, games, worksheets) and <b>your tests</b>. In <b>My classes</b> they can print and 👁️ scan <b>weekly paper tests for their own classes</b> from your Pioneer question banks (they can read the banks, never change them, and never see your tests, results or students).</p></div>
     <div id="colleaguesBody"></div></section>
   <section class="view" id="view-planner" hidden>
     <div class="hero">
@@ -4097,8 +4101,8 @@ function go(v){
   if ((hubMode!=='akg' || ROLE!=='owner') && v==='planner') v = hubMode==='akg' ? 'classes' : 'students';
   if ((hubMode!=='akg' || ROLE!=='owner') && v==='today') v = hubMode==='akg' ? 'classes' : 'library';
   if (ROLE!=='owner' && v==='colleagues') v = 'library';
-  if (ROLE==='colleague' && !['library','tests'].includes(v)) v = 'library';
-  if (v==='myclasses') v = 'library';
+  if (ROLE==='colleague' && !['library','tests','myclasses'].includes(v)) v = 'library';
+  if (v==='myclasses' && ROLE!=='colleague') v = 'library';
   if (v!=='library' && selecting){ selecting = false; selected = new Set(); updateSelBar(); }
   view = v;
   if ($('remBanner')) $('remBanner').hidden = !reminders().length || v==='diary' || hubMode==='akg';
@@ -6214,7 +6218,10 @@ try { const m = localStorage.getItem('lh_mode'); if (m==='akg' || m==='private')
 const akgData = () => { const a = HUBSET.akg && typeof HUBSET.akg==='object' ? HUBSET.akg : {}; a.students = a.students || {}; a.links = a.links || {}; HUBSET.akg = a; return a; };
 const classOf = s => akgData().students[s.id] || '';
 const privateStudents = () => sortStudents().filter(s=>!classOf(s));
-const classMembers = cid => sortStudents().filter(s=>classOf(s)===cid);
+/* a colleague's own class (My classes) keeps its student list in the class row: [{id, name}] */
+const classMembers = cid => { const mc = (data.myClasses||[]).find(x=>x.id===cid);
+  if (mc) return (mc.students||[]).slice().sort((a, b)=>String(a.name).localeCompare(String(b.name), 'hu', {sensitivity:'base'}));
+  return sortStudents().filter(s=>classOf(s)===cid); };
 const classLinkIds = cid => (akgData().links[cid] || []).filter(id=>data.links.some(l=>l.id===id));
 const classFolderOf = l => CLASS_FOLDER_OF[l.subcategory] || l.subcategory || 'general';
 async function saveAkg(){
@@ -7449,11 +7456,13 @@ function tdGuideHTML(){
 function scanTest(){
   const PT = window.LHPaperTests; if (!PT || PT._state.ready!==true) return null;
   const t = today(), from = tmAddDays(t, -14);
-  return PT._state.tests.filter(x=>x.kind==='weekly' && x.test_date <= t && x.test_date >= from).sort((a, b)=>String(b.test_date).localeCompare(String(a.test_date)))[0] || null;
+  const mine = ROLE==='colleague' ? new Set((data.myClasses||[]).map(c=>c.id)) : new Set(AKG_CLASSES.map(c=>c.id));
+  return PT._state.tests.filter(x=>x.kind==='weekly' && mine.has(x.class_id) && x.test_date <= t && x.test_date >= from).sort((a, b)=>String(b.test_date).localeCompare(String(a.test_date)))[0] || null;
 }
 function updateScanFab(){
   const f = $('scanFab'); if (!f) return;
-  const ok = ROLE==='owner' && hubMode==='akg' && ['today','classes'].includes(view) && !document.body.classList.contains('student-mode') && !document.querySelector('.overlay:not([hidden])');
+  const ok = ((ROLE==='owner' && hubMode==='akg' && ['today','classes'].includes(view)) || (ROLE==='colleague' && view==='myclasses'))
+    && !document.body.classList.contains('student-mode') && !document.querySelector('.overlay:not([hidden])');
   const t = ok ? scanTest() : null;
   f.classList.toggle('show', !!t);
   if (t){ f.dataset.id = t.id; f.title = 'Scan the answer sheets – ' + (t.title || '') + ' (' + fmtDate(t.test_date) + ')'; }
@@ -7605,7 +7614,7 @@ async function loadColleagues(){
 function colleaguesHTML(){
   if (ROLE!=='owner') return '';
   return `<section class="class-panel colleagues"><h3>👥 AKG colleagues</h3>
-    <p class="hint" style="margin:0">Colleagues see your link library, the coursebooks' extra material and your tests – never your classes, students or planner.</p>
+    <p class="hint" style="margin:0">Colleagues see your link library, the coursebooks' extra material and your tests, and make weekly paper tests for their own classes – never your classes, students, results or planner.</p>
     ${colleaguesReady ? `${(data.colleagues||[]).map(c=>`<div class="row-c"><span><b>${esc(c.name||'')}</b> · ${esc(c.email)}</span>
         <button type="button" class="btn-icon del" data-action="col-del" data-id="${esc(c.email)}" aria-label="Remove ${esc(c.name||c.email)}" title="Remove">${icon('trash')}</button></div>`).join('') || '<p class="hint" style="margin:0">No colleagues yet.</p>'}
       <form id="colForm"><input id="colName" placeholder="Name" required autocomplete="off"><input id="colEmail" type="email" placeholder="Their email (the one they log in with)" required autocomplete="off">
@@ -7684,9 +7693,35 @@ let myReady = false, myOpen = null, exMy = null;
 async function loadMyClasses(){
   data.myClasses = []; myReady = false;
   try { const r = await sb.from('hub_colleague_classes').select('*').order('created_at'); if (!r.error){ myReady = true; data.myClasses = r.data || []; } } catch(e){}
+  myBooks();
+}
+/* weekly paper tests in a colleague's class: the class's Pioneer book tells the test maker which question bank to use */
+function myBooks(){ try { (data.myClasses||[]).forEach(c=>{ if (window.LHPaperTests){ if (c.book) LHPaperTests.BOOK[c.id] = c.book; else delete LHPaperTests.BOOK[c.id]; } }); } catch(e){} }
+let myStuEdit = false;
+function myTestsHTML(c){
+  const hasCols = 'book' in c && 'students' in c, books = EXTRA_BOOKS.filter(b=>/^pioneer-/.test(b.key)), n = (c.students||[]).length;
+  if (!hasCols) return `<section class="my-tests"><h4>📝 Weekly paper tests</h4><p class="warn" style="margin:0">Weekly paper tests for your classes are not switched on yet – ask Barbara to run <b>hub-paper-tests-colleagues.sql</b> in Supabase.</p></section>`;
+  return `<section class="my-tests"><h4>📝 Weekly paper tests – print, then 👁️ scan with your phone</h4>
+    <div class="row"><label>Coursebook <select data-action="my-book">${['<option value="">– no paper tests –</option>', ...books.map(b=>`<option value="${esc(b.key)}" ${c.book===b.key ? 'selected' : ''}>${esc(b.title)}</option>`)].join('')}</select></label>
+      <span class="hint">${n ? plural(n, 'student') : 'No students yet'}</span>
+      <button type="button" class="btn btn-outline btn-sm" data-action="my-stu">${n ? '✏️ Edit the class list' : '📋 Paste the class list'}</button></div>
+    ${myStuEdit ? `<div><textarea id="myStuText" placeholder="One name per line (copy the list from Kréta)">${esc((c.students||[]).map(s=>s.name).join('\n'))}</textarea>
+      <div class="row"><button type="button" class="btn btn-primary btn-sm" data-action="my-stu-save">Save the class list</button><button type="button" class="btn btn-outline btn-sm" data-action="my-stu">Cancel</button>
+      <span class="hint">The names are printed on the answer sheets. Only you can see them.</span></div></div>` : ''}
+    ${c.book ? (n ? (typeof paperTestsHTML==='function' ? paperTestsHTML({id:c.id, title:c.name}) : '') : '<p class="hint" style="margin:0">Add the class list first – every student gets a named answer sheet.</p>') : '<p class="hint" style="margin:0">Choose the coursebook: the questions come from Barbara’s Pioneer question banks (20 multiple-choice questions, about 15 minutes, versions A and B).</p>'}
+  </section>`;
+}
+async function myStuSave(){
+  const c = (data.myClasses||[]).find(x=>x.id===myOpen); if (!c) return;
+  const old = new Map((c.students||[]).map(s=>[s.name.toLowerCase(), s.id]));
+  const names = [...new Set(($('myStuText').value || '').split(/\n/).map(x=>x.replace(/^\s*\d+[.)]\s*/, '').replace(/\s+/g, ' ').trim()).filter(x=>x.length > 1))];
+  const students = names.map(n=>({id: old.get(n.toLowerCase()) || uid('cs'), name:n}));
+  try { await saveMyRow({...c, students}); } catch(e){ return; }
+  myStuEdit = false; renderMyClasses(); toast(`${c.name}: ${plural(students.length, 'student')}`);
 }
 const myLinks = c => (c.links||[]).map(id=>data.links.find(l=>l.id===id)).filter(Boolean);
 function renderMyClasses(){
+  myBooks();
   $('myWarn').hidden = myReady;
   const cs = data.myClasses || [];
   if (!cs.some(c=>c.id===myOpen)) myOpen = cs.length ? cs[0].id : null;
@@ -7710,13 +7745,16 @@ function renderMyClasses(){
   $('myDetail').innerHTML = `<div class="my-head"><h3>🏫 ${esc(c.name)}${c.level ? ` <small class="hint">· ${esc(c.level)}</small>` : ''}</h3>
       <button type="button" class="btn btn-outline btn-sm" data-action="my-rename">${icon('edit')}Rename</button>
       <button type="button" class="btn-icon del" data-action="my-delete" title="Delete this class" aria-label="Delete ${esc(c.name)}">${icon('trash')}</button></div>
+    ${myTestsHTML(c)}
     <div class="class-mats">${show.map(band).join('')}</div>`;
+  try { updateScanFab(); } catch(e){}
 }
 async function saveMyRow(row){
   const r = await sb.from('hub_colleague_classes').upsert(row).select().single();
   if (r.error){ toast('Could not save the class: ' + (r.error.message||'')); throw r.error; }
   data.myClasses = (data.myClasses||[]).filter(x=>x.id!==r.data.id).concat([r.data]);
   data.myClasses.sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||'')));
+  myBooks();
   return r.data;
 }
 async function newMyClass(){
@@ -7771,6 +7809,14 @@ document.addEventListener('click', e=>{
   else if (a==='my-delete') deleteMyClass();
   else if (a==='my-add') openMyMaterial(t.dataset.skill);
   else if (a==='my-del-mat') removeMyMaterial(t.dataset.id);
+  else if (a==='my-stu'){ myStuEdit = !myStuEdit; renderMyClasses(); if (myStuEdit) $('myStuText')?.focus(); }
+  else if (a==='my-stu-save') myStuSave();
+});
+document.addEventListener('change', async e=>{
+  const t = e.target; if (!t.matches || !t.matches('[data-action="my-book"]') || ROLE!=='colleague') return;
+  const c = (data.myClasses||[]).find(x=>x.id===myOpen); if (!c) return;
+  try { await saveMyRow({...c, book:t.value}); } catch(err){ return; }
+  renderMyClasses();
 });
 
 /* ================= tests ================= */

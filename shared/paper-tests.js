@@ -19,9 +19,11 @@
 
   const S = {ready:null, loading:false, tests:[], results:[], bank:{}, bankLoading:{}, form:null, keyOpen:null};
   const $ = id => document.getElementById(id);
-  const owner = () => typeof ROLE==='undefined' || !ROLE || ROLE==='owner';
-  const clsOf = cid => AKG_CLASSES.find(c=>c.id===cid) || {id:cid, title:cid};
-  const rerender = () => { if (typeof renderClasses==='function' && typeof hubMode!=='undefined' && hubMode==='akg') renderClasses();
+  const colleague = () => typeof ROLE!=='undefined' && ROLE==='colleague';
+  const owner = () => typeof ROLE==='undefined' || !ROLE || ROLE==='owner' || ROLE==='colleague';   /* colleagues: weekly tests of their own classes (RLS: hub-paper-tests-colleagues.sql) */
+  const clsOf = cid => AKG_CLASSES.find(c=>c.id===cid) || (()=>{ const m = (typeof data!=='undefined' && data.myClasses || []).find(c=>c.id===cid); return m ? {id:cid, title:m.name} : {id:cid, title:cid}; })();
+  const rerender = () => { if (typeof ROLE!=='undefined' && ROLE==='colleague'){ if (typeof renderMyClasses==='function' && typeof view!=='undefined' && view==='myclasses') renderMyClasses(); return; }
+    if (typeof renderClasses==='function' && typeof hubMode!=='undefined' && hubMode==='akg') renderClasses();
     if (typeof renderPlanner==='function' && typeof TM!=='undefined' && TM && document.getElementById('plannerBody')) renderPlanner(); };
   const shuffle = (a, rnd=Math.random) => { a = a.slice(); for (let i=a.length-1; i>0; i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
   const newId = () => { const a = new Uint8Array(7); crypto.getRandomValues(a); return 'w' + Array.from(a, b=>'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join(''); };
@@ -285,8 +287,8 @@
     if (S.form && S.form.cid===c.id) loadBank(book);
     const rows = testsOf(c.id).filter(t=>t.kind==='weekly').sort((a, b)=>String(b.test_date).localeCompare(String(a.test_date)));
     return `<section class="coursebook ct pt"><div class="cb-head"><h3>🗒 Weekly tests – ${esc(c.title)}</h3>
-        ${S.form && S.form.cid===c.id ? '' : `<button type="button" class="btn btn-outline btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}Make one by hand</button>`}</div>
-      <p class="hint" style="margin:0 0 6px"><b>You don’t need to make them:</b> each test is made two days before the test day from the lessons you finished, and you print, scan and copy it to Kréta from the lesson on <b>☀️ Today</b>. Here you find all of them with their results.</p>
+        ${S.form && S.form.cid===c.id ? '' : colleague() ? `<button type="button" class="btn btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}New weekly test</button>` : `<button type="button" class="btn btn-outline btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}Make one by hand</button>`}</div>
+      ${colleague() ? `<p class="hint" style="margin:0 0 6px"><b>New weekly test</b> → tick the lessons you taught → Make the test → Save → 🖨 Print test sheets. After the test: <b>👁️ Scan</b> the answer sheets with your phone → 📊 Results → 📋 Kréta list.</p>` : `<p class="hint" style="margin:0 0 6px"><b>You don’t need to make them:</b> each test is made two days before the test day from the lessons you finished, and you print, scan and copy it to Kréta from the lesson on <b>☀️ Today</b>. Here you find all of them with their results.</p>`}
       <p class="hint" style="margin:0 0 10px">20 multiple-choice questions on paper (${esc(BOOK_TITLE[book])}), about 15 minutes. Versions A and B have the same questions in a different order; every answer sheet carries the student's name and a QR code. Phones in the box.</p>
       ${S.form && S.form.cid===c.id ? formHTML(c, book) : ''}
       ${rows.length ? `<div class="ct-list">${rows.map(rowHTML).join('')}</div>` : (S.form && S.form.cid===c.id ? '' : '<p class="band-empty">No weekly tests yet.</p>')}
@@ -298,7 +300,7 @@
     const b = e.target.closest('[data-pt]'); if (!b) return;
     const a = b.dataset.pt, id = b.dataset.id;
     if (a==='new'){
-      const cid = typeof akgClass!=='undefined' ? akgClass : '', book = BOOK[cid]; if (!book) return;
+      const cid = typeof ROLE!=='undefined' && ROLE==='colleague' ? (typeof myOpen!=='undefined' ? myOpen : '') : typeof akgClass!=='undefined' ? akgClass : '', book = BOOK[cid]; if (!book) return;
       const date = today(), covers = S.bank[book] ? plannerCovers(cid, date, book) : [];
       S.form = {cid, date, title:'', covers, fromPlanner: covers.length > 0, draft:null, auto: !S.bank[book]};
       loadBank(book); rerender();
