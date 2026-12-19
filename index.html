@@ -1649,7 +1649,6 @@ body:not(.mode-akg) #tab-today,body:not(.mode-akg) #tab-colleagues{display:none!
   <button class="tab" role="tab" id="tab-students" aria-selected="false" data-action="go" data-view="students"><span class="em" aria-hidden="true">🎓</span>Students <span class="sr">(<span id="c-stds">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-classes" aria-selected="false" data-action="go" data-view="classes"><span class="em" aria-hidden="true">🏫</span>Classes</button>
   <button class="tab" role="tab" id="tab-colleagues" aria-selected="false" data-action="go" data-view="colleagues"><span class="em" aria-hidden="true">👥</span>Colleagues</button>
-  <button class="tab" role="tab" id="tab-planner" aria-selected="false" data-action="go" data-view="planner"><span class="em" aria-hidden="true">📆</span>Lesson planner</button>
   <button class="tab" role="tab" id="tab-tests" aria-selected="false" data-action="go" data-view="tests"><span class="em" aria-hidden="true">📝</span>Tests</button>
   <button class="tab" role="tab" id="tab-myclasses" aria-selected="false" data-action="go" data-view="myclasses"><span class="em" aria-hidden="true">🏫</span>My classes</button>
   <button class="tab" role="tab" id="tab-diary" aria-selected="false" data-action="go" data-view="diary"><span class="em" aria-hidden="true">📆</span>Diary <span class="badge-n" id="c-rem" hidden>0</span></button>
@@ -1793,20 +1792,6 @@ body:not(.mode-akg) #tab-today,body:not(.mode-akg) #tab-colleagues{display:none!
     <div class="hero"><div class="page-head"><h2>👥 AKG colleagues</h2></div>
       <p class="note-box">This is separate from your classes: nothing about your students, planner or class pages is shared here. Colleagues log in on this page and see <b>the coursebooks' extra material</b> (lesson plans, games, worksheets) and <b>your tests</b>. In <b>My classes</b> they can print and 👁️ scan <b>weekly paper tests for their own classes</b> from your Pioneer question banks (they can read the banks, never change them, and never see your tests, results or students).</p></div>
     <div id="colleaguesBody"></div></section>
-  <section class="view" id="view-planner" hidden>
-    <div class="hero">
-      <div class="page-head"><h2>📅 Lesson planner</h2></div>
-      <p class="note-box">Your AKG groups' lessons, card by card, on the dates of the timetable. Only you can see this. Each lesson: <b>▶ Start</b> in class, <b>✓ Finish</b> afterwards (homework, next lesson and class page follow by themselves). Anything else is under <b>⋯</b> – e.g. a cancelled lesson moves everything on by one. For the day itself, use <b>☀️ Today</b>.</p>
-    </div>
-    <p class="warn" id="tmWarn" hidden>Run <b>akg-lesson-planner.sql</b> once in Supabase (SQL Editor → New query → paste → Run), then reload. Until then the planner is kept only on this computer.</p>
-    <div class="tm-tabs" id="tmTabs" role="group" aria-label="Planner views">
-      <button type="button" class="chip all" data-tm-tab="week" aria-pressed="true">🗓️ This week</button>
-      <button type="button" class="chip all" data-tm-tab="groups" aria-pressed="false">👥 Groups</button>
-      <button type="button" class="chip all" data-tm-tab="plans" aria-pressed="false">📚 Plans</button>
-      <button type="button" class="chip all" data-tm-tab="settings" aria-pressed="false">⏰ Timetable &amp; days off</button>
-    </div>
-    <div id="plannerBody"></div>
-  </section>
 
   <!-- COMPOSITIONS INBOX -->
   <section class="view" id="view-compositions" hidden>
@@ -4096,12 +4081,12 @@ document.addEventListener('input', e=>{ if (e.target.id==='lStart') lessonFormCh
 document.addEventListener('submit', e=>{ if (e.target.id==='lessonForm') saveLesson(e); });
 
 /* ================= navigation ================= */
-const VIEWS = ['today','colleagues','library','hubs','students','classes','planner','tests','myclasses','diary','compositions','folder','sales','lessons'];
+const VIEWS = ['today','colleagues','library','hubs','students','classes','tests','myclasses','diary','compositions','folder','sales','lessons'];
 function go(v){
   applyMode(); updateBackupBanner(); try { updateCounts(); } catch(e){}
   if (hubMode==='akg' && AKG_HIDDEN_VIEWS.includes(v)) v = 'classes';
   if (hubMode!=='akg' && v==='classes') v = 'students';
-  if ((hubMode!=='akg' || ROLE!=='owner') && v==='planner') v = hubMode==='akg' ? 'classes' : 'students';
+  if (v==='planner'){ tdMode = 'week'; v = 'today'; }   /* the week view lives on ☀️ Today, each class's plan in 🏫 Classes */
   if ((hubMode!=='akg' || ROLE!=='owner') && v==='today') v = hubMode==='akg' ? 'classes' : 'library';
   if (ROLE!=='owner' && v==='colleagues') v = 'library';
   if (ROLE==='colleague' && !['library','tests','myclasses'].includes(v)) v = 'library';
@@ -4117,7 +4102,6 @@ function go(v){
   if (v==='hubs') renderHubs();
   if (v==='students') renderStudents();
   if (v==='classes') renderClasses();
-  if (v==='planner') renderPlanner();
   if (v==='today') renderToday();
   if (v==='colleagues') $('colleaguesBody').innerHTML = colleaguesHTML();
   if (v==='tests') renderTests();
@@ -6278,7 +6262,7 @@ function renderClasses(){
   const TABS = [['lessons','📘 Lessons'],['tests','📝 Tests'],['students','🎓 Students'],['page','🌐 Class page']];
   if (!TABS.some(x=>x[0]===clsTab)) clsTab = 'lessons';
   const part = {
-    lessons: () => courseBookHTML(c) + `<div class="class-cols one">
+    lessons: () => `<div id="clsPlan">${clsPlanHTML()}</div>` + courseBookHTML(c) + `<div class="class-cols one">
     <div class="class-mats">${show.map(band).join('')}</div>
   </div>`,
     tests: () => (typeof paperTestsHTML==='function' ? paperTestsHTML(c) : '') + (window.LHMonthly ? LHMonthly.sectionHTML(c) : '')
@@ -6877,8 +6861,7 @@ async function tmLoad(){
   if (tmPlanLinks(TM)) tmSave();
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
   tmLoading = false;
-  if (view==='planner') renderPlanner();
-  if (view==='today') renderToday();
+  renderPlanner();
   cpSyncPlanned();
   tmPracticePlans();
 }
@@ -6982,7 +6965,7 @@ function tmPracticePlans(){
   });
   tmPlanLinks(TM);
   TM.practicePlan = 1; tmSave();
-  if (view==='planner') renderPlanner();
+  renderPlanner();
   toast('Lesson planner: 8K plans rebuilt – book lesson, practice lesson, module review and test for every module');
 }
 /* the Pioneer module a planner lesson belongs to (extra-material link, workbook part or title such as "5a …") */
@@ -7061,13 +7044,11 @@ function tmStatus(g, row){
 }
 
 /* ---------- rendering ---------- */
+/* the planner has no page of its own: ☀️ Today (day / week / school year) and 🏫 Classes → 📘 Lessons show it */
 function renderPlanner(){
-  if (typeof view!=='undefined' && view==='today' && TM) renderToday();   /* the Today screen shows the same lessons */
-  const box = $('plannerBody'); if (!box) return;
-  if (!TM){ box.innerHTML = '<p class="band-empty">Loading…</p>'; tmLoad(); return; }
-  $('tmWarn').hidden = tmReady;
-  document.querySelectorAll('#tmTabs [data-tm-tab]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tmTab===tmTab));
-  box.innerHTML = tmTab==='week' ? tmWeekHTML() : tmTab==='groups' ? tmGroupsHTML() : tmTab==='plans' ? tmPlansHTML() : tmSettingsHTML();
+  if (typeof view==='undefined') return;
+  if (view==='today') renderToday();
+  else if (view==='classes' && clsTab==='lessons'){ const b = $('clsPlan'); if (b) b.innerHTML = clsPlanHTML(); }
 }
 function tmItemLi(g, lesson, it, opts={}){
   const L = tmL(g.id, lesson.id), k = TM_KINDS[it.k] || TM_KINDS.plan, done = !!L.done[it.id];
@@ -7175,21 +7156,8 @@ function tmWeekHTML(){
       <button type="button" class="btn btn-outline btn-sm" data-tm="today-print" data-d="${esc(days.includes(today()) ? today() : days[0])}" title="Everything to print for the day's lessons, in timetable order">🖨 Print for the day</button></div>
     <div class="tm-week">${days.map(dayHTML).join('')}</div>`;
 }
-function tmGroupsHTML(){
-  const g = tmG(tmGroup) || TM.groups[0]; tmGroup = g.id;
-  const tl = tmTimeline(g), t = today(), st = tmS(g.id), p = tmP(g.plan);
-  const nextIdx = tl.rows.findIndex(r=>!tmL(g.id, r.lesson.id).closed);
-  const chips = TM.groups.map(x=>`<button type="button" class="chip all" data-tm="group" data-g="${x.id}" aria-pressed="${x.id===g.id}"><span class="grp-em" aria-hidden="true">${x.em}</span> ${esc(x.name)}</button>`).join('');
-  const closed = tl.rows.filter(r=>tmL(g.id, r.lesson.id).closed).length;
-  return `<div class="tm-chips">${chips}</div>
-    <p class="tm-sum">Plan: <b>${esc(p ? p.title : '–')}</b> · ${tl.rows.length} lessons planned · ${closed} closed · ${tmCount(g) || '?'} students
-      ${nextIdx>=0 ? ` · next: <b>${esc(tl.rows[nextIdx].lesson.title || 'Lesson '+(nextIdx+1))}</b>${tl.rows[nextIdx].ses ? ' on ' + esc(tmFmt(tl.rows[nextIdx].ses.date)) : ''}` : ''}</p>
-    ${st.skip.length ? `<p class="tm-sum">Cancelled lessons: ${st.skip.map(k=>`<span class="tm-badge">${esc(tmFmt(k.slice(0,10)))} <button type="button" class="linkish" data-tm="uncancel" data-g="${g.id}" data-k="${esc(k)}" title="Undo">undo</button></span>`).join(' ')}</p>` : ''}
-    <div class="tm-list">${tl.rows.length ? tl.rows.map(r=>tmCardHTML(g, r)).join('') : `<p class="band-empty">This plan has no lessons yet. <button type="button" class="linkish" data-tm="tab" data-t="plans">Add lessons to the plan</button></p>`}</div>
-    ${tl.spare.length ? `<p class="tm-sum">${tl.spare.length} more dates until ${esc(fmtDate(TM_END))} have no lesson yet (next: ${esc(tmFmt(tl.spare[0].date))}).</p>` : ''}`;
-}
-function tmPlansHTML(){
-  const p = tmP(tmPlan) || TM.plans[0]; tmPlan = p.id;
+function tmPlansHTML(pid){
+  const p = tmP(pid || tmPlan) || TM.plans[0]; tmPlan = p.id;
   const users = TM.groups.filter(g=>g.plan===p.id).map(g=>g.em+' '+esc(g.name)).join(', ') || 'no group yet';
   const chips = TM.plans.map(x=>`<button type="button" class="chip all" data-tm="plan" data-p="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.title)}</button>`).join('');
   const books = (typeof EXTRA_BOOKS!=='undefined' ? EXTRA_BOOKS : []);
@@ -7200,7 +7168,7 @@ function tmPlansHTML(){
       <button type="button" class="btn btn-outline btn-sm" data-tm="edit-lesson" data-p="${p.id}" data-l="${l.id}">Edit</button>
       <button type="button" class="btn-icon" data-tm="dup" data-l="${l.id}" aria-label="Duplicate" title="Duplicate">⧉</button>
       <button type="button" class="btn-icon del" data-tm="del-lesson" data-l="${l.id}" aria-label="Delete" title="Delete">${icon('trash')}</button></span></li>`;
-  return `<div class="tm-chips">${chips}<button type="button" class="btn btn-outline btn-sm" data-tm="new-plan">${icon('plus')}New plan</button></div>
+  return `${pid ? '' : `<div class="tm-chips">${chips}<button type="button" class="btn btn-outline btn-sm" data-tm="new-plan">${icon('plus')}New plan</button></div>`}
     <p class="tm-sum">Used by: ${users}. Changing a lesson here changes it for every group on this plan; each group keeps its own progress.
       <button type="button" class="linkish" data-tm="rename-plan" data-p="${p.id}">Rename plan</button></p>
     <ol class="tm-plan">${p.lessons.map(li).join('')}</ol>
@@ -7209,22 +7177,52 @@ function tmPlansHTML(){
       <button type="button" class="btn btn-outline btn-sm" data-tm="import-book" data-p="${p.id}">Add the coursebook's extra-material lessons</button>` : ''}
       ${TM.groups.some(g=>g.plan===p.id && tmBookOf(g)==='pioneer-preint') ? `<button type="button" class="btn btn-outline btn-sm" data-tm="px-vocab" data-p="${p.id}" title="B1 vocabulary chapters and Topic Checks for each Pioneer Pre-Intermediate module">📗 Add harder vocabulary (B1)</button>` : ''}</div>`;
 }
-function tmSettingsHTML(){
+/* ⚙️ one class's settings (Classes → 📘 Lessons) */
+function tmGroupSetHTML(g){
+  return `<div class="tm-set"><div class="tm-setg">
+      <div class="field"><label>Name in the planner</label><input data-tm-f="name" data-g="${g.id}" value="${esc(g.name)}"></div>
+      <div class="field"><label>Lesson plan</label><select data-tm-f="plan" data-g="${g.id}">${TM.plans.map(p=>`<option value="${p.id}" ${p.id===g.plan?'selected':''}>${esc(p.title)}</option>`).join('')}</select></div>
+      <div class="field"><label>Students (for printing)</label><input type="number" min="0" data-tm-f="n" data-g="${g.id}" value="${tmCount(g) || ''}" placeholder="${g.cls && classMembers(g.cls).length ? classMembers(g.cls).length : 'e.g. 16'}"></div>
+      ${window.LHMonthly && LHMonthly.isTestGroup(g) ? `<div class="field"><label>Weekly test day</label><select data-tm-f="testDay" data-g="${g.id}">${[1,2,3,4,5].map(d=>`<option value="${d}" ${d===(+g.testDay||5)?'selected':''}>${TM_DAYS[d]}</option>`).join('')}</select></div>` : ''}
+      <div class="field"><label>Last lesson (empty = end of the school year)</label><input type="date" data-tm-f="end" data-g="${g.id}" value="${esc(g.end || '')}"></div>
+    </div></div>`;
+}
+/* ⚙️ the school year (☀️ Today → School year): timetable of every class, first teaching day, days off */
+function tmYearHTML(){
   const slotTxt = g => g.slots.map(s=>`${TM_DAYS[s.d]} ${s.s}-${s.e}${s.r ? ' '+s.r : ''}`).join('\n');
-  return `<h3 class="section-title">Groups &amp; timetable</h3>
+  return `<h3 class="section-title">Timetable</h3>
+    <p class="tm-sum">One line per lesson: day, start–end, room (e.g. <i>Mon 08:20-09:05 402</i>). Class settings (students, test day, plan) are in 🏫 Classes → 📘 Lessons.</p>
     <div class="tm-set">${TM.groups.map(g=>`<div class="tm-setg">
-      <div class="field"><label>Group</label><input data-tm-f="name" data-g="${g.id}" value="${esc(g.name)}"></div>
-      <div class="field"><label>Plan</label><select data-tm-f="plan" data-g="${g.id}">${TM.plans.map(p=>`<option value="${p.id}" ${p.id===g.plan?'selected':''}>${esc(p.title)}</option>`).join('')}</select></div>
-      <div class="field"><label>Students (for printing)</label><input type="number" min="0" data-tm-f="n" data-g="${g.id}" value="${tmCount(g) || ''}" placeholder="${g.cls && classMembers(g.cls).length ? classMembers(g.cls).length+' in the class' : 'number'}"></div>
-      ${window.LHMonthly && LHMonthly.isTestGroup(g) ? `<div class="field"><label>Weekly test day</label><select data-tm-f="testDay" data-g="${g.id}">${[1,2,3,4,5].map(d=>`<option value="${d}" ${d===(+g.testDay||5)?'selected':''}>${['','Monday','Tuesday','Wednesday','Thursday','Friday'][d]}</option>`).join('')}</select><small class="hint">The planner shows “📝 Weekly test” on this day (or the last lesson before it that week).</small></div>` : ''}
-      <div class="field"><label>Lessons (one per line: day start-end room)</label><textarea rows="5" data-tm-f="slots" data-g="${g.id}">${esc(slotTxt(g))}</textarea></div>
+      <div class="field"><label><span class="grp-em" aria-hidden="true">${g.em}</span> ${esc(g.name)}</label><textarea rows="5" data-tm-f="slots" data-g="${g.id}">${esc(slotTxt(g))}</textarea></div>
     </div>`).join('')}</div>
     <div class="field" style="max-width:260px"><label for="tmStart">First teaching day</label><input type="date" id="tmStart" data-tm-f="start" value="${esc(TM.start)}"></div>
     <h3 class="section-title">Days off</h3>
-    <p class="tm-sum">No lesson on these days for any group – lessons move on to the next date. Add school breaks and any other day without teaching.</p>
-    <ul class="tm-offlist">${[...TM.off].sort((a,b)=>a.d<b.d?-1:1).map(o=>`<li>${esc(tmFmt(o.d))} – ${esc(o.t||'')} <button type="button" class="btn-icon del" data-tm="del-off" data-d="${esc(o.d)}" aria-label="Remove">${icon('trash')}</button></li>`).join('')}</ul>
+    <p class="tm-sum">No lesson on these days for any class – lessons move on to the next date. Add school breaks, project weeks and any other day without teaching.</p>
+    <ul class="tm-offlist">${[...TM.off].sort((a,b)=>a.d<b.d?-1:1).map(o=>`<li>${esc(tmFmt(o.d))} – ${esc(o.t||'')} <button type="button" class="btn-icon del" data-tm="del-off" data-d="${esc(o.d)}" aria-label="Remove">${icon('trash')}</button></li>`).join('') || '<li>No days off yet.</li>'}</ul>
     <div class="tm-acts"><input type="date" id="tmOffFrom" aria-label="From"><input type="date" id="tmOffTo" aria-label="To (optional)"><input id="tmOffT" placeholder="e.g. Spring break" aria-label="Name">
       <button type="button" class="btn btn-sm" data-tm="add-off">${icon('plus')}Add day(s) off</button></div>`;
+}
+/* 📘 one class's lessons (Classes → Lessons): next lessons open, finished and later ones folded, plan editor and settings folded */
+function clsPlanHTML(){
+  if (!TM){ tmLoad(); return '<p class="band-empty">Loading the lessons…</p>'; }
+  const g = TM.groups.find(x=>x.cls===akgClass);
+  if (!g) return '<p class="hint">This class has no lessons in the planner yet.</p>';
+  tmGroup = g.id;
+  const tl = tmTimeline(g), st = tmS(g.id), p = tmP(g.plan);
+  const done = tl.rows.filter(r=>tmL(g.id, r.lesson.id).closed), open = tl.rows.filter(r=>!tmL(g.id, r.lesson.id).closed);
+  const soon = open.slice(0, 4), later = open.slice(4), nx = soon[0];
+  return `<section class="cls-plan">
+    ${tmReady ? '' : '<p class="warn">Run <b>akg-lesson-planner.sql</b> once in Supabase, then reload. Until then the lessons are kept only on this computer.</p>'}
+    <h3 class="section-title">📘 Lessons${p ? ' – ' + esc(p.title) : ''}</h3>
+    <p class="tm-sum">${tl.rows.length} lessons planned · ${done.length} finished · ${tmCount(g) || '?'} students${nx ? ` · next: <b>${esc(nx.lesson.title || 'Lesson ' + (nx.i+1))}</b>${nx.ses ? ' on ' + esc(tmFmt(nx.ses.date)) : ''}` : ''}</p>
+    ${st.skip.length ? `<p class="tm-sum">Cancelled lessons: ${st.skip.map(k=>`<span class="tm-badge">${esc(tmFmt(k.slice(0,10)))} <button type="button" class="linkish" data-tm="uncancel" data-g="${g.id}" data-k="${esc(k)}" title="Undo">undo</button></span>`).join(' ')}</p>` : ''}
+    ${done.length ? `<details class="cls-fold" data-clsfold="done" ${clsFold.done ? 'open' : ''}><summary>✓ Finished lessons (${done.length})</summary><div class="tm-list">${done.map(r=>tmCardHTML(g, r)).join('')}</div></details>` : ''}
+    ${soon.length ? `<div class="tm-list">${soon.map(r=>tmCardHTML(g, r)).join('')}</div>` : `<p class="band-empty">${tl.rows.length ? 'Every lesson of the plan is finished.' : 'The plan has no lessons yet.'} Add lessons under ✏️ Edit the lesson plan.</p>`}
+    ${later.length ? `<details class="cls-fold" data-clsfold="later" ${clsFold.later ? 'open' : ''}><summary>Later lessons (${later.length})</summary><div class="tm-list">${later.map(r=>tmCardHTML(g, r)).join('')}</div></details>` : ''}
+    ${tl.spare.length ? `<p class="tm-sum">${tl.spare.length} more dates until ${esc(fmtDate(g.end || TM_END))} have no lesson yet (next: ${esc(tmFmt(tl.spare[0].date))}).</p>` : ''}
+    <details class="cls-fold" data-clsfold="edit" ${clsFold.edit ? 'open' : ''}><summary>✏️ Edit the lesson plan – add, move or delete lessons</summary>${tmPlansHTML(g.plan)}</details>
+    <details class="cls-fold" data-clsfold="set" ${clsFold.set ? 'open' : ''}><summary>⚙️ Class settings – students, weekly test day, last lesson</summary>${tmGroupSetHTML(g)}</details>
+  </section>`;
 }
 
 /* ---------- lesson editor ---------- */
@@ -7374,6 +7372,7 @@ function tmDayPrint(d, tries = 0){
    Morning: 🔑 book sign-in, 🖨 print for today. In class: ▶ Start, ✓ Finish. Test days: the weekly test is made
    by itself two days before (from the lessons you finished), so the lesson shows 🖨 Print sheets, 👁️ Scan, 📋 Kréta. */
 const tdAuto = {};
+let tdMode = 'day';
 let tdGuideOpen = false;
 function tdRowsOn(d){
   const rows = [];
@@ -7473,7 +7472,8 @@ function tdGuideHTML(){
       <li>A week before the monthly test it shows up here: <b>✏️ Check the draft</b>, <b>🖨 Print papers</b>, after the test <b>📊 Points</b> → Kréta.</li>
       <li>No monthly test planned for a while? <b>➕ Make the draft</b> appears here.</li></ol>
     <h4>🗓 Now and then</h4><ol>
-      <li><b>📆 Lesson planner</b> – the whole week, days off, timetable. <b>🏫 Classes</b> – students, test results, the class page link.</li></ol>
+      <li><b>🗓 Week</b> (top of Today) – the whole week, cancelled lessons, printing for any day. <b>⚙️ School year</b> – timetable and days off, once a term.</li>
+      <li><b>🏫 Classes</b> – everything about one class: 📘 its lessons and plan, 📝 tests, 🎓 students, 🌐 class page.</li></ol>
   </details>`;
 }
 /* 👁️ the scanner: the latest weekly test of the last two weeks (a sheet of another test is saved to its own test by its QR code) */
@@ -7540,19 +7540,25 @@ function tdTomorrowHTML(d, rows){
       <div class="td-tools"><button type="button" class="btn" data-tm="today-print" data-d="${esc(d2)}">🖨 Print for ${esc(tmFmt(d2))}</button></div></div>
     <div class="td-list">${tdRowsOn(d2).map(x=>tdLessonHTML(x.g, x.r)).join('')}</div>`;
 }
+function tdModesHTML(){
+  return `<div class="cls-tabs td-modes" role="group" aria-label="Today views">${[['day','☀️ Day'],['week','🗓 Week'],['year','⚙️ School year']].map(([k, l])=>`<button type="button" class="chip all" data-tm="td-mode" data-m="${k}" aria-pressed="${tdMode===k}">${l}</button>`).join('')}</div>`;
+}
 function renderToday(){
   const box = $('todayBody'); if (!box) return;
   if (!TM){ box.innerHTML = '<p class="band-empty">Loading your lessons…</p>'; tmLoad(); return; }
+  const warn = tmReady ? '' : '<p class="warn">Run <b>akg-lesson-planner.sql</b> once in Supabase (SQL Editor → New query → paste → Run), then reload. Until then the planner is kept only on this computer.</p>';
+  if (tdMode==='week'){ box.innerHTML = tdModesHTML() + warn + tmWeekHTML(); updateScanFab(); return; }
+  if (tdMode==='year'){ box.innerHTML = tdModesHTML() + warn + tmYearHTML(); return; }
   const d = tdDay(), rows = tdRowsOn(d), t = today();
   tdAutoWeekly();
   const head = d===t ? 'Today' : 'Next lessons';
   const off = (TM.off.find(o=>o.d===t) || {}).t;
-  box.innerHTML = `<div class="td-head"><h2>☀️ ${head}<small>${esc(new Date(d+'T12:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}))}${d!==t ? ` · no lessons today${off ? ' (' + esc(off) + ')' : ''}` : ''}</small></h2>
+  box.innerHTML = tdModesHTML() + warn + `<div class="td-head"><h2>☀️ ${head}<small>${esc(new Date(d+'T12:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}))}${d!==t ? ` · no lessons today${off ? ' (' + esc(off) + ')' : ''}` : ''}</small></h2>
       <div class="td-tools">
         ${(()=>{ const st = scanTest(); return st ? `<button type="button" class="btn ${st.test_date===t ? 'btn-primary' : 'btn-outline'} td-scan" data-pr="scan" data-id="${esc(st.id)}" title="${esc(st.title || '')} – ${esc(fmtDate(st.test_date))}">👁️ Scan answer sheets</button>` : ''; })()}
         ${tdReadyHTML(d)}
         <button type="button" class="btn" data-tm="today-print" data-d="${esc(d)}">🖨 Print for ${d===t ? 'today' : esc(tmFmt(d))}</button>
-        <button type="button" class="btn btn-outline" data-action="go" data-view="planner">📆 This week</button></div></div>
+</div></div>
     ${rows.length ? `<div class="td-list">${rows.map(x=>tdLessonHTML(x.g, x.r)).join('')}</div>` : '<p class="band-empty">No lessons in the next four weeks – check the timetable in the 📆 Lesson planner.</p>'}
     ${tdTomorrowHTML(d, rows)}
     ${tdMonthlyHTML()}
@@ -7569,14 +7575,11 @@ document.addEventListener('click', e=>{   /* ⋯ menus: one open at a time, clos
   document.querySelectorAll('.tm-more[open]').forEach(d=>{ if (d!==own || inMenu) d.open = false; });
 }, true);
 document.addEventListener('click', e=>{
-  const t = e.target.closest('[data-tm],[data-tm-tab]'); if (!t) return;
-  if (t.dataset.tmTab){ tmTab = t.dataset.tmTab; renderPlanner(); return; }
+  const t = e.target.closest('[data-tm]'); if (!t) return;
   if (!TM) return;
   const a = t.dataset.tm, g = t.dataset.g;
   if (a==='done' || a==='prep') return;              /* handled on change */
-  if (a==='tab'){ tmTab = t.dataset.t; renderPlanner(); }
-  else if (a==='week'){ const d = +t.dataset.d; tmWeek = d ? tmAddDays(tmWeek, d) : tmMonday(today()); renderPlanner(); }
-  else if (a==='group'){ tmGroup = g; renderPlanner(); }
+  if (a==='week'){ const d = +t.dataset.d; tmWeek = d ? tmAddDays(tmWeek, d) : tmMonday(today()); renderPlanner(); }
   else if (a==='plan'){ tmPlan = t.dataset.p; renderPlanner(); }
   else if (a==='new-plan'){ const n = prompt('Name of the new plan'); if (!n) return; const p = {id:tmId('p'), title:n.trim(), lessons:[]}; TM.plans.push(p); tmPlan = p.id; tmSave(); renderPlanner(); }
   else if (a==='rename-plan'){ const p = tmP(t.dataset.p), n = prompt('Plan name', p.title); if (!n) return; p.title = n.trim(); tmSave(); renderPlanner(); }
@@ -7611,7 +7614,7 @@ document.addEventListener('click', e=>{
   else if (a==='reopen'){ const L = tmL(g, t.dataset.l); if (!confirm('Reopen this lesson? Items already carried over to the next lesson stay there.')) return; delete L.closed; tmSave(); renderPlanner(); }
   else if (a==='cancel'){
     const G = tmG(g), k = t.dataset.k;
-    if (!confirm(`Lesson cancelled on ${tmFmt(k.slice(0,10))} for ${G.name}?\n\nThis lesson and every lesson after it move on to the next date. You can undo it in the Groups tab.`)) return;
+    if (!confirm(`Lesson cancelled on ${tmFmt(k.slice(0,10))} for ${G.name}?\n\nThis lesson and every lesson after it move on to the next date. You can undo it in Classes → Lessons.`)) return;
     tmS(g).skip.push(k); tmSave(); renderPlanner(); toast('Moved on by one lesson');
   }
   else if (a==='uncancel'){ const s = tmS(g); s.skip = s.skip.filter(x=>x!==t.dataset.k); tmSave(); renderPlanner(); }
@@ -7633,6 +7636,7 @@ document.addEventListener('click', e=>{
   else if (a==='hw') tmHomework(t.dataset.g, t.dataset.l);
   else if (a==='log') tmLogCopy(t.dataset.g, t.dataset.l);
   else if (a==='ready') tdReady(t);
+  else if (a==='td-mode'){ tdMode = t.dataset.m; renderToday(); window.scrollTo({top:0}); }
   else if (a==='lib'){ tmEdSync(); const l = data.links.find(x=>x.id===t.dataset.id); if (!l) return; tmEdit.items.push({id:tmId('i'), k:'digital', t:l.title, url:l.url}); tmDrawEditor(); }
   else if (a==='save'){
     if (tmEdit) tmEdSave();
@@ -7651,6 +7655,7 @@ document.addEventListener('change', e=>{
       else if (f==='plan') g.plan = t.value;
       else if (f==='n') g.n = +t.value || 0;
       else if (f==='testDay') g.testDay = +t.value || 5;
+      else if (f==='end'){ if (t.value) g.end = t.value; else delete g.end; }
       else if (f==='slots'){
         const days = {mon:1, tue:2, wed:3, thu:4, fri:5, h:1, k:2, sze:3, cs:4, p:5};
         const slots = t.value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{ const m = x.match(/^([a-zé]+)\.?\s+(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})\s*(.*)$/i); if (!m) return null;
@@ -7659,7 +7664,7 @@ document.addEventListener('change', e=>{
         if (slots.some(s=>!s)){ toast('Write each lesson like: Mon 08:20-09:05 402'); return; }
         g.slots = slots;
       } }
-    tmSave(); toast('Saved');
+    tmSave(); toast('Saved'); if (['plan','end','slots','start','n'].includes(f)) renderPlanner();
   }
 });
 document.addEventListener('input', e=>{ if (e.target && e.target.id==='tmLib') tmLibSearch(e.target.value); });

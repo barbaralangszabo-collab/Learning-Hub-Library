@@ -24,7 +24,7 @@
   const clsOf = cid => AKG_CLASSES.find(c=>c.id===cid) || (()=>{ const m = (typeof data!=='undefined' && data.myClasses || []).find(c=>c.id===cid); return m ? {id:cid, title:m.name} : {id:cid, title:cid}; })();
   const rerender = () => { if (typeof ROLE!=='undefined' && ROLE==='colleague'){ if (typeof renderMyClasses==='function' && typeof view!=='undefined' && view==='myclasses') renderMyClasses(); return; }
     if (typeof renderClasses==='function' && typeof hubMode!=='undefined' && hubMode==='akg') renderClasses();
-    if (typeof renderPlanner==='function' && typeof TM!=='undefined' && TM && document.getElementById('plannerBody')) renderPlanner(); };
+    if (typeof renderPlanner==='function' && typeof TM!=='undefined' && TM && typeof view!=='undefined' && view==='today') renderPlanner(); };
   const shuffle = (a, rnd=Math.random) => { a = a.slice(); for (let i=a.length-1; i>0; i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
   const newId = () => { const a = new Uint8Array(7); crypto.getRandomValues(a); return 'w' + Array.from(a, b=>'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join(''); };
   const lessonSort = (a, b) => String(a).localeCompare(String(b), 'en', {numeric:true});
