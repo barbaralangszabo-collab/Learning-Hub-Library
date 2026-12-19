@@ -164,7 +164,7 @@
         const ref = bookRef(x), gs = gamesOf(x), rm = REMIND.filter(([re]) => re.test(x.d)).map(r => r[1]);
         return `<div class="st ${k === LM.i ? 'now' : k < LM.i ? 'done' : ''}" data-lmst="${k}"><div class="h"><span class="mn">${x.t} min</span><b>${esc2(x.s)}</b>${x.o ? '<span class="opt" title="Can be dropped when time is short">⏭ can skip</span>' : ''}</div>
           <div class="d">${esc2(x.d)}</div>
-          ${ref || gs.length || rm.length || x.wb ? `<div class="x">${x.wb ? `<span class="chip wb">📒 ${esc2(x.wb)}</span>` : ''}${ref ? `<button class="chip bk" type="button" data-lmbk="${esc2(ref)}">📖 ${esc2(ref)}</button>` : ''}${gs.map(z => `<button class="chip" type="button" data-lmg="${z.kind}">${z.label}</button>`).join('')}${rm.map(z => `<span class="chip rm">${esc2(z)}</span>`).join('')}</div>` : ''}</div>`; }).join('')
+          ${ref || gs.length || rm.length || x.wb ? `<div class="x">${x.wb ? `<span class="chip wb">📒 ${esc2(x.wb)}</span>` : ''}${ref ? `<button class="chip bk" type="button" data-lmbk="${esc2(ref)}">📖 ${esc2(ref)}</button>` : ''}${gs.map(z => `<button class="chip" type="button" data-lmg="${z.kind}" title="Open on the projector">▶ ${z.label}</button>`).join('')}${rm.map(z => `<span class="chip rm">${esc2(z)}</span>`).join('')}</div>` : ''}</div>`; }).join('')
       : `<p class="band-empty">${LM.ln ? 'This lesson has no lesson plan.' : 'This lesson has no extra-material plan – use its items on the right.'}</p>`);
     const L = tmL(g.id, l.id), items = typeof tmItemsOf === 'function' ? tmItemsOf(g, l) : (l.items || []);
     const wb = items.filter(i => i.k === 'wb'), other = items.filter(i => i.k !== 'wb' && i.k !== 'plan');
@@ -181,9 +181,14 @@
     const tm = $$('lmTm'); if (tm) paintTimer(tm);
     $$('lmPrev') && ($$('lmPrev').onclick = () => go(LM.i - 1)); $$('lmNext') && ($$('lmNext').onclick = () => go(LM.i + 1)); $$('lmRun') && ($$('lmRun').onclick = toggle);
     document.querySelectorAll('[data-lmst]').forEach(e => e.onclick = ev => { if (ev.target.closest('button')) return; go(+e.dataset.lmst); });
-    document.querySelectorAll('[data-lmbk]').forEach(b => b.onclick = () => openBook(b.dataset.lmbk));
+    document.querySelectorAll('[data-lmbk]').forEach(b => b.onclick = () => { const st = b.closest('[data-lmst]'); if (st && +st.dataset.lmst !== LM.i) go(+st.dataset.lmst); openBook(b.dataset.lmbk); });
     document.querySelectorAll('[data-lmpv]').forEach(b => b.onclick = () => { try { const L = tmL(LM.g.id, LM.prev.lesson.id); (L.left || []).splice(+b.dataset.lmpv, 1); if (!(L.left || []).length) delete L.left; tmSave(); } catch(e){} draw(); });
-    document.querySelectorAll('[data-lmg]').forEach(b => b.onclick = () => { const k = b.dataset.lmg; if (k === 'gquiz' && gram){ const x = plan()[LM.i], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : ''); post({cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null}); } else post({cmd:'game', kind:k}); if (!LM.here) toast('Open the display window first (top right)'); });
+    /* ▶ a step's game: goes to that step (the list follows the lesson) and opens the game on the projector – the display window opens by itself if needed */
+    document.querySelectorAll('[data-lmg]').forEach(b => b.onclick = () => { const k = b.dataset.lmg, st = b.closest('[data-lmst]'), si = st ? +st.dataset.lmst : LM.i;
+      if (si !== LM.i) go(si);
+      const x = plan()[si], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : '');
+      const msg = k === 'gquiz' && gram ? {cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null} : {cmd:'game', kind:k};
+      if (LM.here) post(msg); else { openShow(); setTimeout(() => post(msg), 2200); } });
     document.querySelectorAll('[data-lmdone]').forEach(c => c.onchange = () => { const L2 = tmL(g.id, l.id); if (c.checked) L2.done[c.dataset.lmdone] = 1; else delete L2.done[c.dataset.lmdone]; tmSave(); });
     $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});
