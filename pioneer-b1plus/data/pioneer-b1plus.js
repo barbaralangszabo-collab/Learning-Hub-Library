@@ -102,12 +102,12 @@ lessons:[
   {e:'well-connected',h:'jó kapcsolatokkal rendelkező',x:'Her father is well-connected, so she found a job quickly.'}],
   questions:['Which is more important to you: a high salary or job satisfaction? Why?','Would you like a job with a lot of challenges or a quiet, safe job?','Is it OK for a company to pay a hacker to attack its own network?','Which unusual job would you like to try for one day?','What sacrifices are you willing to make for your dream job?','Are you a people person? Which jobs suit people persons?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Project Flash cards with the opener words (motivation, challenge, teamwork…). Students choose the 3 things that matter most to them in a job and compare in pairs.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards (project, Learn mode) for 12 key words from pp. 8–9: hacker, gain access, network, security, diver, golf course, earn, financial reward, job satisfaction, demanding, rewarding, ups and downs. Choral drill + quick Hungarian check.'},
-   {t:10,s:'Game: Quiz Show',d:'Teams A/B. Project the Quiz Show: gapped sentences with 3 options. Each team answers in turn; steal the point if wrong.'},
-   {t:10,s:'Speaking',d:'Speaking cards (print, 1 set per pair). Pairs discuss 3 questions; then swap partners and report one interesting answer.'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student): matching + word-bank gap-fill. Check with the projected answer key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket (print): 3 words from today + one sentence about an unusual job.'}]},
+   {t:5,s:'Opener',d:'How would you define a successful career? What would you be willing to sacrifice for one? Students choose the three signpost words (inspiration, motivation, teamwork, challenge …) that matter most to them.',b:'SB p. 7 – Discuss'},
+   {t:5,s:'Key words',d:'Flash cards with the 1a-1 key words (challenge, motivation, job satisfaction, rewarding, demanding, make a profit …).'},
+   {t:15,s:'Reading: unusual jobs',d:'Ex. A: why do people work? What makes a job satisfying? Ex. B: read texts A–E quickly (golf ball diver, chef on a submarine, ethical hacker, sports agent, career adviser) and choose the best summary phrase. Ex. C: questions 1–10 – which person (A–E)? Read the Tip first.',b:'SB pp. 8–9, Reading A–C'},
+   {t:5,s:'Highlighted words',d:'Ex. D: match the highlighted words 1–6 with meanings a–h (two extra). Then Quiz Show with the key words.',b:'SB p. 9, ex. D'},
+   {t:12,s:'Speaking',d:'Ex. E: which job appeals to you most, and which would you not like to do? Then speaking cards in pairs; report one interesting answer.',b:'SB p. 9, ex. E',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 4, ex. A–C; exit ticket: 3 words from today + one sentence about an unusual job.',wb:'WB p. 4, ex. A–C'}]},
 
 { id:'1a-2', code:'1a', pages:'10–11', title:'The world of work',
   topic:'Employment, unemployment and what employers look for',
@@ -158,12 +158,11 @@ lessons:[
   collocations:{win:['a game','a race','the lottery','a prize','a match'],earn:['a salary','money','a living','respect'],gain:['access','experience','speed','weight']},
   questions:['What would you put on your CV today?','Which three qualities make a good employee?','Would you prefer a flexible job or a well-paid job?','How can young people gain experience before their first job?','Why do workers go on strike? Is it a good idea?','What is the best way to earn money as a teenager?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Project Mystery Word (letters appear one by one) with “unemployed”, “intern”, “CV”. Teams shout the word.'},
-   {t:10,s:'Vocabulary in',d:'Flash cards for the work/employment words. Students sort them on the board: GOOD NEWS (promotion feeling) / BAD NEWS (get fired, job cut, out of work, on strike).'},
-   {t:10,s:'Game: Collocation Sort',d:'Project Collocation Sort: win / earn / gain. Teams take turns placing the phrases; explain one wrong one.'},
-   {t:10,s:'Game: Explain it!',d:'Explain-it cards (print, 1 set per group of 4). One student explains a word without saying it; the group guesses in 60 seconds.'},
-   {t:7,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write two qualities you would put in your own job advert.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 1a-2 key words (unemployed, intern, CV …).'},
+   {t:10,s:'Vocabulary: the world of work',d:'Ex. A: read “Jobs to go at Stacey’s” and match the words in bold with definitions 1–11. Ex. B: read the collocation note – win, earn or gain (1–8)? Collocation Sort on the projector.',b:'SB p. 10, Vocabulary A–B',o:1},
+   {t:6,s:'Vocabulary: a job advert',d:'Ex. C: read the web graphic designer advert and complete the dialogue 1–8 with words and phrases from it.',b:'SB pp. 10–11, Vocabulary C',o:1},
+   {t:22,s:'Grammar: Present Simple vs Present Progressive',d:'Grammar A: which sentence uses which tense (a–c)? B: match the Present Simple examples with uses a–e. C: match the Present Progressive examples with uses a–d. D: complete Nula’s email 1–13. Then Grammar Quiz Show (sentences 1–10).',b:'SB p. 11, Grammar A–D'},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 5–6, ex. A–D; exit ticket: one thing you usually do and one thing you are doing this week.',wb:'WB pp. 5–6, ex. A–D'}]},
 
 { id:'1a-3', code:'1a', pages:'12–13', title:'Be your own boss',
   topic:'Entrepreneurs and setting up a business; likely / probable / unlikely',
@@ -208,12 +207,12 @@ lessons:[
   {e:'know sth inside out',h:'nagyon jól ismer',a:'inside out',x:'He knows the city inside out.'}],
   questions:['Would you like to be your own boss? Why / why not?','Do you have a head for business or a head for figures?','Which fringe benefit would you like most?','What business would you set up in your town?','Is it likely that you will be self-employed one day?','What does it take to be a successful entrepreneur?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Project Flash cards with the phrases (be one’s own boss, have what it takes…). Students guess the meaning in Hungarian.'},
-   {t:8,s:'Vocabulary in',d:'Likelihood line on the board: improbable – unlikely – probable – likely – highly likely. Students place predictions (“I’ll be self-employed”, “I’ll win the lottery”).'},
-   {t:12,s:'Game: Quiz Show',d:'Project Quiz Show (business words). Team A vs Team B.'},
-   {t:12,s:'Speaking: Dragons’ Den',d:'Groups of 4 invent a business (2 min planning on the speaking cards), pitch it in 1 minute; the class “invests” with votes.'},
-   {t:5,s:'Practice',d:'Worksheet (print) or Bingo (print, unique card for every student).'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one prediction about your future career using likely/unlikely.'}]},
+   {t:4,s:'Warm-up',d:'Listening A: what do a CEO, CFO, CTO and Chief Happiness Officer do? Read the words you will hear (fringe benefits, bonus, go bankrupt).',b:'SB p. 12, Listening A'},
+   {t:9,s:'Listening: a Chief Happiness Officer',d:'Ex. B: interview with Nelly Fishbinder – what is she talking about? Ex. C: True, False or Not Mentioned 1–4. Ex. D: complete the engagement scale 1–12. Ex. E: which three statements are true?',b:'SB p. 12, Listening B–E',o:1},
+   {t:7,s:'Vocabulary: being your own boss',d:'Read the dialogue, work out the highlighted words (self-employed, be your own boss, run a business, line of work, entrepreneur …) and complete 1–8.',b:'SB p. 12, Vocabulary'},
+   {t:15,s:'Grammar: stative verbs',d:'Grammar A: which tense, and why? B: think – state or action? Read the note. C: circle the correct option 1–8. Then Grammar Quiz Show (sentences 11–20).',b:'SB p. 13, Grammar A–C'},
+   {t:7,s:'Speaking',d:'Pairs discuss pictures A–D (physiotherapist, police officer, baker, footballer): how are these jobs rewarding? Why did they choose them? Use the degrees-of-probability phrases.',b:'SB p. 13, Speaking',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 6–7, ex. A–C; exit ticket: one prediction about your future career with likely / unlikely.',wb:'WB pp. 6–7, ex. A–C'}]},
 
 { id:'1b-1', code:'1b', pages:'14–15', title:'Learning a trade',
   topic:'Apprenticeships and internships: learning on the job vs. learning from textbooks',
@@ -262,12 +261,12 @@ lessons:[
   {e:'workplace',h:'munkahely',x:'Mobile phones are not allowed in the workplace.'}],
   questions:['Would you prefer an apprenticeship or university? Why?','What can you learn only on the job, not from textbooks?','Which trade would be useful for you to learn?','Can you picture yourself as an intern? Where?','Is an unpaid internship a win-win situation?','What gives a company a good reputation?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Flash cards: carpentry, apprentice, portfolio. Ask: “Book or hands-on?”'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for 12 key words. Students make a T-chart on the board: LEARNING AT SCHOOL / LEARNING AT WORK.'},
-   {t:10,s:'Game: Mystery Word',d:'Project Mystery Word: letters appear one by one; teams buzz in with the word and a sentence.'},
-   {t:12,s:'Speaking: Debate',d:'Half the class: apprenticeships; half: university. 3 minutes to prepare 3 arguments (speaking cards), then a mini debate. Encourage: “In my view…”, “By no means…”, “After all…”.'},
-   {t:7,s:'Practice',d:'Worksheet (print, 1 per student).'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: your view in two sentences.'}]},
+   {t:5,s:'Warm-up',d:'Reading A: what options are there for young people who don’t go to university? Would any of them appeal to you?',b:'SB p. 14, Reading A'},
+   {t:5,s:'Key words',d:'Flash cards with the 1b-1 key words (apprentice, internship, workforce, first-hand, win-win situation …).'},
+   {t:15,s:'Reading: Careers Corner',d:'Ex. B: read the interview with Richard Martin – his main point about apprenticeships (a–d)? Ex. C: True, False or Not Mentioned 1–10. Ex. D: match the highlighted words 1–6 with meanings a–f.',b:'SB pp. 14–15, Reading B–D'},
+   {t:5,s:'Discuss',d:'Ex. E: what would you train in? Are apprenticeships beneficial or just cheap labour?',b:'SB p. 15, ex. E',o:1},
+   {t:12,s:'Listening: a career adviser',d:'Ex. A: what is responsible and irresponsible behaviour at work? Read the Tip. Ex. B: the career adviser’s speech – questions 1–6 (a–d).',b:'SB p. 15, Listening A–B',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 7–8, ex. A–C; exit ticket: apprenticeship or university – your view in two sentences.',wb:'WB pp. 7–8, ex. A–C'}]},
 
 { id:'1b-2', code:'1b', pages:'16–17', title:'Dream jobs',
   topic:'Dream jobs, qualifications and requirements; linking phrases for writing',
@@ -296,12 +295,12 @@ lessons:[
   {e:'suit',h:'illik valakihez',x:'A job in a quiet library would suit you.'}],
   questions:['What is your dream job? What does it conjure up for you?','Which jobs are not your cup of tea?','What qualifications does your dream job require?','Is it better to be a dreamer or a realist?','Which job would suit a sociable person with a sense of humour?','What skills have you picked up outside school?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Students write their dream job on a sticky note; Flash cards with “dream job, dreamer, come true”.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards. Highlight the linking phrases for writing: in a nutshell, last but not least, come to mind.'},
-   {t:10,s:'Game: Bingo',d:'Bingo (print: a different card for every student). Read the Hungarian meanings or the definitions from the call list.'},
-   {t:12,s:'Speaking / writing',d:'Pairs interview each other about their dream job with the speaking cards, then write a 5-sentence paragraph using 3 linking phrases.'},
-   {t:7,s:'Game: Quiz Show',d:'Project Quiz Show as a final review of Module 1 (all lessons).'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: “In a nutshell, my dream job is… because…”.'}]}
+   {t:5,s:'Warm-up',d:'Writing A: read the two quotations – how much do you agree? Students write their dream job on a sticky note.',b:'SB p. 16, Writing A'},
+   {t:5,s:'Key words',d:'Flash cards with the 1b-2 key words (dream job, qualifications, come true, in a nutshell, last but not least …).'},
+   {t:12,s:'Writing: the model article',d:'Ex. B: read “Dream Job” – where might you find it (a–c)? Ex. C: tick what the writer does (1–7). Ex. D: the topic of paragraphs 2 and 3, and the examples in paragraph 3.',b:'SB p. 16, Writing B–D'},
+   {t:6,s:'Vivid language',d:'Ex. E: find the more vivid equivalents 1–6 in the article.',b:'SB p. 17, ex. E',o:1},
+   {t:14,s:'Writing plan',d:'Ex. F: underline the key words of “The ideal job!” task. Ex. G: discuss questions 1–4 in pairs (job satisfaction, salary, fringe benefits, working environment). Ex. H: read the Plan and the Tip and plan your article (it is written in the practice lesson, 140–190 words).',b:'SB p. 17, ex. F–H + Plan'},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 9, ex. A–D; and Review 1 as revision for the module test.',b:'SB p. 18, Review 1',wb:'WB p. 9, ex. A–D'}]}
 ]});
 
 
@@ -365,9 +364,9 @@ lessons:[
    {t:5,s:'Key words',d:'Flash cards with the 6a-1 key words (stability, conform, intuition, willpower, spontaneous, compassionate, quick-witted …).'},
    {t:12,s:'Reading',d:'Ex. A: what is a pleasant personality? Ex. B: read about the four personality types (Keepers, Free Spirits, Scholars, Dreamers) and choose the one that fits you best – explain why.',b:'SB p. 68, Reading A–B'},
    {t:8,s:'Quiz',d:'Ex. C: do the quiz, count the answers and find your category – the same as in ex. B? Ex. D: which type (A–D) do people 1–8 belong in?',b:'SB p. 69, ex. C–D'},
-   {t:5,s:'Highlighted words',d:'Ex. E: match the highlighted words with their meanings; check. Then Collocation Sort on the projector: head or heart?',b:'SB p. 69, ex. E'},
-   {t:7,s:'Speaking',d:'Ex. F: is it easy to change your personality? Then speaking cards in pairs; report your partner’s type to the class.',b:'SB p. 69, ex. F'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: three adjectives that describe you + one that describes your best friend, with a reason.'}]},
+   {t:5,s:'Highlighted words',d:'Ex. E: match the highlighted words with their meanings; check. Then Collocation Sort on the projector: head or heart?',b:'SB p. 69, ex. E',o:1},
+   {t:7,s:'Speaking',d:'Ex. F: is it easy to change your personality? Then speaking cards in pairs; report your partner’s type to the class.',b:'SB p. 69, ex. F',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 46, ex. A–B; exit ticket: three adjectives that describe you + one that describes your best friend, with a reason.',wb:'WB p. 46, ex. A–B'}]},
 
 { id:'6a-2', code:'6a', pages:'70–71', title:'Personality adjectives and idioms with break',
   topic:'Adjectives describing personality (aggressive, ambitious, caring, conscientious, generous, greedy, irritable, selfish, snobbish, stubborn, tolerant, violent); idioms with break (the news, the ice, the law, the rules, the silence, a habit, a record, someone’s heart); defining and non-defining relative clauses – who, which, that, whose, where, when',
@@ -402,10 +401,10 @@ lessons:[
   questions:['Which personality adjective describes you best? Which one would your parents choose for you?','Do you know anyone who is very stubborn? Give an example.','Is it ever OK to break the rules? When?','How do you break the ice when you meet new people?','Is there a habit you would like to break?','Why do some people look down on others?'],
   plan:[
    {t:5,s:'Warm-up',d:'Mystery Word with the 6a-2 key words (stubborn, generous, snobbish …).'},
-   {t:10,s:'Vocabulary: personality adjectives',d:'Ex. A: read the adjectives and their definitions and complete 1–10. Check; students sort them into positive / negative.',b:'SB p. 70, Vocabulary A'},
-   {t:8,s:'Idioms with break',d:'Ex. B: what does breaking promises mean (text A, p. 68)? Match idioms 1–8 with a–h. Ex. C: complete the sentences. Then Collocation Sort on the projector.',b:'SB p. 70, Vocabulary B–C'},
+   {t:10,s:'Vocabulary: personality adjectives',d:'Ex. A: read the adjectives and their definitions and complete 1–10. Check; students sort them into positive / negative.',b:'SB p. 70, Vocabulary A',o:1},
+   {t:8,s:'Idioms with break',d:'Ex. B: what does breaking promises mean (text A, p. 68)? Match idioms 1–8 with a–h. Ex. C: complete the sentences. Then Collocation Sort on the projector.',b:'SB p. 70, Vocabulary B–C',o:1},
    {t:17,s:'Grammar: relative clauses',d:'Grammar A–B: who / which / where / when / whose; defining vs non-defining, commas, that, leaving out the pronoun. Ex. C in pairs, ex. D (join the sentences) alone. Then Grammar Quiz Show (sentences 1–12).',b:'SB p. 71, Grammar A–D'},
-   {t:5,s:'Homework',d:'Set the workbook homework; exit ticket: one defining and one non-defining relative clause about a person in your family.'}]},
+   {t:5,s:'Homework',d:'Workbook homework: WB pp. 47–48, ex. A–E; exit ticket: one defining and one non-defining relative clause about a person in your family.',wb:'WB pp. 47–48, ex. A–E'}]},
 
 { id:'6a-3', code:'6a', pages:'72–73', title:'Family matters',
   topic:'Listening: what makes a leader (name, gender, birth order, height); family words and words easily confused (sibling / spouse, inheritance / heritage, ancestor / descendant, marriage / wedding, bride / groom, nuclear / extended family, grow / grow up / raise); phrases about personality (a good judge of character, in one’s DNA, at heart, in one’s nature, deep down); countable / uncountable nouns and quantifiers',
@@ -448,11 +447,11 @@ lessons:[
   questions:['Do you think the oldest child in a family makes the best leader? Why / why not?','What qualities do you think leaders should have?','Do you know anything about your ancestors?','Which is more important to you: your nuclear family or your extended family?','What part of Hungarian heritage would you show a foreign visitor?','Are you a good judge of character? Give an example.'],
   plan:[
    {t:5,s:'Warm-up',d:'Listening A: what qualities should leaders have? Why do some people like to lead and others to follow?',b:'SB p. 72, Listening A'},
-   {t:8,s:'Listening',d:'Ex. B: two radio presenters – tick who has the advantage in each category (name, gender, birth order, height). Ex. C: complete 1–8. Ex. D: discuss.',b:'SB p. 72, Listening B–D'},
+   {t:8,s:'Listening',d:'Ex. B: two radio presenters – tick who has the advantage in each category (name, gender, birth order, height). Ex. C: complete 1–8. Ex. D: discuss.',b:'SB p. 72, Listening B–D',o:1},
    {t:8,s:'Vocabulary: family',d:'Ex. A: complete 1–15 with the words in the boxes (sibling / spouse, inheritance / heritage, ancestor / descendant …). Ex. B: guess the phrases in bold (a good judge of character, in his DNA, at heart, deep down) and write your own sentences.',b:'SB pp. 72–73, Vocabulary A–B'},
    {t:16,s:'Grammar: countable / uncountable, quantifiers',d:'Grammar A: countable, uncountable or both? B: which words in blue refer to countable / uncountable nouns? C: read the text and circle the correct words. Then Grammar Quiz Show (sentences 13–20).',b:'SB p. 73, Grammar A–C'},
-   {t:5,s:'Speaking',d:'How well do you know your classmates? Pairs do the activity on p. 160 with the phrases from Vocabulary B.',b:'SB p. 73, Speaking (p. 160)'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: two sentences about your family with a quantifier and a phrase from p. 73.'}]},
+   {t:5,s:'Speaking',d:'How well do you know your classmates? Pairs do the activity on p. 160 with the phrases from Vocabulary B.',b:'SB p. 73, Speaking (p. 160)',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 48–49, ex. A–E; exit ticket: two sentences about your family with a quantifier and a phrase from p. 73.',wb:'WB pp. 48–49, ex. A–E'}]},
 
 { id:'6b-1', code:'6b', pages:'74–75', title:'A reunion of identities',
   topic:'Stereotypes (geek, nerd, jock, loner, bookworm, socialite, class clown); a school reunion 20 years later – five former classmates in the yearbook (a gossip who craves attention, a bullied boy who did well, a sports star who learnt the hard way, a miserable poet, an angry former idealist); speaking: helping a friend solve a problem – giving advice and rejecting ideas',
@@ -525,9 +524,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Reading A: is there any truth in stereotypes? Pairs describe the geek, nerd, jock, loner, bookworm, socialite and class clown in one sentence each.',b:'SB p. 74, Reading A'},
    {t:5,s:'Key words',d:'Flash cards with the 6b-1 key words (crave, blab, make fun of, social outcast, in awe of, flaw, judgmental …).'},
    {t:12,s:'Reading',d:'Ex. B: read “A reunion of identities” quickly and say who would make statements 1–5. Ex. C: find the sentences that express ideas 1–5.',b:'SB pp. 74–75, Reading B–C'},
-   {t:5,s:'Discuss',d:'Ex. D: do you recognise the stereotypes in people around you? What other stereotypes can you think of? Then Collocation Sort: kind or unkind?',b:'SB p. 75, ex. D'},
-   {t:15,s:'Speaking: help solve a problem',d:'Student A reads the situation, Student B goes to p. 159. A asks about B’s problem, then gives advice (It would be a good idea if … / If I were you …); B accepts or rejects ideas. Finish with the elaboration questions.',b:'SB p. 75, Speaking (p. 159)'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: which stereotype were you at school – is it fair?'}]},
+   {t:5,s:'Discuss',d:'Ex. D: do you recognise the stereotypes in people around you? What other stereotypes can you think of? Then Collocation Sort: kind or unkind?',b:'SB p. 75, ex. D',o:1},
+   {t:15,s:'Speaking: help solve a problem',d:'Student A reads the situation, Student B goes to p. 159. A asks about B’s problem, then gives advice (It would be a good idea if … / If I were you …); B accepts or rejects ideas. Finish with the elaboration questions.',b:'SB p. 75, Speaking (p. 159)',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 50, ex. A–C; exit ticket: which stereotype were you at school – is it fair?',wb:'WB p. 50, ex. A–C'}]},
 
 { id:'6b-2', code:'6b', pages:'76–78', title:'Writing an essay (II)',
   topic:'Essay with prompts: “A person’s personality is determined by his/her genes and there is little that can change that” (environment, education, your own idea); topic sentences; two views on childhood and adult friendships; plan for an essay on friendship (personality, common interests, your own idea); phrases for introducing views and concluding; Module 6 round-up',
@@ -571,9 +570,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Writing A: are people born with a personality or do they develop one? Quick class vote: genes / environment / both.',b:'SB p. 76, Writing A'},
    {t:5,s:'Key words',d:'Flash cards with the 6b-2 key words (bring up, circumstance, free will, shed light on, take into consideration …).'},
    {t:12,s:'Writing: the model essay',d:'Ex. B: underline the key words of the task. Ex. C: read the essay and match the missing topic sentences a–e with the paragraphs. Ex. D: answer the questions about the essay.',b:'SB p. 76, Writing B–D'},
-   {t:8,s:'Topic sentences',d:'Ex. E: two paragraphs about friendship – choose the best topic sentence for each (a–e). Collocation Sort: introducing a view or concluding?',b:'SB p. 77, ex. E'},
+   {t:8,s:'Topic sentences',d:'Ex. E: two paragraphs about friendship – choose the best topic sentence for each (a–e). Collocation Sort: introducing a view or concluding?',b:'SB p. 77, ex. E',o:1},
    {t:12,s:'Writing plan',d:'Ex. F: underline the key words of the friendship essay task. Ex. G: discuss the questions and make notes. Complete the plan with phrases from the box (the essay itself is written in the practice lesson, 140–190 words).',b:'SB p. 77, ex. F–H + Plan'},
-   {t:3,s:'Homework',d:'Set the workbook homework; and Review 6 as revision for the module test.',b:'SB p. 78, Review 6'}]}
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 51–52, ex. A–C; and Review 6 as revision for the module test.',b:'SB p. 78, Review 6',wb:'WB pp. 51–52, ex. A–C'}]}
 ]});
 /* Module 7 (Information age). Words from the Study Companion word list (MM Publications) + a few from the book pages; Hungarian meanings, example sentences, games and plans: Piece of Cake. */
 window.EXTRA['pioneer-b1plus'].modules.push({n:7, title:'Information age', icon:'💻',
@@ -635,8 +634,8 @@ lessons:[
    {t:5,s:'Key words',d:'Flash cards with the 7a-1 key words (symbolise, misinterpret, malware, surveillance, launch …).'},
    {t:15,s:'Reading',d:'Ex. A: what do you use the Internet for? Ex. B: put :-) @ www in the order they were first used, then read “Internet history – The first…” and check. Ex. C: True, False or Not Mentioned 1–10.',b:'SB pp. 80–81, Reading A–C'},
    {t:5,s:'Highlighted words',d:'Ex. D: match the highlighted words 1–5 with their meanings; check. Then Quiz Show with the key words.',b:'SB p. 81, ex. D'},
-   {t:12,s:'Speaking',d:'Ex. E: has the Internet improved our lives? What will it be used for in the future? Then speaking cards in pairs; report one interesting answer.',b:'SB p. 81, ex. E'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: 3 words from today + one sentence about an internet “first”.'}]},
+   {t:12,s:'Speaking',d:'Ex. E: has the Internet improved our lives? What will it be used for in the future? Then speaking cards in pairs; report one interesting answer.',b:'SB p. 81, ex. E',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 55, ex. A–C; exit ticket: 3 words from today + one sentence about an internet “first”.',wb:'WB p. 55, ex. A–C'}]},
 
 { id:'7a-2', code:'7a', pages:'82–83', title:'Online and up-to-date',
   topic:'Internet vocabulary (post, link, URL, inbox, spam, spyware…) and keeping informed; Passive Voice I',
@@ -682,10 +681,10 @@ lessons:[
   questions:['Which websites have you bookmarked?','How do you keep up-to-date with the news?','What do you do with spam emails?','How can we protect our personal information in cyberspace?','Who keeps you posted about what happens at school?','What is your favourite online content? Why?'],
   plan:[
    {t:5,s:'Warm-up',d:'Mystery Word with the 7a-2 key words (inbox, spyware, bookmark …).'},
-   {t:10,s:'Vocabulary: online words',d:'Ex. A: read the two dialogues and match the words in bold with their definitions (post, content, link, bookmark, domain name, URL, search engine, FAQ, inbox, spam, spyware, cyberspace).',b:'SB p. 82, Vocabulary A'},
+   {t:10,s:'Vocabulary: online words',d:'Ex. A: read the two dialogues and match the words in bold with their definitions (post, content, link, bookmark, domain name, URL, search engine, FAQ, inbox, spam, spyware, cyberspace).',b:'SB p. 82, Vocabulary A',o:1},
    {t:8,s:'Keeping informed',d:'Ex. B: complete 1–10 with the words in the box (know, caught, fill, latest, notify, minute, keep, update, date, posted). Then Collocation Sort: keep / catch / fill.',b:'SB p. 82, Vocabulary B'},
    {t:19,s:'Grammar: Passive Voice I',d:'Grammar A: look at the examples and answer the questions; B: complete the rule; C: match 1–8 with the passive tenses a–h; D: read the NewsforU text and circle the correct form. Then Grammar Quiz Show (sentences 1–10).',b:'SB p. 83, Grammar A–D'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: two ways you keep up-to-date with the news + one passive sentence.'}]},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 56–57, ex. A–D; exit ticket: two ways you keep up-to-date with the news + one passive sentence.',wb:'WB pp. 56–57, ex. A–D'}]},
 
 { id:'7a-3', code:'7a', pages:'84–85', title:'Keeping in touch',
   topic:'Social media and how it affects us; idioms with touch; prepositional phrases with in; TV debate and expressing emphasis; Passive Voice II',
@@ -736,11 +735,11 @@ lessons:[
   questions:['Do you agree that social media sites affect people in different ways?','What would you do if a friend spent too much time online?','Who have you lost touch with? Would you like to be in touch again?','Has anything touched you recently?','Does television have a negative influence on viewers?','Which TV programmes are stimulating, and which are a waste of time?'],
   plan:[
    {t:4,s:'Warm-up',d:'Listening A: how do social media sites affect young people? Will they grow or lose interest?',b:'SB p. 84, Listening A'},
-   {t:8,s:'Listening',d:'Ex. B: interview with Jessica Franklin – what issue is she discussing? Ex. C: answer questions 1–6. Ex. D: discuss.',b:'SB p. 84, Listening B–D'},
+   {t:8,s:'Listening',d:'Ex. B: interview with Jessica Franklin – what issue is she discussing? Ex. C: answer questions 1–6. Ex. D: discuss.',b:'SB p. 84, Listening B–D',o:1},
    {t:7,s:'Vocabulary: idioms with touch, phrases with in',d:'Ex. A: match the touch idioms with meanings a–f. Ex. B: complete the prepositional phrases (in comparison / favour / honour / connection / need / contact). Collocation Sort on the projector.',b:'SB p. 84, Vocabulary A–B'},
    {t:14,s:'Grammar: Passive Voice II',d:'Grammar A: It is said that / is said to; B: verbs with two objects; C: make sb do → be made to do; D: rewrite 1–7. Then Grammar Quiz Show (sentences 11–20).',b:'SB p. 85, Grammar A–D'},
-   {t:9,s:'Speaking: debate',d:'Speaking A: discuss TV habits. B–C: “Television has a negative influence on viewers” – Group A for, Group B against; present the arguments with the emphasising and interrupting phrases.',b:'SB p. 85, Speaking A–C'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one touch idiom and one in-phrase in your own sentences.'}]},
+   {t:9,s:'Speaking: debate',d:'Speaking A: discuss TV habits. B–C: “Television has a negative influence on viewers” – Group A for, Group B against; present the arguments with the emphasising and interrupting phrases.',b:'SB p. 85, Speaking A–C',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 57–58, ex. A–E; exit ticket: one touch idiom and one in-phrase in your own sentences.',wb:'WB pp. 57–58, ex. A–E'}]},
 
 { id:'7b-1', code:'7b', pages:'86–87', title:'Reality on screen',
   topic:'Reality TV and documentaries: a text message, an email, a review and a director’s profile; a man who lived online for a year',
@@ -804,9 +803,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Reading A: what do you think of reality TV shows? Students name one and say what it is about.',b:'SB p. 86, Reading A'},
    {t:5,s:'Key words',d:'Flash cards with the 7b-1 key words (to the point, unacceptable, household name, tackle, gofer …).'},
    {t:15,s:'Reading',d:'Ex. B: read texts A–D about Life on Show quickly – what do they have in common? Ex. C: answer questions 1–10 (read the Tip first: scan for the text each question refers to).',b:'SB pp. 86–87, Reading B–C'},
-   {t:10,s:'Listening',d:'Listening A: radio interview – what is the main topic? B: True or False 1–8 (Ronnie, Technotrap). C: would you live like Ronnie for a year?',b:'SB p. 87, Listening A–C'},
-   {t:7,s:'Game',d:'Quiz Show with the 7b-1 key words (teams A/B, steal the point).'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: two sentences about reality TV with today’s words.'}]},
+   {t:10,s:'Listening',d:'Listening A: radio interview – what is the main topic? B: True or False 1–8 (Ronnie, Technotrap). C: would you live like Ronnie for a year?',b:'SB p. 87, Listening A–C',o:1},
+   {t:7,s:'Game',d:'Quiz Show with the 7b-1 key words (teams A/B, steal the point).',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 59, ex. A–C; exit ticket: two sentences about reality TV with today’s words.',wb:'WB p. 59, ex. A–C'}]},
 
 { id:'7b-2', code:'7b', pages:'88–90', title:'Writing a review',
   topic:'Reviews of TV programmes and films: plot, cast, setting, special effects, recommendation; Module 7 review',
@@ -865,9 +864,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Writing A: do reviews influence your decision to watch a film, play a game or buy a device?',b:'SB p. 88, Writing A'},
    {t:5,s:'Key words',d:'Flash cards with the 7b-2 key words (plot, cast, episode, be based on, twist, breathtaking …).'},
    {t:12,s:'Writing: the model review',d:'Ex. B: read the CSI: NY review. Ex. C: what does the writer do in each paragraph? Ex. D: find words / phrases 1–7.',b:'SB p. 88, Writing B–D'},
-   {t:8,s:'Useful language',d:'Ex. E: complete the Snow White and the Huntsman review with the words / phrases in the box.',b:'SB p. 89, ex. E'},
+   {t:8,s:'Useful language',d:'Ex. E: complete the Snow White and the Huntsman review with the words / phrases in the box.',b:'SB p. 89, ex. E',o:1},
    {t:12,s:'Writing plan',d:'Ex. F: read the Plan, then talk in pairs about a TV programme or film you watched recently, using its phrases. Ex. G: read the task and make your plan (the review itself is written in the practice lesson, 140–190 words).',b:'SB p. 89, ex. F–G + Plan'},
-   {t:3,s:'Homework',d:'Set the workbook homework; and Review 7 as revision for the module test.',b:'SB p. 90, Review 7'}]}
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 60, ex. A–B; and Review 7 as revision for the module test.',b:'SB p. 90, Review 7',wb:'WB p. 60, ex. A–B'}]}
 ]});
 
 /* Module 8 (Against the law). Words from the Study Companion word list (MM Publications) + a few from the book pages; Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -950,8 +949,8 @@ lessons:[
    {t:5,s:'Key words',d:'Flash cards with the 8a-1 key words (charm, accomplice, unsuspecting, instalment, seek, merchandise …).'},
    {t:15,s:'Reading',d:'Ex. A: what is a scam? Ex. B: read “I’ve been tricked!” and choose the victim of each scam (a–d). Ex. C: answer questions 1–12.',b:'SB pp. 92–93, Reading A–C'},
    {t:5,s:'Highlighted words',d:'Ex. D: match the highlighted words 1–6 with meanings a–f. Then Quiz Show with the key words.',b:'SB p. 93, ex. D'},
-   {t:12,s:'Speaking',d:'Ex. E: would you report it if you were tricked? What advice would you give? Then pairs write three tips “How not to fall for a scam” with the speaking cards.',b:'SB p. 93, ex. E'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: 3 words from today + one warning about a scam.'}]},
+   {t:12,s:'Speaking',d:'Ex. E: would you report it if you were tricked? What advice would you give? Then pairs write three tips “How not to fall for a scam” with the speaking cards.',b:'SB p. 93, ex. E',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 63, ex. A–C; exit ticket: 3 words from today + one warning about a scam.',wb:'WB p. 63, ex. A–C'}]},
 
 { id:'8a-2', code:'8a', pages:'94–95', title:'Crimes and criminals',
   topic:'Crimes, criminals and verbs; collocations about the law (commit a crime, serve time…); verbs with prepositions; words easily confused (rob/steal, robber/thief/burglar, victim/suspect/witness); full infinitive, bare infinitive, -ing form',
@@ -1007,10 +1006,10 @@ lessons:[
   questions:['Which crimes are the most common in your town?','What is the difference between a thief, a robber and a burglar?','Should young people who commit small crimes go to prison? Why / why not?','Is shoplifting a serious crime? Why / why not?','What punishment is fair for vandals?','Would you be a witness in court? Why / why not?'],
   plan:[
    {t:5,s:'Warm-up',d:'Vocabulary A: complete the table action – crime – criminal in teams (steal – theft – thief …).',b:'SB p. 94, Vocabulary A'},
-   {t:12,s:'Vocabulary: crime',d:'Ex. B: match verbs 1–6 with phrases a–f (break the law, commit a crime, serve …). Ex. C: verbs + prepositions (sentence to, charge with, accuse of …). Ex. D: words easily confused (rob / steal, robber / thief / burglar, victim / suspect / witness). Collocation Sort on the projector.',b:'SB p. 94, Vocabulary B–D'},
+   {t:12,s:'Vocabulary: crime',d:'Ex. B: match verbs 1–6 with phrases a–f (break the law, commit a crime, serve …). Ex. C: verbs + prepositions (sentence to, charge with, accuse of …). Ex. D: words easily confused (rob / steal, robber / thief / burglar, victim / suspect / witness). Collocation Sort on the projector.',b:'SB p. 94, Vocabulary B–D',o:1},
    {t:20,s:'Grammar: full infinitive, bare infinitive, -ing form',d:'Grammar A: complete the rules with the examples from pp. 92–93. B: remember / stop / try – a or b? C: the Poyais fraud text – full infinitive, bare infinitive or -ing (1–12). Then Grammar Quiz Show (sentences 1–12).',b:'SB p. 95, Grammar A–C'},
-   {t:5,s:'Speaking',d:'Pairs tell a crime story in three sentences with let / make, refuse to and admit -ing.'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one sentence each with accuse … of, charge … with, sentence … to.'}]},
+   {t:5,s:'Speaking',d:'Pairs tell a crime story in three sentences with let / make, refuse to and admit -ing.',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 64–65, ex. A–E; exit ticket: one sentence each with accuse … of, charge … with, sentence … to.',wb:'WB pp. 64–65, ex. A–E'}]},
 
 { id:'8a-3', code:'8a', pages:'96–97', title:'Detective work',
   topic:'Detective stories (Sherlock Holmes: A Case of Identity); words easily confused (solve/investigate, ordinary/simple, clue/evidence, signature/autograph); phrasal verbs related to crime; modal verbs II',
@@ -1061,11 +1060,11 @@ lessons:[
   questions:['Do you enjoy reading crime stories? Why / why not?','Who is your favourite fictional detective?','What different methods do the police use to solve crimes?','Is it right to turn in a friend or a family member to the police?','Have you ever been let off with a warning? What happened?','What do you regret doing or not doing last year?'],
   plan:[
    {t:4,s:'Warm-up',d:'Listening A: do you enjoy crime stories? Famous fictional detectives? How do the police solve crimes?',b:'SB p. 96, Listening A'},
-   {t:7,s:'Listening',d:'Ex. B: radio programme “A case of identity” (Sherlock Holmes) – complete 1–9.',b:'SB p. 96, Listening B'},
+   {t:7,s:'Listening',d:'Ex. B: radio programme “A case of identity” (Sherlock Holmes) – complete 1–9.',b:'SB p. 96, Listening B',o:1},
    {t:10,s:'Vocabulary: words easily confused, phrasal verbs',d:'Ex. A: solve / investigate, ordinary / simple, clue / evidence, signature / autograph (1–8). Ex. B: match the phrasal verbs in bold 1–10 with meanings a–j. Hot seat with the phrasal verbs.',b:'SB p. 96, Vocabulary A–B'},
    {t:16,s:'Grammar: modal verbs II',d:'Grammar A and C: which meaning, a or b? B and E: complete and match the rules (may / might / could have, should have, must / can’t have). D: can’t have been vs must have taken. F: “A Burglar Caught Laughing” – circle the correct words. Then Grammar Quiz Show (sentences 13–20).',b:'SB p. 97, Grammar A–F'},
-   {t:5,s:'Speaking',d:'Speaking activity on p. 161 in pairs: make deductions with must have / can’t have / might have.',b:'SB p. 97, Speaking (p. 161)'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one thing you should have done last week + one deduction about a classmate.'}]},
+   {t:5,s:'Speaking',d:'Speaking activity on p. 161 in pairs: make deductions with must have / can’t have / might have.',b:'SB p. 97, Speaking (p. 161)',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 65–66, ex. A–E; exit ticket: one thing you should have done last week + one deduction about a classmate.',wb:'WB pp. 65–66, ex. A–E'}]},
 
 { id:'8b-1', code:'8b', pages:'98–99', title:'Bullying',
   topic:'Bullying and cyberbullying at school, at work and online; how to prevent it and stand up for victims',
@@ -1125,9 +1124,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Reading A: the words bully, cyberbully, target, stalker, troll, flamer, bystander – read the definitions; what do you know about bullying?',b:'SB p. 98, Reading A'},
    {t:5,s:'Key words',d:'Flash cards with the 8b-1 key words (subtle, resort to, sympathise, gang up on, intimidate, humiliate …).'},
    {t:15,s:'Reading',d:'Ex. B: read “Bullying” and compare with your answers. Ex. C: complete gaps 1–6 with sentences a–g (one extra). Ex. D: match the highlighted words 1–5 with their meanings.',b:'SB pp. 98–99, Reading B–D'},
-   {t:4,s:'Discuss',d:'Ex. E: did the text affect the way you see bullying?',b:'SB p. 99, ex. E'},
-   {t:13,s:'Speaking',d:'Groups discuss the seven questions; justify answers with examples (Tip) and use the words in the box: low self-esteem, no leniency, raise awareness, stand up for.',b:'SB p. 99, Speaking'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one thing our school could do to stop bullying.'}]},
+   {t:4,s:'Discuss',d:'Ex. E: did the text affect the way you see bullying?',b:'SB p. 99, ex. E',o:1},
+   {t:13,s:'Speaking',d:'Groups discuss the seven questions; justify answers with examples (Tip) and use the words in the box: low self-esteem, no leniency, raise awareness, stand up for.',b:'SB p. 99, Speaking',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 67, ex. A–C; exit ticket: one thing our school could do to stop bullying.',wb:'WB p. 67, ex. A–C'}]},
 
 { id:'8b-2', code:'8b', pages:'100–102', title:'Safer neighbourhoods',
   topic:'Essay (III): surveillance cameras and neighbourhood watch programmes; supporting topic sentences with reasons and examples; Module 8 review',
@@ -1164,9 +1163,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Writing A: what makes a neighbourhood safe? Rank street lights, patrolling, warning signs, CCTV cameras, community spirit, neighbourhood watch.',b:'SB p. 100, Writing A'},
    {t:5,s:'Key words',d:'Flash cards with the 8b-2 key words (footage, eyewitness, invade, crime rate, think twice, outweigh …).'},
    {t:12,s:'Writing: the model essay',d:'Ex. B: read the task and the essay on surveillance cameras; answer questions 1–5.',b:'SB p. 100, Writing B'},
-   {t:8,s:'Supporting topic sentences',d:'Read the Tip; ex. C: expand the three topic sentences with reasons and examples. Pairs read out; class chooses the most convincing.',b:'SB p. 101, ex. C'},
+   {t:8,s:'Supporting topic sentences',d:'Read the Tip; ex. C: expand the three topic sentences with reasons and examples. Pairs read out; class chooses the most convincing.',b:'SB p. 101, ex. C',o:1},
    {t:12,s:'Writing plan',d:'Ex. D: underline the key words of the neighbourhood watch task. Ex. E: discuss questions 1–4 and take notes. Plan the essay with the plan and tip on pp. 53 and 77 (the essay is written in the practice lesson, 140–190 words).',b:'SB p. 101, ex. D–F'},
-   {t:3,s:'Homework',d:'Set the workbook homework; and Review 8 as revision for the module test.',b:'SB p. 102, Review 8'}]}
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 68–69, ex. A–D; and Review 8 as revision for the module test.',b:'SB p. 102, Review 8',wb:'WB pp. 68–69, ex. A–D'}]}
 ]});
 
 /* Module 9 (Better safe than sorry). Words from the Study Companion word list (MM Publications); pages checked in the IWB book 103–114 (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -1222,8 +1221,8 @@ lessons:[
    {t:5,s:'Key words',d:'Flash cards with the 9a-1 key words (ailment, boost, take precautions, pay the price, regardless of …).'},
    {t:15,s:'Reading',d:'Ex. A: diseases that could be avoided? Ex. B: read “Prevention is better than cure” – why was it written (a–c)? Ex. C: make notes on points 1–6 (Okinawa, North Karelia).',b:'SB pp. 104–105, Reading A–C'},
    {t:5,s:'Highlighted words',d:'Ex. D: match the highlighted words / phrases 1–5 with meanings a–g (two extra). Then Quiz Show with the key words.',b:'SB p. 105, ex. D'},
-   {t:12,s:'Speaking',d:'Ex. E: health issues in Hungary – whose responsibility: the individual, the state or the world? Then speaking cards; pairs agree on three things a teenager can do to stay healthy.',b:'SB p. 105, ex. E'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: 3 words from today + one healthy habit you want to start.'}]},
+   {t:12,s:'Speaking',d:'Ex. E: health issues in Hungary – whose responsibility: the individual, the state or the world? Then speaking cards; pairs agree on three things a teenager can do to stay healthy.',b:'SB p. 105, ex. E',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 72, ex. A–C; exit ticket: 3 words from today + one healthy habit you want to start.',wb:'WB p. 72, ex. A–C'}]},
 
 { id:'9a-2', code:'9a', pages:'106–107', title:'You are what you eat',
   topic:'Nutrition, food groups and the human body; verbs with dis- and mis-; Conditional sentences Type 0, 1 and 2',
@@ -1282,10 +1281,10 @@ lessons:[
   questions:['Do you have a balanced diet? What could you change?','Which food groups do you eat too much or too little of?','Should schools sell sweets and fizzy drinks?','Do you read the labels on food? What do you look for?','Have you ever tried a crash diet? Do you think they work?','If you could ban one food, what would it be?'],
   plan:[
    {t:5,s:'Warm-up',d:'Vocabulary A: label the body diagram (liver, kidneys, intestines) – can you add other words?',b:'SB p. 106, Vocabulary A'},
-   {t:10,s:'Vocabulary: food and nutrition',d:'Ex. B: read the text and complete 1–8 with the highlighted words (balanced diet, carbohydrates, fibre, calcium, nutrition, preservatives, additives).',b:'SB p. 106, Vocabulary B'},
-   {t:8,s:'Prefixes dis- and mis-',d:'Ex. C: what do mis- and dis- mean? Ex. D: complete the table. Ex. E: complete 1–9 with the words in capitals. Collocation Sort: dis- / mis-.',b:'SB pp. 106–107, Vocabulary C–E'},
+   {t:10,s:'Vocabulary: food and nutrition',d:'Ex. B: read the text and complete 1–8 with the highlighted words (balanced diet, carbohydrates, fibre, calcium, nutrition, preservatives, additives).',b:'SB p. 106, Vocabulary B',o:1},
+   {t:8,s:'Prefixes dis- and mis-',d:'Ex. C: what do mis- and dis- mean? Ex. D: complete the table. Ex. E: complete 1–9 with the words in capitals. Collocation Sort: dis- / mis-.',b:'SB pp. 106–107, Vocabulary C–E',o:1},
    {t:19,s:'Grammar: Conditionals 0, 1, 2',d:'Grammar A: read the sentences and answer the questions; B: complete the rules (If I were you …); C: complete the crash-diet dialogue 1–10. Then Grammar Quiz Show (sentences 1–12).',b:'SB p. 107, Grammar A–C'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one Type 1 and one Type 2 sentence about food.'}]},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 73–74, ex. A–E; exit ticket: one Type 1 and one Type 2 sentence about food.',wb:'WB pp. 73–74, ex. A–E'}]},
 
 { id:'9a-3', code:'9a', pages:'108–109', title:'In an emergency',
   topic:'Emergency services (firefighter, paramedic, emergency operator, lifeguard); first aid and safety on a camping trip; phrasal verbs with come and go; Conditional Type 3',
@@ -1345,11 +1344,11 @@ lessons:[
   questions:['Which emergency service job would you like to do? Why?','Do you know any first aid? Should it be taught at school?','What would you put in a first-aid kit for a camping trip?','What should you do if someone faints?','Have you ever come down with something on holiday?','Is there something you would have done differently last year?'],
   plan:[
    {t:4,s:'Warm-up',d:'Listening A: firefighter, paramedic, emergency operator, lifeguard – what do the jobs involve? Emergency services in your town?',b:'SB p. 108, Listening A'},
-   {t:7,s:'Listening',d:'Ex. B: five speakers – match them with statements a–h (three extra).',b:'SB p. 108, Listening B'},
+   {t:7,s:'Listening',d:'Ex. B: five speakers – match them with statements a–h (three extra).',b:'SB p. 108, Listening B',o:1},
    {t:9,s:'Vocabulary: phrasal verbs come / go',d:'Ex. A: the extract – what do the phrasal verbs mean? Ex. B: match COME 1–8 with a–h and GO 1–7 with a–g. Collocation Sort: come / go.',b:'SB p. 108, Vocabulary A–B'},
    {t:14,s:'Grammar: Conditional Type 3',d:'Grammar A: answer the questions about Tony and the ladder; B: complete the rule; C: rewrite 1–8 with Type 3. Then Grammar Quiz Show (sentences 13–20).',b:'SB p. 109, Grammar A–C'},
-   {t:8,s:'Speaking: camping trip',d:'In pairs: choose the 5 most useful items for a camping trip from the pictures and the box; use the enumerating / prioritising phrases and the Tip.',b:'SB p. 109, Speaking'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one come and one go phrasal verb in your own sentences.'}]},
+   {t:8,s:'Speaking: camping trip',d:'In pairs: choose the 5 most useful items for a camping trip from the pictures and the box; use the enumerating / prioritising phrases and the Tip.',b:'SB p. 109, Speaking',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 74–75, ex. A–E; exit ticket: one come and one go phrasal verb in your own sentences.',wb:'WB pp. 74–75, ex. A–E'}]},
 
 { id:'9b-1', code:'9b', pages:'110–111', title:'How about that!',
   topic:'Amazing facts about the human body (sneezing, taste buds, growing and shrinking, synaesthesia); listening: eight short situations about health and safety',
@@ -1393,10 +1392,10 @@ lessons:[
    {t:5,s:'Warm-up',d:'Reading A: read the body facts in the arrows – which do you find most interesting?',b:'SB p. 110, Reading A'},
    {t:5,s:'Key words',d:'Flash cards with the 9b-1 key words (blood vessel, joint, taste bud, sneeze, tickle, squeeze …).'},
    {t:14,s:'Reading',d:'Ex. B: “How about THAT!” – where would you find a text like this (a–d)? Ex. C: True, False or Not Mentioned 1–7. Ex. D: match the highlighted words 1–5.',b:'SB pp. 110–111, Reading B–D'},
-   {t:4,s:'Discuss',d:'Ex. E: which facts surprised you? What would it be like to have synesthesia?',b:'SB p. 111, ex. E'},
-   {t:12,s:'Listening',d:'People in eight situations – answer questions 1–8 (a, b or c).',b:'SB p. 111, Listening 1–8'},
-   {t:3,s:'Game',d:'Mystery Word with the 9b-1 key words; the team that guesses uses the word in a sentence.'},
-   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: one true and one false body fact – your partner guesses.'}]},
+   {t:4,s:'Discuss',d:'Ex. E: which facts surprised you? What would it be like to have synesthesia?',b:'SB p. 111, ex. E',o:1},
+   {t:12,s:'Listening',d:'People in eight situations – answer questions 1–8 (a, b or c).',b:'SB p. 111, Listening 1–8',o:1},
+   {t:3,s:'Game',d:'Mystery Word with the 9b-1 key words; the team that guesses uses the word in a sentence.',o:1},
+   {t:2,s:'Homework',d:'Workbook homework: WB p. 76, ex. A–C; exit ticket: one true and one false body fact – your partner guesses.',wb:'WB p. 76, ex. A–C'}]},
 
 { id:'9b-2', code:'9b', pages:'112–114', title:'Giving advice',
   topic:'Informal email (II) giving advice: safety tips for canoeing, healthy ways to lose weight; Module 9 review',
@@ -1431,9 +1430,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Writing A: who do you turn to when you need advice? How can personal experience help?',b:'SB p. 112, Writing A'},
    {t:5,s:'Key words',d:'Flash cards with the 9b-2 key words (plan ahead, life jacket, overturn, strenuous, moral support …).'},
    {t:12,s:'Writing: the model email',d:'Ex. B: read Steve’s email and Clive’s reply (canoeing) – formal or informal? Ex. C: answer questions 1–3 and find the advice phrases.',b:'SB p. 112, Writing B–C'},
-   {t:8,s:'Useful language',d:'Ex. D: complete the email to Brenda with the words in the box (helpful, idea, see, try, position, seems, better, think, advise) and underline the phrases for advice and suggestions.',b:'SB p. 112, ex. D'},
+   {t:8,s:'Useful language',d:'Ex. D: complete the email to Brenda with the words in the box (helpful, idea, see, try, position, seems, better, think, advise) and underline the phrases for advice and suggestions.',b:'SB p. 112, ex. D',o:1},
    {t:12,s:'Writing plan',d:'Ex. E: read your friend’s email (weight after exams) and answer questions 1–3; discuss Diet / Working out / Other factors. Plan your reply with the Plan (the email is written in the practice lesson, 140–190 words).',b:'SB p. 113, ex. E–F + Plan'},
-   {t:3,s:'Homework',d:'Set the workbook homework; and Review 9 as revision for the module test.',b:'SB p. 114, Review 9'}]}
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 77, ex. A–C; and Review 9 as revision for the module test.',b:'SB p. 114, Review 9',wb:'WB p. 77, ex. A–C'}]}
 ]});
 
 /* Module 10 (At your service). Words from the Study Companion word list (MM Publications); pages checked in the IWB book 115–126 (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -1489,8 +1488,8 @@ lessons:[
    {t:5,s:'Key words',d:'Flash cards with the 10a-1 key words (belongings, dormitory, free of charge, safekeeping, upon request, observe …).'},
    {t:15,s:'Reading',d:'Ex. A: what services do hotels offer? Ex. B: read the Serenity Beach Hotel and Ladybug Backpackers Hostel texts – main purpose (a–d)? Ex. C: SB, LB, Both or Neither (1–11).',b:'SB pp. 116–117, Reading A–C'},
    {t:5,s:'Highlighted words',d:'Ex. D: match the highlighted words 1–4 with meanings a–f (two extra). Quiz Show with the key words.',b:'SB p. 117, ex. D'},
-   {t:12,s:'Speaking',d:'Ex. E: a luxury hotel for 3 days or a budget hostel for a week? Then groups write five rules for a perfect hostel (Guests must … / … is free of charge / … upon request).',b:'SB p. 117, ex. E'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: 3 words from today + one rule you would add to your school.'}]},
+   {t:12,s:'Speaking',d:'Ex. E: a luxury hotel for 3 days or a budget hostel for a week? Then groups write five rules for a perfect hostel (Guests must … / … is free of charge / … upon request).',b:'SB p. 117, ex. E',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 80, ex. A–C; exit ticket: 3 words from today + one rule you would add to your school.',wb:'WB p. 80, ex. A–C'}]},
 
 { id:'10a-2', code:'10a', pages:'118–119', title:'Checking in',
   topic:'Hotel words (front desk, housekeeping, key card, porter, wake-up call…); complaints and refunds; prepositional phrases with at and by; clauses of result and purpose',
@@ -1547,10 +1546,10 @@ lessons:[
   questions:['What do you expect from a three-star hotel?','Have you ever complained in a hotel or restaurant? What happened?','Should you leave a tip? How much?','Would you rather stay in a luxury hotel or go camping?','What is the most important thing in a hotel room for you?','Have you ever met someone by chance on holiday?'],
   plan:[
    {t:5,s:'Warm-up',d:'Mystery Word with the 10a-2 key words (front desk, key card, housekeeping …).'},
-   {t:9,s:'Vocabulary: hotel words',d:'Ex. A: read the Hotel Corleone text and match the highlighted words 1–12 with meanings a–l.',b:'SB p. 118, Vocabulary A'},
-   {t:8,s:'At / by, words easily confused',d:'Ex. B: complete the at / by table; C: circle the correct prepositional phrase (1–8). D: words easily confused (1–21) – do half in class. Collocation Sort: at / by.',b:'SB pp. 118–119, Vocabulary B–D'},
+   {t:9,s:'Vocabulary: hotel words',d:'Ex. A: read the Hotel Corleone text and match the highlighted words 1–12 with meanings a–l.',b:'SB p. 118, Vocabulary A',o:1},
+   {t:8,s:'At / by, words easily confused',d:'Ex. B: complete the at / by table; C: circle the correct prepositional phrase (1–8). D: words easily confused (1–21) – do half in class. Collocation Sort: at / by.',b:'SB pp. 118–119, Vocabulary B–D',o:1},
    {t:20,s:'Grammar: clauses of result and purpose',d:'Grammar A: answer the questions; B: rules of result (so / such … that); C–D: purpose (to, in order to, so as (not) to, so that); E: rewrite 1–5. Then Grammar Quiz Show (sentences 1–10).',b:'SB p. 119, Grammar A–E'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one sentence with so … that and one with so that about a hotel stay.'}]},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 81–82, ex. A–E; exit ticket: one sentence with so … that and one with so that about a hotel stay.',wb:'WB pp. 81–82, ex. A–E'}]},
 
 { id:'10a-3', code:'10a', pages:'120–121', title:'At the bank',
   topic:'Banking and finance (accounts, cards, loans, interest rates, deposits and withdrawals); having things done; the Causative Form',
@@ -1592,10 +1591,10 @@ lessons:[
   questions:['Do you have a bank account or a bank card? Why / why not?','Should teenagers learn about money at school?','Would you take a loan to buy something? What?','Cash or card – which do you prefer? Why?','What things do you have done instead of doing them yourself?','What would you do if a cash machine kept your card?'],
   plan:[
    {t:8,s:'Listening',d:'Four dialogues (room service, bank, estate agent, customer service) – answer questions 1–8.',b:'SB p. 120, Listening 1–8'},
-   {t:9,s:'Vocabulary: banking',d:'Read the Credito Emiliano text and match the words in bold; complete definitions a–j with the words in the boxes (branch, cash dispenser, deposit, interest, make a withdrawal, currency …). Collocation Sort: make a / open a / get a.',b:'SB p. 120, Vocabulary'},
+   {t:9,s:'Vocabulary: banking',d:'Read the Credito Emiliano text and match the words in bold; complete definitions a–j with the words in the boxes (branch, cash dispenser, deposit, interest, make a withdrawal, currency …). Collocation Sort: make a / open a / get a.',b:'SB p. 120, Vocabulary',o:1},
    {t:16,s:'Grammar: the Causative',d:'Grammar A: answer questions 1–5 (have sth done, get sb to do, have sb do); B: read the rules and complete situations 1–6. Then Grammar Quiz Show (sentences 11–20).',b:'SB p. 121, Grammar A–B'},
-   {t:9,s:'Speaking: at the bank',d:'Pairs: Student A goes to p. 162, Student B is the bank cashier – use the offering / requesting / agreeing / refusing phrases.',b:'SB p. 121, Speaking (p. 162)'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: two banking words + one causative sentence.'}]},
+   {t:9,s:'Speaking: at the bank',d:'Pairs: Student A goes to p. 162, Student B is the bank cashier – use the offering / requesting / agreeing / refusing phrases.',b:'SB p. 121, Speaking (p. 162)',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 82–83, ex. A–D; exit ticket: two banking words + one causative sentence.',wb:'WB pp. 82–83, ex. A–D'}]},
 
 { id:'10b-1', code:'10b', pages:'122–123', title:'Corporate events',
   topic:'Organising corporate events and team-building days: venues, catering, budgets, compromise and finding common ground',
@@ -1658,9 +1657,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Reading A: what must you consider when organising an event? Why hire a professional?',b:'SB p. 122, Reading A'},
    {t:5,s:'Key words',d:'Flash cards with the 10b-1 key words (venue, catering, team-building, shuttle service, top-notch …).'},
    {t:15,s:'Reading',d:'Ex. B: read the BiZeZe text – what kind of text is it (a–d)? Ex. C: answer questions 1–5 (a–d). Ex. D: match the highlighted words 1–7 with meanings a–g.',b:'SB pp. 122–123, Reading B–D'},
-   {t:4,s:'Discuss',d:'Ex. E: have you been involved in organising an event? Would you use BiZeZe?',b:'SB p. 123, ex. E'},
-   {t:13,s:'Speaking: town council',d:'Pairs: you are on the town council and can finance two public services. Describe the graph, discuss the ideas and reach a decision (phrases in the box).',b:'SB p. 123, Speaking'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one thing your pair compromised on.'}]},
+   {t:4,s:'Discuss',d:'Ex. E: have you been involved in organising an event? Would you use BiZeZe?',b:'SB p. 123, ex. E',o:1},
+   {t:13,s:'Speaking: town council',d:'Pairs: you are on the town council and can finance two public services. Describe the graph, discuss the ideas and reach a decision (phrases in the box).',b:'SB p. 123, Speaking',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 84–85, ex. A–D; exit ticket: one thing your pair compromised on.',wb:'WB pp. 84–85, ex. A–D'}]},
 
 { id:'10b-2', code:'10b', pages:'124–126', title:'Writing a report',
   topic:'Report (formal, for a superior): a hotel’s location, facilities and service for a travel agency; then a report evaluating a shopping centre (amenities, food court, decor); Module 10 review',
@@ -1684,9 +1683,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Writing A: what information would you want about a hotel before you stay there?',b:'SB p. 124, Writing A'},
    {t:5,s:'Key words',d:'Flash cards with the 10b-2 key words (aim, evaluate, amenity, food court, decor, at one’s disposal …).'},
    {t:12,s:'Writing: the model report',d:'Ex. B: underline the key words of the task and answer questions 1–3. Ex. C: read the Starlite Hotel report and choose a heading for each paragraph.',b:'SB p. 124, Writing B–C'},
-   {t:8,s:'Formal style',d:'Ex. D: rewrite the italic sentences of the shopping-centre draft in the Passive and suggest a heading for each paragraph.',b:'SB p. 125, ex. D'},
+   {t:8,s:'Formal style',d:'Ex. D: rewrite the italic sentences of the shopping-centre draft in the Passive and suggest a heading for each paragraph.',b:'SB p. 125, ex. D',o:1},
    {t:12,s:'Writing plan',d:'Ex. E: the restaurant report task – underline the key words. Read the Plan and the Tip and plan your report (it is written in the practice lesson, 140–190 words).',b:'SB p. 125, ex. E–F + Plan'},
-   {t:3,s:'Homework',d:'Set the workbook homework; and Review 10 as revision for the module test.',b:'SB p. 126, Review 10'}]}
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 85–86, ex. A–C; and Review 10 as revision for the module test.',b:'SB p. 126, Review 10',wb:'WB pp. 85–86, ex. A–C'}]}
 ]});
 
 /* Module 11 (Where on earth…?). Words from the Study Companion word list (all 143 entries) + book words; book pages 127–138 of the IWB book (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -1744,8 +1743,8 @@ lessons:[
    {t:5,s:'Key words',d:'Flash cards with the 11a-1 key words (gorge, erupt, solidify, carve, livestock, mind-boggling …).'},
    {t:15,s:'Reading',d:'Ex. A: have you been to an unusual place? Ex. B: read the Cappadocia web page and match headings a–f with the paragraphs. Ex. C: True, False or Not Mentioned 1–10.',b:'SB pp. 128–129, Reading A–C'},
    {t:5,s:'Highlighted words',d:'Ex. D: match the highlighted words 1–6 with meanings a–g (one extra). Collocation Sort: made by nature or by people?',b:'SB p. 129, ex. D'},
-   {t:12,s:'Speaking',d:'Ex. E: would you like to visit Cappadocia? Then pairs plan a two-day trip with the speaking cards and present it in one minute.',b:'SB p. 129, ex. E'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: three things you would do in Cappadocia, with a word from today in each sentence.'}]},
+   {t:12,s:'Speaking',d:'Ex. E: would you like to visit Cappadocia? Then pairs plan a two-day trip with the speaking cards and present it in one minute.',b:'SB p. 129, ex. E',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 89, ex. A–C; exit ticket: three things you would do in Cappadocia, with a word from today in each sentence.',wb:'WB p. 89, ex. A–C'}]},
 
 { id:'11a-2', code:'11a', pages:'130–131', title:'Architecture and abstract nouns',
   topic:'Architectural features (maze, chimney, columns, tower, fresco, terrace); nouns formed from adjectives with -ity, -ence, -ance and -ness (complexity, absence, significance, carelessness…); Reported Speech: statements – say / tell, tense, modal and time changes; special introductory verbs (suggest, deny, apologise for, insist on, agree, promise, refuse, advise, remind, announce, complain)',
@@ -1789,7 +1788,7 @@ lessons:[
    {t:6,s:'Architectural features',d:'Ex. A: complete 1–6 with the architectural features.',b:'SB p. 130, Vocabulary A'},
    {t:10,s:'Nouns from adjectives',d:'Ex. B: complexity – which adjective and suffix? Ex. C: form nouns with -ity, -ence, -ance, -ness and complete the table. Ex. D: complete 1–10. Collocation Sort on the projector.',b:'SB p. 130, Vocabulary B–D'},
    {t:22,s:'Grammar: Reported statements',d:'Grammar A: write the speakers’ exact words; B: match the tense / time changes; C: what did the receptionist say – introductory verbs (suggest, deny, apologise for, insist on, promise, refuse …); D: rewrite 1–6. Then Grammar Quiz Show (sentences 1–10).',b:'SB p. 131, Grammar A–D'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: report two things your partner said today, one with said and one with a special verb.'}]},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 90–91, ex. A–E; exit ticket: report two things your partner said today, one with said and one with a special verb.',wb:'WB pp. 90–91, ex. A–E'}]},
 
 { id:'11a-3', code:'11a', pages:'132–133', title:'Places and buildings',
   topic:'Listening: two people discuss the Acropolis Museum in Athens; adjectives describing places, cities and buildings (tranquil, cosmopolitan, bustling, creepy, tacky, bland, run-down, abandoned); Reported questions, commands and requests (ask, wonder, want to know; tell, ask, order); “The South African Trip”; speaking: tourist information',
@@ -1823,11 +1822,11 @@ lessons:[
   questions:['What kind of places do you like visiting when you go to a new city?','Do you enjoy visiting museums? Which was the best one you have been to?','Describe a tranquil place and a bustling place in Budapest.','Have you ever been inside an abandoned or creepy building?','Do you share your opinion of places on the Internet?','What did your parents ask you before your last school trip?'],
   plan:[
    {t:4,s:'Warm-up',d:'Listening A: what places do you like visiting in a new city? Do you enjoy museums?',b:'SB p. 132, Listening A'},
-   {t:8,s:'Listening',d:'Ex. B: Mark and Julie talk about the Acropolis Museum – overall opinion? Ex. C: True or False 1–8. Ex. D: discuss.',b:'SB p. 132, Listening B–D'},
+   {t:8,s:'Listening',d:'Ex. B: Mark and Julie talk about the Acropolis Museum – overall opinion? Ex. C: True or False 1–8. Ex. D: discuss.',b:'SB p. 132, Listening B–D',o:1},
    {t:7,s:'Vocabulary: describing places',d:'Match the adjectives in bold 1–7 with definitions a–g (tranquil, cosmopolitan, bustling, creepy, tacky, bland, run-down). Collocation Sort: positive or negative?',b:'SB p. 132, Vocabulary'},
    {t:16,s:'Grammar: Reported questions, commands and requests',d:'Grammar A: reported questions (ask, wonder, want to know); B: commands and requests (ask, tell, order + (not) to); C: “The South African Trip” – circle the correct words 1–10. Then Grammar Quiz Show (sentences 11–20).',b:'SB p. 133, Grammar A–C'},
-   {t:7,s:'Speaking',d:'Tourist information role play on p. 158; then both report what the other asked / told them.',b:'SB p. 133, Speaking (p. 158)'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: report one question and one command from today’s lesson.'}]},
+   {t:7,s:'Speaking',d:'Tourist information role play on p. 158; then both report what the other asked / told them.',b:'SB p. 133, Speaking (p. 158)',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 91–92, ex. A–D; exit ticket: report one question and one command from today’s lesson.',wb:'WB pp. 91–92, ex. A–D'}]},
 
 { id:'11b-1', code:'11b', pages:'134–135', title:'Stories behind place names',
   topic:'Toponymy – how places get their names: after a battle, a person or another place, from a legend or an indigenous word, as a joke, to attract tourists (Tamatea’s hill in New Zealand, Llanfairpwllgwyngyll…, Nimrod in Oregon, Gary Gale’s map of humorous place names); listening: a guide in Amsterdam, a teacher setting a project on Botswana',
@@ -1877,9 +1876,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Reading A: do you know how the place where you live got its name? What can influence the name of a place?',b:'SB p. 134, Reading A'},
    {t:5,s:'Key words',d:'Flash cards with the 11b-1 key words (migrate, colonist, flock, bolt down, obsession, quirky …).'},
    {t:14,s:'Reading',d:'Ex. B: read “Stories behind place names” – which reasons (1–8) does the writer give? Ex. C: answer questions 1–5 (a–d). Ex. D: match the highlighted words 1–6.',b:'SB pp. 134–135, Reading B–D'},
-   {t:4,s:'Discuss',d:'Ex. E: strange place names you know? Would you visit a place because of its name?',b:'SB p. 135, ex. E'},
-   {t:14,s:'Listening',d:'Ex. A: a tour guide in Amsterdam – questions 1–5. Ex. B: a teacher sets a project on Botswana – questions 1–5.',b:'SB p. 135, Listening A–B'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: the story behind a real or invented place name in three sentences.'}]},
+   {t:4,s:'Discuss',d:'Ex. E: strange place names you know? Would you visit a place because of its name?',b:'SB p. 135, ex. E',o:1},
+   {t:14,s:'Listening',d:'Ex. A: a tour guide in Amsterdam – questions 1–5. Ex. B: a teacher sets a project on Botswana – questions 1–5.',b:'SB p. 135, Listening A–B',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 93, ex. A–C; exit ticket: the story behind a real or invented place name in three sentences.',wb:'WB p. 93, ex. A–C'}]},
 
 { id:'11b-2', code:'11b', pages:'136–138', title:'Writing an article (II)',
   topic:'A descriptive article for a travel magazine: “Budapest – A Hidden European Gem” (Castle Hill, cobblestone streets and narrow alleys, a cruise on the Danube, the Rudas Baths); descriptive language; useful phrases (If you are looking for…, Once visited…, Located in…, Make time to…, Take a stroll…); plan + tip: a catchy title; Module 11 round-up',
@@ -1915,9 +1914,9 @@ lessons:[
    {t:5,s:'Warm-up',d:'Writing A: do you enjoy travelling? The most interesting place you have visited – what makes it special?',b:'SB p. 136, Writing A'},
    {t:5,s:'Key words',d:'Flash cards with the 11b-2 key words (gem, in the heart of, cobblestone, take a stroll, make time to …).'},
    {t:12,s:'Writing: the model article',d:'Ex. B: underline the key words of the magazine announcement. Ex. C: read “Budapest – A Hidden European Gem”: what aspects does the writer refer to? Ex. D: match statements a–d with paragraphs 1–4.',b:'SB p. 136, Writing B–D'},
-   {t:10,s:'Vivid language',d:'Ex. E: find the descriptive language for meanings 1–10. Ex. F: complete 1–9 with the phrases in the box (If you are looking, Once visited, Make time to …).',b:'SB p. 137, ex. E–F'},
+   {t:10,s:'Vivid language',d:'Ex. E: find the descriptive language for meanings 1–10. Ex. F: complete 1–9 with the phrases in the box (If you are looking, Once visited, Make time to …).',b:'SB p. 137, ex. E–F',o:1},
    {t:10,s:'Writing plan',d:'Ex. G: read the task (your favourite place in your home town), the Plan and the Tip; make your plan with a catchy title (the article is written in the practice lesson, 140–190 words).',b:'SB p. 137, ex. G + Plan'},
-   {t:3,s:'Homework',d:'Set the workbook homework; and Review 11 as revision for the module test.',b:'SB p. 138, Review 11'}]}
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 94, ex. A–C; and Review 11 as revision for the module test.',b:'SB p. 138, Review 11',wb:'WB p. 94, ex. A–C'}]}
 ]});
 
 /* Module 12 (A penny saved is a penny earned). Words from the Study Companion word list (all 177 entries) + book words; book pages 139–150 of the IWB book (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -1991,9 +1990,9 @@ lessons:[
    {t:5,s:'Key words',d:'Flash cards with the 12a-1 key words (impulse buy, overlook, stock up, frugally, shop around …).'},
    {t:12,s:'Reading',d:'Ex. A: penny-wise, cheapskate or spendthrift – which are you? Ex. B: read “How to live well on a budget” and choose the heading for each section.',b:'SB p. 140, ex. A–B'},
    {t:8,s:'Readers’ emails',d:'Ex. C: pairs answer the readers’ emails with tips from the article; two or three pairs read their answers.',b:'SB p. 141, ex. C'},
-   {t:5,s:'Highlighted words',d:'Ex. D: match the highlighted words with their meanings; check.',b:'SB p. 141, ex. D'},
-   {t:7,s:'Speaking',d:'Ex. E: which tips are useful? Then speaking cards: Student A reads a money problem, Student B answers as Reginald Trust.',b:'SB p. 141, ex. E'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: your personal money-saving rule in one sentence.'}]},
+   {t:5,s:'Highlighted words',d:'Ex. D: match the highlighted words with their meanings; check.',b:'SB p. 141, ex. D',o:1},
+   {t:7,s:'Speaking',d:'Ex. E: which tips are useful? Then speaking cards: Student A reads a money problem, Student B answers as Reginald Trust.',b:'SB p. 141, ex. E',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 97, ex. A–C; exit ticket: your personal money-saving rule in one sentence.',wb:'WB p. 97, ex. A–C'}]},
 
 { id:'12a-2', code:'12a', pages:'142–143', title:'Money talk and wishes',
   topic:'Words easily confused about money (bill, cash, change, cheque, receipt; deposit, instalment; loan, debt, expenses; fee, fine, tip, note); prepositions in money expressions (borrow from, owe to, in debt, pay by / in, on a tight budget, free of charge, save up for); money idioms (cost an arm and a leg, from rags to riches, rolling in money, get paid peanuts, on a shoestring, money doesn’t grow on trees, throw money around, money is no object); Wishes and unreal past – wish / if only + Past Simple / Past Perfect, would rather, as if / as though, it’s (high) time',
@@ -2036,11 +2035,11 @@ lessons:[
   questions:['Do you prefer paying in cash or by card? Why?','Have you ever had to pay a fine? What for?','Do you leave a tip in restaurants? How much?','Which money idiom describes your life best right now?','What do you wish you had right now?','What do you wish you had done differently last year?'],
   plan:[
    {t:5,s:'Warm-up',d:'Picture quiz: a receipt, a bill, coins (change), a banknote, a cheque, a fine – teams name them in English.'},
-   {t:10,s:'Vocabulary: money words',d:'Ex. A: complete the sentences with the words in the boxes (bill / receipt, fee / fine / tip, loan / debt …). Check and explain the differences.',b:'SB p. 142, Vocabulary A'},
+   {t:10,s:'Vocabulary: money words',d:'Ex. A: complete the sentences with the words in the boxes (bill / receipt, fee / fine / tip, loan / debt …). Check and explain the differences.',b:'SB p. 142, Vocabulary A',o:1},
    {t:7,s:'Prepositions',d:'Ex. B: prepositions in money expressions (borrow from, in debt, pay by, on a tight budget, free of charge …).',b:'SB p. 142, Vocabulary B'},
-   {t:6,s:'Money idioms',d:'Ex. C: match the idioms with their meanings; then Collocation Sort on the projector.',b:'SB p. 143, ex. C'},
+   {t:6,s:'Money idioms',d:'Ex. C: match the idioms with their meanings; then Collocation Sort on the projector.',b:'SB p. 143, ex. C',o:1},
    {t:14,s:'Grammar: Wishes and unreal past',d:'Grammar A–C: wish / if only + Past Simple / Past Perfect, would rather, as if, it’s time – complete the rules. Ex. D in pairs. Then Grammar Quiz Show (sentences 1–10).',b:'SB p. 143, Grammar A–D'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: one sentence with I wish + Past Simple, one with If only + Past Perfect.'}]},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 98–99, ex. A–E; exit ticket: one sentence with I wish + Past Simple, one with If only + Past Perfect.',wb:'WB pp. 98–99, ex. A–E'}]},
 
 { id:'12a-3', code:'12a', pages:'144–145', title:'Going shopping',
   topic:'Listening: Kyle and Samia choose where to go shopping (big chains vs small shops); places to shop (deli, second-hand shop, chemist’s, local shop, jeweller’s, florist’s, butcher’s, DIY shop, newsagent’s, corner shop); occupations with -er, -or, -ian, -ist; shopping collocations (window shopping, fitting rooms, shopping trolley, car boot sale, chain store, designer label, special offer, bargain hunting, half price, damaged goods); question tags; subject / object questions and question words (what / which)',
@@ -2098,11 +2097,11 @@ lessons:[
   questions:['Where do you like going shopping? Why?','Is there anything that annoys you about going shopping?','Do you prefer big shopping centres or small local shops?','Do you think big chain stores are forcing small shops to go out of business?','Have you ever been to a car boot sale or a flea market?','Which job ending in -ist or -ian would you like to have?'],
   plan:[
    {t:5,s:'Warm-up',d:'Listening A: where do you like going shopping? Is there anything that annoys you about it?',b:'SB p. 144, Listening A'},
-   {t:10,s:'Listening',d:'Ex. B–C: Kyle and Samia – where do they agree to go with Anna? K, S or B for opinions 1–7. Ex. D: discuss big chains vs small shops.',b:'SB p. 144, Listening B–D'},
+   {t:10,s:'Listening',d:'Ex. B–C: Kyle and Samia – where do they agree to go with Anna? K, S or B for opinions 1–7. Ex. D: discuss big chains vs small shops.',b:'SB p. 144, Listening B–D',o:1},
    {t:8,s:'Vocabulary: shops and jobs',d:'Vocabulary A: match the items with the places to shop. B: occupations with -er, -or, -ian, -ist – then Collocation Sort on the projector.',b:'SB p. 144, Vocabulary A–B'},
    {t:5,s:'Shopping collocations',d:'Ex. C–D: match the words to form collocations (window shopping, fitting rooms …) and complete the sentences.',b:'SB p. 144, ex. C–D'},
    {t:14,s:'Grammar: Question tags, subject / object questions',d:'Grammar A–B: question tags – rules and the dialogue. C–E: subject / object questions, what vs which. Then Grammar Quiz Show (sentences 11–20).',b:'SB p. 145, Grammar A–E'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: two sentences with question tags and one subject question about shopping.'}]},
+   {t:3,s:'Homework',d:'Workbook homework: WB pp. 99–100, ex. A–F; exit ticket: two sentences with question tags and one subject question about shopping.',wb:'WB pp. 99–100, ex. A–F'}]},
 
 { id:'12b-1', code:'12b', pages:'146–147', title:'Worn twice, half price',
   topic:'Four texts about Greensleeves, a store that turns second-hand clothing into fashion: a flyer (bring clothes, get a voucher, custom-made outfits), an article about fashion redesigner Sandy Ingram, Cleo’s thank-you email about her vintage wedding gown, an interview with Sandy (why she left a fashion house); speaking: clichés about money (Money talks, Money makes the world go round), making assumptions; Buy Nothing Day',
@@ -2156,8 +2155,8 @@ lessons:[
    {t:5,s:'Key words',d:'Flash cards with the 12b-1 key words (garment, vintage, alter, custom-make, trade in, voucher …).'},
    {t:15,s:'Reading',d:'Ex. B: texts A–D about Greensleeves (flyer, article, Cleo’s email, interview with Sandy Ingram) – answer questions 1–10; check with reasons from the texts.',b:'SB pp. 146–147, Reading B'},
    {t:5,s:'Hot seat',d:'Hot seat with the key words: the team explains the word in English until the player guesses.'},
-   {t:12,s:'Speaking: making assumptions',d:'Speaking A: the money clichés (Money talks, Money makes the world go round …) – what do they mean? Use I think it’s about … / It implies that … . B: discuss.',b:'SB p. 147, Speaking A–B'},
-   {t:3,s:'Homework',d:'Set the workbook homework; exit ticket: would you shop at Greensleeves? Two reasons.'}]},
+   {t:12,s:'Speaking: making assumptions',d:'Speaking A: the money clichés (Money talks, Money makes the world go round …) – what do they mean? Use I think it’s about … / It implies that … . B: discuss.',b:'SB p. 147, Speaking A–B',o:1},
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 101, ex. A–C; exit ticket: would you shop at Greensleeves? Two reasons.',wb:'WB p. 101, ex. A–C'}]},
 
 { id:'12b-2', code:'12b', pages:'148–150', title:'Writing an essay (IV)',
   topic:'A for-and-against essay: “More and more money spent on advertising” – how people benefit from advertising and what the drawbacks are, with examples; issues: shopping centres open 24 hours a day, credit cards for daily shopping; writing task: traditional retailers encourage online shopping – advantages and drawbacks; outline and tips; Module 12 round-up (Review p. 150)',
@@ -2188,5 +2187,5 @@ lessons:[
    {t:10,s:'Writing: the model essay',d:'Ex. B: underline the key words of the task. Ex. C: read the sample essay – which paragraph gives the benefits, the drawbacks, the opinion?',b:'SB p. 148, ex. B–C'},
    {t:8,s:'Arguments and examples',d:'Ex. D: pairs find advantages, disadvantages and examples for the two issues (24-hour shopping centres, credit cards).',b:'SB p. 149, ex. D'},
    {t:14,s:'Writing plan',d:'Ex. E: the article about online shopping – underline the task. F: discuss the advantages and disadvantages. G: complete the outline. (The essay itself is written in the practice lesson.)',b:'SB p. 149, ex. E–G'},
-   {t:3,s:'Homework',d:'Set the workbook homework and Review 12 as revision for the module test.',b:'SB p. 150, Review 12'}]}
+   {t:3,s:'Homework',d:'Workbook homework: WB p. 102, ex. A–B. Set the workbook homework and Review 12 as revision for the module test.',b:'SB p. 150, Review 12',wb:'WB p. 102, ex. A–B'}]}
 ]});

@@ -363,6 +363,7 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .cp-step{flex:0 0 210px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:4px}
 .cp-step.done{opacity:.6}.cp-step.now{border:2px solid #2bb59a;background:#f1fbf8}.cp-step .cp-tag{font-family:var(--ui);font-size:.72rem;font-weight:800;color:#1f8f79}
 .cp-step small{color:var(--ink-soft)}.cp-step a{font-size:.85rem;color:#1f7a63;font-weight:700}
+.cp-step .cp-hw{font-size:.82rem;font-weight:700;color:#92400e;background:#fef3c7;border-radius:8px;padding:3px 7px}
 .lrow.is-done{opacity:.62}
 .lrow.is-done .ltitle{text-decoration:line-through}
 .dash-empty{margin:14px 4px;font-family:var(--ui);color:var(--ink-soft);font-size:.9rem}
@@ -6657,8 +6658,13 @@ function cpRoute(cid){
   const g = TM.groups.find(x=>x.cls===cid); if (!g) return null;
   const rows = tmTimeline(g).rows.filter(r=>r.ses), t = today();
   let k = rows.findIndex(r=>r.ses.date >= t && !tmL(g.id, r.lesson.id).closed); if (k < 0) k = rows.length;
-  const pick = r => ({t: r.lesson.title || 'Lesson ' + (r.i+1), d: r.ses.date,
-    items: tmItemsOf(g, r.lesson).filter(it=>it.url && it.k!=='plan' && it.k!=='print').map(it=>({t: it.t || it.url, u: it.url}))});
+  /* students never get the teacher's extra-material page (lesson plan, keys): it becomes the book's vocabulary & grammar portal */
+  const stu = it => { const m = /^([a-z0-9-]+)\/extra-material\.html(?:#|$)/.exec(decodeURIComponent(it.url || ''));
+    return m ? {t:'Words and grammar of the lesson (vocabulary portal)', u:`${m[1]}/vocabulary.html`} : {t: it.t || it.url, u: it.url}; };
+  const pick = r => { const all = tmItemsOf(g, r.lesson), seen = new Set();
+    return {t: r.lesson.title || 'Lesson ' + (r.i+1), d: r.ses.date,
+      items: all.filter(it=>it.url && it.k!=='plan' && it.k!=='print').map(stu).filter(x=>!seen.has(x.u) && seen.add(x.u)),
+      hw: all.filter(it=>it.k==='wb' && (it.t||'').trim()).map(it=>it.t.trim())}; };
   return {done: rows.slice(Math.max(0, k-3), k).map(pick), now: rows[k] ? pick(rows[k]) : null, next: rows.slice(k+1, k+3).map(pick)};
 }
 function cpSyncPlanned(){
@@ -8205,7 +8211,7 @@ async function startClassPage(code){
   box.innerHTML = `<div class="cp-page">
     <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
     ${window.LHMonthly ? LHMonthly.examsHTML(d) : ''}
-    ${d.route && (d.route.now || (d.route.next||[]).length || (d.route.done||[]).length) ? (()=>{ const R = d.route, L = (x, cls, tag) => `<div class="cp-step ${cls}"><span class="cp-tag">${tag}</span><b>${esc(x.t)}</b><small>${esc(fmtDate(x.d))}</small>${(x.items||[]).map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`).join('')}</div>`;
+    ${d.route && (d.route.now || (d.route.next||[]).length || (d.route.done||[]).length) ? (()=>{ const R = d.route, L = (x, cls, tag) => `<div class="cp-step ${cls}"><span class="cp-tag">${tag}</span><b>${esc(x.t)}</b><small>${esc(fmtDate(x.d))}</small>${(x.items||[]).map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`).join('')}${(x.hw||[]).length && cls!=='next' ? `<span class="cp-hw">📒 Workbook: ${esc(x.hw.join(' · ').replace(/^WB /, '').replace(/ · WB /g, ' · '))}</span>` : ''}</div>`;
       return `<section class="cp-sec cp-route"><h3>🧭 Our route</h3><div class="cp-steps">${(R.done||[]).map(x=>L(x,'done','✓ Done')).join('')}${R.now ? L(R.now,'now','▶ Now') : ''}${(R.next||[]).map(x=>L(x,'next','Next')).join('')}</div></section>`; })() : ''}
     ${(d.tests||[]).length ? `<section class="cp-sec cp-tests"><h3>📝 Tests to do now</h3>${d.tests.map(t=>`<a class="cp-test" href="#t=${esc(t.code)}&u=${esc(projectRef())}"><b>${esc(t.title)}</b><small>${esc(fmtDate(t.date))}</small><span>Start ➜</span></a>`).join('')}</section>` : ''}
     ${(d.book||[]).length || d.extra ? `<section class="cp-sec"><h3>📘 Coursebook</h3><div class="cp-row">${(d.book||[]).map(b=>`<a class="btn ${b.k==='practice' ? 'btn-primary' : 'btn-outline'}" href="${esc(b.u)}" target="_blank" rel="noopener">${b.k==='practice' ? '🎯' : b.k==='book' ? '💻' : '🔗'} ${esc(b.t)}</a>`).join('')}

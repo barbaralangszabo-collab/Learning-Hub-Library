@@ -25,8 +25,9 @@
     for (const m of d.modules){ const l = m.lessons.find(x => x.id === id); if (l) return {l, mod:m}; }
     return null;
   }
-  const bookRef = p => { if (p.b) return p.b;   /* a step's Student's Book reference: its own (b) or a page mentioned in the text */
-    const m = /\(((?:p|pp)\. ?\d{2,3}(?:–\d{2,3})?(?:, (?:task|ex\.) ?[A-H](?:–[A-H])?)?)\)/.exec(p.d) || /\b((?:p|pp)\. \d{2,3}(?:–\d{2,3})?)/.exec(p.d);
+  const bookRef = p => { if (p.b) return p.b;   /* a step's Student's Book reference: its own (b) or a page mentioned in the text (not a workbook page) */
+    const d = p.d.replace(/WB (?:p|pp)\. ?[\d–]+/g, '');
+    const m = /\(((?:p|pp)\. ?\d{2,3}(?:–\d{2,3})?(?:, (?:task|ex\.) ?[A-H](?:–[A-H])?)?)\)/.exec(d) || /\b((?:p|pp)\. \d{2,3}(?:–\d{2,3})?)/.exec(d);
     return m ? 'SB ' + m[1] : ''; };
 
   function open(gid, lid){
@@ -59,7 +60,9 @@
 #lm .st.now{border-color:#0f766e;color:#12312b;box-shadow:0 6px 22px rgba(15,118,110,.08)}#lm .st.now .d{display:block;font-size:1.2rem;line-height:1.45}#lm .st.now .h b{font-size:1.35rem}
 #lm .st.done{opacity:.5}
 #lm .chip{border:1.5px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:4px 12px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
-#lm .chip.bk{background:#0f766e;color:#fff}#lm .chip.rm{border-style:dashed;color:#5b6b67;border-color:#a7c4bd;cursor:default;font-weight:600}
+#lm .chip.bk{background:#0f766e;color:#fff}#lm .chip.wb{border-color:#b45309;color:#92400e;cursor:default}
+#lm .opt{margin-left:auto;font-size:.8rem;font-weight:800;color:#b45309;background:#fef3c7;border-radius:999px;padding:2px 10px;white-space:nowrap}
+#lm .lmtip{background:#fff7e6;border:1.5px solid #f5c26b;color:#7c4a03;border-radius:14px;padding:8px 14px;font-weight:600}#lm .lmtip.test{background:#fde8e8;border-color:#f19999;color:#8a1c1c}#lm .chip.rm{border-style:dashed;color:#5b6b67;border-color:#a7c4bd;cursor:default;font-weight:600}
 #lm .side{overflow:auto;display:flex;flex-direction:column;gap:12px}#lm .box{background:#fff;border-radius:16px;padding:12px 14px}
 #lm .box h3{margin:0 0 8px;font-size:1rem}#lm .tmr{font-size:2.6rem;font-weight:800;text-align:center;color:#0f766e}#lm .tmr.up{color:#dc2626}
 #lm .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#lm ul{margin:0;padding-left:18px}#lm li{margin:3px 0}
@@ -132,12 +135,17 @@
     $$('lmT').innerHTML = `${esc2(g.em || '')} ${esc2(g.name)} · ${esc2(l.title || 'Lesson')} <small>${s ? tmFmt(s.date) + (s.slot ? ' · ' + s.slot.s + (s.slot.r ? ' · room ' + esc2(s.slot.r) : '') : '') : ''}</small>`;
     const p = plan();
     const gram = d && d.mod.grammar ? d.mod.grammar.id : '';
-    $$('lmMain').innerHTML = p.length ? p.map((x, k) => {
+    const optMin = p.filter(x => x.o).reduce((a, x) => a + x.t, 0);
+    let testToday = false; try { testToday = !!(s && window.LHMonthly && LHMonthly.isTestGroup(g) && LHMonthly.weeklyDateOf(g, s.date) === s.date); } catch(e){}
+    const banner = !p.length || (!optMin && !testToday) ? '' : testToday
+      ? `<div class="lmtip test">📝 <b>Weekly test today – it takes the last 15 minutes.</b> ${optMin ? `Skip the steps marked ⏭ (${optMin} min)${optMin < 15 ? ' and shorten the longest step' : ''}.` : 'Shorten the longest steps.'}</div>`
+      : `<div class="lmtip">⏭ Short on time? The steps marked “can skip” can go (${optMin} min).</div>`;
+    $$('lmMain').innerHTML = banner + (p.length ? p.map((x, k) => {
         const ref = bookRef(x), gs = gamesOf(x), rm = REMIND.filter(([re]) => re.test(x.d)).map(r => r[1]);
-        return `<div class="st ${k === LM.i ? 'now' : k < LM.i ? 'done' : ''}" data-lmst="${k}"><div class="h"><span class="mn">${x.t} min</span><b>${esc2(x.s)}</b></div>
+        return `<div class="st ${k === LM.i ? 'now' : k < LM.i ? 'done' : ''}" data-lmst="${k}"><div class="h"><span class="mn">${x.t} min</span><b>${esc2(x.s)}</b>${x.o ? '<span class="opt" title="Can be dropped when time is short">⏭ can skip</span>' : ''}</div>
           <div class="d">${esc2(x.d)}</div>
-          ${ref || gs.length || rm.length ? `<div class="x">${ref ? `<button class="chip bk" type="button" data-lmbk="${esc2(ref)}">📖 ${esc2(ref)}</button>` : ''}${gs.map(z => `<button class="chip" type="button" data-lmg="${z.kind}">${z.label}</button>`).join('')}${rm.map(z => `<span class="chip rm">${esc2(z)}</span>`).join('')}</div>` : ''}</div>`; }).join('')
-      : `<p class="band-empty">${LM.ln ? 'This lesson has no lesson plan.' : 'This lesson has no extra-material plan – use its items on the right.'}</p>`;
+          ${ref || gs.length || rm.length || x.wb ? `<div class="x">${x.wb ? `<span class="chip wb">📒 ${esc2(x.wb)}</span>` : ''}${ref ? `<button class="chip bk" type="button" data-lmbk="${esc2(ref)}">📖 ${esc2(ref)}</button>` : ''}${gs.map(z => `<button class="chip" type="button" data-lmg="${z.kind}">${z.label}</button>`).join('')}${rm.map(z => `<span class="chip rm">${esc2(z)}</span>`).join('')}</div>` : ''}</div>`; }).join('')
+      : `<p class="band-empty">${LM.ln ? 'This lesson has no lesson plan.' : 'This lesson has no extra-material plan – use its items on the right.'}</p>`);
     const L = tmL(g.id, l.id), items = typeof tmItemsOf === 'function' ? tmItemsOf(g, l) : (l.items || []);
     const wb = items.filter(i => i.k === 'wb'), other = items.filter(i => i.k !== 'wb' && i.k !== 'plan');
     const kinds = typeof TM_KINDS !== 'undefined' ? TM_KINDS : {};

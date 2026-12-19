@@ -189,7 +189,7 @@ function render(){
     ['exit','🎟️ Exit tickets',`${n} tickets (4 per page)`, Math.ceil(n / 4)]].filter(p => bingoPool(l).length >= 16 || !['bingo','cards'].includes(p[0]));
   $('main').innerHTML = `
   <section><div class="lt"><h2>${l.kind==='review' ? '' : l.code + ' · '}${esc(l.title)}</h2><span class="pages">${l.kind==='review' ? 'End of Module ' + esc(l.code) : (l.kind==='practice' ? 'Practice · coursebook ' : 'Coursebook ') + ppOf(l)}</span></div><p class="topic">${esc(l.topic)}</p></section>
-  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📺 Show full size</button></h3><table class="plan">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table></section>
+  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📺 Show full size</button></h3><table class="plan">${l.plan.map(p => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}</td></tr>`).join('')}</table></section>
   <section><h3>🎬 Games to project</h3><div class="grid">${games.map(g => `<button type="button" class="tile" data-game="${g[0]}"><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div></section>
   <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid">${prints.map(p => `<button type="button" class="tile" data-print="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span><br><span class="n">${p[3]} page${p[3]>1?'s':''}</span></button>`).join('')}</div></section>
   <section><h3>Words in this lesson (${l.words.length})</h3>${keyList(l).length ? `<p class="topic" style="margin:0 0 10px">★ = the ${keyWords(l).length} key words – the class games (flash cards, Quiz Show, Hot seat, Mystery Word) use only these. The full list is in the Extra Practice app.</p>` : ''}<ul class="words">${l.words.map(w => `<li>${keyList(l).includes(w.e) ? '★ ' : ''}<b>${esc(w.e)}</b> – <i>${esc(w.h)}</i></li>`).join('')}</ul></section>`;
@@ -332,7 +332,7 @@ function drawPlan(){
   const l = cur, games = [...document.querySelectorAll('main .tile[data-game]')].map(b => b.dataset.game);
   let at = 0;
   $('pBody').innerHTML = `<div class="pv">${l.plan.map((p, k) => { const from = at; at += p.t;
-      return `<div class="st ${k === PV.i ? 'now' : k < PV.i ? 'done' : ''}" data-st="${k}"><span class="mn">${p.t} min<br><small style="font-weight:600;color:var(--soft)">${from}–${at}′</small></span><b>${esc(p.s)}</b><span>${esc(p.d)}</span></div>`; }).join('')}
+      return `<div class="st ${k === PV.i ? 'now' : k < PV.i ? 'done' : ''}" data-st="${k}"><span class="mn">${p.t} min<br><small style="font-weight:600;color:var(--soft)">${from}–${at}′</small></span><b>${esc(p.s)}${p.o ? ' <small style="font-weight:700;color:#b45309">⏭ can skip</small>' : ''}${p.b ? `<br><small style="font-weight:600;color:var(--soft)">📖 ${esc(p.b)}</small>` : ''}</b><span>${esc(p.d)}</span></div>`; }).join('')}
     <div class="tm" id="pvTm"></div>
     <div class="tools"><button class="btn o" id="pvPrev" type="button">◀ Previous step</button><button class="btn" id="pvRun" type="button">${PV.run ? '⏸ Pause' : '▶ Start timer'}</button><button class="btn o" id="pvNext" type="button">Next step ▶</button></div>
     ${games.length ? `<div class="tools">${games.map(g => `<button class="btn o" type="button" data-pvg="${g}">${GAME_NAMES[g] || g}</button>`).join('')}</div>` : ''}</div>`;
@@ -372,7 +372,7 @@ function doPrint(kind){
       <h4>Complete the sentences with the correct form of the verbs in brackets.</h4><ol style="line-height:2.1">${items.map(it => `<li>${key ? (it.two ? esc(it.s).replace(/___/, `<b><u>${esc(it.two[0])}</u></b>`).replace(/___/, `<b><u>${esc(it.two[1])}</u></b>`) : esc(it.s).replace(/___/, `<b><u>${esc(it.a[0])}</u></b>`)) : esc(it.s).replace(/___/g, '__________')}</li>`).join('')}</ol></div>`;
     html = Array(n).fill(ws(false)).join('') + ws(true);
   } else if (kind === 'plan'){
-    html = `<div class="pg">${head('Lesson plan – 45 minutes', l, false)}<p><b>Topic:</b> ${esc(l.topic)}</p><table class="plan" style="font-size:11pt">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table>
+    html = `<div class="pg">${head('Lesson plan – 45 minutes', l, false)}<p><b>Topic:</b> ${esc(l.topic)}</p><table class="plan" style="font-size:11pt">${l.plan.map(p => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}</td></tr>`).join('')}</table>
       <h4>Key words</h4><p style="font-size:10.5pt;line-height:1.6">${keyWords(l).map(w => `<b>${esc(headword(w))}</b> (${esc(w.h)})`).join(' · ')}</p></div>`;
   } else if (kind === 'ws'){
     const one = worksheet(l, false); html = Array(n).fill(one).join('') + worksheet(l, true);
