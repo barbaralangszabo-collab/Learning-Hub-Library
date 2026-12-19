@@ -100,7 +100,7 @@
     LM.here = 0; dot(); setTimeout(ping, 1500);
     toast('Drag the display window to the projector and press ⛶ Full screen there');
   }
-  /* The IWB opens a module directly at <book>/SB/Module<n>.html (checked 19 Dec 2026). A single page cannot be addressed:
+  /* The IWB opens a module directly at <book>/SB/Module<n>.html (checked 19 Dec 2026 for both books: B1+, and Pre-Int Modules 4–12). A single page cannot be addressed:
      the IWB ignores #… and ?…, so inside the module the teacher turns to the page (arrows or the page grid). */
   function openBook(ref){
     const base = IWB[LM.key]; if (ref) post({cmd:'book', text:ref});

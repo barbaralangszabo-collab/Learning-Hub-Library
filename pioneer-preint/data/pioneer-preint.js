@@ -273,12 +273,13 @@ lessons:[
   collocations:{'Accidents (verbs)':['spill','slip','knock over','trip over','drop','step on','bump into'],Injuries:['bruise','bump','burn','graze','scratch','sprain'],Treatment:['plaster','bandage','cast','stitches']},
   questions:['Have you ever been in a power cut? What did you do?','Which is worse: getting lost or getting stuck in a lift? Why?','What were you doing at 8 o’clock last night?','Have you ever had an accident at home? What happened?','Which injuries have you had? How did you get them?','What should you do if someone has a burn or a bad cut?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Opener (p. 37): look at the seven pictures (caught in a storm, lost wallet, car accident, stuck in a lift, out of petrol, broken leg, lost). Has something like this ever happened to you? Which is worse?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the comic-strip and accident words: power cut, go out / come on, scream, torch, spill, slip, knock over, trip over, drop, step on, bump into.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: accident verb, injury or treatment? Then students mime an accident and the class guesses the verb.'},
-   {t:12,s:'Grammar: Past Progressive',d:'Project the Module 4 grammar Quiz Show (sentences 1–7). Then “Alibi” game: What were you doing at 7 pm / 9 pm / midnight yesterday? Pairs check each other’s answers.'},
-   {t:9,s:'Speaking',d:'Discuss (p. 39): Have you ever had any of these injuries? How did you get them? What were you doing? Use the Past Progressive + Past Simple.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write two sentences about an accident – one thing that was happening and one thing that happened.'}]},
+   {t:4,s:'Opener',d:'Look at the seven pictures (caught in a storm, lost wallet, car accident, stuck in a lift, out of petrol, broken leg, got lost): has this ever happened to you? Which is the worst?',b:'SB p. 37 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 4a key words (power cut, go out, scream, torch, spill, slip, knock over, trip over …).'},
+   {t:12,s:'Reading: Power Cut',d:'Ex. A: have you ever been in a power cut? Ex. B: read the comic strip and choose Mr Baxter’s last line (a–c); listen and check. Ex. C: who says each phrase in frame 2? Ex. D: put the sentences in order 1–6.',b:'SB pp. 38–39, Reading A–D'},
+   {t:12,s:'Grammar: Past Progressive',d:'Grammar A: match examples 1–2 with the rules; B: complete the form rule (was / were + -ing); C: complete the dialogues 1–3. Then Grammar Quiz Show (sentences 1–7).',b:'SB p. 39, Grammar A–C'},
+   {t:8,s:'Vocabulary: accidents and injuries',d:'Ex. A: match the accident verbs with pictures 1–7. Ex. B: label the injuries picture – which can be verbs? Collocation Sort: accident verb, injury or treatment?',b:'SB p. 39, Vocabulary & Speaking A–B'},
+   {t:3,s:'Speaking',d:'Ex. C: have you ever had any of these injuries? How did you get them? What were you doing?',b:'SB p. 39, ex. C'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: one thing that was happening and one thing that happened during an accident.'}]},
 
 { id:'4b', code:'4b', pages:'40–41', title:'On the road',
   topic:'Parts of a car (seat belt, windscreen, headlights, boot, spare tyre, steering wheel, engine, passenger seat, number plate); three dialogues: a flat tyre and a dead phone, talking on the phone while driving, reversing into a motorbike; responding to bad news, showing concern, expressing criticism; Past Simple vs Past Progressive; time clauses with when, while, as, as soon as; role play: telling friends about a bad experience on the road',
@@ -327,12 +328,12 @@ lessons:[
   collocations:{'Parts of a car':['seat belt','windscreen','headlights','boot','spare tyre','steering wheel','engine','number plate'],Driving:['park','reverse','pull over','speed','beep a horn','slam on the brakes'],Problems:['flat tyre','break down','crash into','run out of petrol','lose control'],'Breaking the law':['go through a red light','pay a fine','get a ticket','take one’s licence away']},
   questions:['Can you drive? Would you like to learn?','Do you like travelling by car? Do you think it is dangerous?','What should you do if your car breaks down on the motorway?','What do people do while they are driving that is dangerous?','Should the police take a driver’s licence away for speeding?','What would you say to a friend who had a car accident?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 40): Can you drive? Have you got a car? Do you like travelling by car? Do you think it’s dangerous?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the parts of a car (p. 40), then the dialogue words: flat tyre, slam on the brakes, lose control, pull over, pay a fine, reverse, beep a horn, illegal.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: part of a car, driving, problems or breaking the law? Pairs then tell a 3-sentence “bad day on the road” story using one word from each group.'},
-   {t:12,s:'Grammar: Past Simple vs Past Progressive, time clauses',d:'Grammar Quiz Show (sentences 8–15). Then “Chain story”: each student adds a sentence with when, while, as or as soon as.'},
-   {t:9,s:'Speaking',d:'Role play in groups of three (p. 41): Student A had a car accident / the car broke down / went through a red light / ran out of petrol; B and C respond to the bad news, show concern, criticise and ask Wh-questions.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write a reply for each: “I got a flat tyre.” (concern) / “I was texting while I was driving.” (criticism).'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 4b key words (seat belt, steering wheel, boot, flat tyre …).'},
+   {t:6,s:'Vocabulary: parts of a car',d:'Ex. 1: match the words with items 1–9 in the pictures; listen and check. Other parts you know?',b:'SB p. 40, Vocabulary'},
+   {t:13,s:'Reading: on the road',d:'Ex. A: discuss (driving, travelling by car). Ex. B: listen, read and match dialogues 1–3 with pictures a–d (one extra). Ex. C: listen again, questions 1–8 (A–F). Ex. D: find phrases for bad news, concern and criticism.',b:'SB pp. 40–41, Reading A–D'},
+   {t:12,s:'Grammar: Past Simple vs Past Progressive, time clauses',d:'Grammar A: notice when / while / as / as soon as and match 1–4 with a–c; B: complete 1–5. Then Grammar Quiz Show (sentences 8–15).',b:'SB p. 41, Grammar A–B'},
+   {t:8,s:'Speaking & Writing',d:'Ex. A: groups of three – Student A had a car accident / broke down / went through a red light / ran out of petrol; B and C show concern and criticise (read the Tip). Ex. B: start the short paragraph about the situation (finish at home).',b:'SB p. 41, Speaking & Writing A–B'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and finish the paragraph from ex. B.'}]},
 
 { id:'4c', code:'4c', pages:'42–43', title:'Natural disasters',
   topic:'Natural disasters (tsunami, earthquake and aftershocks, wildfire, hurricane, flood); guessing the meaning of unknown words from context; a news article about a double disaster in Japan (an earthquake and a tsunami); news words (occur, eyewitness, entire, enormous, homeless, terrified, resident); /tʃ/ and /dʒ/; news bulletins and headlines',
@@ -378,12 +379,12 @@ lessons:[
   collocations:{Disasters:['earthquake','tsunami','hurricane','flood','wildfire','aftershock'],'What happens':['collapse','shake','destroy','break out','flood','burn'],Helping:['rescue','put out','search','survive'],News:['eyewitness','headline','news bulletin','report','resident','authorities']},
   questions:['Do you remember hearing about any major natural disasters? What happened?','How did you find out about them?','Which natural disasters can happen in Hungary?','What should you do during an earthquake?','Would you like to be a firefighter or a member of a rescue team? Why / why not?','Do you read the news? Where?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Look at the four pictures (p. 42): which natural disaster is it? Which of them can happen where we live?'},
-   {t:8,s:'Vocabulary in',d:'Read the four short texts (p. 42) and guess the bold words from context (strategy TIP). Then flash cards: collapse, aftershock, put out, break out, trapped, authorities, rescue, damage, smoke.'},
-   {t:8,s:'Game: Mystery Word',d:'Mystery Word with the news words: eyewitness, occur, entire, enormous, homeless, terrified, resident.'},
-   {t:12,s:'Reading + headlines',d:'Read “Double disaster in Japan” (p. 42) and answer the questions. Then pairs choose a headline from p. 43 and invent the story with when / while / as.'},
-   {t:9,s:'Speaking',d:'Pairs or small groups: read the headlines and use your imagination to describe what happened. One student is a news reader and gives a 30-second news bulletin.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write your own headline and the first sentence of the news report.'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 4c key words (earthquake, flood, hurricane, tsunami, wildfire, rescue …).'},
+   {t:9,s:'Vocabulary: natural disasters',d:'Ex. A: match paragraphs a–d with the pictures; listen and check; guess the words in bold (read the Tip). Ex. B: natural disasters you remember – how did you find out?',b:'SB p. 42, Vocabulary A–B'},
+   {t:12,s:'Reading: Double Disaster in Japan',d:'Ex. A: look at the pictures and the headline – what happened? Listen, read and check. Ex. B: questions 1–6. Ex. C–D: guess the highlighted words, then match them with definitions 1–7. Ex. E: discuss.',b:'SB pp. 42–43, Reading A–E'},
+   {t:5,s:'Pronunciation',d:'/tʃ/ and /dʒ/: ex. A listen and repeat; ex. B sort the words.',b:'SB p. 43, Pronunciation A–B'},
+   {t:13,s:'Listening & Speaking: news bulletins',d:'Ex. A: four news bulletins – match with the headlines (three extra). Ex. B: listen again, questions for each bulletin. Ex. C: pairs use the headlines to report what happened (Yesterday afternoon a fire broke out …).',b:'SB p. 43, Listening & Speaking A–C'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: a headline of your own + two sentences of news under it.'}]},
 
 { id:'4d', code:'4d', pages:'44–46', title:'A story to tell',
   topic:'-ed / -ing adjectives (bored / boring, surprised / surprising, exhausted / exhausting, shocked / shocking, amazed / amazing, disappointed / disappointing, frightened / frightening, embarrassed / embarrassing); listening: a story about a missing person on a bus trip (search party, helicopter, description, alive); telling a story; a story – “A chance meeting”; adverbs and adverbial phrases (suddenly = all of a sudden, fortunately = luckily, amazingly = to one’s surprise, immediately = at once, finally = in the end); plan for writing a story; Module 4 review',
@@ -429,12 +430,12 @@ lessons:[
   collocations:{'Feelings (-ed: how you feel)':['bored','surprised','exhausted','shocked','amazed','disappointed','frightened','embarrassed'],'What causes them (-ing)':['boring','surprising','exhausting','shocking','amazing','disappointing','frightening','embarrassing']},
   questions:['Have you ever been lost? How did you feel? What did you do?','What is the most embarrassing thing that has happened to you?','When were you last really relieved?','What is the most amazing place you have visited?','Which film did you find disappointing?','What makes a story interesting?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Speech bubbles (p. 44): “I’m bored!” / “This lecture is boring.” What’s the difference? Students say one thing that is boring and when they are bored.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the -ed / -ing pairs and the story words: search party, helicopter, disappear, description, alive, relieved, stain, get rid of, be on strike.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: -ed (how you feel) or -ing (what causes it)? Then each student makes one true sentence with a pair.'},
-   {t:12,s:'Grammar + adverbs',d:'Grammar Quiz Show (sentences 16–20). Then match the adverbs with their phrases (suddenly = all of a sudden, fortunately = luckily, immediately = at once…) and use three of them in a mini-story.'},
-   {t:9,s:'Writing plan',d:'Read the story “A chance meeting” (p. 45) and answer the questions. Students plan their own story (introduction – main part – conclusion) with Past Simple, Past Progressive, time linkers, adverbs and feelings. Writing as homework.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write the first two sentences of your story (time, place, weather, main character).'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 4d key words (search party, helicopter, disappear, relieved …).'},
+   {t:9,s:'Vocabulary and Grammar Quiz Show: -ed / -ing',d:'Ex. A: bored or boring? Ex. B: circle the correct words 1–7. Ex. C: make sentences with the adjectives. Then Grammar Quiz Show: -ed / -ing and story adverbs (sentences 16–20).',b:'SB p. 44, Vocabulary A–C'},
+   {t:10,s:'Listening: a missing person',d:'Ex. A: discuss. Ex. B: guess which words will be mentioned (read the Tip). Ex. C: listen and check – who was the missing person? Ex. D: listen again and put the events in order a–f.',b:'SB p. 44, Listening A–D'},
+   {t:6,s:'Speaking: tell a story',d:'Groups tell a story with the pictures on p. 134.',b:'SB p. 44, Speaking (p. 134)'},
+   {t:14,s:'Writing: a story',d:'Ex. A: read “A chance meeting” and answer questions 1–6. Ex. B: adverbs and adverbial phrases – complete 1–3. Ex. C: read the Plan and the Tip, look at the pictures and prompts on p. 134 and plan your story (it is written in the practice lesson).',b:'SB p. 45, Writing A–C + Plan'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 4 as revision for the module test.',b:'SB p. 46, Review 4'}]}
 ]});
 
 /* Module 5 (Destinations). Words from the Study Companion word list (MM Publications); pages checked in the IWB book 47–56 (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -480,12 +481,13 @@ lessons:[
   {e:'wheel',h:'kerék',a:'wheels',x:'One of the wheels came off the old cart.'}],
   questions:['Which famous explorers do you know? What did they discover?','Would you like to go on an expedition? Where?','What supplies would you take on a long journey?','What makes a good expedition leader?','What is the most interesting place you have explored?','Why do people want to be the first to do something?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Picture talk: famous landmarks (Eiffel Tower, Big Ben, Parliament). Students guess the destination.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the expedition words: expedition, explorer, supplies, set off, in charge, progress, weak, reward, succeed, catch up with.'},
-   {t:10,s:'Game: Quiz Show',d:'Teams A/B. Project the Quiz Show; steal the point if wrong.'},
-   {t:10,s:'Grammar: Past Perfect',d:'Project the Module 5 grammar Quiz Show (first 7 sentences). Then a story chain: “When the explorers arrived, the others had already…”.'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: 3 words from today + one Past Perfect sentence about a journey.'}]},
+   {t:4,s:'Opener',d:'Discuss the questions on the opener page: which destinations and landmarks would you like to visit?',b:'SB p. 47 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 5a key words (expedition, explorer, supplies, set off, in charge …).'},
+   {t:13,s:'Reading: the journal of Robert O’Hara Burke',d:'Ex. A: look at the reward announcement, the map and the clipping – what did the explorers try to do? Listen and read. Ex. B: questions 1–8. Ex. C: match words 1–9 with meanings a–i. Ex. D: discuss famous explorers.',b:'SB pp. 48–49, Reading A–D'},
+   {t:6,s:'Vocabulary: explore / discover / invent',d:'Complete 1–8 with explore, discover, invent; arrive, get, reach; manage, succeed.',b:'SB p. 49, Vocabulary'},
+   {t:12,s:'Grammar: Past Perfect Simple',d:'Grammar A: which action happened first? Complete the rule; B: Past Simple or Past Perfect Simple 1–5. Then Grammar Quiz Show (sentences 1–7).',b:'SB p. 49, Grammar A–B'},
+   {t:4,s:'Speaking',d:'Information gap in pairs: Student A p. 134, Student B p. 137.',b:'SB p. 49, Speaking (pp. 134, 137)'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: two sentences about an explorer with the Past Perfect.'}]},
 
 { id:'5b', code:'5b', pages:'50–51', title:'At the airport',
   topic:'Travelling by plane and car hire: dialogues on a plane, at a tourist information desk, at check-in and at a car hire desk; can, could, may, will, would for requests, permission and offers',
@@ -528,12 +530,13 @@ lessons:[
   collocations:{board:['the plane','a ship'],check:['in','your luggage'],fasten:['your seat belt','your safety belt']},
   questions:['Have you ever travelled by plane? Did you like it?','Do you prefer a window seat or an aisle seat? Why?','What do you like or dislike about airports?','What should you always have in your hand luggage?','Have you ever had a long delay? What did you do?','How do you ask politely for something on a plane?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Students put the airport steps in order on the board: check in – passport control – gate – board – take off – land – collect luggage.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the plane words: boarding pass, aisle seat, hand luggage, overhead compartment, conveyor belt, fasten, cabin crew, delay.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: board / check / fasten / take.'},
-   {t:12,s:'Role play + grammar',d:'Grammar Quiz Show (sentences 8–13: Could you…? May I…? I’ll… Would you…?). Then role play in threes: check-in agent and two tourists, using the speaking cards.'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one polite request and one offer you could make on a plane.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 5b key words (boarding pass, aisle seat, hand luggage …).'},
+   {t:10,s:'Reading: at the airport',d:'Ex. A: discuss flying. Ex. B: listen and read – where are dialogues 1–4 (plane, tourist information desk, check-in desk, car hire desk)? Ex. C: questions 1–4 (A–H).',b:'SB p. 50, Reading A–C'},
+   {t:4,s:'Vocabulary',d:'Complete 1–5 with boarded, arrival, luggage, flight attendant, landed.',b:'SB p. 50, Vocabulary'},
+   {t:12,s:'Grammar: can, could, may, will, would',d:'Grammar A: complete the rules – requests, favours, permission, offers. B: four things you want from a classmate and the teacher. Then Grammar Quiz Show (sentences 8–13).',b:'SB p. 51, Grammar A–B'},
+   {t:4,s:'Listening',d:'Five short announcements – questions 1–5.',b:'SB p. 51, Listening'},
+   {t:9,s:'Speaking: role play',d:'Groups of three: check-in agent and two tourists / flight attendant and passengers / tourist information clerk – use the ideas in the boxes. (Pronunciation: consonant clusters, p. 51, if time.)',b:'SB p. 51, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: one polite request and one offer at an airport.'}]},
 
 { id:'5c', code:'5c', pages:'52–53', title:'Travel tips',
   topic:'How to travel safely and comfortably: jet lag, motion sickness, packing; compound nouns (travel agency, tour guide, time zone); should, had better',
@@ -575,12 +578,13 @@ lessons:[
   collocations:{travel:['agency','insurance'],tour:['guide','bus'],time:['zone','difference']},
   questions:['Do you like travelling? What do you find stressful about it?','Have you ever had jet lag or motion sickness? What helped?','What do you always pack for a holiday?','What is your best travel tip?','Do you prefer to plan everything or to be spontaneous on holiday?','What should a tourist in Budapest know?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Packing race: in 2 minutes, teams list everything they would pack for a week in London.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the travel-tip words: jet lag, time zone, motion sickness, symptom, side effects, prevent, reduce, focus, sleepy, dizzy.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: compound nouns (travel + agency, tour + guide, time + zone…).'},
-   {t:12,s:'Grammar: should, had better',d:'Grammar Quiz Show (last 7 sentences). Then pairs give each other travel advice: “You should… / You’d better not…”.'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: your best travel tip with should or had better.'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 5c key words (jet lag, time zone, motion sickness, symptom …).'},
+   {t:12,s:'Reading: travel tips',d:'Ex. A: discuss travelling. Ex. B: listen, read and choose the best title (a–c). Ex. C: True or False 1–7. Ex. D: complete 1–7 with the words in capitals. Ex. E: discuss.',b:'SB p. 52, Reading A–E'},
+   {t:6,s:'Vocabulary: compound nouns',d:'Ex. A: other kinds of trips. Ex. B: find compound nouns in the text. Ex. C: match 1–6 with a–f (tourist destination, travel agency …).',b:'SB p. 53, Vocabulary A–C'},
+   {t:11,s:'Grammar: should, had better',d:'Grammar A: True or False 1–6; B: rewrite 1–4. Then Grammar Quiz Show (sentences 14–20).',b:'SB p. 53, Grammar A–B'},
+   {t:6,s:'Listening: packing',d:'Ex. A: discuss. Ex. B: which items are mentioned? Ex. C: questions 1–5.',b:'SB p. 53, Listening A–C'},
+   {t:4,s:'Speaking',d:'Pairs: Student A calls Student B, who lives in another city, and asks for advice about the visit (should / ’d better).',b:'SB p. 53, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: two tips for a long journey with should and had better.'}]},
 
 { id:'5d', code:'5d', pages:'54–56', title:'Wonderful places',
   topic:'Adjectives describing places; choosing day trips for different groups; a description of a place (Alexandria) for a travel blog; Module 5 review',
@@ -614,12 +618,12 @@ lessons:[
   {e:'You have a point.',h:'Van benne valami (igazság).',a:'You have a point',x:'You have a point – the bus is cheaper.'}],
   questions:['What is the most beautiful place you have visited?','Which place in Hungary would you recommend to a tourist? Why?','Which day trip would be best for a family with young children?','Do you prefer peaceful places or busy cities?','Would you like to visit Alexandria? Why / why not?','What makes a place unforgettable?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Mystery Word with “breathtaking”, “peaceful”, “unique”. Then students describe their town with one adjective.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the adjectives describing places and the 5d words: attraction, ancient ruins, ferry, port, local, location, nickname.'},
-   {t:10,s:'Game: Bingo',d:'Bingo (print: a different card for every student). Read the Hungarian meanings from the Bingo caller.'},
-   {t:12,s:'Speaking / writing',d:'Pairs choose the best day trip for a family, a group of teenagers or elderly people (“Personally, I believe…”, “You have a point”). Then they plan a description of a place for a travel blog: introduction, sights, what visitors can do, opinion. Writing as homework.'},
-   {t:7,s:'Game: Quiz Show',d:'Quiz Show as a final review of Module 5.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one sentence about your favourite place with two adjectives from today.'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 5d key words (attraction, ancient ruins, ferry, port, local …).'},
+   {t:6,s:'Vocabulary: describing places',d:'Ex. A: match the adjectives in bold 1–7 with definitions a–g. Ex. B: describe the place where you live.',b:'SB p. 54, Vocabulary A–B'},
+   {t:7,s:'Listening: a travel agency',d:'Ex. A: which topics are mentioned? Ex. B: questions 1–4 (a–c).',b:'SB p. 54, Listening A–B'},
+   {t:9,s:'Speaking: day trips',d:'Pairs work for a travel agency: choose the best day trip (Bibury, Mini London Tour, Exploring Wales) for each group, giving reasons with the phrases in the box.',b:'SB p. 54, Speaking'},
+   {t:17,s:'Writing: a description of a place',d:'Ex. A: read the Alexandria blog and find 1–6. Ex. B: underline the topic sentences. Ex. C: think of an interesting place and jot down ideas for the questions. Read the Plan and the Tip (the description is written in the practice lesson).',b:'SB p. 55, Writing A–D + Plan'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 5 as revision for the module test.',b:'SB p. 56, Review 5'}]}
 ]});
 
 /* Module 6 (A modern world). Words from the Study Companion word list (MM Publications) + book words from pp. 57–66 not on the list; pages checked in the IWB book 57–66 (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -695,12 +699,13 @@ lessons:[
   {e:'worldwide',h:'világszerte',x:'The song was a hit worldwide.'}],
   questions:['What environmental problems are there in your town or in Budapest?','What do you do to protect the environment?','Are you optimistic or pessimistic about the future of our planet? Why?','How could you make your carbon footprint smaller?','Which prediction about the future do you think will come true?','What will your life be like in fifteen years’ time?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Opener pictures (p. 57): which of these exist now? Which will exist in the future? Students vote: flying cars, robots doing housework, a hotel on the Moon.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the environment words: pollution, natural resources, ice cap, melt, sea level, rise, flood, alternative energy sources, carbon footprint, fossil fuels.'},
-   {t:10,s:'Game: Quiz Show',d:'Teams A/B. Project the Quiz Show; steal the point if wrong.'},
-   {t:10,s:'Grammar: Future will',d:'Project the Module 6 grammar Quiz Show (first 7 sentences). Then “Optimist or pessimist?”: pairs write one optimistic and one pessimistic prediction with will / won’t about 2050.'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: 3 words from today + one prediction about your life in fifteen years.'}]},
+   {t:4,s:'Opener',d:'Discuss the opener page: which modern inventions do you use every day?',b:'SB p. 57 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 6a key words (pollution, natural resources, melt, sea level, carbon footprint …).'},
+   {t:12,s:'Reading: Life on Earth',d:'Ex. A: environmental problems where you live. Ex. B: read quickly – which futurologist is pessimistic and which optimistic? Ex. C: complete 1–6. Ex. D: find synonyms 1–5 and antonyms 6–9 (read the Tip).',b:'SB pp. 58–59, Reading A–D'},
+   {t:12,s:'Grammar: Future will',d:'Grammar A: predictions or plans? Read the note on be going to / Present Progressive. B: complete 1–7 with will. Then Grammar Quiz Show (sentences 1–7).',b:'SB p. 59, Grammar A–B'},
+   {t:6,s:'Listening: carbon footprint',d:'Ex. A: read the definition. Ex. B: guess the CO₂ quiz answers. Ex. C: listen – how many did you get right?',b:'SB p. 59, Listening A–C'},
+   {t:5,s:'Speaking & Writing',d:'Ex. A: pairs make predictions about life in fifteen years (your future, environment, technology, transport). Ex. B: write some of them down.',b:'SB p. 59, Speaking & Writing A–B'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: three predictions with will / won’t.'}]},
 
 { id:'6b', code:'6b', pages:'60–61', title:'The solar cap',
   topic:'An Internet advertisement (a solar cap) and a dialogue between two friends; will / won’t for offers, on-the-spot decisions, requests and promises; expressions with make; time clauses referring to the future',
@@ -749,12 +754,13 @@ lessons:[
   collocations:{make:['a mistake','a decision','sense','a difference','money','plans'],do:['your homework','the housework','the washing-up','a course']},
   questions:['Have you ever bought anything online? What?','Would you buy the solar cap? Why / why not?','Do you believe what advertisements say? Why / why not?','What is the most useful gadget you have?','Is it a good idea to lend money to friends?','What was the last important decision you made?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Show the solar cap advert (p. 60) for 30 seconds. Students remember as many facts as they can: price, battery time, discount, delivery.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the advert and dialogue words: accessory, charge, last, torch, adjust, discount, delivery, satisfied, regret, borrow / lend, owe.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: make or do? (make a mistake, make sense, make a difference, do your homework…).'},
-   {t:12,s:'Grammar: time clauses + role play',d:'Grammar Quiz Show (sentences 8–14: when / as soon as / until / before / after + Present Simple, main clause will). Then role play in pairs (p. 61): one student offers help, the other asks for something – use I’ll… / Will you…? / as soon as…'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one promise with will and one sentence with “as soon as”.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 6b key words (accessory, charge, adjust, discount, delivery …).'},
+   {t:10,s:'Reading: the solar cap',d:'Ex. A: would you buy the Solar Cap? Ex. B: Phil and Mark – is Phil going to buy it? Ex. C: questions 1–8; read the note on will / won’t. Ex. D: discuss shopping online.',b:'SB p. 60, Reading A–D'},
+   {t:6,s:'Vocabulary: expressions with make',d:'Complete 1–9 (make mistakes, a decision, sense, sure, a difference …). Collocation Sort on the projector.',b:'SB p. 61, Vocabulary'},
+   {t:12,s:'Grammar: time clauses',d:'Grammar A: complete the rule (when, after, before, until, as soon as + Present Simple). B: Present Simple or will in dialogues 1–2. Then Grammar Quiz Show (sentences 8–14).',b:'SB p. 61, Grammar A–B'},
+   {t:3,s:'Pronunciation',d:'’ll: ex. A–C.',b:'SB p. 61, Pronunciation A–C'},
+   {t:8,s:'Speaking: role play',d:'Pairs act out some of the situations (barbecue, money, airport, laptop, gadget) using will as much as possible.',b:'SB p. 61, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: one offer and one promise with will.'}]},
 
 { id:'6c', code:'6c', pages:'62–63', title:'Space tourism',
   topic:'Space tourism: an interview about orbital and sub-orbital flights, training, price and risk; prepositional phrases with at (at last, at least, at once, at the latest…); be able to; Mars and terraforming (listening)',
@@ -816,12 +822,13 @@ lessons:[
   collocations:{at:['last','least','once','first','present','the moment','the latest'],in:['the beginning','the end']},
   questions:['Would you like to travel to space? Why / why not?','Is space tourism worth the money?','What would you miss most on a long space trip?','Which job is more exciting: astronaut or pilot? Why?','What will people be able to do in 100 years that they can’t do now?','Should countries spend money on space exploration or on problems on Earth?'],
   plan:[
-   {t:5,s:'Warm-up',d:'“Space or not?” – students guess: How much does an orbital flight cost? How long is the training? (Answers in the text on pp. 62–63.)'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the space words: space tourism, orbit, spacecraft, atmosphere, zero gravity, float, training, afford, risk, eager.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: at or in? (at last, at least, at once, at the latest, in the end, in the beginning).'},
-   {t:12,s:'Grammar: be able to',d:'Grammar Quiz Show (last 6 sentences). Then groups make a list of things we will be able to do 100 years from now (p. 63): “We will be able to…”.'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one sentence with “will be able to” and one with an at-phrase.'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 6c key words (space tourism, orbit, spacecraft, zero gravity, afford …).'},
+   {t:13,s:'Reading: Space Tourism',d:'Ex. A: discuss. Ex. B: match questions a–f with paragraphs 1–5 (one extra). Ex. C: True or False 1–6. Ex. D: find words 1–10. Ex. E: is space tourism worth the money?',b:'SB pp. 62–63, Reading A–E'},
+   {t:5,s:'Vocabulary: phrases with at',d:'Complete 1–8 with at last, at least, at the beginning, at the end, at once, at present, at first, at the latest; read the note.',b:'SB p. 63, Vocabulary'},
+   {t:11,s:'Grammar: be able to',d:'Grammar A: answer questions a–f; read the note on could / was able to. B: rewrite 1–4. Then Grammar Quiz Show (sentences 15–20).',b:'SB p. 63, Grammar A–B'},
+   {t:5,s:'Listening',d:'Radio interview with an expert on Mars – questions 1–5 (a or b).',b:'SB p. 63, Listening'},
+   {t:5,s:'Speaking & Writing',d:'Groups list things people will be able to do in 100 years and compare lists.',b:'SB p. 63, Speaking & Writing'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: one thing you will be able to do next year and one thing you were able to do last week.'}]},
 
 { id:'6d', code:'6d', pages:'64–66', title:'Your views',
   topic:'Adjectives in -ful and -less; the Internet – positive and negative sides; a forum discussion about GPS devices; a paragraph expressing an opinion with linking words (Firstly, What’s more, Finally…); Module 6 review',
@@ -890,12 +897,11 @@ lessons:[
   collocations:{'+ -ful':['success','colour','peace','beauty','skill'],'+ -less':['home','worth','taste','end']},
   questions:['What do you use the Internet for most?','Has the Internet made our lives better or worse? Why?','Is it easy to become addicted to the Internet?','Do you think a GPS device is useful? Why / why not?','How can you check if information online is true?','Which do you prefer: a paper map or a GPS? Why?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Mystery Word with “careless”, “useful”, “harmless”. Then: which other adjectives can you make with -ful / -less?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the -ful / -less adjectives and the Internet words: have access to, steal personal details, false information, become addicted, waste time, distract, rely on, reliable.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: -ful or -less? (Some words take both: useful / useless, careful / careless, harmful / harmless.)'},
-   {t:14,s:'Speaking / writing',d:'Groups of four discuss the positive and negative sides of the Internet (p. 64) with “Personally, I believe…”, “The way I see it…”. Then they plan an opinion paragraph about the Internet with linking words (Firstly… What’s more… Finally…). Writing as homework.'},
-   {t:7,s:'Game: Quiz Show',d:'Quiz Show as a final review of Module 6.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: your opinion about the Internet in two sentences with two linking words.'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 6d key words (advantage, be addicted, distract, reliable, useless …).'},
+   {t:8,s:'Vocabulary: -ful / -less',d:'Ex. A: adjectives from beauty, peace, home, help. Ex. B: careful or careless? Ex. C: complete 1–7 with the words in capitals.',b:'SB p. 64, Vocabulary A–C'},
+   {t:12,s:'Listening & Speaking: the Internet',d:'Ex. A: match Beth, Jack, Julie and Frank with statements a–e. Ex. B: groups of four discuss the positive and negative sides of the Internet, take notes and present (read the Tip).',b:'SB p. 64, Listening & Speaking A–B'},
+   {t:19,s:'Writing: a paragraph expressing an opinion',d:'Ex. A: is a GPS device useful? Ex. B: read the two texts, answer 1–3. Ex. C: read the box on linking words and complete the MP4 text. Read the Tip and plan your paragraph about the Internet with the ideas from 2B (it is written in the practice lesson).',b:'SB p. 65, Writing A–D'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 6 as revision for the module test.',b:'SB p. 66, Review 6'}]}
 ]});
 
 /* Module 7 (Choices). Words from the Study Companion word list (MM Publications) + book words from pp. 67–76 not on the list; pages checked in the IWB book 67–76 (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -945,12 +951,12 @@ lessons:[
   {e:'be likely to',h:'valószínűleg (meg)történik',a:'likely to',x:'It\'s likely to rain this afternoon.'}],
   questions:['Do you find it easy to make choices? Why / why not?','Which do you prefer: a night in or a night out? Why?','What was the last difficult choice you made?','Would you rather go to a museum or an amusement park? Why?','Have you ever changed your mind at the last minute? What happened?','What might you do this weekend?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Opener (p. 67): students choose between the pairs (summer or winter, jogging or gym, book or film, museum or amusement park, a night in or a night out) and say why: “I’d rather… because…”.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the dialogue words: clumsy, drop by, count me in, give it a try, make up your mind, rink, track, flyer, free entry, I doubt it, It’s up to you.'},
-   {t:10,s:'Game: Quiz Show',d:'Teams A/B. Project the Quiz Show; steal the point if wrong.'},
-   {t:10,s:'Grammar: may, might, could',d:'Project the Module 7 grammar Quiz Show (first 5 sentences). Then pairs look at the flyers (p. 69) and plan their Saturday: “I might go to… It could be fun.” / “I doubt it. I’d rather…”.'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: 3 words from today + one sentence with might about your weekend.'}]},
+   {t:4,s:'Opener',d:'Discuss the opener page: what choices do you make every day? Which are the hardest?',b:'SB p. 67 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 7a key words (clumsy, drop by, count sb in, give sth a try, make up one’s mind …).'},
+   {t:12,s:'Reading: three dialogues',d:'Ex. A: listen, read and match dialogues 1–3 with statements a–c. Ex. B: match the phrases with their synonyms 1–10. Ex. C: find sentences to prove 1–8.',b:'SB p. 68, Reading A–C'},
+   {t:11,s:'Grammar: may, might, could',d:'Grammar A: what do the words in blue express (a–c)? Read the note on may not / might not / could not. B: rewrite 1–6. Then Grammar Quiz Show (sentences 1–5).',b:'SB p. 69, Grammar A–B'},
+   {t:12,s:'Listening & Speaking: flyers',d:'Ex. A: look at the flyers – which event do Eddie and Mark choose? Ex. B: True or False 1–7. Ex. C: pairs discuss which event to go to (may / might / could, I doubt it, I’d rather …).',b:'SB p. 69, Listening & Speaking A–C'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: two plans for the weekend with might and may not.'}]},
 
 { id:'7b', code:'7b', pages:'70–71', title:'Signs and messages',
   topic:'Signs and messages (a lost cat, a height restriction, a donation box, a ticket offer, a fire alarm, delivery options, a bell, a complaints form); an aquarium poster; Conditional Sentences Type 1; if vs when',
@@ -989,12 +995,13 @@ lessons:[
   {e:'fire brigade',h:'tűzoltóság',x:'Someone called the fire brigade when they saw the smoke.'}],
   questions:['Which signs do you see every day on your way to school?','Have you ever made a complaint? What about?','Would you give a donation to a museum? Why / why not?','Do you prefer fast delivery or free delivery? Why?','If you find a lost pet, what will you do?','What will you do when you finish school?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Show the signs on p. 70 one by one for 10 seconds. Students guess: where would you find this sign?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the sign words: admission, donation, valid, single ticket, deal, in case of, fill out a form, complaint, anonymous, ring, minimum, standard delivery.'},
-   {t:8,s:'Game: Mystery Word',d:'Mystery Word with sign words (admission, donation, complaint, minimum).'},
-   {t:12,s:'Grammar: First Conditional, if vs when',d:'Grammar Quiz Show (sentences 6–12). Then pairs make the aquarium poster (p. 71) and persuade each other: “If we go to…, we’ll see…”.'},
-   {t:9,s:'Practice',d:'Worksheet (print, 1 per student). Check with the projected key.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one sentence with if and one with when about the summer holidays.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 7b key words (admission, donation, valid, complaint …).'},
+   {t:12,s:'Reading: signs and messages',d:'Ex. A: read signs 1–8 and choose the best explanation (a–c). Ex. B: where would you find them?',b:'SB p. 70, Reading A–B'},
+   {t:4,s:'Listening',d:'Three short dialogues – which sign are the people looking at?',b:'SB p. 71, Listening'},
+   {t:11,s:'Grammar: First Conditional, if vs when',d:'Grammar A: complete the rule; B: John or Lisa – answer 1–3; C: circle and complete with if or when (1–2). Then Grammar Quiz Show (sentences 6–12).',b:'SB p. 71, Grammar A–C'},
+   {t:3,s:'Intonation',d:'Listen and repeat 1–5.',b:'SB p. 71, Intonation'},
+   {t:9,s:'Speaking: the aquarium poster',d:'Pairs name the aquarium, complete the poster and persuade each other that theirs is better (If we go to …, we’ll …). Read the Tip.',b:'SB p. 71, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: a sign for our school + one First Conditional sentence about it.'}]},
 
 { id:'7c', code:'7c', pages:'72–73', title:'Time for a change',
   topic:'“What happened to Nicholas Baines?” – a newsreader quits his job on air and changes his lifestyle; comparisons (comparatives, superlatives, (not) as … as, less / the least); opposites with un- and dis-; lifestyle changes',
@@ -1045,12 +1052,12 @@ lessons:[
   collocations:{'un-':['healthy','suitable','natural','necessary','friendly','certain','able','expected','happy'],'dis-':['appear','agree','advantage','like','approve','satisfied']},
   questions:['Do you know anyone who has made a big change in their life?','Do you think Nicholas Baines made the right decision? Why / why not?','Is life in the city more stressful than life in the country?','What change would you like to make in your lifestyle?','What is the most difficult decision you have ever made?','Which is the least stressful school subject for you? Why?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Show the picture on p. 72 (a newsreader with his head in his hands). Students guess: what happened?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the text words: newsreader, on air, quit, career, stressful, energetic, gossip, cope with, disapprove, lifestyle, make a change, put off.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: un- or dis-? (unhealthy, disappear, unsuitable, disagree, unnecessary, disadvantage…).'},
-   {t:12,s:'Grammar: comparisons',d:'Grammar Quiz Show (sentences 13–20). Then pairs compare Baines’ old and new life: “His new life is less stressful… He isn’t as tired as…”.'},
-   {t:9,s:'Speaking',d:'Lifestyle changes (p. 73): students choose two areas (health, eating habits, social life, school…) and tell their partner what they want to change and why.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one lifestyle change you would like to make + one comparison sentence.'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 7c key words (newsreader, on air, quit, stressful, cope with …).'},
+   {t:12,s:'Reading: Nicholas Baines',d:'Ex. A: discuss life changes. Ex. B: look at the picture – what happened? Listen and read. Ex. C: questions 1–5 (a–c). Ex. D: did Baines make the right decision?',b:'SB pp. 72–73, Reading A–D'},
+   {t:7,s:'Vocabulary: un- / dis-',d:'Ex. A: opposites of expected, happy, able, approve. Ex. B: read the note and complete the un- / dis- table; listen and check. Collocation Sort on the projector.',b:'SB p. 73, Vocabulary A–B'},
+   {t:13,s:'Grammar: comparisons',d:'Grammar A: answer questions 1–2; B: as … as – a, b or c?; C: less / the least – True or False 1–3; D: complete 1–3. Then Grammar Quiz Show (sentences 13–20).',b:'SB p. 73, Grammar A–D'},
+   {t:7,s:'Speaking & Writing',d:'Ex. A: discuss lifestyle changes you would like to make (health, eating, social life, school …). Ex. B: write a few sentences.',b:'SB p. 73, Speaking & Writing A–B'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and finish the sentences from ex. B.'}]},
 
 { id:'7d', code:'7d', pages:'74–76', title:'Are you free on Saturday?',
   topic:'Taking notes from voicemail messages; inviting, accepting and refusing an invitation, making suggestions and arrangements; an email based on prompts (a barbecue send-off, a wedding invitation); Module 7 review',
@@ -1082,12 +1089,11 @@ lessons:[
   collocations:{'To accept':['Count me in!','I’d love to come.','Sounds like a good plan!','How can I say no to that?','Sure! Give me the details.'],'To refuse':['I’m afraid I can’t make it.','I’ve got other plans.','Sorry, but I have to …','Unfortunately, I won’t be able to make it.','It was nice of you to invite me, but …']},
   questions:['What do you usually do with your friends on Saturday evenings?','When was the last time you refused an invitation? Why?','How do you invite friends: by message, by phone or face to face?','What makes a good party or get-together?','Do you take notes in lessons? How?','What would you bring to a friend’s barbecue?'],
   plan:[
-   {t:5,s:'Warm-up',d:'“Are you free on Saturday?” – students walk around and invite three classmates to something. Everyone must accept one invitation and refuse one with a reason.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the invitation and email words: get-together, send-off, arrangement, put sb up, sort out, suggestion, refuse, by my side, Get back to me, Sounds like a plan.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: accept or refuse? Students sort the invitation phrases (p. 74).'},
-   {t:14,s:'Speaking / writing',d:'Pairs do the invitation role play (p. 74). Then they plan a reply to Sandy’s email (p. 75): answer every point, accept or refuse, make suggestions. Writing as homework.'},
-   {t:7,s:'Game: Quiz Show',d:'Quiz Show as a final review of Module 7.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: invite your partner to something in one sentence; he/she answers with a phrase from today.'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 7d key words (get-together, send-off, arrangement, put sb up …).'},
+   {t:8,s:'Listening: voicemail notes',d:'Ex. A: discuss notes. Ex. B: two voicemail messages – complete the notes. Ex. C: a third message – what would you write down?',b:'SB p. 74, Listening A–C'},
+   {t:11,s:'Speaking: invitations',d:'Ex. A: discuss Saturday evenings. Ex. B: pairs – Student A invites, Student B accepts or refuses and makes arrangements (phrase table).',b:'SB p. 74, Speaking A–B'},
+   {t:20,s:'Writing: an email',d:'Ex. A: Jerry’s email – questions 1–2. Ex. B: underline Roger’s answers to Jerry’s points. Ex. C: read the note and reply to situations 1–5. Ex. D: read Sandy’s wedding email, the Tip, and plan your reply (it is written in the practice lesson).',b:'SB p. 75, Writing A–D'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 7 as revision for the module test.',b:'SB p. 76, Review 7'}]}
 ]});
 
 /* Module 8 (All the action). Words read from the book pages 77–86 in the IWB book (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -1149,12 +1155,13 @@ lessons:[
   collocations:{'How …! / so …':['wonderful','embarrassing','talented','annoying','exciting'],'What (a) …! / such (a) …':['nightmare','shame','player','game','waste of time']},
   questions:['How active are you? What sports do you do?','In your opinion, which are better: individual sports or team sports? Why?','Have you ever been to a big match or a concert? What was it like?','Who is the most talented sportsperson you know?','When was the last time a team or a player let you down?','What is the most embarrassing thing that has happened to you at school?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Opener (p. 77): students match the sports in the pictures with court, pitch, track, pool and ice rink, then add one more sport for each place.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the dialogue words: lift the trophy, let sb down, embarrassing, a waste of time and money, You can say that again, make it, turn out, miss out on, cheer sb on, talented, enthusiastic, admire.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: How …! or What (a) …!? Students sort the words, then say each exclamation with feeling.'},
-   {t:12,s:'Grammar: exclamations, so / such … that',d:'Project the Module 8 grammar Quiz Show (sentences 1–6). Then pairs join sentences with so … that / such … that: “The match was exciting. Nobody left.”'},
-   {t:9,s:'Speaking',d:'Pairs act out the two situations on p. 79 (a basketball match with a bad referee; a concert with a boring supporting group): one conversation during, one after. Show enthusiasm or disappointment with tone of voice.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: three exclamations about your week (What a …! / How …! / It was so …!).'}]},
+   {t:4,s:'Opener',d:'Discuss the opener page: court, pitch, track, pool, rink – which sports are played where?',b:'SB p. 77 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 8a key words (lift the trophy, let sb down, turn out, cheer sb on …).'},
+   {t:11,s:'Reading: before, during, after',d:'Ex. A: read and label the dialogues before / during / after the match; listen and check. Ex. B: questions 1–5. Ex. C: find phrasal verbs for meanings 1–4.',b:'SB p. 78, Reading A–C'},
+   {t:12,s:'Grammar: exclamations, so / such … that',d:'Grammar A: How / What / so / such; B: so … that, such … that – answer 1–2 and complete the rules; C: complete dialogues 1–2. Then Grammar Quiz Show (sentences 1–6).',b:'SB p. 79, Grammar A–C'},
+   {t:6,s:'Listening: ice hockey',d:'Ex. A: who is each person (read the Tip)? Ex. B: match the people with the statements.',b:'SB p. 79, Listening A–B'},
+   {t:6,s:'Speaking',d:'Pairs: two conversations, during and after an event – show enthusiasm or disappointment (read the Tip on tone of voice).',b:'SB p. 79, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: three exclamations about the last match or concert you saw.'}]},
 
 { id:'8b', code:'8b', pages:'80–81', title:'Looking for a thrill?',
   topic:'A skydiving flyer and a booking email (rules, tips and reminders before a first jump); sports equipment (helmet, goggles, wetsuit, knee pads, bat, goal, board, racket, stick, net); obligation, lack of obligation and prohibition: have to, don’t have to, must, mustn’t, need to, don’t need to, needn’t; signs',
@@ -1210,12 +1217,12 @@ lessons:[
   collocations:{'Water sports':['goggles','wetsuit','board'],'Ball games':['bat','racket','net','goal','stick'],'To protect your body':['helmet','knee pads','seat belt']},
   questions:['Have you ever been skydiving? If not, would you like to try it?','What safety precautions do you follow when you do sport?','What is the most exciting thing you have ever done?','Which sport needs the most expensive equipment?','What do you have to do at home every week?','What mustn’t you do at our school?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 80): Have you ever been skydiving? Would you like to try it? What safety precautions do you have to follow?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the flyer and email words: thrill, unforgettable, regret, physical condition, training programme, provide, reminder, make the most of, cancel, at an extra cost, safety, priority, Don’t hesitate to ask.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: sort the equipment (p. 81) – water sports, ball games, or to protect your body?'},
-   {t:12,s:'Grammar: have to, must, need to',d:'Grammar Quiz Show (sentences 7–13). Then pairs make sentences about the signs on p. 81: “You don’t have to pay for parking if you are a member.”'},
-   {t:9,s:'Speaking game',d:'Groups of four (p. 81): one student thinks of a place (plane, hospital, museum, cinema, theme park, stadium, train, library); the others ask “Do you have to be quiet there? Can you use your phone?”'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write one rule for our classroom with must / mustn’t and one with don’t have to.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 8b key words (thrill, physical condition, provide, priority …).'},
+   {t:12,s:'Reading: Sandy Bay Skydiving Centre',d:'Ex. A: discuss skydiving. Ex. B: read the flyer and Victor Harper’s email – True or False 1–8.',b:'SB p. 80, Reading A–B'},
+   {t:6,s:'Vocabulary: sports equipment',d:'Look, listen and discuss – in which sports do you need a helmet, goggles, wetsuit, knee pads, bat, goal, board, racket, stick, net?',b:'SB p. 81, Vocabulary'},
+   {t:11,s:'Grammar: have to, must, need to',d:'Grammar A: what does each sentence mean (a–c)? Read the note. B: make sentences about the signs. Then Grammar Quiz Show (sentences 7–13).',b:'SB p. 81, Grammar A–B'},
+   {t:10,s:'Speaking: game',d:'Groups of four: one student chooses a place, the others ask questions (Do you have to …? Can you …?) until they guess it.',b:'SB p. 81, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: two rules for our classroom with must / mustn’t and one with don’t have to.'}]},
 
 { id:'8c', code:'8c', pages:'82–83', title:'Football codes',
   topic:'“Football Codes” – Association Football (soccer), American Football and Australian Rules Football: where the name football comes from and how the games are different; the Passive Voice (Present Simple and Past Simple); sports verbs (hit, shoot, catch, pass, dribble, kick, throw, bounce); the schwa sound; a sports quiz',
@@ -1266,12 +1273,12 @@ lessons:[
   collocations:{'With your hands':['catch','throw','bounce','pass'],'With your feet':['kick','shoot','dribble'],'With a bat, racket or stick':['hit']},
   questions:['What is the most popular sport in Hungary?','Is this sport played in other countries, too?','Do you prefer watching or playing football? Why?','Which sport do you think is the most dangerous?','Think of a sport and describe its rules.','How do you keep in shape?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 82): What is the most popular sport in your country? Is it played in other countries, too? Show a picture of American football: is it really football?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the text words: code, have sth in common, medieval, peasant, on foot, on horseback, officially, goalkeeper, be allowed to, touchdown, keep in shape, across the globe.'},
-   {t:8,s:'Game: Mystery Word',d:'Mystery Word with the sports verbs (p. 83): hit, shoot, catch, pass, dribble, kick, throw, bounce. Then mime them for a partner to guess.'},
-   {t:12,s:'Grammar: the Passive (Present / Past Simple)',d:'Grammar Quiz Show (sentences 14–20). Then pairs rewrite facts from the text in the Passive: “The first international match was played in 1872.”'},
-   {t:9,s:'Speaking / writing',d:'Think of a sport and describe its rules with the Passive and the sports verbs (p. 83): “Basketball is played by two teams of five players…”. Partners guess the sport.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: two passive sentences about a sport you like (one present, one past).'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 8c key words (have sth in common, medieval, goalkeeper, touchdown …).'},
+   {t:11,s:'Reading: Football Codes',d:'Ex. A: discuss. Ex. B: listen and read – what is the main purpose (a–c)? Ex. C: questions 1–7. Ex. D: sports similar to football.',b:'SB p. 82, Reading A–D'},
+   {t:12,s:'Grammar: the Passive (Present / Past Simple)',d:'Grammar A: active or passive – which focuses on the action? B: complete the rules; C: complete 1–7. Then Grammar Quiz Show (sentences 14–20).',b:'SB p. 83, Grammar A–C'},
+   {t:8,s:'Vocabulary & Writing: sports verbs',d:'Ex. A: match pictures 1–8 with hit, shoot, catch, pass, dribble, kick, throw, bounce. Ex. B: describe some rules of a sport in the Passive.',b:'SB p. 83, Vocabulary & Writing A–B'},
+   {t:8,s:'Speaking: Sports Quiz',d:'Teams do the Sports Quiz on p. 135. (Pronunciation: the schwa, p. 83, if time.)',b:'SB p. 83, Speaking (p. 135)'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: three facts about your sport in the Passive.'}]},
 
 { id:'8d', code:'8d', pages:'84–86', title:'At the cinema',
   topic:'Kinds of films (action, documentary, sci-fi, biopic, animated…); film words (plot, scene, leading actor, special effects, costumes, soundtrack, cast, director, blockbuster); giving your opinion about a film; a film review (Moneyball) and a plan for writing one; Module 8 review',
@@ -1329,12 +1336,12 @@ lessons:[
   collocations:{'Positive opinion':['brilliant','original','spectacular','entertaining','hilarious','worth seeing'],'Negative opinion':['awful','disappointing','boring','unrealistic','nothing special','a waste of time']},
   questions:['What kind of films do you like watching? Why?','What makes a film successful?','Do you read film reviews? Are you influenced by them?','What is the best film you have seen this year?','Is it better to watch a film at home or at the cinema?','Which film would you recommend to our class? Why?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 84): What kind of films do you like watching? Students give one example for as many film types as they can (action, documentary, biopic…).'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the film words: plot, scene, leading actor, special effects, costumes, soundtrack, cast, director, blockbuster, be based on, be set in, worth seeing.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: positive or negative opinion? (brilliant, awful, spectacular, disappointing, hilarious, nothing special…).'},
-   {t:12,s:'Speaking',d:'Groups choose a film they have all seen and fill in the table on p. 84 (plot, special effects, acting, soundtrack, ending: excellent / OK / terrible), then discuss: “I thought the special effects were brilliant!” – “I disagree…”.'},
-   {t:9,s:'Writing plan',d:'Read the Moneyball review (p. 85) and find the introduction, the plot and the opinion. Students plan their own film review with the phrases from the plan. Writing as homework.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: recommend a film in two sentences – what it is about and why it is worth seeing.'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 8d key words (plot, scene, leading actor, special effects, blockbuster …).'},
+   {t:7,s:'Vocabulary: films',d:'Ex. A: what kind of films do you like? Ex. B: match words 1–9 with definitions a–i; listen and check.',b:'SB p. 84, Vocabulary A–B'},
+   {t:6,s:'Listening',d:'Four short dialogues – questions 1–4 (a–c).',b:'SB p. 84, Listening'},
+   {t:8,s:'Speaking',d:'Groups choose a film they have all seen, rate it in the table (plot, special effects, acting, soundtrack, ending) and discuss with the adjectives in the box.',b:'SB p. 84, Speaking'},
+   {t:18,s:'Writing: a film review',d:'Ex. A: discuss. Ex. B: read the Moneyball review – questions 1–6. Ex. C: where do phrases 1–6 go in the Plan? Ex. D: plan a review of the film from the speaking activity (it is written in the practice lesson).',b:'SB p. 85, Writing A–D + Plan'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 8 as revision for the module test.',b:'SB p. 86, Review 8'}]}
 ]});
 
 /* Module 9 (Career paths). Words from the Study Companion word list (all 112 entries) + book words, pages 87–96 of the IWB book (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -1397,12 +1404,13 @@ lessons:[
   collocations:{Jobs:['accountant','lawyer','plumber','surgeon','paramedic','receptionist','pilot'],'Academic subjects':['Accounting','Law','Medicine','Economics','Philosophy','Graphic Design','Media']},
   questions:['What do you think young adults should do after secondary school? Why?','Would you like to take a gap year? What would you do?','What subject would you like to study at university?','Which jobs have the best job prospects in Hungary?','Would you prefer a part-time job or a full-time job when you are a student?','What do your parents do for a living?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Opener (p. 87): which of the seven paths (start a business, learn a trade, take a gap year, do volunteer work, obtain a higher education, get married, get a job) would you choose first? Vote and explain.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the dialogue words: degree, earn a living, firm, full-time / part-time job, job prospects, student loan, challenge, retail, What do you do for a living?, Time flies when you’re having fun.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: job or academic subject? (accountant / Accounting, lawyer / Law, surgeon / Medicine…). Then pairs match each job with the subject you study for it.'},
-   {t:12,s:'Grammar: so, neither, too, either',d:'Project the Module 9 grammar Quiz Show (sentences 1–6). Then chain game: one student says “I don’t like Physics.” – the next agrees (Neither do I / Me neither) or disagrees (I do).'},
-   {t:9,s:'Speaking',d:'Groups of three (p. 89): talk about academic subjects, part-time jobs, things you like / don’t like, studying and working at the same time, future plans – agree and disagree with so / neither / too / either.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write two true sentences about you and a classmate’s answer with So do I / Neither do I / I don’t.'}]},
+   {t:4,s:'Opener',d:'Discuss the opener page: start a business, learn a trade, take a gap year, do volunteer work … – what will you do after school?',b:'SB p. 87 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 9a key words (degree, earn a living, firm, part-time job, job prospects …).'},
+   {t:10,s:'Reading: two dialogues',d:'Ex. A: where are the dialogues and how are the people related? Ex. B: Tim, Roy or Lee – who agrees with 1–4? Ex. C: what do Sheila and Rita have in common (1–8)?',b:'SB p. 88, Reading A–C'},
+   {t:6,s:'Vocabulary & Speaking: jobs',d:'Ex. A: match the occupations with pictures 1–9. Ex. B: pairs talk about studies and jobs with the tables.',b:'SB pp. 88–89, Vocabulary & Speaking A–B'},
+   {t:12,s:'Grammar: so, neither, too, either',d:'Grammar A: match the phrases in blue with uses a–c; B: complete 1–6. Then Grammar Quiz Show (sentences 1–6).',b:'SB p. 89, Grammar A–B'},
+   {t:7,s:'Speaking',d:'Groups of three discuss academic subjects, part-time jobs, likes and dislikes and future plans, agreeing and disagreeing (So did I. / I didn’t.). Pronunciation of neither (p. 89) first if time.',b:'SB p. 89, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: what do you want to study, and why?'}]},
 
 { id:'9b', code:'9b', pages:'90–91', title:'At work',
   topic:'Workplace cartoons (getting fired, a lazy employee, a job interview, a boss who won’t give a rise, safety with airbags); what employees think is important in a job (salary, colleagues, workplace, working hours, benefits); work / job / career, break / time off / overtime, colleague / employer / employee / staff, quit / retire / get fired; reflexive pronouns and by myself',
@@ -1444,12 +1452,13 @@ lessons:[
   collocations:{'People at work':['colleague','employer','employee','staff'],Time:['break','time off','overtime','working hours'],Money:['salary','pay','rise','bonus','benefits'],'Leaving a job':['quit','retire','get fired']},
   questions:['What is most important for you in a job: the salary, the colleagues or the type of work?','Would you like to work overtime for more money? Why / why not?','What would your ideal workplace be like?','Do you prefer to work by yourself or with others?','What excuses do people give when they are late?','When should people retire?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 90): rank salary, the type of work, colleagues, employer, workplace, working hours and benefits from most to least important. Compare with a partner.'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the cartoon words: get fired, without pay, lazy, employee, employer, airbag, crash, hire, therefore, rise, rent, excuse, figure out.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: people at work, time, money or leaving a job? Then pairs make one sentence with a word from each group.'},
-   {t:12,s:'Grammar: reflexive pronouns',d:'Grammar Quiz Show (sentences 7–12). Then “by myself” survey: what can you do by yourself (cook dinner, fix a bike, cut your hair)? Report: “Anna can cook by herself.”'},
-   {t:9,s:'Speaking',d:'Role play (p. 91): Student A works for the ideal company and tells Student B (first day at work) about the boss, colleagues, salary, benefits, facilities, working hours, time off and breaks.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: describe your dream job in three sentences with salary, working hours and time off.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 9b key words (be fired, employee, employer, hire, rise …).'},
+   {t:10,s:'Reading: workplace cartoons',d:'Ex. A: what is important in a job (salary, colleagues, working hours …)? Ex. B: which cartoon do you like most? Ex. C: which cartoon shows a–h?',b:'SB p. 90, Reading A–C'},
+   {t:8,s:'Vocabulary: work words',d:'Complete 1–13 with work / job / career, colleague / employer / employee / staff, break / time off / overtime, quit / retire / get fired.',b:'SB p. 91, Vocabulary'},
+   {t:11,s:'Grammar: reflexive pronouns',d:'Grammar A: answer the questions (herself vs her, by yourself, yourself vs yourselves); B: complete 1–5. Then Grammar Quiz Show (sentences 7–12).',b:'SB p. 91, Grammar A–B'},
+   {t:4,s:'Listening',d:'Three short dialogues – picture a, b or c.',b:'SB p. 91, Listening'},
+   {t:6,s:'Speaking: the ideal company',d:'Pairs: Student A works for the ideal company, Student B is a new employee asking about the boss, colleagues, salary, breaks.',b:'SB p. 91, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: three things your ideal company would offer.'}]},
 
 { id:'9c', code:'9c', pages:'92–93', title:'Learning languages',
   topic:'A forum about language learning: Dan (Arabic in Doha – online course and a language exchange) and Lizzy (Spanish at a language school, films with subtitles); obstacle, suit, participate, come to grips with, get used to, pick up, enrol, drop out, imitate; Present Perfect Progressive; Present Perfect Simple vs Progressive; listening: learning Mandarin; a survey about learning English',
@@ -1489,12 +1498,12 @@ lessons:[
   collocations:{Starting:['enrol','participate','sign up'],Learning:['pick up','imitate','come to grips with','get used to','make progress'],Stopping:['drop out','give up']},
   questions:['Which foreign languages are people in Hungary interested in learning?','Is English easy for you? What is the hardest part?','Have you ever picked up words from films, songs or games?','Do you watch films with subtitles? In which language?','Would you like to do a language exchange? Which language?','How long have you been learning English?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 92): Which foreign languages are people in your country interested in learning? Is it important to learn foreign languages? Why / why not?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the forum words: obstacle, suit, participate, come to grips with, get used to, pick up, enrol, drop out, imitate, subtitles, a great deal of, just for the fun of it.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: starting, learning or stopping? Then each student tells a partner one thing they have picked up and one thing they have dropped out of.'},
-   {t:12,s:'Grammar: Present Perfect Progressive',d:'Grammar Quiz Show (sentences 13–20). Then “How long have you been…?” interviews: learning English, living here, playing your sport, using your phone today.'},
-   {t:9,s:'Speaking',d:'Survey (p. 136): pairs ask each other about how they learn and practise English and why. Writing about your English learning as homework.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one sentence with have been + -ing (how long) and one with have + past participle (how many).'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 9c key words (obstacle, come to grips with, get used to, pick up, drop out …).'},
+   {t:12,s:'Reading: your FORUM',d:'Ex. A: discuss learning languages. Ex. B: Dan Booster and Lizzy Silver – main idea (a–c)? Ex. C: Dan, Lizzy or Both (1–8)? Ex. D: match words 1–9 with meanings a–i. Ex. E: discuss.',b:'SB pp. 92–93, Reading A–E'},
+   {t:13,s:'Grammar: Present Perfect Progressive',d:'Grammar A: complete the rule; B: which tense shows the result and which the duration? C: complete dialogues 1–2. Then Grammar Quiz Show (sentences 13–20).',b:'SB p. 93, Grammar A–C'},
+   {t:5,s:'Listening',d:'Jenna and Mike, who is learning Mandarin – questions 1–5 (a–c).',b:'SB p. 93, Listening'},
+   {t:9,s:'Speaking & Writing: survey',d:'Ex. A: pairs do the survey on p. 136. Ex. B: start writing about your experience of learning English (finish at home).',b:'SB p. 93, Speaking & Writing A–B (p. 136)'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and finish the text from ex. B.'}]},
 
 { id:'9d', code:'9d', pages:'94–96', title:'Applying for a job',
   topic:'Job advertisements (lifeguards, salespeople, a museum tour guide): required, previous, flexible, applicant, fluent, computer literate, CV, uniform; a job interview (a graphic designer); the speaking table (degree, experience, driving licence, communication skills); a covering letter for a waitress job at an airport café and the plan for writing one; Module 9 review',
@@ -1538,12 +1547,12 @@ lessons:[
   collocations:{'Skills and qualities':['fluent in','computer literate','hard-working','flexible','responsible'],Applying:['job advertisement','apply for','CV','covering letter','job interview','in person']},
   questions:['Have you ever had a job? How did you get it?','Where can you find job advertisements?','Would you like to work as a lifeguard or a tour guide? Why?','What qualities make you suitable for a summer job?','Are you computer literate? What can you do on a computer?','What should you never write in a covering letter?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 94): Have you ever had a job? Where can you find job advertisements? How do people apply for a job they are interested in?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the advert words: required, previous, flexible, uniform, applicants, fluent, computer literate, CV, in person, first aid, lifeguard, sales.'},
-   {t:8,s:'Game: Mystery Word',d:'Mystery Word with the eight definitions on p. 94 (fluent, applicant, required, CV, previous, computer literate, flexible, uniform).'},
-   {t:12,s:'Speaking',d:'Tick the table on p. 94 (degree, experience, full-time job, languages, computer literate, driving licence…), then role play a job interview for one of the advertised jobs: “So, do you have a university degree?”'},
-   {t:9,s:'Writing plan',d:'Read Emily’s covering letter (p. 95) and tick what the writer does. Students plan their own covering letter with the set phrases (I am writing to apply for… / As you can see from my CV… / I look forward to hearing from you.). Writing as homework.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write the opening and closing sentences of a covering letter.'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 9d key words (applicant, previous, flexible, be fluent in, CV …).'},
+   {t:7,s:'Vocabulary: job adverts',d:'Ex. A: discuss. Ex. B: read the three adverts (lifeguards, salespeople, tour guide) and match the words in blue with definitions 1–8.',b:'SB p. 94, Vocabulary A–B'},
+   {t:6,s:'Listening: a job interview',d:'Ex. A: discuss. Ex. B: what job is the man applying for – should he get it? Ex. C: tick the sentences that are true for Tim (1–7).',b:'SB p. 94, Listening A–C'},
+   {t:8,s:'Speaking: role play',d:'Ex. A: tick the table about you. Ex. B: pairs – job interview for one of the jobs (So, do you have a university degree?).',b:'SB p. 94, Speaking A–B'},
+   {t:18,s:'Writing: a covering letter',d:'Ex. A: read the advert and Emily’s letter – is she suitable? Ex. B: tick 1–8. Ex. C: what makes the letter formal? Ex. D: choose a job from p. 94, read the Plan and the Tip (layout p. 139) and plan your letter (it is written in the practice lesson).',b:'SB p. 95, Writing A–D + Plan'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 9 as revision for the module test.',b:'SB p. 96, Review 9'}]}
 ]});
 
 /* Module 10 (Facts and figures). Words from the Study Companion word list (all 114 entries) + book words, pages 97–106 of the IWB book (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -1594,12 +1603,13 @@ lessons:[
   collocations:{'At the bank':['open a savings account','make a deposit','withdraw money','online banking','interest rate'],'Changing money':['currency','exchange rate','commission','currency exchange office'],'No money':['be broke','be short of cash','borrow','waste money']},
   questions:['Have you got a bank account or a debit card?','How do you usually pay: in cash or by card?','Have you ever changed money at a currency exchange office? Where?','Do you get pocket money? What do you spend it on?','Would you lend money to a friend? How much?','How do you feel about online banking?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Opener (p. 97): say the numbers in the pictures (£399.99, 1/2, 0.25, 25,500,000,000, 12:03). Then: how good are you at remembering phone numbers? Do you have a lucky number?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the dialogue words: withdraw, PIN, swallow, be broke, be short of cash, currency, exchange rate, commission, ID, debit card, interest rate, make a deposit, free of charge.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: at the bank, changing money or no money? Then pairs act out a 4-line dialogue at a cash machine with three of the words.'},
-   {t:12,s:'Grammar: too / enough',d:'Grammar Quiz Show (sentences 1–7). Then “Too or enough?” chain: one student says a problem (I can’t buy this phone.), the next gives a reason with too or enough (It’s too expensive. / I haven’t got enough money.).'},
-   {t:9,s:'Speaking',d:'Role plays (p. 99): at a currency exchange office, borrowing money from a friend in a shop, opening an account at a bank, helping someone use a cash machine.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one sentence each with bill, change and note – with the money meaning.'}]},
+   {t:4,s:'Opener',d:'Discuss the opener page: facts and figures – which numbers are important in your life?',b:'SB p. 97 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 10a key words (withdraw, PIN, be broke, exchange rate, debit card …).'},
+   {t:12,s:'Reading: money matters',d:'Ex. A: listen and read – bank, currency exchange office or cash machine? Ex. B: match the two halves 1–5. Ex. C: which person (1–4)? Ex. D: discuss bank accounts and online banking.',b:'SB p. 98, Reading A–D'},
+   {t:5,s:'Vocabulary',d:'Complete 1–8 with bill, change, note, cheque, charge (read the Tip).',b:'SB p. 99, Vocabulary'},
+   {t:11,s:'Grammar: too / enough',d:'Grammar A: complete the rules; B: match with meanings a–c; C: rewrite 1–4. Then Grammar Quiz Show (sentences 1–7).',b:'SB p. 99, Grammar A–C'},
+   {t:7,s:'Speaking: role play',d:'Pairs: currency exchange office, borrowing money from a friend, bank cashier, cash dispenser. (Pronunciation: gh, p. 99, if time.)',b:'SB p. 99, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: one thing you are too young to do and one thing you are old enough to do.'}]},
 
 { id:'10b', code:'10b', pages:'100–101', title:'Follow the instructions',
   topic:'Abbreviations (mi., lb., °F, min., gal., in., ft., oz., tbsp.); six sets of instructions: soup mix, medicine, planting seeds, whipped cream, hair dye, a birdhouse; units of measurement – length, weight and capacity; infinitives: full infinitive (purpose, after decide / need / plan / try / offer / would like, it is + adjective, too / enough, question words) and bare infinitive (after modal verbs, make and let); giving instructions; a note with instructions',
@@ -1668,12 +1678,13 @@ lessons:[
   collocations:{Length:['inch','foot','yard','mile','centimetre','metre','kilometre'],Weight:['ounce','pound','ton','gram','kilogram'],Capacity:['fluid ounce','pint','quart','gallon','millilitre','litre']},
   questions:['Do you read the instructions before you use something new?','What can you cook? How do you make it?','Which units of measurement do we use in Hungary? Which ones do they use in the UK and the USA?','How tall are you in feet and inches?','Have you ever grown plants from seeds?','What is the most difficult machine to use in your home?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Abbreviations (p. 100): what do mi., lb., °F, min. and gal. stand for, what do they measure and where would you see them?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the instruction verbs and nouns: stir, pour, cover, fill, shake, apply, unplug, draw, cut out, ingredients, packet, pot, soil, seed, brush, dye, on an empty stomach, keep out of reach.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: length, weight or capacity? Then guess together: how much does an elephant weigh? How high is Mount Everest in feet?'},
-   {t:12,s:'Grammar: infinitives',d:'Grammar Quiz Show (sentences 8–14): full infinitive (to do) or bare infinitive (do)? Then each student finishes “I went to the shop to …”, “I can’t afford to …”, “My parents make me …”.'},
-   {t:9,s:'Speaking',d:'Pairs (p. 101): Student A asks how to use something (microwave, printer, washing machine) or how to make a favourite recipe; Student B gives instructions with First… / Then… / Don’t forget to… / Make sure you… / Be careful with… / It is best to…'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write three instructions for making a cup of tea. Writing (a note with instructions for a friend staying at your home) as homework.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 10b key words (stir, pour, ingredients, seed …).'},
+   {t:10,s:'Reading: instructions',d:'Ex. A: what do ml, lb, °F, min, gal stand for? Ex. B: match instructions 1–6 with pictures A–F. Ex. C: complete them with the missing information a–f; listen and check.',b:'SB p. 100, Reading A–C'},
+   {t:5,s:'Vocabulary: units of measurement',d:'Complete 1–7 with the measurements in the box.',b:'SB p. 101, Vocabulary'},
+   {t:11,s:'Grammar: infinitives',d:'Grammar A: complete the rules for the full and the bare infinitive; B: complete dialogues 1–2. Then Grammar Quiz Show (sentences 8–14).',b:'SB p. 101, Grammar A–B'},
+   {t:4,s:'Listening',d:'Three dialogues – questions 1–3 (a–c).',b:'SB p. 101, Listening'},
+   {t:9,s:'Speaking and writing',d:'Speaking: pairs ask for and give instructions (how to use a microwave, a favourite recipe) with First … / Then … / Don’t forget to … Writing: start the note with instructions for a friend staying at your flat (finish at home).',b:'SB p. 101, Speaking + Writing'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and finish the note from the Writing task.'}]},
 
 { id:'10c', code:'10c', pages:'102–103', title:'Memory',
   topic:'The article “Memory”: short-term memory (20–30 seconds, about seven bits of information) and long-term memory, why we forget, people with amazing memories (Churchill, Mozart), the World Memory Championship, ways to improve your memory; words from the text (store, fill up, room, by heart, annual, memorise, random, composition); the -ing form (as a subject, after verbs like enjoy / finish / spend, after prepositions); verbs with the -ing form or the infinitive; listening: an expert’s memory tips (chunking, linking numbers to things)',
@@ -1717,12 +1728,11 @@ lessons:[
   collocations:{Memory:['short-term memory','long-term memory','by heart','memorise','store','forget'],'Keep your brain active':['crossword','puzzle','mind games','learn an instrument','learn a new language']},
   questions:['What is your earliest memory?','Do you think you have a good memory? What do you usually forget?','How do you memorise new English words?','Do you know any poems or songs by heart?','Do you enjoy doing puzzles or crosswords?','Do you know anyone with an unusually good memory?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Memory test: show 12 random words (or a 10-digit number) for 30 seconds, then everyone writes down what they remember. Discuss: what do you know about how memory works?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the article words: brain, short-term / long-term memory, bits of information, store, fill up, room, by heart, memorise, composer, annual, break a record, random, throughout.'},
-   {t:8,s:'Game: Mystery Word',d:'Mystery Word with the meanings from p. 103 (store, fill up, room, prime minister, by heart, composition, annual, memorise, random).'},
-   {t:12,s:'Grammar: -ing form',d:'Grammar Quiz Show (sentences 15–20). Then sentences with love / enjoy / can’t stand / would like / look forward to / spend time / be interested in – each student makes two true ones.'},
-   {t:9,s:'Speaking',d:'Pairs (p. 103): find ways to remember a phone number and a shopping list (chunking, a story, linking items to places). Test each other at the end of the lesson.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write your best tip for memorising English words – start with an -ing form (e.g. Writing the words on cards helps me…).'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 10c key words (brain, memory, store, by heart, memorise …).'},
+   {t:12,s:'Reading: Memory',d:'Ex. A: discuss memory. Ex. B: listen, read and check. Ex. C: True, False or Not Mentioned 1–8. Ex. D: match words 1–9 with meanings a–i. Ex. E: discuss.',b:'SB pp. 102–103, Reading A–E'},
+   {t:13,s:'Grammar: -ing form',d:'Grammar A: match the examples with uses a–c; B: -ing form, bare or full infinitive (dialogues 1–2); C: true sentences with love, enjoy, can’t stand, would like, look forward to, spend time, be interested in. Then Grammar Quiz Show (sentences 15–20).',b:'SB p. 103, Grammar A–C'},
+   {t:14,s:'Listening & Speaking: memory tips',d:'Ex. A: how would you remember the phone number and the shopping list? Ex. B: radio show – compare your answers. Ex. C: complete 1–6. Ex. D: pairs find ways to remember the information.',b:'SB p. 103, Listening & Speaking A–D'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: your best tip for remembering new words.'}]},
 
 { id:'10d', code:'10d', pages:'104–105', title:'Is it worth going?',
   topic:'A radio announcement and a poster for an all-day charity concert (local bands, a surprise guest star, entrance fee or a donation, free refreshments); talking about a place or event you have been to (venue, opening hours, cost, good and bad points, whether it is worth going); an email giving information and opinion: Jennifer tells Carol about the Art and Maths Exhibition (where it is held, opening hours, the Escher room, the entrance fee, the gallery shop, when to go); Module 10 review',
@@ -1759,12 +1769,11 @@ lessons:[
   collocations:{Events:['charity','band','guest star','venue','entrance fee','refreshments'],'Giving your opinion':['fascinating','be worth it','recommend','be packed']},
   questions:['Do you know any charity events in your city? Where does the money go?','What is the best place you have been to this year? Was it worth going?','Which places would you recommend to a visitor in your town?','Do you prefer museums, concerts or sports events? Why?','What is a fair entrance fee for a concert?','When is the best time to visit a popular place?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 104): do you know any charity events in your city? What happens at them and where does the money go?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards: charity, raise money, donation, band, guest star, venue, entrance fee, refreshments, be packed, exhibition, gallery, fascinating, be worth it, recommend.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: events or giving your opinion? Then pairs plan a charity event for the school with four of the words.'},
-   {t:12,s:'Speaking',d:'Complete the table (p. 104) about a place or event you have been to (name, venue, days / hours, cost, good and bad points), then tell your group: where it is, when to go, the age group, what you can do there, the cost, whether it is worth going.'},
-   {t:9,s:'Writing plan',d:'Read Carol’s and Jennifer’s emails (p. 105): which questions does Jennifer answer? What extra information does she give? What is each paragraph about? Plan a reply to a friend whose cousin is visiting. Writing as homework.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write two sentences recommending a place in your town – one fact and one opinion.'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 10d key words (charity, raise money, venue, entrance fee, refreshments …).'},
+   {t:9,s:'Listening: a charity concert',d:'Ex. A: discuss charity events. Ex. B: radio announcement – complete the poster 1–7. Ex. C: two people – questions 1–5.',b:'SB p. 104, Listening A–C'},
+   {t:10,s:'Speaking',d:'Ex. A: complete the table about a place or event you have been to. Ex. B: small groups discuss it (where, when, cost, is it worth going?).',b:'SB p. 104, Speaking A–B'},
+   {t:20,s:'Writing: an email giving information and opinion',d:'Ex. A: read Carol’s email and Jennifer’s reply (Art and Maths Exhibition) – questions 1–5. Ex. B: read the friend’s email and the Tip; plan your reply with the notes from ex. 2A (it is written in the practice lesson).',b:'SB p. 105, Writing A–B'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 10 as revision for the module test.',b:'SB p. 106, Review 10'}]}
 ]});
 
 /* Module 11 (Different cultures). Words from the Study Companion word list (all 99 entries) + book words, pages 107–116 of the IWB book (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -1836,12 +1845,13 @@ lessons:[
   collocations:{'British English':['petrol','holiday','shop','zebra crossing','pavement','queue','flat','lift','crisps','trousers'],'American English':['gas','vacation','store','crosswalk','sidewalk','line','apartment','elevator','chips','pants'],'Asking for clarification':['I didn\'t get that.','I\'m not following you.','What do you mean by that?','Can you say that again?']},
   questions:['Do you know any differences between British and American English?','Which do you find easier to understand: British or American English? Why?','Have you ever misunderstood someone in a foreign language? What happened?','What do you say in Hungarian when you don’t understand someone?','Would you buy a phrasebook before a trip? Why / Why not?','Which country would you most like to visit? Why?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Opener (p. 107): look at the five pictures – is travelling a good way to have these experiences? Which of them are important to you? Which countries would you like to visit?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards: British vs American words (petrol / gas, holiday / vacation, pavement / sidewalk, zebra crossing / crosswalk, queue / line, flat / apartment, lift / elevator, crisps / chips, chips / fries, trousers / pants, CV / résumé, jumper / sweater, trainers / sneakers, underground / subway, cinema / movie theater).'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: British English, American English or asking for clarification? Then pairs: one says a British word, the partner gives the American one.'},
-   {t:12,s:'Grammar: indirect questions',d:'Grammar Quiz Show (sentences 1–7). Then “Polite tourist”: each student turns a direct question (Where’s the station? Is the museum open today?) into an indirect one with Could you tell me … / Do you know … / I wonder …'},
-   {t:9,s:'Speaking',d:'Information-gap role play (pp. 135 / 137): a tourist asks for places and times with indirect questions; the partner uses I didn’t get that. / I’m not following you. / Can you say that again? at least twice.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write three British–American word pairs and one indirect question you could ask at a station.'}]},
+   {t:4,s:'Opener',d:'Discuss the opener page: ways of life, customs and traditions, languages – what is it like to meet people from other cultures?',b:'SB p. 107 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 11a key words (petrol, holiday, pavement, zebra crossing, queue …).'},
+   {t:10,s:'Reading: Excuse me?',d:'Ex. A: British vs American English. Ex. B: what does the British man think the American is asking for? Read the note on Excuse me / Excuse me? Ex. C: find 1–3. Ex. D: find sentences to prove 1–6. Ex. E: discuss.',b:'SB p. 108, Reading A–E'},
+   {t:8,s:'Vocabulary: British and American English',d:'Ex. A: complete the table. Ex. B: British equivalents of American words 1–12; listen and check (read the Tip).',b:'SB p. 109, Vocabulary A–B'},
+   {t:12,s:'Grammar: indirect questions',d:'Grammar A: which dialogue is more formal? Word order? B: make indirect questions 1–5. Then Grammar Quiz Show (sentences 1–7).',b:'SB p. 109, Grammar A–B'},
+   {t:5,s:'Speaking: information gap',d:'Pairs: Student A p. 135, Student B p. 137, with polite indirect questions. (Intonation, p. 109, if time.)',b:'SB p. 109, Speaking (pp. 135, 137)'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: two indirect questions you could ask a tourist guide.'}]},
 
 { id:'11b', code:'11b', pages:'110–111', title:'What kind of traveller are you?',
   topic:'The quiz “What kind of traveller are you?” (ideal trip abroad, lost passport, getting sick abroad, an exotic dish, getting lost, what would ruin a trip) and its results (adventurous, organised, nervous traveller); adjectives + prepositions (about / for / to / of / with); Second Conditional (If + Past Simple → would / could + verb; were for all persons); wishes (wish + Past Simple); listening: two colleagues talk about working abroad; speaking: what would you do if …?',
@@ -1901,12 +1911,13 @@ lessons:[
   collocations:{'+ about':['nervous','excited','worried','curious'],'+ for':['ready','responsible','suitable','famous'],'+ to':['similar','allergic','addicted','married'],'+ of':['terrified','afraid','scared','proud','full'],'+ with':['popular','satisfied','disappointed']},
   questions:['Do you enjoy travelling to other countries? Why / Why not?','What kind of traveller are you: adventurous, organised or nervous?','What would you do if you lost your passport abroad?','Would you try an exotic dish without knowing what was in it?','Would you rather go on a package tour or travel independently?','If you could live in another country for a year, which would you choose?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 110): do you enjoy travelling? Is there anything that scares you when you travel? What are the benefits of travelling?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the quiz words: abroad, package tour, embassy, photocopy, panic, symptoms, exotic, get lost, sense of direction, adventurous, organised, plan ahead, to the last detail, risky, consequence, unfamiliar, independently.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: adjective + about / for / to / of / with. Then each student makes one true sentence about themselves with two of the adjectives.'},
-   {t:12,s:'Grammar: Second Conditional and wishes',d:'Grammar Quiz Show (sentences 8–20). Then a chain: “If I had a million forints, I would …” → the next student continues from the end (“If I went to Japan, I would …”). Finish with three “I wish …” sentences about school life.'},
-   {t:9,s:'Speaking',d:'Pairs (p. 111): what would you do if … you didn’t understand the menu / someone offered you food you can’t eat / you couldn’t speak the language / you got lost / someone stole your wallet on the underground? Then do the quiz (p. 110) and compare results.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one Second Conditional sentence and one wish about your life now.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 11b key words (abroad, package tour, embassy, adventurous …).'},
+   {t:10,s:'Reading: What kind of traveller are you?',d:'Ex. A: discuss travelling. Ex. B: do the quiz, add up your score and read your result – do you agree?',b:'SB p. 110, Reading A–B'},
+   {t:7,s:'Vocabulary: adjectives + prepositions',d:'Ex. A: which prepositions follow terrified, similar, curious, ready, afraid? Ex. B: complete the about / for / to / of / with table and make sentences. Collocation Sort on the projector.',b:'SB p. 111, Vocabulary A–B'},
+   {t:12,s:'Grammar: Second Conditional and wishes',d:'Grammar A: answer the questions and complete the rule; B: I wish I were … – answer 1–3, read the note on were; C: complete the dialogue 1–9. Then Grammar Quiz Show (sentences 8–20).',b:'SB p. 111, Grammar A–C'},
+   {t:4,s:'Listening',d:'Two colleagues – Man, Woman or Both?',b:'SB p. 111, Listening'},
+   {t:6,s:'Speaking',d:'Pairs: you are in a foreign country – what would you do if …? (restaurant menu, food you can’t eat …)',b:'SB p. 111, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: one wish and one Second Conditional sentence about travelling.'}]},
 
 { id:'11c', code:'11c', pages:'112–113', title:'Notting Hill Carnival',
   topic:'The article “Notting Hill Carnival”: the largest street festival in Europe, started in 1964 by Afro-Caribbean and West Indian communities; steel bands, soca and calypso; the Panorama drumming competition, Children’s Day and the main parade (floats, costumes); street stalls with Caribbean food; listening: three festivals – the winter carnival in Quebec, a trip to China, eating twelve grapes at New Year in Spain; speaking and writing: describe a celebration or festival in your city or country',
@@ -1952,12 +1963,12 @@ lessons:[
   collocations:{'At a carnival':['parade','float','costume','stage','stall','drums','musician','sound system'],'Describing a festival':['take place','last','attend','come to life','atmosphere','spectacular','typical']},
   questions:['Have you ever been to a street festival? What did you do there?','Would you like to go to the Notting Hill Carnival? Why / Why not?','What is the most important celebration in your town or country?','What do people eat, wear and do at that celebration?','Have you ever been homesick? When?','Which festival in another country would you love to see?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 112): have you ever been to a street festival? What did you do there? Which famous street festivals do you know?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the article words: community, display, drums, demonstrate, remind, set up, stage, float, characteristic, stall, typical, parade, costume, multi-ethnic, homesick, celebration.'},
-   {t:8,s:'Game: Mystery Word',d:'Mystery Word with the meanings from p. 113 (demonstrate, float, display, set up, characteristic, stage, remind, community, stall, drums).'},
-   {t:12,s:'Reading and listening',d:'Read the carnival article again and answer in pairs: when and where does it take place, how long does it last, who takes part, what can you eat? Then the three short festival dialogues (Quebec, China, twelve grapes in Spain).'},
-   {t:9,s:'Speaking',d:'Groups (p. 113): describe a celebration in Hungary (e.g. Busójárás, 20 August, a local wine festival) – when and where it takes place, how long it lasts, how it started, who takes part, what people wear, do and eat, how many people attend.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: three sentences about a Hungarian festival with take place, last and typical. Writing (a short description of the celebration) as homework.'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 11c key words (community, drums, float, stall, parade …).'},
+   {t:14,s:'Reading: Notting Hill Carnival',d:'Ex. A: discuss street festivals. Ex. B: listen, read and choose the best subheading (a–c). Ex. C: questions 1–6 (read the Tip). Ex. D: match the highlighted words with meanings 1–10. Ex. E: would you go?',b:'SB pp. 112–113, Reading A–E'},
+   {t:7,s:'Listening',d:'Three short dialogues (Quebec winter festival, China, grapes on New Year’s Eve) – picture a, b or c.',b:'SB p. 113, Listening'},
+   {t:6,s:'Game',d:'Mystery Word with the 11c key words; the team that guesses uses the word in a sentence about a festival.'},
+   {t:12,s:'Speaking & Writing',d:'Ex. A: pairs or small groups describe a celebration in Hungary (when and where, how long, who takes part, what people wear …). Ex. B: start a short description (finish at home).',b:'SB p. 113, Speaking & Writing A–B'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and finish the description from ex. B.'}]},
 
 { id:'11d', code:'11d', pages:'114–116', title:'Asking for information',
   topic:'Phrases with in: in addition, in advance, in general, in a hurry, in mind, in particular, in common; listening: a man at a travel agency asks about a trip to Japan (hiring a car, an international driving licence, getting from the airport to the hotel); role play: a visitor and an information desk clerk (accommodation, places to eat, sights, transport, cultural events, shopping, currency); a formal email asking for information: Wendy Kent writes to the Peruvian Tourism Board about a visa, the currency and opening hours in Cuzco; email plan (greeting, opening paragraph, main part with direct and indirect questions and linking words, closing paragraph, signing off); Module 11 review',
@@ -1998,12 +2009,12 @@ lessons:[
   collocations:{'Phrases with in':['in addition','in advance','in general','in a hurry','in mind','in particular','in common'],'A formal email':['Dear Sir / Madam','I am writing to request information about …','Furthermore, …','I would like to thank you in advance.','Yours faithfully']},
   questions:['How do you usually find information before a trip?','Have you ever asked for information at a tourist information desk? What did you ask?','What would you like to know before visiting a new city?','Do you book things in advance or at the last minute?','What do you and your best friend have in common?','When do people write formal emails? Have you ever written one?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Quick quiz: Do Hungarians need a visa for the USA / the UK / Australia? What is the currency of Peru? Where would you look for this information?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards: accommodation, citizen, visa, travel agent, public holiday, exact, brochure, sights, hire a car, and the phrases with in (in addition, in advance, in general, in a hurry, in mind, in particular, in common).'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: phrases with in or formal email phrases? Then pairs complete sentences about themselves with three of the phrases with in.'},
-   {t:12,s:'Speaking',d:'Role play (p. 114): Student A is a visitor, Student B an information desk clerk. A asks with direct and indirect questions (Could you tell me …? Do you know …?); B uses May I help you? / Do you have anything in particular in mind? / Is there anything else I can help you with? / Enjoy your stay! Swap roles.'},
-   {t:9,s:'Writing plan',d:'Read Wendy’s email (p. 115): what makes it formal, what is each paragraph about, how many questions does she ask and what kind? Plan an email to a tourism board: entering with an ID card, whether English is widely spoken, the best area to stay in, getting from the airport to the centre. Writing as homework.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write the opening sentence, one indirect question and the closing sentence of a formal email.'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 11d key words (accommodation, in advance, visa, Dear Sir / Madam …).'},
+   {t:5,s:'Vocabulary: phrases with in',d:'Complete 1–7 with in addition, in advance, in general, in a hurry, in mind, in particular, in common.',b:'SB p. 114, Vocabulary'},
+   {t:7,s:'Listening: a travel agency',d:'Ex. A: why is the man at the travel agency (a–c)? Ex. B: True or False 1–8.',b:'SB p. 114, Listening A–B'},
+   {t:8,s:'Speaking: role play',d:'Pairs: visitor and information desk clerk – accommodation, places to eat, sights, transport, events (direct and indirect questions).',b:'SB p. 114, Speaking'},
+   {t:19,s:'Writing: a formal email asking for information',d:'Ex. A: Wendy Kent’s email to the Peruvian Tourism Board – what will she ask? Read and compare. Ex. B: questions 1–5. Ex. C: read the task and the Plan and plan your email to a tourist board (it is written in the practice lesson).',b:'SB p. 115, Writing A–C + Plan'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 11 as revision for the module test.',b:'SB p. 116, Review 11'}]}
 ]});
 
 /* Module 12 (That's life). Words from the Study Companion word list (all 108 entries) + book words, pages 117–126 of the IWB book (18 Dec 2026). Hungarian meanings, example sentences, games and plans: Piece of Cake. */
@@ -2071,12 +2082,13 @@ lessons:[
   collocations:{'At the doctor’s':['rash','runny nose','temperature','the flu','stomach bug','symptoms','examine','prescribe'],'At the chemist’s':['prescription','pill','painkiller','cream','vitamin','medicine'],'At the dentist’s':['check-up','filling','toothache','chew','Open wide, please.'],'Phrasal verbs':['come down with','get over','go away','put up with','come out']},
   questions:['When was the last time you went to the doctor’s? What was the problem?','Do you go to the dentist regularly? Do you mind it?','What do you do when you have a cold?','Are you allergic to anything?','What do you think is the best way to stay healthy in winter?','Have you ever had to put up with a lot of pain? What happened?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Opener (p. 117): look at the six situations – how do the people feel? What do you think they should do? Then: when was the last time you went to the doctor’s or the dentist’s?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the dialogue words: rash, itchy, allergy, bee sting, stomach bug, runny nose, temperature, the flu, symptoms, examine, prescribe, prescription, pill, painkiller, cream, relieve, filling, check-up, chew, be booked up, be in pain.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: doctor’s, chemist’s, dentist’s or phrasal verb? Then match the phrasal verbs come down with / get over / go away / put up with / come out with their meanings.'},
-   {t:12,s:'Grammar: negative questions and question tags',d:'Grammar Quiz Show (sentences 1–7). Then “Are you sure?”: pairs check facts about each other with question tags (You’ve got a brother, haven’t you?) and react with negative questions (Didn’t you take your medicine?). Practise rising (not sure) and falling (sure) intonation.'},
-   {t:9,s:'Speaking',d:'Role plays (p. 119): doctor and patient, chemist and customer, dentist and patient. Use at least three words from the boxes and one negative question or question tag in each role play.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write two symptoms, one piece of advice a doctor might give, and one sentence with a question tag.'}]},
+   {t:4,s:'Opener',d:'Discuss the opener page: what happened to these people? How would you feel?',b:'SB p. 117 – Discuss'},
+   {t:4,s:'Key words',d:'Flash cards with the 12a key words (rash, itchy, allergy, prescription, painkiller …).'},
+   {t:12,s:'Reading: at the doctor’s',d:'Ex. A: discuss. Ex. B: listen and read – chemist’s, dentist’s or doctor’s? Ex. C: find sentences to prove 1–10. Ex. D: match phrasal verbs 1–5 with meanings a–e.',b:'SB p. 118, Reading A–D'},
+   {t:13,s:'Grammar: negative questions and question tags',d:'Grammar A: circle the meaning of 1–4; B: negative questions to an ill friend; C: complete the question-tag rules; D: complete dialogues 1–2. Then Grammar Quiz Show (sentences 1–7).',b:'SB p. 119, Grammar A–D'},
+   {t:3,s:'Intonation',d:'Rising or falling? Ex. A–B (1–6).',b:'SB p. 119, Intonation A–B'},
+   {t:7,s:'Speaking: role play',d:'Pairs: doctor and patient, chemist and customer, dentist and patient – use the words in the boxes.',b:'SB p. 119, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: three question tags about your partner.'}]},
 
 { id:'12b', code:'12b', pages:'120–121', title:'Now, that\'s embarrassing!',
   topic:'Idioms describing feelings – shocked, embarrassed or annoyed? (go red as a beetroot, not believe your eyes, drive sb up the wall, make a fool of yourself, nearly jump out of your skin, want the ground to open up and swallow you, fall flat on your face); three true stories: Linda picks up the wrong bag on the train and is called a thief, Amy offers her seat to a lady she thinks is pregnant, Henry kicks a football into a shop window; Reported Speech: statements (say / tell, tense and time-expression changes); listening: three people describe an embarrassing experience; speaking and writing: a funny, embarrassing or annoying experience',
@@ -2125,12 +2137,13 @@ lessons:[
   collocations:{Shocked:['not believe your eyes / ears','nearly jump out of your skin'],Embarrassed:['go red as a beetroot','make a fool of yourself','want the ground to open up and swallow you','fall flat on your face'],Annoyed:['drive sb. up the wall','furious','ridiculous']},
   questions:['What is the most embarrassing thing that has ever happened to you?','Do you go red easily? When?','What drives you up the wall?','Have you ever done something embarrassing by accident?','How do you react when you make a fool of yourself?','Have you ever been really furious? What happened?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Mime game: the teacher (or a student) acts out a feeling – shocked, embarrassed, annoyed, furious, scared – and the class guesses it.'},
-   {t:8,s:'Vocabulary in',d:'Idioms (p. 120): read the six sentences and decide if the people feel shocked, embarrassed or annoyed. Flash cards for the story words: approach, thief, by accident, on purpose, the other day, pregnant, furious, peace and quiet, ridiculous, smash into, in the opposite direction.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: shocked, embarrassed or annoyed? Then each student tells a partner about a time they went red as a beetroot or nearly jumped out of their skin.'},
-   {t:12,s:'Grammar: Reported Speech – statements',d:'Grammar Quiz Show (sentences 8–12). Then “Chinese whispers”: a student says a sentence to a partner (I’m going to Vienna tomorrow), the partner reports it to the class (Bori said she was going to Vienna the next day). Focus on say vs tell and the time expressions.'},
-   {t:9,s:'Speaking',d:'Pairs (p. 121): describe a funny, embarrassing or annoying experience – what happened, how you reacted, how you felt. The partner asks questions and then reports one sentence to the class.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: one idiom sentence about yourself and one direct sentence changed into reported speech. Writing (your experience) as homework.'}]},
+   {t:4,s:'Warm-up',d:'Mystery Word with the 12b key words (furious, on purpose, by accident, ridiculous …).'},
+   {t:6,s:'Vocabulary: idioms',d:'Do the idioms in bold 1–6 express shock, embarrassment or annoyance?',b:'SB p. 120, Vocabulary'},
+   {t:10,s:'Reading: Now, that’s embarrassing!',d:'Ex. A: look at the pictures – what happened? Listen, read and check. Ex. B: Linda, Amy or Henry (1–6)? Ex. C: which situation is the most embarrassing?',b:'SB pp. 120–121, Reading A–C'},
+   {t:12,s:'Grammar: Reported Speech – statements',d:'Grammar A: answer the questions and complete the rules and the tense / time table; B: complete 1–4. Then Grammar Quiz Show (sentences 8–12).',b:'SB p. 121, Grammar A–B'},
+   {t:5,s:'Listening',d:'Three people describe experiences – True or False 1–8.',b:'SB p. 121, Listening'},
+   {t:6,s:'Speaking & Writing',d:'Ex. A: pairs tell each other about a funny, embarrassing or annoying experience. Ex. B: write about your experience (finish at home).',b:'SB p. 121, Speaking & Writing A–B'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and finish the text from ex. B.'}]},
 
 { id:'12c', code:'12c', pages:'122–123', title:'Oliver Twist',
   topic:'An extract from an adapted version of Charles Dickens\' novel Oliver Twist: hungry, skinny orphans in filthy rags in the workhouse; three meals of watery soup a day; the boys decide that one of them must ask for more, and Oliver is chosen – \'Please, sir, I want some more.\'; the master hits him with the ladle and the workhouse offers five pounds to anyone who takes Oliver; words from the text (orphan, rags, stare, whisper, wink, nudge, courage, rise, speechless, ladle); \'strong\' adjectives; Reported Speech: questions, commands and requests; speaking: books and authors',
@@ -2180,12 +2193,12 @@ lessons:[
   collocations:{'Strong adjectives':['huge','furious','terrified','exhausted','delicious','hilarious','tiny','filthy','skinny','starving'],'Body language':['stare','whisper','wink','nudge','raise your hand']},
   questions:['Have you read or seen Oliver Twist? Did you like it?','What do you think life was like for poor children in the 19th century?','Would you have done what Oliver did?','Do you like reading books? What kind?','Who is your favourite author?','What was the last book you read? What was it about?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 122): what do you know about life in England in the 19th century? How did poor and rich people live? Look at the picture – what is happening?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards for the text words: orphan, rags, filthy, skinny, starving, hunger, courage, whisper, wink, nudge, stare, raise, silent, speechless, ladle, workhouse, special occasion.'},
-   {t:8,s:'Game: Mystery Word',d:'Mystery Word with the meanings from p. 123 (orphan, rags, stare, whisper, wink, nudge, courage, rise, speechless, ladle). Then strong adjectives: very big → huge, very angry → furious, very scared → terrified, very tired → exhausted, very tasty → delicious, very funny → hilarious.'},
-   {t:12,s:'Grammar: Reported Speech – questions, commands, requests',d:'Grammar Quiz Show (sentences 13–20). Then “Interview and report”: pairs ask each other three questions and give one command / request; each student reports them (She asked me if I liked … / He told me to … / She asked me to …).'},
-   {t:9,s:'Speaking',d:'Groups (p. 123): do you like reading books? Who is your favourite author? Describe a scene from your favourite book – the others ask questions, then report them (Dani asked me why …).'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: three strong adjectives in sentences and one reported question.'}]},
+   {t:4,s:'Warm-up',d:'Flash cards with the 12c key words (orphan, rags, starving, whisper, stare …).'},
+   {t:14,s:'Reading: Oliver Twist',d:'Ex. A: discuss Oliver Twist and life in the 19th century. Ex. B: look at the picture – what is happening? Listen and read. Ex. C: questions 1–9. Ex. D: match words 1–10 with meanings a–j. Ex. E: discuss.',b:'SB pp. 122–123, Reading A–E'},
+   {t:5,s:'Vocabulary: strong adjectives',d:'Ex. A: find adjectives for very thin / dirty / hungry / small. Ex. B: strong adjectives for 1–6.',b:'SB p. 123, Vocabulary A–B'},
+   {t:13,s:'Grammar: Reported Speech – questions, commands, requests',d:'Grammar A: answer the questions; B: complete the rule (read the note on requests); C: complete 1–6. Then Grammar Quiz Show (sentences 13–20).',b:'SB p. 123, Grammar A–C'},
+   {t:7,s:'Speaking',d:'Discuss books: what kind do you like? Favourite author? Describe a scene from your favourite book.',b:'SB p. 123, Speaking'},
+   {t:2,s:'Homework',d:'Set the workbook homework; exit ticket: report one question and one request from today’s lesson.'}]},
 
 { id:'12d', code:'12d', pages:'124–126', title:'Asking for and giving advice',
   topic:'Listening: Tanya\'s cousin is jealous because Tanya was accepted at a university – three friends (Maria, Kelly, Jill) give advice; speaking: asking for and giving advice (a friend addicted to video games, a presentation you are afraid of, stress and sleeping problems); phrases to gain time (Well, let\'s see now …, Well, let me think …, Umm, give me a minute …); email asking for or giving advice: Greg has problems with his flatmate Brian (housework, bills), Mike\'s reply; plan (greeting, opening paragraph, main part, closing paragraph, signing off); Module 12 review',
@@ -2240,10 +2253,9 @@ lessons:[
   collocations:{'Asking for advice':['I\'ve been having problems with …','What would you do if you were me?','What should I do?','I feel helpless and don’t know what to do.'],'Giving advice':['If I were in your shoes, I\'d …','It would be a good idea to …','You\'d better (not) …','Why don’t you …?','How about …?'],Sympathising:['I understand what you\'re going through.','There\'s no need to panic.','Don\'t worry. You\'ll get over it.']},
   questions:['What do you usually argue about with your family and friends?','How do you solve these problems?','Who do you turn to when you need advice?','What would you do if your best friend became addicted to video games?','What helps you when you feel stressed?','Is it better to ask friends or adults for advice? Why?'],
   plan:[
-   {t:5,s:'Warm-up',d:'Discuss (p. 124): what do you usually fight about with family and friends? How do you solve these problems? Who do you turn to when you need advice?'},
-   {t:8,s:'Vocabulary in',d:'Flash cards: jealous, insecure, addiction, concentrate, get into an argument, insist, make the first move, stand by, support, count on, turn to, build one’s confidence, take it easy, come up with, unfair.'},
-   {t:8,s:'Game: Collocation Sort',d:'Project Collocation Sort: asking for advice, giving advice or sympathising? Then listening: Tanya’s problem and her three friends’ advice.'},
-   {t:12,s:'Speaking',d:'Role play (p. 124): Student A chooses a situation (friend addicted to video games / a presentation / stress and no sleep) and asks for advice; Student B sympathises and gives advice with the phrases. Both use a phrase to gain time (Well, let me think …). Swap roles.'},
-   {t:9,s:'Writing plan',d:'Read Greg’s email and Mike’s reply (p. 125): what is Greg’s problem, which advice phrases does Mike use, is his advice helpful? Plan an email asking a friend for advice on a problem you have. Writing as homework; next lesson swap and write a reply giving advice.'},
-   {t:3,s:'Exit ticket',d:'Exit ticket: write one sentence asking for advice and two different ways of giving advice.'}]}
+   {t:4,s:'Warm-up',d:'Flash cards with the 12d key words (jealous, insecure, addiction, count on sb, take it easy …).'},
+   {t:8,s:'Listening: Tanya’s problem',d:'Ex. A: discuss problems with family and friends. Ex. B: Tanya’s main problem (a–c)? Ex. C: match Maria, Kelly and Jill with the advice a–d (one extra).',b:'SB p. 124, Listening A–C'},
+   {t:11,s:'Speaking: asking for and giving advice',d:'Pairs: Student A explains one of the problems (video-game addiction, a presentation, stress), Student B sympathises and gives advice with the phrases in the boxes (read the Tip on time-gaining phrases).',b:'SB p. 124, Speaking'},
+   {t:20,s:'Writing: an email asking for or giving advice',d:'Ex. A: Greg’s email about his flatmate – what advice would you give? Ex. B: read Mike’s reply and compare. Ex. C: add phrases to the Plan. Ex. D: plan an email asking a friend for advice on a problem (it is written and answered in the practice lesson).',b:'SB p. 125, Writing A–D + Plan'},
+   {t:2,s:'Homework',d:'Set the workbook homework; and Review 12 as revision for the module test.',b:'SB p. 126, Review 12'}]}
 ]});
