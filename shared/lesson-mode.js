@@ -78,7 +78,7 @@
     document.head.appendChild(css);
     const el = document.createElement('div'); el.id = 'lm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Lesson screen');
     el.innerHTML = `<div class="lmh"><h2 id="lmT"></h2>
-      <button class="btn btn-outline btn-sm" type="button" id="lmShow"><span class="dot" id="lmDot"></span>Projector: display window</button>
+      <button class="btn btn-outline btn-sm" type="button" id="lmShow"><span class="dot" id="lmDot"></span>📽 Projector</button>
       <button class="btn btn-outline btn-sm" type="button" id="lmBook">📖 Open the book</button>
       <button class="btn btn-outline btn-sm" type="button" id="lmBlank" title="Students see only the lesson title and the timer">⬜ Clear the projector</button>
       <button class="btn btn-sm" type="button" id="lmX">✕ Exit</button></div>
@@ -105,11 +105,11 @@
     if (!LM.key){ toast('This lesson has no extra material to show'); return; }
     const url = `${LM.key}/extra-material.html#${encodeURIComponent(LM.lid)}/show`;
     let w = null; try { w = window.open('', 'lhShow'); } catch(e){}
-    if (!w){ toast('Allow pop-ups for the hub to open the display window'); return; }
+    if (!w){ toast('Allow pop-ups for the hub to open the projector window'); return; }
     let same = false; try { same = w.location.pathname.endsWith(`/${LM.key}/extra-material.html`); } catch(e){}
     if (!same) w.location.href = url; else { post({cmd:'blank'}); sendStep(); }
     LM.here = 0; dot(); setTimeout(ping, 1500);
-    toast('Drag the display window to the projector and press ⛶ Full screen there');
+    toast('Drag the 📽 projector window to the projector screen and press ⛶ Full screen there');
   }
   /* The IWB opens a module directly at <book>/SB/Module<n>.html (checked 19 Dec 2026 for both books: B1+, and Pre-Int Modules 4–12). A single page cannot be addressed:
      the IWB ignores #… and ?…, so inside the module the teacher turns to the page (arrows or the page grid). */
@@ -152,7 +152,7 @@
   function closeInline(){ const b = $$('lmGame'); if (b) b.remove(); }
   window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.lh === 'close-game') closeInline(); });
   /* 🖨 the lesson's printables, from the lesson flow: one print job each (or all), copies for the group */
-  const PR_KINDS = {plan:'📝 Lesson plan (1 copy)', ws:'📄 Worksheet + key', gws:'✏️ Grammar worksheet + key', speak:'💬 Speaking cards', exit:'🎟️ Exit tickets', bingo:'🎱 Bingo cards', cards:'✂️ Explain-it cards'};
+  const PR_KINDS = {ws:'📄 Worksheet + key', gws:'✏️ Grammar worksheet + key', speak:'💬 Speaking cards', exit:'🎟️ Exit tickets', bingo:'🎱 Bingo cards', cards:'✂️ Explain-it cards'};
   function printBox(){
     const d = LM.d; if (!LM.key || !d || !plan().length) return '';
     let n = 0; try { n = tmCount(LM.g) || 0; } catch(e){}
@@ -165,7 +165,7 @@
     const want = need.filter(k => all.includes(k));
     return `<div class="box"><h3>🖨 Print${n ? ` · ${n} students` : ''}</h3><div class="prt">
       ${want.length ? `<a class="chip all" href="${url(want)}" target="_blank" rel="noopener">🖨 Everything for today ★</a>` : ''}
-      ${order.map(k => a(k)).join('')}${a('plan')}</div>
+      ${order.map(k => a(k)).join('')}</div>
       ${want.length ? '<p style="margin:6px 0 0;font-size:.8rem;color:#5b6b67">★ = used in this lesson plan</p>' : ''}</div>`;
   }
   function toggle(){ LM.run = !LM.run; draw(); sendStep(); }
@@ -180,7 +180,8 @@
   }
   function draw(){
     const g = LM.g, l = LM.lesson, d = LM.d, s = LM.row && LM.row.ses;
-    $$('lmT').innerHTML = `${esc2(g.em || '')} ${esc2(g.name)} · ${esc2(l.title || 'Lesson')} <small>${s ? tmFmt(s.date) + (s.slot ? ' · ' + s.slot.s + (s.slot.r ? ' · room ' + esc2(s.slot.r) : '') : '') : ''}</small>`;
+    const pg = LM.d && LM.d.l.pages && LM.d.l.kind !== 'practice' ? ' · 📖 SB ' + (/[–-]/.test(LM.d.l.pages) ? 'pp. ' : 'p. ') + LM.d.l.pages : '';
+    $$('lmT').innerHTML = `${esc2(g.em || '')} ${esc2(g.name)} · ${esc2(l.title || 'Lesson')} <small>${s ? tmFmt(s.date) + (s.slot ? ' · ' + s.slot.s + (s.slot.r ? ' · room ' + esc2(s.slot.r) : '') : '') : ''}${esc2(pg)}</small>`;
     const p = plan();
     const gram = d && d.mod.grammar ? d.mod.grammar.id : '';
     const optMin = p.filter(x => x.o).reduce((a, x) => a + x.t, 0);
@@ -201,17 +202,15 @@
           ${ref || gs.length || rm.length || x.wb ? `<div class="x">${x.wb ? `<span class="chip wb">📒 ${esc2(x.wb)}</span>` : ''}${ref ? `<button class="chip bk" type="button" data-lmbk="${esc2(ref)}">📖 ${esc2(ref)}</button>` : ''}${gs.map(z => `<button class="chip" type="button" data-lmg="${z.kind}" title="Open on the projector">▶ ${z.label}</button>`).join('')}${rm.map(z => `<span class="chip rm">${esc2(z)}</span>`).join('')}</div>` : ''}</div>`; }).join('')
       : `<p class="band-empty">${LM.ln ? 'This lesson has no lesson plan.' : 'This lesson has no extra-material plan – use its items on the right.'}</p>`);
     const L = tmL(g.id, l.id), items = typeof tmItemsOf === 'function' ? tmItemsOf(g, l) : (l.items || []);
-    const wb = items.filter(i => i.k === 'wb'), other = items.filter(i => i.k !== 'wb' && i.k !== 'plan');
+    const wb = items.filter(i => i.k === 'wb'), apps = items.filter(i => i.k === 'digital' && i.url && !/extra-material\.html/.test(decodeURIComponent(i.url)));
     const kinds = typeof TM_KINDS !== 'undefined' ? TM_KINDS : {};
     $$('lmSide').innerHTML = `
       ${p.length ? `<div class="box"><h3>⏱ ${esc2(p[LM.i].s)}</h3><div class="tmr" id="lmTm"></div>
         <div class="row"><button class="btn btn-outline btn-sm" type="button" id="lmPrev">◀</button><button class="btn btn-sm" type="button" id="lmRun">${LM.run ? '⏸ Pause' : '▶ Start'}</button><button class="btn btn-outline btn-sm" type="button" id="lmNext">▶▶ Next step</button></div>
         <p style="margin:8px 0 0;font-size:.85rem;color:#5b6b67;text-align:center">← → steps · Space timer · the class sees the step and the timer</p></div>` : ''}
-      ${d && d.l.pages ? `<div class="box"><h3>📖 Student's Book</h3><p style="margin:0">${d.l.kind === 'practice' ? 'Practice lesson – the book is not needed.' : 'pp. ' + esc2(d.l.pages)}</p></div>` : ''}
       ${printBox()}
-      <div class="box"><h3>On the lesson card</h3><ul>${other.map(i => `<li>${(kinds[i.k] || {em:'•'}).em} ${i.url ? `<a href="${esc2(i.url)}" target="_blank" rel="noopener">${esc2(i.t || i.url)}</a>` : esc2(i.t)}</li>`).join('') || '<li>–</li>'}</ul></div>
+      ${apps.length ? `<div class="box"><h3>🔗 Apps for this lesson</h3><ul>${apps.map(i => `<li><a href="${esc2(i.url)}" target="_blank" rel="noopener">${esc2(i.t || i.url)}</a></li>`).join('')}</ul></div>` : ''}
       <div class="box"><h3>📒 Homework</h3><ul>${wb.map(i => `<li>${esc2(i.t)}</li>`).join('') || '<li>No workbook exercises on this lesson.</li>'}</ul></div>
-      <div class="box"><h3>Next lesson</h3><p style="margin:0">${LM.next ? esc2(LM.next.lesson.title || '') + (LM.next.ses ? ' · ' + tmFmt(LM.next.ses.date) : '') : '–'}</p></div>
       <button class="btn" type="button" id="lmFin" style="width:100%">✓ Finish lesson</button>`;
     const tm = $$('lmTm'); if (tm) paintTimer(tm);
     $$('lmPrev') && ($$('lmPrev').onclick = () => go(LM.i - 1)); $$('lmNext') && ($$('lmNext').onclick = () => go(LM.i + 1)); $$('lmRun') && ($$('lmRun').onclick = toggle);
@@ -223,7 +222,7 @@
       if (si !== LM.i) go(si);
       const x = plan()[si], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : '');
       const msg = k === 'gquiz' && gram ? {cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null} : {cmd:'game', kind:k};
-      if (LM.here){ post(msg); toast('On the projector (display window)'); } else openInline(k, msg.range); });
+      if (LM.here){ post(msg); toast('On the projector'); } else openInline(k, msg.range); });
     $$('lmHwOk') && ($$('lmHwOk').onclick = () => { try { tmL(g.id, l.id).hwChecked = 1; tmSave(); } catch(e){} draw(); });
     $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});

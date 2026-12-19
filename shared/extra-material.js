@@ -44,7 +44,6 @@ function render(){
     ...(l.collocations ? [['sort','🧩 Collocation Sort','Put each phrase in the right column.']] : []),
     ['caller','🎱 Bingo caller','Calls the Hungarian meanings for the printed bingo cards.']].filter(g => bingoPool(l).length >= 16 || !['caller','mystery'].includes(g[0]));
   const prints = [
-    ['plan','📝 Lesson plan','1 copy for you', 1],
     ['ws','📄 Worksheet + key',`${n} student copies + 1 key`, n + 1],
     ['bingo','🎱 Bingo cards',`${n} different cards (2 per page)`, Math.ceil(n / 2)],
     ['cards','✂️ Explain-it cards',`${groups} set${groups>1?'s':''} (1 per group of 4)`, groups * 2],
@@ -52,7 +51,7 @@ function render(){
     ['exit', l.exit ? '🎟️ About me cards' : '🎟️ Exit tickets',`${n} ${l.exit ? 'cards' : 'tickets'} (4 per page)`, Math.ceil(n / 4)]].filter(p => bingoPool(l).length >= 16 || !['bingo','cards'].includes(p[0]));
   $('main').innerHTML = `
   <section><div class="lt"><h2>${l.kind==='review' ? '' : l.code + ' · '}${esc(l.title)}</h2><span class="pages">${FIRST ? esc(ppOf(l)) : l.kind==='review' ? 'End of Module ' + esc(l.code) : (l.kind==='practice' ? 'Practice · coursebook ' : 'Coursebook ') + ppOf(l)}</span></div><p class="topic">${esc(l.topic)}</p></section>
-  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📺 Show full size</button></h3><table class="plan">${l.plan.map((p, k) => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}${stepBtns(l, p, k, games.map(g => g[0]))}</td></tr>`).join('')}</table></section>
+  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📽 Show on the projector</button></h3><table class="plan">${l.plan.map((p, k) => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}${stepBtns(l, p, k, games.map(g => g[0]))}</td></tr>`).join('')}</table></section>
   <section><h3>🎬 Games to project</h3><div class="grid">${games.map(g => `<button type="button" class="tile" data-game="${g[0]}"><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div></section>
   <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid">${prints.map(p => `<button type="button" class="tile" data-print="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span><br><span class="n">${p[3]} page${p[3]>1?'s':''}</span></button>`).join('')}</div></section>
   <section><h3>Words in this lesson (${l.words.length})</h3>${keyList(l).length ? `<p class="topic" style="margin:0 0 10px">★ = the ${keyWords(l).length} key words – the class games (flash cards, Quiz Show, Hot seat, Mystery Word) use only these. The full list is in the Extra Practice app.</p>` : ''}<ul class="words">${l.words.map(w => `<li>${keyList(l).includes(w.e) ? '★ ' : ''}<b>${esc(w.e)}</b> – <i>${esc(w.h)}</i></li>`).join('')}</ul></section>`;
@@ -216,7 +215,7 @@ let PV = null;
 function openPlan(step){
   const l = cur; if (!l.plan) return;
   PV = {i:step || 0, left:(l.plan[step || 0].t) * 60, run:false, t:null};
-  G = {kind:'plan'}; $('pTitle').textContent = '📺 Lesson plan · ' + (l.kind === 'review' ? '' : l.code + ' ') + l.title;
+  G = {kind:'plan'}; $('pTitle').textContent = '📽 Lesson plan · ' + (l.kind === 'review' ? '' : l.code + ' ') + l.title;
   $('proj').classList.add('on'); drawPlan();
 }
 function pvTick(){ if (!PV || !PV.run) return; PV.left--; drawPlanTimer(); }

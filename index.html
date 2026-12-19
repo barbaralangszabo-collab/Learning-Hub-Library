@@ -1568,7 +1568,30 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
 .tm-week .tm-badge,.tm-list .tm-badge{font-size:.85rem}
 
 /* ☀️ Today screen (AKG start page), simpler lesson cards, class hub tabs (20 Dec 2026) */
-body:not(.mode-akg) #tab-today,body:not(.mode-akg) #tab-colleagues{display:none!important}
+body:not(.mode-akg) #tab-today{display:none!important}
+#tab-colleagues{display:none!important}
+body:not(.mode-akg) .akg-only,body.colleague-mode .akg-only{display:none!important}
+.akg-only{font-size:1.1rem}
+/* compact week */
+.wk-day{margin:0 0 14px}.wk-day h4{margin:0 0 6px}
+.wk-row{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 6px}
+.wk-row>summary{display:grid;grid-template-columns:62px 150px 1fr auto;gap:10px;align-items:center;padding:9px 12px;cursor:pointer;list-style:none}
+.wk-row>summary::-webkit-details-marker{display:none}
+.wk-row>summary .wk-t{font-weight:800}.wk-row>summary .wk-p{color:var(--ink-soft);font-size:.9rem}
+.wk-row.st-closed>summary{opacity:.6}.wk-row.st-today>summary{background:var(--surface-2)}
+.wk-row[open]>summary{border-bottom:1px solid var(--line)}.wk-row .tm-card{border:0;box-shadow:none;margin:0}
+.wk-empty>summary{color:var(--ink-soft)}
+@media (max-width:700px){.wk-row>summary{grid-template-columns:52px 1fr auto}.wk-row>summary .wk-g{display:none}}
+/* term-start checklist */
+.td-setup{border:2px solid var(--mint-d,#0E7A6A);border-radius:16px;padding:12px 16px;margin:0 0 16px;background:var(--surface)}
+.td-setup h3{margin:0 0 6px}.td-setup ol{margin:0;padding-left:0;list-style:none}
+.td-setup li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}
+.td-setup li:last-child{border-bottom:0}.td-setup li.ok>span{color:var(--ink-soft);text-decoration:line-through}
+.td-setup li>span{flex:1 1 240px}
+/* phone: Today keeps the list, 👁️ Scan and 📋 Kréta */
+@media (max-width:700px){#todayBody .td-tools [data-tm="today-print"],#todayBody .td-start,#todayBody .td-modes [data-m="year"]{display:none!important}}
+.cls-edit .name-chip{display:inline-flex;gap:6px;align-items:center}
+.cls-edit .name-chip .x{border:0;background:#fee2e2;color:#b91c1c;border-radius:999px;width:22px;height:22px;cursor:pointer;font-weight:800;line-height:1}
 .scan-fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;display:none;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;background:#0E7A6A;color:#fff;font:800 1.05rem var(--ui,inherit);box-shadow:0 8px 24px rgba(14,122,106,.4);cursor:pointer}
 .scan-fab.show{display:inline-flex}
 .scan-fab .eye{font-size:1.35rem;line-height:1}
@@ -1637,6 +1660,7 @@ body:not(.mode-akg) #tab-today,body:not(.mode-akg) #tab-colleagues{display:none!
       <button class="btn btn-outline" data-action="backup"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span>Backup</span></button>
       <button class="btn btn-primary" data-action="add-link"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Add link</span></button>
       <button class="btn btn-outline fb-btn" data-action="fb-open">💬 <span>Feedback</span></button>
+      <button class="btn-icon akg-only" data-action="go" data-view="colleagues" aria-label="AKG colleagues" title="AKG colleagues – who may use your extra material and tests">👥</button>
       <button class="btn-icon" data-action="change-pw" aria-label="Change my password" title="Change my password"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></button>
       <button class="btn-icon" data-action="logout" aria-label="Log out" title="Log out"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg></button>
     </div>
@@ -1649,7 +1673,7 @@ body:not(.mode-akg) #tab-today,body:not(.mode-akg) #tab-colleagues{display:none!
   <button class="tab" role="tab" id="tab-students" aria-selected="false" data-action="go" data-view="students"><span class="em" aria-hidden="true">🎓</span>Students <span class="sr">(<span id="c-stds">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-classes" aria-selected="false" data-action="go" data-view="classes"><span class="em" aria-hidden="true">🏫</span>Classes</button>
   <button class="tab" role="tab" id="tab-colleagues" aria-selected="false" data-action="go" data-view="colleagues"><span class="em" aria-hidden="true">👥</span>Colleagues</button>
-  <button class="tab" role="tab" id="tab-tests" aria-selected="false" data-action="go" data-view="tests"><span class="em" aria-hidden="true">📝</span>Tests</button>
+  <button class="tab" role="tab" id="tab-tests" aria-selected="false" data-action="go" data-view="tests"><span class="em" aria-hidden="true">🖥</span>Online tests</button>
   <button class="tab" role="tab" id="tab-myclasses" aria-selected="false" data-action="go" data-view="myclasses"><span class="em" aria-hidden="true">🏫</span>My classes</button>
   <button class="tab" role="tab" id="tab-diary" aria-selected="false" data-action="go" data-view="diary"><span class="em" aria-hidden="true">📆</span>Diary <span class="badge-n" id="c-rem" hidden>0</span></button>
   <button class="tab" role="tab" id="tab-sales" aria-selected="false" data-action="go" data-view="sales" hidden><span class="em" aria-hidden="true">💰</span>Sales</button>
@@ -6230,10 +6254,20 @@ function setMode(m){
   go(m==='akg' ? (ROLE==='owner' ? 'today' : 'classes') : (['classes','today','planner'].includes(view) ? 'library' : view));
   window.scrollTo(0,0);
 }
-let clsTab = 'lessons', clsFold = {};
+let clsTab = 'lessons', clsFold = {}, clsEditList = false;
 try { clsTab = localStorage.getItem('lh_cls_tab') || 'lessons'; } catch(e){}
 document.addEventListener('click', e=>{ const b = e.target.closest('[data-clstab]'); if (!b) return; clsTab = b.dataset.clstab; try { localStorage.setItem('lh_cls_tab', clsTab); } catch(_){} renderClasses(); });
 document.addEventListener('toggle', e=>{ const d = e.target; if (d && d.dataset && d.dataset.clsfold) clsFold[d.dataset.clsfold] = d.open; }, true);
+/* 🏫 the tab opens on the class you teach next today, or have just taught (else the next school day's first class) */
+function clsNow(){
+  if (!TM) return null;
+  const t = today(), now = new Date(), hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  let rows = tdRowsOn(t);
+  if (!rows.length){ for (let k = 1; k < 21 && !rows.length; k++){ const d = tmAddDays(t, k); if (tmDayOf(d) <= 5) rows = tdRowsOn(d); } return rows[0] ? rows[0].g.cls : null; }
+  const cur = rows.find(x=>(x.r.ses.slot.e || x.r.ses.slot.s) >= hm);   /* still running or still to come */
+  return (cur || rows[rows.length-1]).g.cls || null;
+}
+document.addEventListener('click', e=>{ if (!e.target.closest('#tab-classes')) return; try { const c = clsNow(); if (c && AKG_CLASSES.some(x=>x.id===c)) akgClass = c; } catch(err){} }, true);
 function renderClasses(){
   const hadFocus = document.activeElement && document.activeElement.id==='clsSearch';
   $('akgWarn').hidden = !!partnerReady;
@@ -6270,10 +6304,11 @@ function renderClasses(){
     students: () => `<div class="class-cols one">
     <div class="class-panel">
       <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
-      <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
+      <div class="names ${clsEditList ? 'cls-edit' : ''}">${shown.map(s=>clsEditList ? `<span class="name-chip">${esc(s.name)}<button type="button" class="x" data-action="akg-leave" data-id="${esc(s.id)}" aria-label="Take ${esc(s.name)} off the class list" title="Take off the class list">✕</button></span>` : `<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
       <div class="class-tools">
         <button type="button" class="btn btn-primary btn-sm" data-action="akg-hw" ${members.length ? '' : 'disabled title="Add students first"'}>📚 Homework for ${esc(c.title.replace(/ Group$/,''))}</button>
         <button type="button" class="btn btn-outline btn-sm" data-action="akg-paste">📋 Paste class list</button>
+        ${members.length ? `<button type="button" class="btn btn-outline btn-sm" data-action="akg-editlist" aria-pressed="${clsEditList}">${clsEditList ? '✓ Done' : '✏️ Remove students'}</button>` : ''}
       </div>
       <form class="class-add" id="akgAddForm"><label class="sr" for="akgNewName">Add a student to ${esc(c.title)}</label><input id="akgNewName" placeholder="Add a student: full name" autocomplete="off" list="akgNameList"><datalist id="akgNameList">${privateStudents().map(s=>`<option value="${esc(s.name)}">`).join('')}</datalist>
         <button type="submit" class="btn btn-primary btn-sm">${icon('plus')}Add</button></form>
@@ -6506,7 +6541,7 @@ async function addToClass(e){
 }
 async function leaveClass(sid){
   const s = data.students.find(x=>x.id===sid), c = AKG_CLASSES.find(x=>x.id===classOf(s||{})); if (!s || !c) return;
-  if (!confirm(`Take ${s.name} out of ${c.title}? The class material disappears from their page; they become a private student.`)) return;
+  if (!confirm(`Take ${s.name} off the ${c.title} class list? They are left out of the test sheets and homework, and the class material disappears from their page.`)) return;
   try { await takeLinksFrom([s], classLinkIds(c.id)); await takeHubsFrom([s], classLevels(c.id)); delete akgData().students[s.id]; await saveAkg(); } catch(e){ return; }
   akgPick = null; renderClasses(); toast(`${firstName(s.name)} is no longer in ${c.title}`);
 }
@@ -6560,6 +6595,7 @@ document.addEventListener('click', e=>{
   else if (a==='cb-title') renameCourseBook();
   else if (a==='akg-del-mat') removeClassMaterial(id);
   else if (a==='akg-leave') leaveClass(id);
+  else if (a==='akg-editlist'){ clsEditList = !clsEditList; akgPick = null; renderClasses(); }
   else if (a==='akg-hw') openClassHomework();
   else if (a==='akg-paste') openClassList();
   else if (a==='bk-later'){ try { localStorage.setItem('lh_backup_snooze', String(Date.now()+7*864e5)); } catch(err){} updateBackupBanner(); }
@@ -7142,19 +7178,22 @@ function tmWeekHTML(){
     tl.rows.forEach(r=>{ if (r.ses && byDay[r.ses.date]) byDay[r.ses.date].push({g, r}); });
     tl.spare.forEach(s=>{ if (byDay[s.date]) byDay[s.date].push({g, empty:s}); });
   });
+  const line = x => { if (!x.r) return `<details class="wk-row wk-empty"><summary><span class="wk-t">${esc(x.empty.slot.s)}</span><span class="wk-g">${esc(x.g.em || '')} ${esc(x.g.name)}</span><span>No lesson planned yet</span><span></span></summary>
+        <p style="margin:8px 12px"><button type="button" class="linkish" data-tm="add-lesson" data-p="${x.g.plan}">add a lesson to the plan</button></p></details>`;
+      const st = tmStatus(x.g, x.r), pg = tmPagesOf(x.r.lesson);
+      return `<details class="wk-row st-${st}"><summary><span class="wk-t">${esc(x.r.ses.slot.s)}</span><span class="wk-g">${esc(x.g.em || '')} ${esc(x.g.name)}</span>
+        <span>${esc(x.r.lesson.title || 'Lesson ' + (x.r.i+1))}${pg ? ` <span class="wk-p">· ${esc(pg)}</span>` : ''}</span>
+        <span>${st==='closed' ? '✓' : st==='today' ? '●' : st==='due' ? '⚠' : ''}</span></summary>${tmCardHTML(x.g, x.r, {noDate:true})}</details>`; };
   const dayHTML = d => { const list = byDay[d].sort((a,b)=>((a.r?a.r.ses.slot.s:a.empty.slot.s) < (b.r?b.r.ses.slot.s:b.empty.slot.s) ? -1 : 1));
-    return `<section class="tm-day ${d===today()?'is-today':''}"><h4>${esc(tmFmt(d))}${off.has(d) ? ` <span class="tm-off">${esc(off.get(d))}</span>` : ''}</h4>
-      ${list.length ? '<div class="tm-daycards">' + list.map(x=>x.r ? tmCardHTML(x.g, x.r, {noDate:true})
-        : `<article class="tm-card empty"><div class="tm-card-head"><span class="tm-g"><span class="grp-em" aria-hidden="true">${x.g.em}</span> ${esc(x.g.name)}</span><span class="tm-when">${esc(x.empty.slot.s)}–${esc(x.empty.slot.e)}</span></div>
-           <p>No lesson planned yet · <button type="button" class="linkish" data-tm="add-lesson" data-p="${x.g.plan}">add one</button></p></article>`).join('') + '</div>'
-        : `<p class="band-empty">${off.has(d) ? 'Day off.' : 'No lessons.'}</p>`}</section>`; };
+    return `<section class="wk-day ${d===today()?'is-today':''}"><h4>${esc(tmFmt(d))}${off.has(d) ? ` <span class="tm-off">${esc(off.get(d))}</span>` : ''}</h4>
+      ${list.length ? list.map(line).join('') : `<p class="band-empty">${off.has(d) ? 'Day off.' : 'No lessons.'}</p>`}</section>`; };
   return `<div class="tm-weekbar"><button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="-7" aria-label="Previous week">◀</button>
       <b>Week of ${esc(new Date(mon+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}</b>
       <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="7" aria-label="Next week">▶</button>
       <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="0">This week</button>
       <span style="flex:1"></span>
       <button type="button" class="btn btn-outline btn-sm" data-tm="today-print" data-d="${esc(days.includes(today()) ? today() : days[0])}" title="Everything to print for the day's lessons, in timetable order">🖨 Print for the day</button></div>
-    <div class="tm-week">${days.map(dayHTML).join('')}</div>`;
+    <div class="wk-list">${days.map(dayHTML).join('')}</div>`;
 }
 function tmPlansHTML(pid){
   const p = tmP(pid || tmPlan) || TM.plans[0]; tmPlan = p.id;
@@ -7457,7 +7496,7 @@ function tdGuideHTML(){
   return `<details class="td-guide" ${tdGuideOpen ? 'open' : ''} id="tdGuide"><summary>❓ How the school day goes in the hub</summary>
     <h4>☕ In the morning</h4><ol>
       <li><b>🖨 Print for today</b> – one print job per book, in timetable order, with the right number of copies.</li>
-      <li>In the classroom: <b>🎬 Ready for class</b> opens the display window for the projector, a second tap opens the book at the right module (if the ELT-HU login page appears, sign in – both Pioneer books then work all day).</li>
+      <li>In the classroom: <b>🎬 Ready for class</b> opens the 📽 projector window, a second tap opens the book at the right module (if the ELT-HU login page appears, sign in – both Pioneer books then work all day).</li>
       <li>On a test day the weekly test is already made: <b>👀 Questions</b> to look at it, <b>🖨 Print sheets</b> for the named answer sheets.</li></ol>
     <h4>🏫 In class</h4><ol>
       <li><b>▶ Start</b> opens the lesson screen: steps with timer, book pages, games for the projector. Steps marked ⏭ can be skipped.</li>
@@ -7491,6 +7530,21 @@ function updateScanFab(){
   f.classList.toggle('show', !!t);
   if (t){ f.dataset.id = t.id; f.title = 'Scan the answer sheets – ' + (t.title || '') + ' (' + fmtDate(t.test_date) + ')'; }
 }
+/* ✅ term-start checklist on Today – each step ticks itself; hidden when done or dismissed */
+function tdSetupHTML(){
+  const st = TM.setup || {}; if (st.hide) return '';
+  const PT = window.LHPaperTests, testCls = TM.groups.filter(g=>window.LHMonthly && LHMonthly.isTestGroup(g)).map(g=>g.cls);
+  const steps = [
+    ['tt', !!st.tt, '⚙️ Timetable and days off checked (project weeks, breaks, the 12K end date)', `<button type="button" class="btn btn-outline btn-sm" data-tm="td-mode" data-m="year">Open School year</button><button type="button" class="btn btn-outline btn-sm" data-tm="setup" data-k="tt">✓ Checked</button>`],
+    ['lists', testCls.length && testCls.every(c=>classMembers(c).length), '🎓 Class lists entered for the 8K classes (names on the test sheets)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Open Classes → Students</button>`],
+    ['n', TM.groups.every(g=>tmCount(g) > 0), '🔢 Number of students for every class (copies when printing)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Classes → Lessons → ⚙️ Class settings</button>`],
+    ['ready', !!st.ready, '🎬 Ready for class tried once in the classroom (projector window + book sign-in)', ''],
+    ['scan', !!st.scan || !!(PT && PT._state.ready===true && PT._state.results.length), '👁️ One answer sheet scanned as a trial (print a test at 100 %, fill it in, scan it in classroom light)', `<button type="button" class="btn btn-outline btn-sm" data-tm="setup" data-k="scan">✓ Done</button>`]];
+  if (steps.every(x=>x[1])) return '';
+  return `<section class="td-setup"><h3>✅ Before the term starts <small style="font-weight:600;color:var(--ink-soft)">${steps.filter(x=>x[1]).length} of ${steps.length} done</small></h3>
+    <ol>${steps.map(([k, ok, txt, btn])=>`<li class="${ok ? 'ok' : ''}"><b>${ok ? '✓' : '○'}</b><span>${txt}</span>${ok ? '' : btn}</li>`).join('')}</ol>
+    <button type="button" class="linkish" data-tm="setup" data-k="hide">Hide this list</button></section>`;
+}
 /* 🎬 Ready for class: the display window for the next lesson, then (second tap – browsers allow one new window per click) its book module */
 let tdReadyAt = null;
 function tdNextLesson(d){ return tdRowsOn(d).find(x=>!tmL(x.g.id, x.r.lesson.id).closed && tmLinkOf(x.r.lesson)) || null; }
@@ -7504,8 +7558,8 @@ function tdReady(btn){
   const ln = tmLinkOf(x.r.lesson), key = x.g.id + '|' + x.r.lesson.id;
   if (tdReadyAt !== key){
     let w = null; try { w = window.open(`${ln.key}/extra-material.html#${encodeURIComponent(ln.id)}/show`, 'lhShow'); } catch(e){}
-    if (!w){ toast('Allow pop-ups for the hub to open the display window'); return; }
-    tdReadyAt = key; toast('Display window open – drag it to the projector and press ⛶ Full screen there');
+    if (!w){ toast('Allow pop-ups for the hub to open the projector window'); return; }
+    tdReadyAt = key; toast('📽 Projector window open – drag it to the projector screen and press ⛶ Full screen there'); TM.setup = {...(TM.setup||{}), ready:1}; tmSave();
     if (!tdBookUrl(x.r.lesson)) tdReadyAt = key + '|done';
   } else {
     const url = tdBookUrl(x.r.lesson); let w = null; try { w = window.open(url, 'lhBook'); } catch(e){}
@@ -7520,7 +7574,7 @@ function tdReadyHTML(d){
   const x = tdNextLesson(d); if (!x) return '';
   const key = x.g.id + '|' + x.r.lesson.id, who = `${x.g.name} ${x.r.ses.slot.s}`;
   if (tdReadyAt === key + '|done') return `<span class="td-ready-ok">✓ Ready for ${esc(who)}</span>`;
-  return `<button type="button" class="btn btn-primary td-ready" data-tm="ready" data-d="${esc(d)}" title="Opens the display window for the projector, then the book at the right module">${tdReadyAt === key ? '📖 Now open the book' : '🎬 Ready for class'} <small>(${esc(who)})</small></button>`;
+  return `<button type="button" class="btn btn-primary td-ready" data-tm="ready" data-d="${esc(d)}" title="Opens the 📽 projector window, then the book at the right module">${tdReadyAt === key ? '📖 Now open the book' : '🎬 Ready for class'} <small>(${esc(who)})</small></button>`;
 }
 /* 📋 finished lessons of the last two weeks still missing from the Kréta class log */
 function tdLogHTML(){
@@ -7559,6 +7613,7 @@ function renderToday(){
         ${tdReadyHTML(d)}
         <button type="button" class="btn" data-tm="today-print" data-d="${esc(d)}">🖨 Print for ${d===t ? 'today' : esc(tmFmt(d))}</button>
 </div></div>
+    ${tdSetupHTML()}
     ${rows.length ? `<div class="td-list">${rows.map(x=>tdLessonHTML(x.g, x.r)).join('')}</div>` : '<p class="band-empty">No lessons in the next four weeks – check the timetable in the 📆 Lesson planner.</p>'}
     ${tdTomorrowHTML(d, rows)}
     ${tdMonthlyHTML()}
@@ -7636,6 +7691,7 @@ document.addEventListener('click', e=>{
   else if (a==='hw') tmHomework(t.dataset.g, t.dataset.l);
   else if (a==='log') tmLogCopy(t.dataset.g, t.dataset.l);
   else if (a==='ready') tdReady(t);
+  else if (a==='setup'){ TM.setup = {...(TM.setup||{}), [t.dataset.k]:1}; tmSave(); renderToday(); }
   else if (a==='td-mode'){ tdMode = t.dataset.m; renderToday(); window.scrollTo({top:0}); }
   else if (a==='lib'){ tmEdSync(); const l = data.links.find(x=>x.id===t.dataset.id); if (!l) return; tmEdit.items.push({id:tmId('i'), k:'digital', t:l.title, url:l.url}); tmDrawEditor(); }
   else if (a==='save'){
