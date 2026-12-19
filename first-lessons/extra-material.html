@@ -45,6 +45,15 @@ footer{text-align:center;color:var(--soft);font-size:1rem;padding:22px}
 /* projector */
 #proj{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column}
 #proj.on{display:flex}
+.pv{width:min(1500px,100%);text-align:left;display:flex;flex-direction:column;gap:10px;align-self:stretch;margin:0 auto}
+.pv .st{display:grid;grid-template-columns:120px 300px 1fr;gap:20px;padding:14px 22px;border-radius:18px;font-size:1.35rem;line-height:1.45;color:var(--soft);cursor:pointer;border:2px solid transparent}
+.pv .st b{color:var(--ink)}.pv .st .mn{font-weight:800;color:var(--mint-d)}
+.pv .st.now{background:#fff;border-color:var(--mint-d);color:var(--ink);font-size:1.75rem;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.pv .st.done{opacity:.45}
+.pv .tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.pv .tm{font-size:1.4rem;font-weight:800;text-align:center;color:var(--mint-d)}.pv .tm.up{color:#dc2626}
+@media (max-width:900px){.pv .st{grid-template-columns:1fr;gap:4px;font-size:1.15rem}.pv .st.now{font-size:1.35rem}}
+
 .pbar{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#fff;border-bottom:2px solid var(--line)}
 .pbar h2{flex:1;font-size:1.5rem}
 .btn{border:2px solid var(--mint-d);background:var(--mint-d);color:#fff;border-radius:14px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;font-size:1.1rem}
@@ -125,8 +134,9 @@ document.getElementById('bookTitle').textContent = '👋 First lessons · Gettin
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const lessons = P.modules.flatMap(m => [...m.lessons.map(l => ({...l, mod:m})), ...(m.grammar ? [{...m.grammar, gram:true, code:'Module ' + m.n + ' grammar ·', pages:'', mod:m}] : [])]);
-let cur = lessons.find(l => l.id === decodeURIComponent(location.hash.slice(1))) || lessons[0];
-addEventListener('hashchange', () => { const l = lessons.find(x => x.id === decodeURIComponent(location.hash.slice(1))); if (l){ cur = l; render(); } });
+const hashId = () => decodeURIComponent(location.hash.slice(1)).split('/')[0], wantPlan = () => /\/plan$/.test(decodeURIComponent(location.hash));   /* #6a-1/plan opens the plan full size */
+let cur = lessons.find(l => l.id === hashId()) || lessons[0];
+addEventListener('hashchange', () => { const l = lessons.find(x => x.id === hashId()); if (l){ cur = l; render(); if (wantPlan()) openPlan(0); } });
 /* seeded shuffle so a worksheet and its key always match */
 function rng(seed){ let h = 2166136261; for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const shuffle = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -164,7 +174,7 @@ function render(){
     ['exit', l.exit ? '🎟️ About me cards' : '🎟️ Exit tickets',`${n} cards (4 per page)`, Math.ceil(n / 4)]].filter(p => l.words.length >= 16 || !['bingo','cards'].includes(p[0]));
   $('main').innerHTML = `
   <section><div class="lt"><h2>${l.code} · ${esc(l.title)}</h2><span class="pages">${esc(ppOf(l))}</span></div><p class="topic">${esc(l.topic)}</p></section>
-  <section><h3>45-minute lesson plan</h3><table class="plan">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table></section>
+  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📺 Show full size</button></h3><table class="plan">${l.plan.map(p => `<tr><td>${p.t} min</td><td>${esc(p.s)}</td><td>${esc(p.d)}</td></tr>`).join('')}</table></section>
   <section><h3>🎬 Games to project</h3><div class="grid">${games.map(g => `<button type="button" class="tile" data-game="${g[0]}"><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div></section>
   <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid">${prints.map(p => `<button type="button" class="tile" data-print="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span><br><span class="n">${p[3]} page${p[3]>1?'s':''}</span></button>`).join('')}</div></section>
   <section><h3>Words in this lesson (${l.words.length})</h3><ul class="words">${l.words.map(w => `<li><b>${esc(w.e)}</b> – <i>${esc(w.h)}</i></li>`).join('')}</ul></section>`;
@@ -178,8 +188,9 @@ function renderGrammar(){
   <section><h3>Sentences (${g.items.length})</h3><ol>${g.items.map(it => `<li style="margin:4px 0">${esc(it.s)} → <b>${esc(it.two ? it.two.join(' … ') : it.a[0])}</b></li>`).join('')}</ol></section>`;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-l],[data-game],[data-print]'); if (!b) return;
+  const b = e.target.closest('[data-l],[data-game],[data-print],#pvOpen'); if (!b) return;
   if (b.dataset.l){ cur = lessons.find(x => x.id === b.dataset.l); history.replaceState(null, '', '#' + cur.id); render(); scrollTo(0, 0); }
+  else if (b.id === 'pvOpen') openPlan(0);
   else if (b.dataset.game) openGame(b.dataset.game);
   else if (b.dataset.print) doPrint(b.dataset.print);
 });
@@ -196,6 +207,7 @@ function openGame(kind){
   $('proj').classList.add('on'); drawGame();
 }
 function drawGame(){
+  if (G && G.kind === 'plan'){ drawPlan(); return; }
   const g = G, w = g.words[g.i % g.words.length], B = $('pBody'), X = $('pExtra');
   X.innerHTML = '';
   if (g.kind === 'flash'){
@@ -274,15 +286,49 @@ function drawGame(){
   }
 }
 function endTurn(){ clearInterval(G.t); G.running = false; G.left = 60; team.turn = team.turn === 'A' ? 'B' : 'A'; G.i++; drawGame(); }
-function closeGame(){ if (G) clearInterval(G.t); G = null; $('proj').classList.remove('on'); if (document.fullscreenElement) document.exitFullscreen(); }
+function closeGame(){ if (G) clearInterval(G.t); const back = G && G.back; if (PV) clearInterval(PV.t); PV = null; G = null;
+  if (back){ openPlan(back.i); return; }   /* a game opened from the full-size plan goes back to it */
+  $('proj').classList.remove('on'); if (document.fullscreenElement) document.exitFullscreen(); }
 $('pClose').onclick = closeGame;
 $('pFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('proj').requestFullscreen && $('proj').requestFullscreen();
 document.addEventListener('keydown', e => {
   if (!G) return;
+  if (G.kind === 'plan'){ if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); $('pvNext').click(); } if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); $('pvPrev').click(); } if (e.key === ' '){ e.preventDefault(); $('pvRun').click(); } }
   if (e.key === 'Escape' && !document.fullscreenElement){ closeGame(); return; }
   if (G.kind === 'flash' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); $('flip').click(); }
   if (G.kind === 'flash' && e.key === 'ArrowLeft'){ G.show = false; G.i = Math.max(0, G.i - 1); drawGame(); }
 });
+/* ---------- the lesson plan, full size on screen (📺) – steps, timer, games ---------- */
+const GAME_NAMES = {flash:'🃏 Flash cards', quiz:'🏆 Quiz Show', explain:'🔥 Hot seat', mystery:'🔍 Mystery Word', sort:'🧩 Collocation Sort', caller:'🎱 Bingo caller', gquiz:'✏️ Grammar Quiz Show'};
+let PV = null;
+function openPlan(step){
+  const l = cur; if (!l.plan) return;
+  PV = {i:step || 0, left:(l.plan[step || 0].t) * 60, run:false, t:null};
+  G = {kind:'plan'}; $('pTitle').textContent = '📺 Lesson plan · ' + (l.kind === 'review' ? '' : l.code + ' ') + l.title;
+  $('proj').classList.add('on'); drawPlan();
+}
+function pvTick(){ if (!PV || !PV.run) return; PV.left--; drawPlanTimer(); }
+function drawPlanTimer(){
+  const s = Math.abs(PV.left), mm = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const el = $('pvTm'); if (el){ el.textContent = (PV.left < 0 ? '⏰ ' + mm + ' over' : '⏱ ' + mm + ' left') + (PV.run ? '' : ' · paused'); el.classList.toggle('up', PV.left < 0); }
+  $('pExtra').textContent = `Step ${PV.i + 1} / ${cur.plan.length}`;
+}
+function drawPlan(){
+  const l = cur, games = [...document.querySelectorAll('main .tile[data-game]')].map(b => b.dataset.game);
+  let at = 0;
+  $('pBody').innerHTML = `<div class="pv">${l.plan.map((p, k) => { const from = at; at += p.t;
+      return `<div class="st ${k === PV.i ? 'now' : k < PV.i ? 'done' : ''}" data-st="${k}"><span class="mn">${p.t} min<br><small style="font-weight:600;color:var(--soft)">${from}–${at}′</small></span><b>${esc(p.s)}</b><span>${esc(p.d)}</span></div>`; }).join('')}
+    <div class="tm" id="pvTm"></div>
+    <div class="tools"><button class="btn o" id="pvPrev" type="button">◀ Previous step</button><button class="btn" id="pvRun" type="button">${PV.run ? '⏸ Pause' : '▶ Start timer'}</button><button class="btn o" id="pvNext" type="button">Next step ▶</button></div>
+    ${games.length ? `<div class="tools">${games.map(g => `<button class="btn o" type="button" data-pvg="${g}">${GAME_NAMES[g] || g}</button>`).join('')}</div>` : ''}</div>`;
+  drawPlanTimer();
+  const go = k => { PV.i = Math.max(0, Math.min(l.plan.length - 1, k)); PV.left = l.plan[PV.i].t * 60; drawPlan(); };
+  $('pvPrev').onclick = () => go(PV.i - 1); $('pvNext').onclick = () => go(PV.i + 1);
+  $('pvRun').onclick = () => { PV.run = !PV.run; clearInterval(PV.t); if (PV.run) PV.t = setInterval(pvTick, 1000); drawPlan(); };
+  document.querySelectorAll('[data-st]').forEach(e => e.onclick = () => go(+e.dataset.st));
+  document.querySelectorAll('[data-pvg]').forEach(b => b.onclick = () => { const back = {...PV}; clearInterval(PV.t); PV = null; G = null; openGame(b.dataset.pvg); G.back = back; });
+  const now = document.querySelector('.pv .st.now'); if (now) now.scrollIntoView({block:'nearest'});
+}
 function say(t){ try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){} }
 
 /* ---------- printables ---------- */
@@ -331,6 +377,7 @@ function doPrint(kind){
   setTimeout(() => window.print(), 50);
 }
 render();
+if (wantPlan() && cur.plan) openPlan(0);
 </script>
 </body>
 </html>

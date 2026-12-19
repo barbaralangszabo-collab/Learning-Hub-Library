@@ -6703,17 +6703,44 @@ const TM_KINDS = {
   print:   {em:'🖨️', label:'To print'},
   test:    {em:'✅', label:'Test'},
   wb:      {em:'📒', label:'Workbook'}};
+/* 2026/27 (1/2026. (VII. 31.) OGYM rendelet + AKG): spring break 25 Mar – 2 Apr (last day before: 24 Mar, back 5 Apr), project weeks 8–12 Mar and 3–7 May, last teaching day 18 June */
+const TM_OFF27 = [{d:'2027-03-08', t:'Project week'}, {d:'2027-03-09', t:'Project week'}, {d:'2027-03-10', t:'Project week'}, {d:'2027-03-11', t:'Project week'}, {d:'2027-03-12', t:'Project week'},
+  {d:'2027-03-15', t:'National holiday'},
+  {d:'2027-03-25', t:'Spring break'}, {d:'2027-03-26', t:'Spring break (Good Friday)'}, {d:'2027-03-29', t:'Spring break (Easter Monday)'}, {d:'2027-03-30', t:'Spring break'}, {d:'2027-03-31', t:'Spring break'}, {d:'2027-04-01', t:'Spring break'}, {d:'2027-04-02', t:'Spring break'},
+  {d:'2027-05-03', t:'Project week'}, {d:'2027-05-04', t:'Project week'}, {d:'2027-05-05', t:'Project week'}, {d:'2027-05-06', t:'Project week'}, {d:'2027-05-07', t:'Project week'},
+  {d:'2027-05-17', t:'Whit Monday'}];
+const TM_TT27 = {'g-8r':{days:[1,2,3,5], s:'08:20', e:'09:05', r:'402'}, 'g-8y':{days:[1,2,3,4,5], s:'09:15', e:'10:00', r:'401'},
+  'g-10':{slots:[{d:1,s:'11:00',e:'11:45',r:'301'},{d:2,s:'11:00',e:'11:45',r:'301'},{d:3,s:'11:00',e:'11:45',r:'301'},{d:5,s:'11:00',e:'11:45',r:'304'}]},
+  'g-12':{days:[2,3,4], s:'11:55', e:'12:40', r:'216', end:'2027-04-30'}};
+/* once (19 Dec 2026): lesson times and rooms from Barbara's timetable, the breaks and project weeks, 12K ends on 30 April */
+function tmTimetable27(T){
+  if (T.tt27) return false;
+  T.groups.forEach(g=>{ const x = TM_TT27[g.id]; if (!x) return;
+    g.slots = x.slots ? x.slots.map(o=>({...o})) : x.days.map(d=>({d, s:x.s, e:x.e, r:x.r}));
+    if (x.end) g.end = x.end; });
+  const have = new Set(T.off.map(o=>o.d));
+  TM_OFF27.forEach(o=>{ if (!have.has(o.d)) T.off.push({...o}); else { const k = T.off.find(z=>z.d===o.d); if (!k.t || /^(Good Friday|Easter Monday)$/.test(k.t)) k.t = o.t; } });
+  T.off.sort((a,b)=>a.d<b.d?-1:1);
+  T.tt27 = 1; return true;
+}
+/* the 📓 lesson plan item opens the extra-material plan full size on screen (…#6a-1/plan) */
+function tmPlanLinks(T){
+  let ch = false;
+  T.plans.forEach(P=>P.lessons.forEach(l=>{ const link = (l.items||[]).find(i=>i.k==='digital' && /extra-material\.html#[^/]+$/.test(i.url||'')); if (!link) return;
+    (l.items||[]).filter(i=>i.k==='plan' && !i.url).forEach(i=>{ i.url = link.url + '/plan'; if (!i.t) i.t = 'Lesson plan – full size on screen'; ch = true; }); }));
+  return ch;
+}
 const TM_DEFAULT = () => ({v:1, start:'2027-01-04',
-  off:[{d:'2027-03-15', t:'National holiday'}, {d:'2027-03-26', t:'Good Friday'}, {d:'2027-03-29', t:'Easter Monday'}, {d:'2027-05-17', t:'Whit Monday'}],
+  off:TM_OFF27.map(o=>({...o})),
   plans:[{id:'p-8', title:'8K Red – Pioneer B1+', lessons:[]},
          {id:'p-8y', title:'8K Yellow – Pioneer Pre-Intermediate', lessons:[]},
          {id:'p-10', title:'10K – C1', lessons:[]},
          {id:'p-12', title:'12K – Érettségi & B2', lessons:[]}],
   groups:[
     {id:'g-8r', name:'8K Red', cls:'8k-red', em:'🔴', plan:'p-8', n:0, slots:[1,2,3,5].map(d=>({d, s:'08:20', e:'09:05', r:'402'}))},
-    {id:'g-8y', name:'8K Yellow', cls:'8k-yellow', em:'🟡', plan:'p-8y', n:0, slots:[1,2,3,4,5].map(d=>({d, s:'09:15', e:'10:00', r:'402'}))},
+    {id:'g-8y', name:'8K Yellow', cls:'8k-yellow', em:'🟡', plan:'p-8y', n:0, slots:[1,2,3,4,5].map(d=>({d, s:'09:15', e:'10:00', r:'401'}))},
     {id:'g-10', name:'10K Yellow (C1)', cls:'10k-yellow', em:'🟨', plan:'p-10', n:0, slots:[{d:1,s:'11:00',e:'11:45',r:'301'},{d:2,s:'11:00',e:'11:45',r:'301'},{d:3,s:'11:00',e:'11:45',r:'301'},{d:5,s:'11:00',e:'11:45',r:'304'}]},
-    {id:'g-12', name:'12K É & B2', cls:'12k', em:'🎓', plan:'p-12', n:0, slots:[2,3,4].map(d=>({d, s:'11:55', e:'12:40', r:''}))}],
+    {id:'g-12', name:'12K É & B2', cls:'12k', em:'🎓', plan:'p-12', n:0, end:'2027-04-30', slots:[2,3,4].map(d=>({d, s:'11:55', e:'12:40', r:'216'}))}],
   st:{}, prep:{}});
 let TM = null, tmReady = false, tmUid = null, tmTab = 'week', tmWeek = null, tmGroup = 'g-8r', tmPlan = 'p-8', tmSaveT = null, tmLoading = false;
 const tmId = p => p + '-' + Math.random().toString(36).slice(2, 9);
@@ -6736,6 +6763,8 @@ async function tmLoad(){
   TM = row && row.data && row.data.v ? row.data : (local && local.v ? local : TM_DEFAULT());
   if (tmSplit8(TM)) tmSave();   /* older saves had one plan for both 8K groups */
   if (tmFirstLessons(TM)) tmSave();   /* spring 2027: the getting-to-know lesson goes first in every group's plan (once) */
+  if (tmTimetable27(TM)) tmSave();   /* lesson times, rooms, breaks and project weeks 2026/27 (once) */
+  if (tmPlanLinks(TM)) tmSave();
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
   tmLoading = false;
   if (view==='planner') renderPlanner();
@@ -6840,6 +6869,7 @@ function tmPracticePlans(){
     P.lessons = out;
     if (key==='pioneer-preint') pxVocabAdd(P, key);
   });
+  tmPlanLinks(TM);
   TM.practicePlan = 1; tmSave();
   if (view==='planner') renderPlanner();
   toast('Lesson planner: 8K plans rebuilt – book lesson, practice lesson, module review and test for every module');
@@ -6875,7 +6905,7 @@ function pxVocabAdd(p, key){
 /* the dates a group meets: its timetable from the start date, minus days off and cancelled lessons */
 function tmSessions(g){
   const st = tmS(g.id), off = new Set(TM.off.map(o=>o.d)), skip = new Set(st.skip), out = [];
-  for (let d = g.start || TM.start; d <= TM_END; d = tmAddDays(d, 1)){
+  for (let d = g.start || TM.start; d <= (g.end || TM_END); d = tmAddDays(d, 1)){
     const dow = tmDayOf(d); if (dow > 5 || off.has(d)) continue;
     g.slots.filter(s=>+s.d===dow).sort((a,b)=>a.s<b.s?-1:1).forEach((s, k) => { const key = d + (k ? '#'+k : ''); if (!skip.has(key)) out.push({date:d, key, slot:s}); });
   }
