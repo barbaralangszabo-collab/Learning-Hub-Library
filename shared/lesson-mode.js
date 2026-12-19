@@ -160,7 +160,10 @@
     const fp = fromPrev();
     const prevBox = !fp.length ? '' : `<div class="lmprev"><b>↪ Not reached last lesson${LM.prev && LM.prev.lesson.title ? ' (' + esc2(LM.prev.lesson.title) + ')' : ''} – fit them in or set them as homework:</b>
       ${fp.map((x, j) => `<div class="pv"><span>${esc2(x.s)}${x.o ? ' <span class="opt">⏭ can skip</span>' : ''}</span><button class="chip bk" type="button" data-lmbk="${esc2(x.b)}">📖 ${esc2(x.b)}</button><button class="chip" type="button" data-lmpv="${j}" title="Done – remove it from the list">✓ done</button></div>`).join('')}</div>`;
-    $$('lmMain').innerHTML = banner + prevBox + (p.length ? p.map((x, k) => {
+    /* 📒 homework set last lesson: check it first */
+    let hwc = null; try { hwc = typeof tmHwCheckOf === 'function' ? tmHwCheckOf(g, LM.row) : null; } catch(e){}
+    const hwBox = !hwc ? '' : `<div class="lmprev lmhw"><div class="pv"><span>📒 Check the homework from ${esc2(hwc.from)}: ${esc2(hwc.list.join(' · '))}</span>${hwc.done ? '<b>✓ checked</b>' : '<button class="chip" type="button" id="lmHwOk">✓ checked</button>'}</div></div>`;
+    $$('lmMain').innerHTML = banner + hwBox + prevBox + (p.length ? p.map((x, k) => {
         const ref = bookRef(x), gs = gamesOf(x), rm = REMIND.filter(([re]) => re.test(x.d)).map(r => r[1]);
         return `<div class="st ${k === LM.i ? 'now' : k < LM.i ? 'done' : ''}" data-lmst="${k}"><div class="h"><span class="mn">${x.t} min</span><b>${esc2(x.s)}</b>${x.o ? '<span class="opt" title="Can be dropped when time is short">⏭ can skip</span>' : ''}</div>
           <div class="d">${esc2(x.d)}</div>
@@ -190,9 +193,10 @@
       const msg = k === 'gquiz' && gram ? {cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null} : {cmd:'game', kind:k};
       if (LM.here) post(msg); else { openShow(); setTimeout(() => post(msg), 2200); } });
     document.querySelectorAll('[data-lmdone]').forEach(c => c.onchange = () => { const L2 = tmL(g.id, l.id); if (c.checked) L2.done[c.dataset.lmdone] = 1; else delete L2.done[c.dataset.lmdone]; tmSave(); });
+    $$('lmHwOk') && ($$('lmHwOk').onclick = () => { try { tmL(g.id, l.id).hwChecked = 1; tmSave(); } catch(e){} draw(); });
     $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});
   }
   function exit(){ shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function' && (view === 'planner' || view === 'today')) renderPlanner(); }
-  window.LHLesson = {open};
+  window.LHLesson = {open, IWB};
 })();
