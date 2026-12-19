@@ -2797,7 +2797,6 @@ const appPicName = k => k.split('/').pop().replace(/[-_.]+/g,' ').trim().replace
    anything found automatically (screenshots, a site's share picture) does not */
 const isAutoPic = u => !/^builtin:|\/storage\/v1\/object\/public\/link-previews\//.test(String(u||''));
 const previewOfOld = (url, image) => (image && !(isAutoPic(image) && builtinFor(url)) ? resolvePic(image) : '') || (PREFER_LIVE.has(urlKey(url)) ? snapshotOf(url) : (builtinFor(url) || snapshotOf(url)));
-const backupPreviewOf = url => PREFER_LIVE.has(urlKey(url)) ? (builtinFor(url) || '') : '';
 /* ---- preview pictures: try several sources in turn, so external links get a real picture ---- */
 const ytId = u => (String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
 const vimeoId = u => (String(u).match(/vimeo\.com\/(?:video\/)?(\d{6,})/) || [])[1];
@@ -3813,7 +3812,6 @@ function lessonActive(L, y, m){
   return !(L.start_date && isoDayNo(L.start_date) > last) && !(L.end_date && isoDayNo(L.end_date) < first);
 }
 const startWeekday = L => { const [y,m,d] = String(L.start_date||isoOf(new Date())).slice(0,10).split('-').map(Number); return new Date(y, m-1, d).getDay(); };
-const isoOfDayNo = k => { const d = new Date(k*864e5); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`; };
 const todayNo = () => { const t = new Date(); return dayNo(t.getFullYear(), t.getMonth(), t.getDate()); };
 /* breaks: weeks with no lessons (per teacher); extra lessons in a break go under Make-up */
 const breaksOf = w => (Array.isArray(HUBSET['breaks:'+w]) ? HUBSET['breaks:'+w] : []).filter(b=>b && b.from && b.to);
@@ -7173,8 +7171,7 @@ function tmWeekHTML(){
       <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="7" aria-label="Next week">▶</button>
       <button type="button" class="btn btn-outline btn-sm" data-tm="week" data-d="0">This week</button>
       <span style="flex:1"></span>
-      <button type="button" class="btn btn-outline btn-sm" data-tm="today-print" data-d="${esc(days.includes(today()) ? today() : days[0])}" title="Everything to print for the day's lessons, in timetable order">🖨 Print for the day</button>
-      <button type="button" class="btn btn-outline btn-sm" data-tm="book-check" title="Opens the multimedia book: if it shows the ELT-HU login page, sign in before class">🔑 Check the book sign-in</button></div>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="today-print" data-d="${esc(days.includes(today()) ? today() : days[0])}" title="Everything to print for the day's lessons, in timetable order">🖨 Print for the day</button></div>
     <div class="tm-week">${days.map(dayHTML).join('')}</div>`;
 }
 function tmGroupsHTML(){
@@ -7350,13 +7347,12 @@ function tmDayPrint(d, tries = 0){
   TM.groups.forEach(g=>tmTimeline(g).rows.forEach(r=>{ if (r.ses && r.ses.date===d) rows.push({g, r}); }));
   rows.sort((a, b)=>a.r.ses.slot.s < b.r.ses.slot.s ? -1 : 1);
   if (!rows.length){ toast('No lessons on ' + tmFmt(d)); return; }
-  const linkOf = lesson => { for (const i of (lesson.items || [])){ const m = /^([a-z0-9-]+)\/extra-material\.html#([^/]+)$/.exec(decodeURIComponent(i.url || '')); if (m) return {key:m[1], id:m[2]}; } return null; };
-  const keys = [...new Set(rows.map(x=>linkOf(x.r.lesson)).filter(Boolean).map(x=>x.key))];
+  const keys = [...new Set(rows.map(x=>tmLinkOf(x.r.lesson)).filter(Boolean).map(x=>x.key))];
   const waiting = keys.filter(k=>!xmLessons(k) && xmLoading[k]!=='none');
   if (waiting.length && tries < 20){ if (!tries) toast('Loading the lesson material…'); setTimeout(()=>tmDayPrint(d, tries + 1), 400); return; }
   const jobs = {}, lines = [];
   rows.forEach(({g, r})=>{
-    const ln = linkOf(r.lesson), n = tmCount(g), own = tmItemsOf(g, r.lesson).filter(it=>it.k==='print' && !(ln && /^Print: (worksheet|bingo cards)/i.test(it.t || '')));   /* the planner's own reminders for the extra material are in the job already */
+    const ln = tmLinkOf(r.lesson), n = tmCount(g), own = tmItemsOf(g, r.lesson).filter(it=>it.k==='print' && !(ln && /^Print: (worksheet|bingo cards)/i.test(it.t || '')));   /* the planner's own reminders for the extra material are in the job already */
     let l = null; if (ln && window.EXTRA && window.EXTRA[ln.key]) for (const m of EXTRA[ln.key].modules){ const x = m.lessons.find(y=>y.id===ln.id); if (x){ l = x; break; } }
     const ks = l ? dpKindsOf(l.plan) : [];
     if (l && ks.length) (jobs[ln.key] = jobs[ln.key] || []).push(`${ln.id}:${ks.join(',')}${n ? '@' + n : ''}`);
