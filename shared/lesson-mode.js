@@ -100,14 +100,20 @@
     LM.here = 0; dot(); setTimeout(ping, 1500);
     toast('Drag the display window to the projector and press ⛶ Full screen there');
   }
+  /* The IWB opens a module directly at <book>/SB/Module<n>.html (checked 19 Dec 2026). A single page cannot be addressed:
+     the IWB ignores #… and ?…, so inside the module the teacher turns to the page (arrows or the page grid). */
   function openBook(ref){
-    const url = IWB[LM.key]; if (ref) post({cmd:'book', text:ref});
-    if (!url) return;
+    const base = IWB[LM.key]; if (ref) post({cmd:'book', text:ref});
+    if (!base) return;
+    const n = LM.d && LM.d.mod ? LM.d.mod.n : 0;
+    const url = n ? base.replace(/MainMenu\.html$/, `SB/Module${n}.html`) : base;
     let w = null; try { w = window.open('', 'lhBook'); } catch(e){}
     if (!w){ toast('Allow pop-ups for the hub to open the book'); return; }
     let blank = false; try { blank = !w.location.href || w.location.href === 'about:blank'; } catch(e){ blank = false; }   /* other origin = the book is already open there */
-    if (blank) w.location.href = url;
+    let shown = ''; try { shown = sessionStorage.getItem('lhBookAt') || ''; } catch(e){}
+    if (blank || shown !== url){ w.location.href = url; try { sessionStorage.setItem('lhBookAt', url); } catch(e){} }   /* same module already open: keep the teacher's page */
     try { w.focus(); } catch(e){}
+    if (ref && n) toast(`Book: Module ${n} – turn to ${ref.replace(/^SB /, '')}`);
   }
   const plan = () => (LM.d && LM.d.l.plan) || [];
   function go(k){ const p = plan(); if (!p.length) return; LM.i = Math.max(0, Math.min(p.length - 1, k)); LM.left = p[LM.i].t * 60; draw(); sendStep(); }
