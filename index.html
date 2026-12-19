@@ -6282,13 +6282,20 @@ function pioneerHTML(){
 }
 const xmLoading = {};
 function xmBookOf(cid, b){ return b.extra === undefined ? (EXTRA_DEFAULT[cid] || '') : b.extra; }
+/* after the book's data: its key words and the practice / review lessons (data/key-words.js, data/practice.js) */
+function xmMore(key, done){
+  const next = list => { if (!list.length){ xmLoading[key] = 'done'; done(); return; }
+    const sc = document.createElement('script'); sc.src = `${key}/data/${list[0]}.js`; sc.onload = sc.onerror = () => next(list.slice(1)); document.head.appendChild(sc); };
+  next(['key-words', 'practice']);
+}
 function xmLessons(key){
   const d = window.EXTRA && window.EXTRA[key];
   if (!d){
-    if (!xmLoading[key]){ xmLoading[key] = 1; const sc = document.createElement('script'); sc.src = `${key}/data/${key}.js`; sc.onload = () => { if (hubMode==='akg') renderClasses(); }; sc.onerror = () => { xmLoading[key] = 'none'; if (hubMode==='akg') renderClasses(); }; document.head.appendChild(sc); }
+    if (!xmLoading[key]){ xmLoading[key] = 1; const sc = document.createElement('script'); sc.src = `${key}/data/${key}.js`; sc.onload = () => { xmMore(key, () => { if (hubMode==='akg') renderClasses(); if (typeof tmPracticePlans==='function') tmPracticePlans(); }); }; sc.onerror = () => { xmLoading[key] = 'none'; if (hubMode==='akg') renderClasses(); }; document.head.appendChild(sc); }
     return null;
   }
-  return d.modules.flatMap(m => [...m.lessons.map(l => ({id:l.id, label:`${l.code} · ${l.title}`, pages:l.pages, mod:m.n})), ...(m.grammar ? [{id:m.grammar.id, label:`Module ${m.n} grammar`, pages:m.grammar.title, mod:m.n}] : [])]);
+  if (!d.practiceAdded && xmLoading[key] !== 'done'){ if (!xmLoading[key]){ xmLoading[key] = 1; xmMore(key, () => { if (hubMode==='akg') renderClasses(); }); } return null; }   /* the practice lessons are still loading */
+  return d.modules.flatMap(m => [...m.lessons.map(l => ({id:l.id, label:l.kind==='review' ? l.title : `${l.code} · ${l.title}`, pages:l.pages, mod:m.n, kind:l.kind||'book', of:l.of})), ...(m.grammar ? [{id:m.grammar.id, label:`Module ${m.n} grammar`, pages:m.grammar.title, mod:m.n}] : [])]);
 }
 function extraPlanHTML(c, b){
   const key = xmBookOf(c.id, b), bk = EXTRA_BOOKS.find(x=>x.key===key);
@@ -6733,6 +6740,7 @@ async function tmLoad(){
   tmLoading = false;
   if (view==='planner') renderPlanner();
   cpSyncPlanned();
+  tmPracticePlans();
 }
 function tmSave(){
   try { localStorage.setItem('lh_planner', JSON.stringify(TM)); } catch(e){}
@@ -6791,6 +6799,51 @@ const PX_VOCAB = {'pioneer-preint': {
   10:[['vb-part1','t58'],['vb-part1','t6'],['topic-checks-b1','environment']],
   11:[['vb-part1','t5'],['vb-part3','t45']],
   12:[['vb-part1','t11'],['vb-part1','t14']]}};
+/* planner lessons for the Pioneer extra material: book lesson, practice lesson (…p), module review (…r), module test */
+function pxPlanLesson(key, x, wu){
+  const url = `${key}/extra-material.html#${encodeURIComponent(x.id)}`, app = (PIONEER[key] || {}).practice;
+  const items = [{id:tmId('i'), k:'plan', t:''}, {id:tmId('i'), k:'digital', t:'Extra material: ' + x.label + (x.kind==='book' && x.pages && /^\d/.test(x.pages) ? ' (pp. ' + x.pages + ')' : ''), url}];
+  if (x.kind==='practice' || x.kind==='review'){
+    if (app) items.push({id:tmId('i'), k:'digital', t:(x.kind==='review' ? 'Homework: practice test – ' : 'Students’ laptops: ') + wbBookTitle(key) + ' Extra Practice, Module ' + x.mod, url:app});
+    items.push({id:tmId('i'), k:'print', t:x.kind==='review' ? 'Print: bingo cards (1 per student)' : 'Print: worksheet (1 per student), speaking cards (1 set per pair)'});
+  }
+  if (wu) items.push(wbItem(key, wu));
+  return {id:tmId('l'), title:x.kind==='practice' ? x.label.replace(/^(\S+) · Practice: /, '$1 · Practice – ') : x.label, items};
+}
+function pxTestLesson(key, mod){
+  return {id:tmId('l'), title:`Module ${mod} test`, items:[{id:tmId('i'), k:'test', t:`Graded Module ${mod} test in the hub (class tests, locked mode)`, px:`test-${key}-${mod}`}]};
+}
+/* 19 Dec 2026: the 8K plans in the agreed order – getting to know each other, then per module
+   book lesson → practice lesson → … → module review → module test. Runs once (TM.practicePlan) when the material has loaded.
+   Book lessons already in the plan are kept with their items (workbook, extra vocabulary); your own lessons go to the end. */
+const PX_START = {'pioneer-b1plus':6, 'pioneer-preint':4};
+function tmPracticePlans(){
+  if (!TM || TM.practicePlan || tmLoading) return;
+  const jobs = TM.groups.map(g=>({g, key:EXTRA_DEFAULT[g.cls]})).filter(j=>j.key && PX_START[j.key]);
+  if (!jobs.length){ TM.practicePlan = 1; tmSave(); return; }
+  let ready = true;
+  jobs.forEach(j=>{ if (!xmLessons(j.key)) ready = false; if (!wbUnits(j.key) && wbLoading[j.key]!=='none') ready = false; });
+  if (!ready){ clearTimeout(tmPracticePlans.t); tmPracticePlans.t = setTimeout(tmPracticePlans, 800); return; }
+  jobs.forEach(({g, key})=>{
+    const P = TM.plans.find(p=>p.id===g.plan); if (!P) return;
+    const wbu = wbUnits(key), byUrl = u => P.lessons.find(l=>(l.items||[]).some(i=>i.url===u));
+    const used = new Set(), out = [];
+    const first = P.lessons.find(l=>(l.items||[]).some(i=>/^first-lessons\//.test(i.url||''))); if (first){ out.push(first); used.add(first); }
+    xmLessons(key).filter(x=>x.mod >= PX_START[key] && !/^\d+g$/.test(x.id)).forEach(x=>{
+      const url = `${key}/extra-material.html#${encodeURIComponent(x.id)}`, old = byUrl(url);
+      const wu = x.kind==='practice' || !wbu ? null : wbForLesson(wbu, x.id);
+      if (old){ used.add(old); out.push(old); } else out.push(pxPlanLesson(key, x, wu));
+      if (x.kind==='review'){ const t = P.lessons.find(l=>(l.items||[]).some(i=>i.px===`test-${key}-${x.mod}`)); if (t) used.add(t); out.push(t || pxTestLesson(key, x.mod)); }
+    });
+    /* lessons of your own stay (at the end); auto-added Pioneer lessons of earlier modules and the old "Module N grammar" lessons go */
+    P.lessons.filter(l=>!used.has(l) && !(l.items||[]).some(i=>new RegExp('^' + key + '/extra-material\\.html#').test(i.url||''))).forEach(l=>out.push(l));
+    P.lessons = out;
+    if (key==='pioneer-preint') pxVocabAdd(P, key);
+  });
+  TM.practicePlan = 1; tmSave();
+  if (view==='planner') renderPlanner();
+  toast('Lesson planner: 8K plans rebuilt – book lesson, practice lesson, module review and test for every module');
+}
 /* the Pioneer module a planner lesson belongs to (extra-material link, workbook part or title such as "5a …") */
 function pxModOf(l, key){
   for (const i of (l.items||[])){
@@ -6804,14 +6857,15 @@ function pxVocabAdd(p, key){
   const map = PX_VOCAB[key]; if (!map || typeof UNITS==='undefined') return 0;
   let n = 0;
   Object.keys(map).forEach(mod=>{
-    const ls = p.lessons.filter(l=>pxModOf(l, key)===+mod); if (!ls.length) return;
+    const ls = p.lessons.filter(l=>pxModOf(l, key)===+mod && !(l.items||[]).some(i=>i.px)); if (!ls.length) return;   /* not on the module test */
+    const pr = ls.filter(l=>/ · Practice – /.test(l.title||'')), rv = ls.find(l=>/^Module \d+ review$/.test(l.title||'')), tg = pr.length ? pr : ls;   /* B1 chapters: practice lessons (laptop time); Topic Check: the review */
     const want = new Set(map[mod].map(([app, uid])=>{ const ap = unitApp(app), u = ap && ap.units.find(x=>x.id===uid); return u ? unitUrl(ap, u, '') : ''; }));
     ls.forEach(l=>{ const k = (l.items||[]).length; l.items = (l.items||[]).filter(i=>!i.xv || want.has(i.url)); if (l.items.length !== k) n++; });   /* chapters taken off the list */
     const have = new Set(ls.flatMap(l=>(l.items||[]).map(i=>i.url)));
     map[mod].forEach(([app, uid], j)=>{
       const ap = unitApp(app), u = ap && ap.units.find(x=>x.id===uid); if (!u) return;
       const url = unitUrl(ap, u, ''); if (have.has(url)) return;
-      const chk = app.startsWith('topic-checks'), l = chk ? ls[ls.length-1] : ls[Math.min(j, ls.length-1)];
+      const chk = app.startsWith('topic-checks'), l = chk ? (rv || ls[ls.length-1]) : tg[Math.min(j, tg.length-1)];
       l.items = [...(l.items||[]), {id:tmId('i'), k:'digital', t:(chk ? '✅ Topic Check (B1): ' : '📗 Extra vocabulary (B1): ') + ap.short + ' · ' + u.t, url, book:key, xv:1}];
       have.add(url); n++;
     });
@@ -6856,7 +6910,7 @@ const wbText = u => `WB ${/–/.test(u.pp) ? 'pp.' : 'p.'} ${u.pp}, ex. ${u.ex}`
 const wbItem = (key, u) => ({id:tmId('i'), k:'wb', t:wbText(u), book:key, wb:u.id});
 const wbBookTitle = key => (EXTRA_BOOKS.find(b=>b.key===key) || {}).title || key;
 /* the extra-material lesson "1g" (Module 1 grammar) gets the module's Review pages */
-const wbForLesson = (units, id) => { const m = /^(\d+)g$/.exec(id); return units.find(u=>u.id===(m ? 'r'+m[1] : id)); };
+const wbForLesson = (units, id) => { const m = /^(\d+)[gr]$/.exec(id); return units.find(u=>u.id===(m ? 'r'+m[1] : id)); };
 function tmStatus(g, row){
   const L = tmL(g.id, row.lesson.id), t = today();
   if (L.closed) return 'closed';
@@ -7089,10 +7143,11 @@ document.addEventListener('click', e=>{
     const wbu = wbUnits(key);
     if (!ls || (!wbu && wbLoading[key]!=='none')){ toast('Loading the extra material – try again in a moment'); return; }
     const wbFor = id => wbu ? wbForLesson(wbu, id) : null, hasWb = l => (l.items||[]).some(i=>i.k==='wb' && i.book===key);
-    let n = 0, w = 0; ls.forEach(x=>{ const url = `${key}/extra-material.html#${encodeURIComponent(x.id)}`, wu = wbFor(x.id);
+    let n = 0, w = 0; ls.filter(x=>!/^\d+g$/.test(x.id)).forEach(x=>{ const url = `${key}/extra-material.html#${encodeURIComponent(x.id)}`, wu = x.kind==='practice' ? null : wbFor(x.id);
       const old = p.lessons.find(l=>(l.items||[]).some(i=>i.url===url));
-      if (old){ if (wu && !hasWb(old)){ old.items = [...(old.items||[]), wbItem(key, wu)]; w++; } return; }
-      p.lessons.push({id:tmId('l'), title:x.label, items:[{id:tmId('i'), k:'plan', t:''}, {id:tmId('i'), k:'digital', t:'Extra material: '+x.label + (x.pages && /^\d/.test(x.pages) ? ' (pp. '+x.pages+')' : ''), url}, ...(wu ? [wbItem(key, wu)] : [])]}); n++; if (wu) w++; });
+      if (old){ if (wu && !hasWb(old)){ old.items = [...(old.items||[]), wbItem(key, wu)]; w++; } }
+      else { p.lessons.push(pxPlanLesson(key, x, wu)); n++; if (wu) w++; }
+      if (x.kind==='review' && !p.lessons.some(l=>(l.items||[]).some(i=>i.px===`test-${key}-${x.mod}`))) p.lessons.push(pxTestLesson(key, x.mod)); });
     const v = pxVocabAdd(p, key);
     tmSave(); renderPlanner();
     toast(n || w || v ? [n ? `${n} lessons added to the plan` : '', w ? `workbook exercises on ${plural(w, 'lesson')}` : '', v ? `${v} extra vocabulary chapters` : ''].filter(Boolean).join(' · ') : 'These lessons are already in the plan');
