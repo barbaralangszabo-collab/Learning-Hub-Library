@@ -213,20 +213,22 @@
 
   /* from the planner: make the weekly test of a date from the lessons marked as taught, save it and print it.
      w = print window opened straight from the click. */
-  async function autoWeekly(cid, date, w){
+  /* opts.quiet: made by the Today screen two days before – saved, not printed, no messages */
+  async function autoWeekly(cid, date, w, opts={}){
+    const say = m => { if (!opts.quiet) toast(m); };
     const book = BOOK[cid]; if (!book){ if (w) w.close(); return null; }
     await loadBank(book);
-    if (!S.bank[book] || !S.bank[book].length){ if (w) w.close(); toast('The question bank is empty – run the bank SQL in Supabase'); return null; }
+    if (!S.bank[book] || !S.bank[book].length){ if (w) w.close(); say('The question bank is empty – run the bank SQL in Supabase'); return null; }
     const covers = plannerCovers(cid, date, book);
-    if (!covers.length){ if (w) w.close(); toast('No taught lessons to test yet – close the lessons you have taught (✓ Close lesson) first'); return null; }
+    if (!covers.length){ if (w) w.close(); say('No taught lessons to test yet – finish the lessons you have taught (✓ Finish) first'); return null; }
     const items = build(cid, book, covers);
-    if (!items.length){ if (w) w.close(); toast('No unused questions left in these lessons'); return null; }
+    if (!items.length){ if (w) w.close(); say('No unused questions left in these lessons'); return null; }
     const title = defaultTitle(cid), id = newId();
     const row = {id, class_id:cid, kind:'weekly', title, test_date:date, status:'ready', covers:covers.slice().sort(lessonSort), papers:papers(items), weight:100};
     let saved;
     try { saved = await q(sb.from('hub_paper_tests').insert(row).select().single(), 'Could not save the test'); } catch(e){ if (w) w.close(); return null; }
     S.tests.push(saved || row); rerender();
-    await printSheets(id, w);
+    if (!opts.quiet) await printSheets(id, w);
     return saved || row;
   }
 
@@ -283,7 +285,8 @@
     if (S.form && S.form.cid===c.id) loadBank(book);
     const rows = testsOf(c.id).filter(t=>t.kind==='weekly').sort((a, b)=>String(b.test_date).localeCompare(String(a.test_date)));
     return `<section class="coursebook ct pt"><div class="cb-head"><h3>🗒 Weekly tests – ${esc(c.title)}</h3>
-        ${S.form && S.form.cid===c.id ? '' : `<button type="button" class="btn btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}New weekly test</button>`}</div>
+        ${S.form && S.form.cid===c.id ? '' : `<button type="button" class="btn btn-outline btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}Make one by hand</button>`}</div>
+      <p class="hint" style="margin:0 0 6px"><b>You don’t need to make them:</b> each test is made two days before the test day from the lessons you finished, and you print, scan and copy it to Kréta from the lesson on <b>☀️ Today</b>. Here you find all of them with their results.</p>
       <p class="hint" style="margin:0 0 10px">20 multiple-choice questions on paper (${esc(BOOK_TITLE[book])}), about 15 minutes. Versions A and B have the same questions in a different order; every answer sheet carries the student's name and a QR code. Phones in the box.</p>
       ${S.form && S.form.cid===c.id ? formHTML(c, book) : ''}
       ${rows.length ? `<div class="ct-list">${rows.map(rowHTML).join('')}</div>` : (S.form && S.form.cid===c.id ? '' : '<p class="band-empty">No weekly tests yet.</p>')}

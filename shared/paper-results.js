@@ -448,6 +448,7 @@
     else if (a==='corrected') printCorrected();
     else if (a==='kreta'){ R.kreta = !R.kreta; renderResults(); }
     else if (a==='kreta-copy') copyKreta();
+    else if (a==='kreta-open'){ (async () => { await openResults(b.dataset.id); R.kreta = true; renderResults(); })(); }
     else if (a==='miss-all'){ R.missAll = !R.missAll; renderResults(); }
   });
   document.addEventListener('change', e=>{

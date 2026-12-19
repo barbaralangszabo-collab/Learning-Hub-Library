@@ -364,6 +364,9 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
 .cp-step.done{opacity:.6}.cp-step.now{border:2px solid #2bb59a;background:#f1fbf8}.cp-step .cp-tag{font-family:var(--ui);font-size:.72rem;font-weight:800;color:#1f8f79}
 .cp-step small{color:var(--ink-soft)}.cp-step a{font-size:.85rem;color:#1f7a63;font-weight:700}
 .tm-left{margin:4px 0 6px;font-size:.85rem;font-weight:700;color:#123a5e;background:#eef7ff;border-radius:8px;padding:4px 8px}
+details.cp-fold>summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style:revert}
+details.cp-fold[open]>summary{margin-bottom:10px}
+.cp-now .cp-step.done{opacity:1}
 .cp-step .cp-hw{font-size:.82rem;font-weight:700;color:#92400e;background:#fef3c7;border-radius:8px;padding:3px 7px}
 .lrow.is-done{opacity:.62}
 .lrow.is-done .ltitle{text-decoration:line-through}
@@ -1559,6 +1562,47 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
 .tm-week .tm-it,.tm-list .tm-it{font-size:1.02rem}
 .tm-week .tm-card.empty p,.tm-list .tm-card.empty p{font-size:1rem}
 .tm-week .tm-badge,.tm-list .tm-badge{font-size:.85rem}
+
+/* ☀️ Today screen (AKG start page), simpler lesson cards, class hub tabs (20 Dec 2026) */
+body:not(.mode-akg) #tab-today{display:none!important}
+.td-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 16px}
+.td-head h2{margin:0;flex:1 1 260px}
+.td-head h2 small{display:block;font-size:.95rem;font-weight:600;color:var(--ink-soft)}
+.td-tools{display:flex;gap:8px;flex-wrap:wrap}
+.td-list{display:flex;flex-direction:column;gap:12px;margin:0 0 18px}
+.td-les{display:grid;grid-template-columns:96px 1fr auto;gap:8px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.td-les.st-closed{opacity:.72}
+.td-time{font-weight:800;font-size:1.2rem;line-height:1.15}
+.td-time small{display:block;font-weight:600;font-size:.8rem;color:var(--ink-soft)}
+.td-main h4{margin:2px 0 3px;font-size:1.12rem}
+.td-g{font-size:.9rem;color:var(--ink-soft)}
+.td-pages{font-size:.92rem;margin-top:2px}
+.td-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.td-start{font-size:1.05rem;padding:10px 20px}
+.td-les .tm-test,.td-les .tm-left{grid-column:1/-1;margin:0}
+.td-done{font-weight:700;color:#0E7A6A}
+.td-card{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px}
+.td-card>span{flex:1 1 260px}
+.td-card small{display:block;color:var(--ink-soft)}
+.td-sub{margin:18px 0 8px;font-size:1rem}
+.td-guide{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 16px;margin-top:20px}
+.td-guide summary{cursor:pointer;font-weight:800}
+.td-guide h4{margin:14px 0 4px}
+.td-guide ol{margin:0;padding-left:20px;line-height:1.55}
+@media (max-width:700px){.td-les{grid-template-columns:1fr}.td-acts{justify-content:flex-start}}
+.tm-more{position:relative;display:inline-block}
+.tm-more>summary{list-style:none;cursor:pointer}
+.tm-more>summary::-webkit-details-marker{display:none}
+.tm-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;display:flex;flex-direction:column;min-width:230px}
+.tm-menu button{text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;color:var(--ink)}
+.tm-menu button:hover,.tm-menu button:focus{background:var(--surface-2)}
+.tm-what{margin:6px 0}
+.tm-what>summary{cursor:pointer;font-size:.9rem;color:var(--ink-soft)}
+.tm-pages{font-size:.9rem;margin:0 0 4px}
+.cls-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.class-cols.one{grid-template-columns:1fr!important}
+.cls-fold{margin:12px 0}
+.cls-fold>summary{cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
@@ -1583,6 +1627,7 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
   </div>
 </header>
 <nav class="tabs" role="tablist" id="tabs" hidden>
+  <button class="tab" role="tab" id="tab-today" aria-selected="false" data-action="go" data-view="today"><span class="em" aria-hidden="true">☀️</span>Today</button>
   <button class="tab" role="tab" id="tab-library" aria-selected="true" data-action="go" data-view="library"><span class="em" aria-hidden="true">🔗</span>Link library <span class="sr">(<span id="c-links">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-hubs" aria-selected="false" data-action="go" data-view="hubs"><span class="em" aria-hidden="true">🏫</span>Class hubs <span class="sr">(<span id="c-hubs">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-students" aria-selected="false" data-action="go" data-view="students"><span class="em" aria-hidden="true">🎓</span>Students <span class="sr">(<span id="c-stds">0</span>)</span></button>
@@ -1725,10 +1770,11 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
   </section>
 
   <!-- LESSON PLANNER -->
+  <section class="view" id="view-today" hidden><div id="todayBody"></div></section>
   <section class="view" id="view-planner" hidden>
     <div class="hero">
       <div class="page-head"><h2>📅 Lesson planner</h2></div>
-      <p class="note-box">Your AKG groups' lessons, card by card, on the dates of the timetable. Only you can see this. Tick items off after the lesson, then close it – you choose what carries over to the next lesson. If a lesson is cancelled, everything moves on by one.</p>
+      <p class="note-box">Your AKG groups' lessons, card by card, on the dates of the timetable. Only you can see this. Each lesson: <b>▶ Start</b> in class, <b>✓ Finish</b> afterwards (homework, next lesson and class page follow by themselves). Anything else is under <b>⋯</b> – e.g. a cancelled lesson moves everything on by one. For the day itself, use <b>☀️ Today</b>.</p>
     </div>
     <p class="warn" id="tmWarn" hidden>Run <b>akg-lesson-planner.sql</b> once in Supabase (SQL Editor → New query → paste → Run), then reload. Until then the planner is kept only on this computer.</p>
     <div class="tm-tabs" id="tmTabs" role="group" aria-label="Planner views">
@@ -4030,12 +4076,13 @@ document.addEventListener('input', e=>{ if (e.target.id==='lStart') lessonFormCh
 document.addEventListener('submit', e=>{ if (e.target.id==='lessonForm') saveLesson(e); });
 
 /* ================= navigation ================= */
-const VIEWS = ['library','hubs','students','classes','planner','tests','myclasses','diary','compositions','folder','sales','lessons'];
+const VIEWS = ['today','library','hubs','students','classes','planner','tests','myclasses','diary','compositions','folder','sales','lessons'];
 function go(v){
   applyMode(); updateBackupBanner(); try { updateCounts(); } catch(e){}
   if (hubMode==='akg' && AKG_HIDDEN_VIEWS.includes(v)) v = 'classes';
   if (hubMode!=='akg' && v==='classes') v = 'students';
   if ((hubMode!=='akg' || ROLE!=='owner') && v==='planner') v = hubMode==='akg' ? 'classes' : 'students';
+  if ((hubMode!=='akg' || ROLE!=='owner') && v==='today') v = hubMode==='akg' ? 'classes' : 'library';
   if (ROLE==='colleague' && !['library','tests'].includes(v)) v = 'library';
   if (v==='myclasses') v = 'library';
   if (v!=='library' && selecting){ selecting = false; selected = new Set(); updateSelBar(); }
@@ -4050,6 +4097,7 @@ function go(v){
   if (v==='students') renderStudents();
   if (v==='classes') renderClasses();
   if (v==='planner') renderPlanner();
+  if (v==='today') renderToday();
   if (v==='tests') renderTests();
   if (v==='myclasses') renderMyClasses();
   if (v==='diary') renderDiary();
@@ -6159,9 +6207,13 @@ function applyMode(){
 }
 function setMode(m){
   hubMode = m; try { localStorage.setItem('lh_mode', m); } catch(e){}
-  go(m==='akg' ? (view==='library' || view==='tests' ? view : 'classes') : (view==='classes' ? 'students' : view));
+  go(m==='akg' ? (ROLE==='owner' ? 'today' : 'classes') : (['classes','today','planner'].includes(view) ? 'library' : view));
   window.scrollTo(0,0);
 }
+let clsTab = 'lessons', clsFold = {};
+try { clsTab = localStorage.getItem('lh_cls_tab') || 'lessons'; } catch(e){}
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-clstab]'); if (!b) return; clsTab = b.dataset.clstab; try { localStorage.setItem('lh_cls_tab', clsTab); } catch(_){} renderClasses(); });
+document.addEventListener('toggle', e=>{ const d = e.target; if (d && d.dataset && d.dataset.clsfold) clsFold[d.dataset.clsfold] = d.open; }, true);
 function renderClasses(){
   const hadFocus = document.activeElement && document.activeElement.id==='clsSearch';
   $('akgWarn').hidden = !!partnerReady;
@@ -6187,7 +6239,15 @@ function renderClasses(){
         : `<p class="band-empty">Nothing here yet.</p>`}
     </section>`; };
   if (ctReady){ ctSyncRosters(c.id); cpSync(c); }
-  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>` + classPageHTML(c) + courseBookHTML(c) + (typeof paperTestsHTML==='function' ? paperTestsHTML(c) : '') + (window.LHMonthly ? LHMonthly.sectionHTML(c) : '') + classTestsHTML(c) + classProgressHTML(c) + `<div class="class-cols">
+  const TABS = [['lessons','📘 Lessons'],['tests','📝 Tests'],['students','🎓 Students'],['page','🌐 Class page']];
+  if (!TABS.some(x=>x[0]===clsTab)) clsTab = 'lessons';
+  const part = {
+    lessons: () => courseBookHTML(c) + `<div class="class-cols one">
+    <div class="class-mats">${show.map(band).join('')}</div>
+  </div>` + colleaguesHTML(),
+    tests: () => (typeof paperTestsHTML==='function' ? paperTestsHTML(c) : '') + (window.LHMonthly ? LHMonthly.sectionHTML(c) : '')
+      + `<details class="cls-fold" data-clsfold="ct" ${clsFold.ct ? 'open' : ''}><summary>🖥 Online class tests (module tests), combined results and grade bands</summary>${classTestsHTML(c)}</details>` + classProgressHTML(c),
+    students: () => `<div class="class-cols one">
     <div class="class-panel">
       <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="clsSearch">Find a student in ${esc(c.title)}</label><input type="search" id="clsSearch" placeholder="Find a student…" autocomplete="off" value="${esc(qv)}"></div>
       <div class="names">${shown.map(s=>`<button type="button" class="name-chip" data-action="akg-pick" data-id="${esc(s.id)}" aria-pressed="${picked && picked.id===s.id}">${esc(s.name)}</button>`).join('') || `<p class="find-hint">${members.length ? 'No student matches.' : 'No students in this class yet.'}</p>`}</div>
@@ -6197,13 +6257,15 @@ function renderClasses(){
       </div>
       <form class="class-add" id="akgAddForm"><label class="sr" for="akgNewName">Add a student to ${esc(c.title)}</label><input id="akgNewName" placeholder="Add a student: full name" autocomplete="off" list="akgNameList"><datalist id="akgNameList">${privateStudents().map(s=>`<option value="${esc(s.name)}">`).join('')}</datalist>
         <button type="submit" class="btn btn-primary btn-sm">${icon('plus')}Add</button></form>
-      <div class="class-levels"><h4>Whole levels for ${esc(c.title)}</h4>
+      <details class="cls-fold" data-clsfold="lv" ${clsFold.lv ? 'open' : ''}><summary>Whole levels for ${esc(c.title)}</summary><div class="class-levels">
         <p class="hint">Click a level to give all of it to every student in the class. For single apps, use the + Add buttons.</p>
-        <div class="lv-chips">${akgLevelHubs().map(x=>`<button type="button" class="lv-chip" data-action="akg-level" data-id="${esc(x.id)}" aria-pressed="${classLevels(c.id).includes(x.id)}">${x.emoji||''} ${esc(x.title)}</button>`).join('')}</div></div>
+        <div class="lv-chips">${akgLevelHubs().map(x=>`<button type="button" class="lv-chip" data-action="akg-level" data-id="${esc(x.id)}" aria-pressed="${classLevels(c.id).includes(x.id)}">${x.emoji||''} ${esc(x.title)}</button>`).join('')}</div></div></details>
       ${picked ? `<div class="class-student">${studentCard(picked, {akg:true})}</div>` : ''}
     </div>
-    <div class="class-mats">${show.map(band).join('')}</div>
-  </div>${colleaguesHTML()}`;
+  </div>`,
+    page: () => classPageHTML(c)};
+  $('classDetail').innerHTML = `<div class="class-now">▼ You are working in: <span class="grp-em" aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</div>
+    <div class="cls-tabs" role="group" aria-label="Parts of the class hub">${TABS.map(([k, l])=>`<button type="button" class="chip all" data-clstab="${k}" aria-pressed="${clsTab===k}">${l}</button>`).join('')}</div>` + part[clsTab]();
   const inp = $('clsSearch');
   if (inp && hadFocus){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
 }
@@ -6674,26 +6736,31 @@ function cpSyncPlanned(){
 }
 
 /* --- a planner lesson as homework for every student of the group --- */
-async function tmHomework(gid, lid){
+async function tmHomework(gid, lid, opts={}){
   const g = tmG(gid); if (!g) return;
   const tl = tmTimeline(g), k = tl.rows.findIndex(r=>r.lesson.id===lid); if (k < 0) return;
   const lesson = tl.rows[k].lesson, students = g.cls ? classMembers(g.cls) : [];
-  if (!students.length){ toast('No students in this group yet'); return; }
-  const all = tmItemsOf(g, lesson), items = all.filter(it=>it.url && it.k!=='plan' && it.k!=='print' && it.k!=='wb');
+  if (!students.length){ if (!opts.auto) toast('No students in this group yet'); return; }
+  /* students never get the teacher's extra-material page (plan, keys): it becomes the vocabulary & grammar page of the lesson */
+  const stu = it => { const m = /^([a-z0-9-]+)\/extra-material\.html(?:#([^/]*))?$/.exec(decodeURIComponent(it.url || ''));
+    return m ? {...it, t:'Words and grammar of the lesson', url:`${m[1]}/vocabulary.html${m[2] ? '#' + encodeURIComponent(m[2]) : ''}`} : it; };
+  const all = tmItemsOf(g, lesson), items = all.filter(it=>it.url && it.k!=='plan' && it.k!=='print' && it.k!=='wb').map(stu).filter((it, i, a)=>a.findIndex(x=>x.url===it.url)===i);
   const wb = all.filter(it=>it.k==='wb' && (it.t||'').trim()).map(it=>it.t.trim());
+  if (opts.auto && !wb.length) return;   /* ✓ Finish sets homework only when the lesson has workbook exercises */
   if (!items.length && !wb.length){ toast('This lesson has nothing to set – add workbook exercises, an app chapter or a library item first'); return; }
   const lib = [], ch = [];
   items.forEach(it=>{ const l = data.links.find(x=>x.url===it.url); if (l) lib.push({id:l.id, t:l.title});
     else { let u = it.url; try { u = new URL(it.url, location.href).href; } catch(e){} ch.push({u, t:it.t || it.url}); } });   /* extra-material links are relative – students need the full address */
   const due = (tl.rows[k+1] && tl.rows[k+1].ses) ? tl.rows[k+1].ses.date : '';
-  const text = prompt(`Homework for ${g.name} (${students.length} students)${due ? ', due ' + hwDate(due) : ''}${wb.length ? '\n📒 ' + wb.join(' · ') : ''}\nMessage (optional):`, lesson.title || '');
+  const text = opts.auto ? (lesson.title || '') : prompt(`Homework for ${g.name} (${students.length} students)${due ? ', due ' + hwDate(due) : ''}${wb.length ? '\n📒 ' + wb.join(' · ') : ''}\nMessage (optional):`, lesson.title || '');
   if (text === null) return;
   const body = hwCompose(text.trim(), due, lib, null, ch, wb);
   const rowsIn = students.map(s=>({id:uid('note'), student_id:s.id, kind:'homework', body, note_date:today(), for_student:true, author_name: ROLE==='owner' ? ownerName() : (ME_ROW ? ME_ROW.name : '')}));
   try { const r = await q(sb.from('hub_notes').insert(rowsIn).select(), 'Could not set the homework'); (r || rowsIn).forEach(n=>data.notes.unshift(n)); } catch(e){ return; }
   if (lib.length) for (const s of students){ try { await hwGiveAccess(s, lib.map(x=>x.id)); } catch(e){} }
   tmL(gid, lid).hw = today(); tmSave(); renderPlanner();
-  toast(`Homework set for ${plural(students.length,'student')}${due ? ' – due ' + hwDate(due) : ''}`);
+  if (!opts.auto) toast(`Homework set for ${plural(students.length,'student')}${due ? ' – due ' + hwDate(due) : ''}`);
+  return {n:students.length, due};
 }
 
 /* ================= LESSON PLANNER (Tanmenet) – AKG groups, private to each teacher ================= */
@@ -6775,6 +6842,7 @@ async function tmLoad(){
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
   tmLoading = false;
   if (view==='planner') renderPlanner();
+  if (view==='today') renderToday();
   cpSyncPlanned();
   tmPracticePlans();
 }
@@ -6958,6 +7026,7 @@ function tmStatus(g, row){
 
 /* ---------- rendering ---------- */
 function renderPlanner(){
+  if (typeof view!=='undefined' && view==='today' && TM) renderToday();   /* the Today screen shows the same lessons */
   const box = $('plannerBody'); if (!box) return;
   if (!TM){ box.innerHTML = '<p class="band-empty">Loading…</p>'; tmLoad(); return; }
   $('tmWarn').hidden = tmReady;
@@ -6974,24 +7043,45 @@ function tmItemLi(g, lesson, it, opts={}){
     ${it.carried ? `<span class="tm-badge carried">↪ carried over${it.fromTitle ? ' from ' + esc(it.fromTitle) : ''}</span>` : ''}
     ${it.k==='print' ? `<span class="tm-badge">×${copies || '?'}</span>` : ''}</span></li>`;
 }
+/* the Student's Book pages of a planner lesson (from its extra-material lesson) */
+function tmLinkOf(lesson){ for (const i of (lesson.items || [])){ const m = /^([a-z0-9-]+)\/extra-material\.html#([^/]+)$/.exec(decodeURIComponent(i.url || '')); if (m) return {key:m[1], id:m[2]}; } return null; }
+function tmPagesOf(lesson){
+  const ln = tmLinkOf(lesson); if (!ln) return '';
+  if (!(window.EXTRA && window.EXTRA[ln.key])){ try { xmLessons(ln.key); } catch(e){} return ''; }
+  for (const m of EXTRA[ln.key].modules){ const x = m.lessons.find(y=>y.id===ln.id); if (x) return x.pages && /^\d/.test(x.pages) ? `SB ${/[–-]/.test(x.pages) ? 'pp.' : 'p.'} ${x.pages}` : ''; }
+  return '';
+}
+function tmLeftHTML(g, row, st){
+  if (st==='closed' || !row.i) return '';
+  const pr = tmTimeline(g).rows.find(r=>r.i===row.i-1), left = pr ? (tmL(g.id, pr.lesson.id).left || []) : [];
+  return left.length ? `<p class="tm-left">↪ Not reached last lesson: ${left.map(x=>esc(x.b)).join(' · ')}</p>` : '';
+}
+/* ⋯ – everything you need now and then */
+function tmMoreHTML(g, row, st){
+  const s = row.ses, L = tmL(g.id, row.lesson.id), b = (a, label, extra='') => `<button type="button" data-tm="${a}" data-g="${g.id}" data-l="${row.lesson.id}" data-p="${g.plan}" ${extra}>${label}</button>`;
+  return `<details class="tm-more"><summary class="btn btn-outline btn-sm" aria-label="More for this lesson" title="More">⋯</summary><div class="tm-menu">
+    ${b('edit-lesson', '✏️ Edit the lesson')}
+    ${g.cls ? b('hw', L.hw ? '📚 Set the homework again' : '📚 Set the homework now') : ''}
+    ${st==='closed' ? b('reopen', '↩ Reopen the lesson') : ''}
+    ${st!=='closed' && s ? b('cancel', '🚫 Cancelled – move all on', `data-k="${esc(s.key)}"`) : ''}
+    ${s ? `<button type="button" data-tm="today-print" data-d="${esc(s.date)}">🖨 Print for ${esc(tmFmt(s.date))}</button>` : ''}
+  </div></details>`;
+}
 function tmCardHTML(g, row, opts={}){
-  const st = tmStatus(g, row), items = tmItemsOf(g, row.lesson), s = row.ses;
+  const st = tmStatus(g, row), items = tmItemsOf(g, row.lesson), s = row.ses, pages = tmPagesOf(row.lesson), L = tmL(g.id, row.lesson.id);
   const head = `<div class="tm-card-head"><span class="tm-g"><span class="grp-em" aria-hidden="true">${g.em}</span> ${esc(g.name)}</span>
      <span class="tm-when">${s ? `${opts.noDate ? '' : esc(tmFmt(s.date))+' · '}${esc(s.slot.s)}–${esc(s.slot.e)}${s.slot.r ? ' · room '+esc(s.slot.r) : ''}` : 'no date yet'}</span>
-     ${st==='closed' ? '<span class="tm-st ok">✓ closed</span>' : st==='due' ? '<span class="tm-st due">to close</span>' : st==='today' ? '<span class="tm-st today">today</span>' : ''}</div>`;
+     ${st==='closed' ? '<span class="tm-st ok">✓ finished</span>' : st==='due' ? '<span class="tm-st due">to finish</span>' : st==='today' ? '<span class="tm-st today">today</span>' : ''}</div>`;
   return `<article class="tm-card st-${st}">${head}
     <h4><span class="tm-no">${row.i+1}.</span> ${esc(row.lesson.title || 'Lesson ' + (row.i+1))}</h4>
+    ${pages ? `<p class="tm-pages">📖 ${esc(pages)}${L.hw ? ' · 📚 homework set' : ''}</p>` : L.hw ? '<p class="tm-pages">📚 homework set</p>' : ''}
     ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
-    ${(()=>{ if (st==='closed' || !row.i) return ''; const pr = tmTimeline(g).rows.find(r=>r.i===row.i-1), left = pr ? (tmL(g.id, pr.lesson.id).left || []) : [];
-      return left.length ? `<p class="tm-left">↪ Not reached last lesson: ${left.map(x=>esc(x.b)).join(' · ')}</p>` : ''; })()}
-    ${items.length ? `<ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it, {check:true})).join('')}</ul>` : '<p class="band-empty">Nothing on this card yet – add a lesson plan, digital material, a game or something to print.</p>'}
+    ${tmLeftHTML(g, row, st)}
+    ${items.length ? `<details class="tm-what"><summary>What’s on the card (${items.length})</summary><ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it, {check:true})).join('')}</ul></details>` : '<p class="band-empty">Nothing on this card yet – ⋯ → Edit the lesson.</p>'}
     <div class="tm-acts">
-      <button type="button" class="btn btn-outline btn-sm" data-tm="edit-lesson" data-p="${g.plan}" data-l="${row.lesson.id}">✏️ Edit lesson</button>
-      ${g.cls ? `<button type="button" class="btn btn-outline btn-sm" data-tm="hw" data-g="${g.id}" data-l="${row.lesson.id}" title="Send this lesson's workbook exercises and links to every student in ${esc(g.name)}">📚 ${tmL(g.id, row.lesson.id).hw ? 'Homework set ✓' : 'Set as homework'}</button>` : ''}
-      ${st==='closed' ? `<button type="button" class="btn btn-outline btn-sm" data-tm="reopen" data-g="${g.id}" data-l="${row.lesson.id}">Reopen</button>`
-        : `<button type="button" class="btn btn-sm" data-tm="start" data-g="${g.id}" data-l="${row.lesson.id}" title="Teach from the lesson screen: plan, timer, book references, games on the projector">▶ Start lesson</button>
-           <button type="button" class="btn btn-outline btn-sm" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}">✓ Close lesson</button>
-           ${s ? `<button type="button" class="btn btn-outline btn-sm" data-tm="cancel" data-g="${g.id}" data-k="${esc(s.key)}">Cancelled – move all on</button>` : ''}`}
+      ${st==='closed' ? '' : `<button type="button" class="btn btn-sm" data-tm="start" data-g="${g.id}" data-l="${row.lesson.id}" title="Teach from the lesson screen: plan, timer, book references, games on the projector">▶ Start</button>
+        <button type="button" class="btn btn-outline btn-sm" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}" title="Closes the lesson, moves what you didn't reach to the next one, sets the workbook homework and updates the class page">✓ Finish</button>`}
+      ${tmMoreHTML(g, row, st)}
     </div></article>`;
 }
 function tmWeekHTML(){
@@ -7138,29 +7228,40 @@ function tmEdSave(){
 
 /* ---------- closing a lesson ---------- */
 let tmClosing = null;
-function tmOpenClose(gid, lid){
+function tmOpenClose(gid, lid, opts={}){
   const g = tmG(gid), p = tmP(g.plan), lesson = p.lessons.find(x=>x.id===lid), L = tmL(gid, lid);
-  const left = tmItemsOf(g, lesson).filter(it=>!L.done[it.id]);
-  if (!left.length){ tmDoClose(gid, lid, []); return; }
+  const all = tmItemsOf(g, lesson), left = all.filter(it=>!L.done[it.id]);
+  /* only ask when you tick items off on the card and some were not ticked; from the lesson screen the book steps were asked about already */
+  if (!left.length || opts.fromLesson || !all.some(it=>L.done[it.id])){ tmDoClose(gid, lid, [], opts.note); return; }
   tmClosing = {gid, lid};
-  $('mTmTitle').textContent = 'Close lesson';
-  $('mTmBody').innerHTML = `<p class="tm-sum">These items were not ticked off. Choose what moves on to the next lesson (it appears there marked <b>↪ carried over</b>); the rest is dropped.</p>
+  $('mTmTitle').textContent = 'Move these to the next lesson?';
+  $('mTmBody').innerHTML = `<p class="tm-sum">These items were not ticked off. The ticked ones move on to the next lesson (marked <b>↪ carried over</b>); the rest is dropped.</p>
     <ul class="tm-items">${left.map(it=>`<li class="tm-it"><label><input type="checkbox" data-tm-carry="${esc(it.id)}" checked> ${(TM_KINDS[it.k]||TM_KINDS.plan).em} ${esc(it.t||it.url||'')}</label></li>`).join('')}</ul>`;
-  $('mTmSave').textContent = 'Close lesson';
+  $('mTmSave').textContent = '✓ Finish lesson';
   openModal('mTm');
 }
-function tmDoClose(gid, lid, carryIds){
+function tmDoClose(gid, lid, carryIds, note){
   const g = tmG(gid), p = tmP(g.plan), idx = p.lessons.findIndex(x=>x.id===lid), lesson = p.lessons[idx], L = tmL(gid, lid);
   const all = tmItemsOf(g, lesson), moving = all.filter(it=>carryIds.includes(it.id));
   if (moving.length){
     const next = p.lessons[idx+1];
-    if (!next){ toast('Add the next lesson to the plan first, then close this one'); return false; }
+    if (!next){ toast('Add the next lesson to the plan first, then finish this one'); return false; }
     const N = tmL(gid, next.id);
     moving.forEach(it=>N.carry.push({id:tmId('c'), k:it.k, t:it.t, url:it.url||'', cp:it.cp||'', note:it.note||'', fromTitle:it.carried ? it.fromTitle : (lesson.title || 'Lesson '+(idx+1))}));
   }
   L.closed = 1; L.closedAt = today(); L.moved = moving.map(it=>it.id);
-  tmSave(); renderPlanner(); clearTimeout(tmDoClose.cp); tmDoClose.cp = setTimeout(()=>{ try { cpSyncPlanned(); } catch(e){} }, 800);   /* class page: route + next weekly test */ toast(moving.length ? `Lesson closed – ${moving.length} item${moving.length>1?'s':''} carried over` : 'Lesson closed');
+  tmSave(); renderPlanner();
+  tmAfterClose(gid, lid, [note, moving.length ? `${moving.length} item${moving.length>1?'s':''} carried over` : ''].filter(Boolean));
   return true;
+}
+/* after ✓ Finish: workbook homework for the class (once), then the class page (route + next weekly test) */
+async function tmAfterClose(gid, lid, parts){
+  const g = tmG(gid), L = tmL(gid, lid);
+  toast(['✓ Lesson finished', ...parts].join(' · '));
+  if (g && g.cls && !L.hw){ try { const r = await tmHomework(gid, lid, {auto:true}); if (r) parts.push(`homework set for ${plural(r.n, 'student')}${r.due ? ' (due ' + hwDate(r.due) + ')' : ''}`); } catch(e){} }
+  clearTimeout(tmDoClose.cp); tmDoClose.cp = setTimeout(()=>{ try { cpSyncPlanned(); } catch(e){} }, 800);
+  if (g && g.cls) parts.push('class page updated');
+  toast(['✓ Lesson finished', ...parts].join(' · '));
 }
 
 /* ---------- 🖨 Print for the day: everything the day's lessons need, one print job per book, in timetable order ---------- */
@@ -7214,7 +7315,134 @@ function tmDayPrint(d, tries = 0){
   ov.querySelector('[data-dp]').focus();
 }
 
+/* ================= ☀️ TODAY – the AKG start page: today's lessons in timetable order =================
+   Morning: 🔑 book sign-in, 🖨 print for today. In class: ▶ Start, ✓ Finish. Test days: the weekly test is made
+   by itself two days before (from the lessons you finished), so the lesson shows 🖨 Print sheets, 📷 Scan, 📋 Kréta. */
+const tdAuto = {};
+let tdGuideOpen = false;
+function tdRowsOn(d){
+  const rows = [];
+  TM.groups.forEach(g=>tmTimeline(g).rows.forEach(r=>{ if (r.ses && r.ses.date===d) rows.push({g, r}); }));
+  return rows.sort((a, b)=>a.r.ses.slot.s < b.r.ses.slot.s ? -1 : 1);
+}
+/* today, or the next school day with lessons (holidays, weekends) */
+function tdDay(){
+  const t = today(), from = t < TM.start ? TM.start : t;
+  for (let k = 0; k < 28; k++){ const d = tmAddDays(from, k); if (tmDayOf(d) <= 5 && tdRowsOn(d).length) return d; }
+  return t;
+}
+function tdLessonHTML(g, row){
+  const st = tmStatus(g, row), s = row.ses, pages = tmPagesOf(row.lesson), L = tmL(g.id, row.lesson.id);
+  return `<article class="td-les st-${st}">
+    <div class="td-time">${esc(s.slot.s)}<small>${esc(s.slot.e ? '– ' + s.slot.e : '')}${s.slot.r ? ' · room ' + esc(s.slot.r) : ''}</small></div>
+    <div class="td-main"><span class="td-g"><span class="grp-em" aria-hidden="true">${g.em || ''}</span> ${esc(g.name)}</span>
+      <h4>${esc(row.lesson.title || 'Lesson ' + (row.i+1))}</h4>
+      ${pages || L.hw ? `<div class="td-pages">${pages ? '📖 ' + esc(pages) : ''}${pages && L.hw ? ' · ' : ''}${L.hw ? '📚 homework set' : ''}</div>` : ''}</div>
+    <div class="td-acts">${st==='closed' ? '<span class="td-done">✓ Finished</span>'
+      : `<button type="button" class="btn btn-primary td-start" data-tm="start" data-g="${g.id}" data-l="${row.lesson.id}">▶ Start</button>
+         <button type="button" class="btn btn-outline" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}" title="Closes the lesson, moves what you didn't reach to the next one, sets the workbook homework and updates the class page">✓ Finish</button>`}
+      ${tmMoreHTML(g, row, st)}</div>
+    ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
+    ${tmLeftHTML(g, row, st)}
+  </article>`;
+}
+/* lessons of earlier days that were not finished */
+function tdOpenHTML(d){
+  const t = today(), out = [];
+  TM.groups.forEach(g=>tmTimeline(g).rows.forEach(r=>{ if (r.ses && r.ses.date < t && r.ses.date >= tmAddDays(t, -21) && !tmL(g.id, r.lesson.id).closed) out.push({g, r}); }));
+  if (!out.length) return '';
+  out.sort((a, b)=>(a.r.ses.date + a.r.ses.slot.s) < (b.r.ses.date + b.r.ses.slot.s) ? -1 : 1);
+  return `<h3 class="td-sub">Not finished yet</h3>` + out.slice(0, 8).map(({g, r})=>`<div class="td-card"><span><b>${esc(g.em || '')} ${esc(g.name)} – ${esc(r.lesson.title || 'Lesson')}</b><small>${esc(tmFmt(r.ses.date))} · ${esc(r.ses.slot.s)} – taught it? Finish it, so homework, the class page and the weekly test know.</small></span>
+      <button type="button" class="btn btn-outline btn-sm" data-tm="close" data-g="${g.id}" data-l="${r.lesson.id}">✓ Finish</button>
+      ${tmMoreHTML(g, r, 'due')}</div>`).join('');
+}
+/* monthly tests coming within a week (draft / print / points); a nudge when none is planned for a while */
+function tdMonthlyHTML(){
+  const PT = window.LHPaperTests; if (!PT || PT._state.ready!==true) return '';
+  const S = PT._state, t = today(), lim = tmAddDays(t, 7), out = [];
+  AKG_CLASSES.filter(c=>PT.BOOK[c.id] && TM.groups.some(g=>g.cls===c.id)).forEach(c=>{
+    const mon = S.tests.filter(x=>x.class_id===c.id && x.kind==='monthly').sort((a, b)=>String(a.test_date).localeCompare(String(b.test_date)));
+    const soon = mon.find(x=>x.test_date >= t && x.test_date <= lim);
+    if (soon){ const res = S.results.filter(r=>r.test_id===soon.id).length;
+      out.push(`<div class="td-card"><span><b>📝 Monthly test – ${esc(c.title)} – ${esc(tmFmt(soon.test_date))}</b><small>${soon.status==='draft' ? 'The draft is ready – check it, then print the papers.' : soon.printed_at ? 'Printed.' : 'Ready to print.'}${res ? ` ${res} marked.` : ''}</small></span>
+        <button type="button" class="btn btn-outline btn-sm" data-mm="edit" data-id="${esc(soon.id)}">✏️ Check the draft</button>
+        <button type="button" class="btn btn-sm" data-mm="print" data-id="${esc(soon.id)}">🖨 Print papers</button>
+        <button type="button" class="btn btn-outline btn-sm" data-mm="points" data-id="${esc(soon.id)}">📊 Points</button></div>`);
+      return; }
+    if (mon.some(x=>x.test_date > lim)) return;
+    const last = mon.filter(x=>x.test_date < t).pop(), since = last ? last.test_date : TM.start;
+    if (t >= TM.start && tmAddDays(since, 25) <= t)
+      out.push(`<div class="td-card"><span><b>📝 No monthly test planned for ${esc(c.title)}</b><small>${last ? 'The last one was on ' + esc(tmFmt(last.test_date)) + '.' : 'None this term yet.'} The draft is made from the lessons you finished.</small></span>
+        <button type="button" class="btn btn-outline btn-sm" data-mm="new" data-c="${esc(c.id)}">➕ Make the draft</button></div>`);
+  });
+  return out.length ? `<h3 class="td-sub">Monthly tests</h3>${out.join('')}` : '';
+}
+/* the weekly test makes itself two days before the test day, once every lesson it covers is finished */
+function tdAutoWeekly(){
+  const PT = window.LHPaperTests; if (!PT || !window.LHMonthly) return;
+  if (PT._state.ready===null){ PT.load(); return; }
+  if (PT._state.ready!==true) return;
+  const t = today();
+  TM.groups.forEach(g=>{
+    if (!LHMonthly.isTestGroup(g)) return;
+    let d = LHMonthly.weeklyDateOf(g, t); if (!d || d < t) d = LHMonthly.weeklyDateOf(g, tmAddDays(tmMonday(t), 7));
+    if (!d || d > tmAddDays(t, 2)) return;
+    const cid = g.cls, key = cid + d;
+    if (tdAuto[key] || PT._state.tests.some(x=>x.class_id===cid && x.test_date===d && (x.kind==='weekly' || x.kind==='monthly'))) return;
+    const dayBefore = tmAddDays(d, -1);
+    const open = tmTimeline(g).rows.some(r=>r.ses && r.ses.date < dayBefore && r.ses.date >= tmAddDays(d, -10) && !tmL(g.id, r.lesson.id).closed);
+    if (open) return;   /* wait until the lessons it covers are finished */
+    tdAuto[key] = 1;
+    PT.autoWeekly(cid, d, null, {quiet:true}).then(r=>{
+      if (r){ toast(`📝 Weekly test for ${g.name} (${tmFmt(d)}) is ready – print it from the lesson on ☀️ Today`); if (view==='today') renderToday(); }
+      else delete tdAuto[key];
+    }).catch(()=>{ delete tdAuto[key]; });
+  });
+}
+function tdGuideHTML(){
+  return `<details class="td-guide" ${tdGuideOpen ? 'open' : ''} id="tdGuide"><summary>❓ How the school day goes in the hub</summary>
+    <h4>☕ In the morning</h4><ol>
+      <li><b>🔑 Check the book</b> – if the ELT-HU login page appears, sign in; both Pioneer books then work all day.</li>
+      <li><b>🖨 Print for today</b> – one print job per book, in timetable order, with the right number of copies.</li>
+      <li>On a test day the weekly test is already made: <b>👀 Questions</b> to look at it, <b>🖨 Print sheets</b> for the named answer sheets.</li></ol>
+    <h4>🏫 In class</h4><ol>
+      <li><b>▶ Start</b> opens the lesson screen: steps with timer, book pages, games for the projector. Steps marked ⏭ can be skipped.</li>
+      <li><b>✓ Finish lesson</b> does the rest: book steps you didn’t reach move to the next lesson (you’re asked), the workbook homework goes to the class, the class page updates.</li>
+      <li>Something changed? <b>⋯</b> → edit the lesson, set the homework, cancelled lesson (everything moves on).</li></ol>
+    <h4>📝 On test days</h4><ol>
+      <li>The test is made two days before from the lessons you finished – nothing to do.</li>
+      <li>After the lesson: <b>📷 Scan</b> the answer sheets with your phone → <b>📊 Results</b> → <b>📋 Kréta</b> copies the grades.</li></ol>
+    <h4>📅 Once a month</h4><ol>
+      <li>A week before the monthly test it shows up here: <b>✏️ Check the draft</b>, <b>🖨 Print papers</b>, after the test <b>📊 Points</b> → Kréta.</li>
+      <li>No monthly test planned for a while? <b>➕ Make the draft</b> appears here.</li></ol>
+    <h4>🗓 Now and then</h4><ol>
+      <li><b>📆 Lesson planner</b> – the whole week, days off, timetable. <b>🏫 Classes</b> – students, test results, the class page link.</li></ol>
+  </details>`;
+}
+function renderToday(){
+  const box = $('todayBody'); if (!box) return;
+  if (!TM){ box.innerHTML = '<p class="band-empty">Loading your lessons…</p>'; tmLoad(); return; }
+  const d = tdDay(), rows = tdRowsOn(d), t = today();
+  tdAutoWeekly();
+  const head = d===t ? 'Today' : 'Next lessons';
+  const off = (TM.off.find(o=>o.d===t) || {}).t;
+  box.innerHTML = `<div class="td-head"><h2>☀️ ${head}<small>${esc(new Date(d+'T12:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}))}${d!==t ? ` · no lessons today${off ? ' (' + esc(off) + ')' : ''}` : ''}</small></h2>
+      <div class="td-tools">
+        <button type="button" class="btn" data-tm="today-print" data-d="${esc(d)}">🖨 Print for ${d===t ? 'today' : esc(tmFmt(d))}</button>
+        <button type="button" class="btn btn-outline" data-tm="book-check">🔑 Check the book</button>
+        <button type="button" class="btn btn-outline" data-action="go" data-view="planner">📆 This week</button></div></div>
+    ${rows.length ? `<div class="td-list">${rows.map(x=>tdLessonHTML(x.g, x.r)).join('')}</div>` : '<p class="band-empty">No lessons in the next four weeks – check the timetable in the 📆 Lesson planner.</p>'}
+    ${tdMonthlyHTML()}
+    ${tdOpenHTML(d)}
+    ${tdGuideHTML()}`;
+  const gd = $('tdGuide'); if (gd) gd.addEventListener('toggle', ()=>{ tdGuideOpen = gd.open; });
+}
+
 /* ---------- events ---------- */
+document.addEventListener('click', e=>{   /* ⋯ menus: one open at a time, closed after a choice or a click elsewhere */
+  const inMenu = e.target.closest('.tm-menu button'), own = e.target.closest('.tm-more');
+  document.querySelectorAll('.tm-more[open]').forEach(d=>{ if (d!==own || inMenu) d.open = false; });
+}, true);
 document.addEventListener('click', e=>{
   const t = e.target.closest('[data-tm],[data-tm-tab]'); if (!t) return;
   if (t.dataset.tmTab){ tmTab = t.dataset.tmTab; renderPlanner(); return; }
@@ -8269,16 +8497,24 @@ async function startClassPage(code){
   document.title = (d.title || 'Class page') + ' – Piece of Cake Learning Hub';
   const tile = it => `<a class="cp-tile" href="${esc(it.u)}" target="_blank" rel="noopener">
       <span class="cp-img">${it.p ? `<img src="${esc(it.p)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="cp-t">${esc(it.t)}</span></a>`;
+  const R0 = d.route || {}, last = (R0.done||[]).slice(-1)[0], hasBook = (d.book||[]).length || d.extra;
+  const lnk = x => (x.items||[]).map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`).join('');
+  const wbT = x => (x.hw||[]).join(' · ').replace(/^WB /, '').replace(/ · WB /g, ' · ');
+  const apps = (d.sections||[]).map(x=>`<section class="cp-sec"><h3>${esc(x.emoji||'')} ${esc(x.label||x.k)}</h3><div class="cp-grid">${x.items.map(tile).join('')}</div></section>`).join('');
+  const nApps = (d.sections||[]).reduce((n, x)=>n + x.items.length, 0);
+  /* order: the last lesson's homework and the next lesson → tests → coursebook & Extra Practice → route and the other apps folded */
   box.innerHTML = `<div class="cp-page">
     <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
-    ${window.LHMonthly ? (LHMonthly.weeklyHTML ? LHMonthly.weeklyHTML(d) : '') + LHMonthly.examsHTML(d) : ''}
-    ${d.route && (d.route.now || (d.route.next||[]).length || (d.route.done||[]).length) ? (()=>{ const R = d.route, L = (x, cls, tag) => `<div class="cp-step ${cls}"><span class="cp-tag">${tag}</span><b>${esc(x.t)}</b><small>${esc(fmtDate(x.d))}</small>${(x.items||[]).map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`).join('')}${(x.hw||[]).length && cls!=='next' ? `<span class="cp-hw">📒 Workbook: ${esc(x.hw.join(' · ').replace(/^WB /, '').replace(/ · WB /g, ' · '))}</span>` : ''}</div>`;
-      return `<section class="cp-sec cp-route"><h3>🧭 Our route</h3><div class="cp-steps">${(R.done||[]).map(x=>L(x,'done','✓ Done')).join('')}${R.now ? L(R.now,'now','▶ Now') : ''}${(R.next||[]).map(x=>L(x,'next','Next')).join('')}</div></section>`; })() : ''}
+    ${last || R0.now ? `<section class="cp-sec cp-route cp-now"><h3>📌 Now</h3><div class="cp-steps">
+      ${last ? `<div class="cp-step done"><span class="cp-tag">Last lesson</span><b>${esc(last.t)}</b><small>${esc(fmtDate(last.d))}</small>${lnk(last)}${(last.hw||[]).length ? `<span class="cp-hw">📒 Homework – Workbook: ${esc(wbT(last))}</span>` : ''}</div>` : ''}
+      ${R0.now ? `<div class="cp-step now"><span class="cp-tag">▶ Next lesson</span><b>${esc(R0.now.t)}</b><small>${esc(fmtDate(R0.now.d))}</small>${lnk(R0.now)}</div>` : ''}</div></section>` : ''}
     ${(d.tests||[]).length ? `<section class="cp-sec cp-tests"><h3>📝 Tests to do now</h3>${d.tests.map(t=>`<a class="cp-test" href="#t=${esc(t.code)}&u=${esc(projectRef())}"><b>${esc(t.title)}</b><small>${esc(fmtDate(t.date))}</small><span>Start ➜</span></a>`).join('')}</section>` : ''}
+    ${window.LHMonthly ? (LHMonthly.weeklyHTML ? LHMonthly.weeklyHTML(d) : '') + LHMonthly.examsHTML(d) : ''}
     ${(d.book||[]).length || d.extra ? `<section class="cp-sec"><h3>📘 Coursebook</h3><div class="cp-row">${(d.book||[]).map(b=>`<a class="btn ${b.k==='practice' ? 'btn-primary' : 'btn-outline'}" href="${esc(b.u)}" target="_blank" rel="noopener">${b.k==='practice' ? '🎯' : b.k==='book' ? '💻' : '🔗'} ${esc(b.t)}</a>`).join('')}
       ${d.extra ? `<a class="btn btn-primary" href="${esc(d.extra.u)}" target="_blank" rel="noopener">✍️ ${esc(d.extra.t)} – vocabulary &amp; grammar practice</a>` : ''}</div></section>` : ''}
-    ${(d.sections||[]).map(x=>`<section class="cp-sec"><h3>${esc(x.emoji||'')} ${esc(x.label||x.k)}</h3><div class="cp-grid">${x.items.map(tile).join('')}</div></section>`).join('')
-      || '<p class="hint">Your teacher hasn’t added any apps yet.</p>'}
+    ${d.route && (d.route.now || (d.route.next||[]).length || (d.route.done||[]).length) ? (()=>{ const R = d.route, L = (x, cls, tag) => `<div class="cp-step ${cls}"><span class="cp-tag">${tag}</span><b>${esc(x.t)}</b><small>${esc(fmtDate(x.d))}</small>${(x.items||[]).map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`).join('')}${(x.hw||[]).length && cls!=='next' ? `<span class="cp-hw">📒 Workbook: ${esc(x.hw.join(' · ').replace(/^WB /, '').replace(/ · WB /g, ' · '))}</span>` : ''}</div>`;
+      return `<details class="cp-sec cp-route cp-fold"><summary>🧭 Our route – done and coming lessons</summary><div class="cp-steps">${(R.done||[]).map(x=>L(x,'done','✓ Done')).join('')}${R.now ? L(R.now,'now','▶ Now') : ''}${(R.next||[]).map(x=>L(x,'next','Next')).join('')}</div></details>`; })() : ''}
+    ${apps ? (hasBook ? `<details class="cp-sec cp-fold"><summary>🧩 More apps for the class (${nApps})</summary>${apps}</details>` : apps) : '<p class="hint">Your teacher hasn’t added any apps yet.</p>'}
   </div>`;
 }
 
@@ -8589,7 +8825,7 @@ async function enterTeacher(){
   updateCounts();
   const back = takeReturnState('teacher');
   if (back){ level = back.level || 'ALL'; exam = back.exam || 'ALL'; skill = back.skill || 'ALL'; go(back.view || 'library'); restoreScroll(back.y); }
-  else go('library');
+  else go(hubMode==='akg' && ROLE==='owner' ? 'today' : 'library');   /* AKG: the day starts on ☀️ Today */
   setTimeout(()=>checkLinks(), 8000);
 }
 async function startTeacher(){
@@ -8635,7 +8871,7 @@ window.addEventListener('hashchange', ()=>{ if (/^#[stc]=/.test(location.hash)) 
 /* ================= mobile: Home button ================= */
 function atHome(){
   if (document.body.classList.contains('student-mode') || (typeof pv!=='undefined' && pv)) return st.tab==='links';
-  return view==='library' && !document.querySelector('.overlay:not([hidden])');
+  return (view==='library' || (view==='today' && hubMode==='akg')) && !document.querySelector('.overlay:not([hidden])');
 }
 function updateFab(){
   const fab = $('homeFab'); if (!fab) return;
@@ -8646,7 +8882,7 @@ function updateFab(){
 function goHome(){
   if (document.body.classList.contains('student-mode')){ st.tab = 'links'; st.q = ''; renderStudentPage(); }
   else if (typeof pv!=='undefined' && pv){ st.tab = 'links'; st.q = ''; renderPreview(); }
-  else { closeAll(); go('library'); }
+  else { closeAll(); go(hubMode==='akg' && ROLE==='owner' ? 'today' : 'library'); }
   window.scrollTo({top:0, behavior:'smooth'});
   setTimeout(updateFab, 400);
 }

@@ -131,7 +131,9 @@
   /* ✓ Finish lesson: the book steps after the current one (and anything still open from the last lesson) move on */
   function saveLeft(){
     const p = plan(), own = p.slice(LM.i + 1).filter(x => x.b && !/Homework|Exit ticket/i.test(x.s)).map(x => ({s:x.s, b:x.b, t:x.t, o:x.o ? 1 : 0, from:LM.lesson.title || ''}));
-    const all = [...fromPrev(), ...own];
+    let all = [...fromPrev(), ...own];
+    /* the one question of ✓ Finish: move what we didn't reach? */
+    if (all.length && !confirm(`Move these to the next lesson?\n\n${all.map(x => '• ' + x.b + ' – ' + x.s).join('\n')}\n\nOK: they show at the top of the next lesson.  Cancel: drop them.`)) all = [];
     try { const L = tmL(LM.g.id, LM.lesson.id); if (all.length) L.left = all; else delete L.left; tmSave(); } catch(e){}
     return all.length;
   }
@@ -183,9 +185,9 @@
     document.querySelectorAll('[data-lmpv]').forEach(b => b.onclick = () => { try { const L = tmL(LM.g.id, LM.prev.lesson.id); (L.left || []).splice(+b.dataset.lmpv, 1); if (!(L.left || []).length) delete L.left; tmSave(); } catch(e){} draw(); });
     document.querySelectorAll('[data-lmg]').forEach(b => b.onclick = () => { const k = b.dataset.lmg; if (k === 'gquiz' && gram){ const x = plan()[LM.i], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : ''); post({cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null}); } else post({cmd:'game', kind:k}); if (!LM.here) toast('Open the display window first (top right)'); });
     document.querySelectorAll('[data-lmdone]').forEach(c => c.onchange = () => { const L2 = tmL(g.id, l.id); if (c.checked) L2.done[c.dataset.lmdone] = 1; else delete L2.done[c.dataset.lmdone]; tmSave(); });
-    $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid); if (n) toast(`${n} book step${n > 1 ? 's' : ''} not reached – ${n > 1 ? 'they show' : 'it shows'} at the top of the next lesson`); };
+    $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});
   }
-  function exit(){ shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function' && view === 'planner') renderPlanner(); }
+  function exit(){ shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function' && (view === 'planner' || view === 'today')) renderPlanner(); }
   window.LHLesson = {open};
 })();

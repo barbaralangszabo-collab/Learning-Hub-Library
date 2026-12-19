@@ -544,14 +544,15 @@
         out.push(`<div class="tm-test"><span><b>📝 Weekly test (15 min)</b><small>${esc(t.title)} · ${esc((t.covers||[]).join(', '))}${res ? ` · ${res} scanned` : t.printed_at ? ' · printed' : ' · not printed yet'}</small></span>
           <span class="tm-tb"><button type="button" class="btn ${t.printed_at ? 'btn-outline' : ''} btn-sm" data-pt="print" data-id="${esc(t.id)}">🖨 Print sheets</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="scan" data-id="${esc(t.id)}">📷 Scan</button>
-          <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}">📊 Results${S().results.some(r=>r.test_id===t.id && !r.confirmed) ? ' ⚠' : ''}</button></span></div>`);
+          <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}">📊 Results${S().results.some(r=>r.test_id===t.id && !r.confirmed) ? ' ⚠' : ''}</button>
+          ${res ? `<button type="button" class="btn btn-outline btn-sm" data-pr="kreta-open" data-id="${esc(t.id)}">📋 Kréta</button>` : `<button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="The questions with the answers">👀 Questions</button>`}</span></div>`);
       } else if (skipped){
         out.push(`<div class="tm-test off"><span><small>No weekly test this week.</small></span><span class="tm-tb"><button type="button" class="linkish" data-mt="unskip" data-g="${esc(g.id)}" data-d="${esc(d)}">undo</button></span></div>`);
       } else {
         let cov = '…';
         const nextTest = d >= today() && d <= addDays(today(), 7);   /* the coming test: show what it will cover */
         if (!nextTest) cov = d < today() ? 'not made' : 'from the lessons you close by then';
-        else if (S().bank[book]){ const c = PT().plannerCovers(cid, d, book); cov = c.length ? 'will test ' + c.join(', ') : 'no lessons closed yet – close the lessons you teach'; }
+        else if (S().bank[book]){ const c = PT().plannerCovers(cid, d, book); cov = c.length ? 'will test ' + c.join(', ') : 'no lessons finished yet – ✓ Finish the lessons you teach'; }
         else PT().loadBank(book);
         out.push(`<div class="tm-test"><span><b>📝 Weekly test (15 min)</b><small>${esc(cov)} · not the lessons of the day before</small></span>
           <span class="tm-tb"><button type="button" class="btn btn-sm" data-mt="weekly" data-c="${esc(cid)}" data-d="${esc(d)}" title="Makes the test from the lessons closed in the planner, saves it and prints the named sheets">🖨 Print sheets</button>
@@ -564,7 +565,7 @@
   async function plannerWeekly(cid, d){
     const book = BOOK(cid); await PT().loadBank(book);
     const cov = PT().plannerCovers(cid, d, book);
-    if (!cov.length){ toast('No taught lessons to test yet – close the lessons you have taught (✓ Close lesson) first'); return; }
+    if (!cov.length){ toast('No taught lessons to test yet – finish the lessons you have taught (✓ Finish) first'); return; }
     if (!confirm(`${clsOf(cid).title}: weekly test on ${fmtDate(d)} from lessons ${cov.join(', ')} (20 questions, versions A/B).\nSave it and print the named sheets now?`)) return;
     const w = window.open('', '_blank');
     if (w){ w.document.write('<p style="font:16px Arial;margin:40px">Making the test…</p>'); }
@@ -572,7 +573,7 @@
   }
   function plannerCheck(cid, d){
     const S0 = S(), book = BOOK(cid);
-    try { akgClass = cid; } catch(e){}
+    try { akgClass = cid; clsTab = 'tests'; } catch(e){}
     S0.form = {cid, date:d, title:'', covers:S0.bank[book] ? PT().plannerCovers(cid, d, book) : [], fromPlanner:true, draft:null, auto:!S0.bank[book]};
     PT().loadBank(book);
     if (typeof go==='function'){ try { go('classes'); } catch(e){} }
