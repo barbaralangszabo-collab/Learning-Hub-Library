@@ -370,8 +370,10 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA/.t
 
 /* chapter links from the hub: #unit=education&part=2 */
 function fromHash(){
-  const m=location.hash.match(/unit=([a-z]+)/),p=location.hash.match(/part=([1-4])/);
-  if(m&&TOPICS.some(t=>t.id===m[1]))S.topic=m[1];
+  /* #unit=education&part=2 or the hub's unit ids: #unit=speaking-education-p2 */
+  const u=location.hash.match(/unit=speaking-([a-z]+)-p([1-4])/),m=location.hash.match(/unit=([a-z]+)/),p=location.hash.match(/part=([1-4])/);
+  if(u&&TOPICS.some(t=>t.id===u[1])){S.topic=u[1];S.part=+u[2];}
+  else if(m&&TOPICS.some(t=>t.id===m[1]))S.topic=m[1];
   if(p)S.part=+p[1];
 }
 fromHash();window.addEventListener('hashchange',()=>{fromHash();render();});

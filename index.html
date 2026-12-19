@@ -2532,6 +2532,10 @@ const APP_LINKS = [
    category:'B2', subcategory:'sample tests', notes:'15-minute check for each topic area: vocabulary, gap-fill and a word formation text. New questions every time.'},
   {id:'gh-topic-checks-c1', title:'Topic Checks – C1', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/topic-checks/c1/',
    category:'C1', subcategory:'sample tests', notes:'15-minute check for each topic area: vocabulary, gap-fill and a word formation text. New questions every time.'},
+  {id:'gh-c1-speaking', title:'C1 Exam Trainer · Speaking (LanguageCert format)', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/languagecert-c1/',
+   category:'C1', subcategory:'speaking', notes:'LanguageCert C1 Speaking Parts 1–4 on People, Education and Daily life: interview questions, role plays, decision tasks and 2-minute talks with timers, useful language and a peer scoring card.'},
+  {id:'gh-advanced-grammar', title:'Advanced Grammar Practice (B2+/C1)', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/advanced-grammar/',
+   category:'C1', subcategory:'grammar', notes:'Conditionals and wishes & unreal time: rules, five exercise types (incl. key word transformations), Use it and a unit test. More units follow the 10K course.'},
   {id:'gh-popcorn-english', title:'Popcorn English – Christmas film lessons', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/film-lessons/',
    category:'B1', subcategory:'cultural corner', notes:'Film lessons for the weeks before a break, grades 7–12 (A2–C1): Muppet Christmas Carol, The Christmas Chronicles, Elf, Klaus, Red One, Spirited – 3 × 45 min each.'},
   {id:'gh-popcorn-english-films', title:'Popcorn English – Christmas film lessons', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/film-lessons/index.html',
@@ -6898,6 +6902,7 @@ async function tmLoad(){
   TM = row && row.data && row.data.v ? row.data : (local && local.v ? local : TM_DEFAULT());
   if (tmSplit8(TM)) tmSave();   /* older saves had one plan for both 8K groups */
   if (tmFirstLessons(TM)) tmSave();   /* spring 2027: the getting-to-know lesson goes first in every group's plan (once) */
+  if (tm10kStart(TM)) tmSave();   /* 10K Yellow: the first three LanguageCert C1 lessons after the getting-to-know lesson (once) */
   if (tmTimetable27(TM)) tmSave();   /* lesson times, rooms, breaks and project weeks 2026/27 (once) */
   if (tmPlanLinks(TM)) tmSave();
   if (tmReady && !row && local && local.v) tmSave();   /* first run after the SQL: move what was kept on this computer to Supabase */
@@ -6929,6 +6934,31 @@ function tmFirstLessons(T){
       {id:tmId('i'), k:'plan', t:'First lesson: names, interests, goals – speaking and writing sample'},
       {id:tmId('i'), k:'digital', t:`Extra material: Getting to know each other (${g.name})`, url},
       {id:tmId('i'), k:'print', t:'Print before the lesson: speaking cards (1 set per pair) + About me tickets (1 per student)'}]}); });
+  return true;
+}
+
+/* 10K Yellow (LanguageCert C1, c1-10k/extra-material.html): lessons 1–2 (bridge week) and the Block 1 opener, right after
+   the getting-to-know lesson. Added once (T.c10Start); deleting them later does not bring them back. */
+const C10_START = [
+  {lid:'c10-1', title:'What are they really like? Character at C1', print:'', ch:[['C1 Speaking · People & relationships · Part 1','languagecert-c1/#unit=speaking-people-p1&part=1']]},
+  {lid:'c10-2', title:'Tense check & Speaking Part 1 mock', print:'Before the lesson: LC Practice Test 1 Listening audio (publisher site) ready to play',
+   ch:[['C1 Speaking · People & relationships · Part 1','languagecert-c1/#unit=speaking-people-p1&part=1']]},
+  {lid:'c10-3', title:'Block 1 · What is school for?', print:'',
+   ch:[['C1 Speaking · Education · Part 1','languagecert-c1/#unit=speaking-education-p1&part=1'],['C1 Speaking · Education · Part 3','languagecert-c1/#unit=speaking-education-p3&part=3'],
+       ['Adv. Grammar · 1. Conditionals (Learn)','advanced-grammar/#unit=u1-check&step=learn']]}];
+function tm10kStart(T){
+  if (T.c10Start) return false;
+  const P = T.plans.find(p=>p.id==='p-10'); if (!P) return false;
+  T.c10Start = 1;
+  const base = 'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/';
+  if (P.lessons.some(l=>(l.items||[]).some(i=>/^c1-10k\//.test(i.url||'')))) return true;
+  const first = P.lessons.findIndex(l=>(l.items||[]).some(i=>/^first-lessons\//.test(i.url||'')));
+  const add = C10_START.map(x=>({id:tmId('l'), title:x.title, items:[
+    {id:tmId('i'), k:'plan', t:'Lesson plan – full size on screen', url:`c1-10k/extra-material.html#${x.lid}/plan`},
+    {id:tmId('i'), k:'digital', t:`Extra material: ${x.title} (10K Yellow)`, url:`c1-10k/extra-material.html#${x.lid}`},
+    ...x.ch.map(([t, u])=>({id:tmId('i'), k:'digital', t, url: base + u})),
+    ...(x.print ? [{id:tmId('i'), k:'print', t:x.print}] : [])]}));
+  P.lessons.splice(first + 1, 0, ...add);
   return true;
 }
 
@@ -9174,7 +9204,7 @@ function hubAppUrl(href){
 function hubAppUrl0(href){
   try {
     const u = new URL(href, location.href);
-    if (u.hostname !== 'barbaralangszabo-collab.github.io' || (/^\/learning-hub/i.test(u.pathname) && !/\/(level-up-b2-plus|film-lessons|topic-checks)/i.test(u.pathname)) || u.searchParams.has('from')) return href;
+    if (u.hostname !== 'barbaralangszabo-collab.github.io' || (/^\/learning-hub/i.test(u.pathname) && !/\/(level-up-b2-plus|film-lessons|topic-checks|languagecert-c1|advanced-grammar)/i.test(u.pathname)) || u.searchParams.has('from')) return href;
     u.searchParams.set('from', 'hub'); return u.toString();
   } catch(e){ return href; }
 }
