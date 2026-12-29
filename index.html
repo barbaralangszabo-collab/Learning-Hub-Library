@@ -4156,7 +4156,8 @@ function colExtra(){
   if (!box){ box = document.createElement('div'); box.id = 'colExtra'; box.className = 'col-extra'; const lib = $('view-library'); lib.parentNode.insertBefore(box, lib); }
   box.hidden = false;
   box.innerHTML = `<b>📘 Extra material:</b>${EXTRA_BOOKS.map(b=>`<a class="btn btn-outline btn-sm" href="${esc(b.key)}/extra-material.html" target="_blank" rel="noopener">${esc(b.title)}</a>`).join('')}
-    <a class="btn btn-outline btn-sm" href="first-lessons/extra-material.html" target="_blank" rel="noopener">First lessons</a>`;
+    <a class="btn btn-outline btn-sm" href="first-lessons/extra-material.html" target="_blank" rel="noopener">First lessons</a>
+    <a class="btn btn-outline btn-sm" href="c1-10k/extra-material.html" target="_blank" rel="noopener">10K · LanguageCert C1</a>`;
 }
 function rerender(){ updateCounts(); go(view); }
 
@@ -6906,6 +6907,7 @@ async function tmLoad(){
   if (tmSplit8(TM)) tmSave();   /* older saves had one plan for both 8K groups */
   if (tmFirstLessons(TM)) tmSave();   /* spring 2027: the getting-to-know lesson goes first in every group's plan (once) */
   if (tm10kStart(TM)) tmSave();   /* 10K Yellow: the first three LanguageCert C1 lessons after the getting-to-know lesson (once) */
+  if (tmAddLessons(TM)) tmSave();   /* later batches of 10K lessons (each batch once) */
   if (tm12kPlan(TM)) tmSave();   /* 12K: the Matura course (matura-12k) after the getting-to-know lesson; weekly test on Tuesday */
   if (tmTimetable27(TM)) tmSave();   /* lesson times, rooms, breaks and project weeks 2026/27 (once) */
   if (tmPlanLinks(TM)) tmSave();
@@ -6995,6 +6997,35 @@ function tm12kPlan(T){
       ...x.ch.map(([t, u])=>({id:tmId('i'), k:'digital', t, url:u})),
       ...(x.print ? [{id:tmId('i'), k:'print', t:x.print}] : [])]});
     at++;
+  });
+  return ch;
+}
+
+/* Later batches of 10K Yellow lessons (c1-10k extra material). Each batch is added once (T.batches[id]) after the last c1-10k lesson
+   in the plan, or after the getting-to-know lesson; a lesson already in the plan is not added again; deleting one later does not bring it back. */
+const TM_BATCHES = [
+  {id:'c10-w2', plan:'p-10', key:'c1-10k', lessons:[
+    {lid:'c10-4', title:'Block 1 · If I ran this school… Conditionals', ch:[['Adv. Grammar · 1. Conditionals (Learn)','advanced-grammar/#unit=u1-check&step=learn'],['Adv. Grammar · 1. Conditionals (Practise)','advanced-grammar/#unit=u1-check&step=practise'],['C1 Speaking · Education · Part 4','languagecert-c1/#unit=speaking-education-p4']]},
+    {lid:'c10-5', title:'Block 1 · Juggling it all: daily life and time', ch:[['C1 Speaking · Daily life · Part 1','languagecert-c1/#unit=speaking-daily-p1'],['Adv. Grammar · 1. Conditionals (Use it)','advanced-grammar/#unit=u1-check&step=use']]},
+    {lid:'c10-6', title:'Block 1 · Writing Part 1: a formal letter', print:'Lined paper for the handwritten letter (1 sheet per student)', ch:[]},
+    {lid:'c10-7', title:'Block 1 · Speaking Part 2 role plays & weekly check', print:'Print before the lesson: role-play cards (1 set per pair)', ch:[['C1 Speaking · Education · Part 2','languagecert-c1/#unit=speaking-education-p2'],['C1 Speaking · Daily life · Part 2','languagecert-c1/#unit=speaking-daily-p2'],['Adv. Grammar · 1. Conditionals (Unit test)','advanced-grammar/#unit=u1-check&step=check']]}]}];
+function tmAddLessons(T){
+  T.batches = T.batches || {}; let ch = false;
+  const base = 'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/';
+  TM_BATCHES.forEach(B=>{
+    if (T.batches[B.id]) return;
+    const P = T.plans.find(p=>p.id===B.plan); if (!P) return;
+    T.batches[B.id] = 1; ch = true;
+    const urlOf = l => (l.items||[]).map(i=>i.url||'');
+    const has = lid => P.lessons.some(l=>urlOf(l).includes(`${B.key}/extra-material.html#${lid}`));
+    let at = -1; P.lessons.forEach((l, k)=>{ if (urlOf(l).some(u=>u.startsWith(B.key + '/'))) at = k; });
+    if (at < 0) at = P.lessons.findIndex(l=>urlOf(l).some(u=>/^first-lessons\//.test(u)));
+    const add = B.lessons.filter(x=>!has(x.lid)).map(x=>({id:tmId('l'), title:x.title, items:[
+      {id:tmId('i'), k:'plan', t:'Lesson plan – full size on screen', url:`${B.key}/extra-material.html#${x.lid}/plan`},
+      {id:tmId('i'), k:'digital', t:`Extra material: ${x.title}`, url:`${B.key}/extra-material.html#${x.lid}`},
+      ...(x.ch||[]).map(([t, u])=>({id:tmId('i'), k:'digital', t, url: base + u})),
+      ...(x.print ? [{id:tmId('i'), k:'print', t:x.print}] : [])]}));
+    P.lessons.splice(at + 1, 0, ...add);
   });
   return ch;
 }
@@ -7465,7 +7496,7 @@ function tmDayPrint(d, tries = 0){
       ${own.map(it=>`<span class="tm-badge">✋ ${esc(it.t || 'print item')}${it.cp ? ' ×' + esc(it.cp) : ''}</span>`).join(' ')}
       ${test ? '<br><small>📝 Weekly test today – print the named sheets with <b>🖨 Print sheets</b> on the lesson card.</small>' : ''}</li>`);
   });
-  const titleOf = k => (EXTRA_BOOKS.find(b=>b.key===k) || {}).title || (k==='first-lessons' ? 'First lessons' : k);
+  const titleOf = k => (EXTRA_BOOKS.find(b=>b.key===k) || {}).title || (k==='first-lessons' ? 'First lessons' : (window.EXTRA && EXTRA[k] && EXTRA[k].book) || k);
   const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'mDayPrint';
   ov.innerHTML = `<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mDayPrintT">
     <div class="modal-head"><h3 id="mDayPrintT">🖨 Print for ${esc(tmFmt(d))}</h3><button class="btn-icon" type="button" data-dp="x" aria-label="Close">✕</button></div>
