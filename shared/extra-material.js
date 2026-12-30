@@ -61,11 +61,13 @@ function render(){
   ${l.reading ? `<section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">📖 Reading Part ${l.reading.part}: ${esc(l.reading.title)} <button class="btn" type="button" data-game="reading">📽 Project the reading</button></h3><p class="topic" style="margin:0 0 8px"><b>${esc(l.reading.ins)}</b></p><div class="rdtx">${readingText(l.reading)}</div>${readingItems(l.reading, false)}<details style="margin-top:10px"><summary><b>🗝 Key</b></summary>${readingKey(l.reading)}</details></section>` : ''}
   <section><h3>Words in this lesson (${l.words.length})</h3>${keyList(l).length ? `<p class="topic" style="margin:0 0 10px">★ = the ${keyWords(l).length} key words – the class games (flash cards, Quiz Show, Hot seat, Mystery Word) use only these. The full list is in the Extra Practice app.</p>` : ''}<ul class="words">${l.words.map(w => `<li>${keyList(l).includes(w.e) ? '★ ' : ''}<b>${esc(w.e)}</b> – <i>${esc(w.h)}</i></li>`).join('')}</ul></section>`;
 }
-/* own exam-format reading: {part:2|4, title, ins, text:[paragraphs; [1] marks a gap], items:[sentences A–H | questions], key:[letters | answers]} */
-const readingText = r => r.text.map(p => `<p>${esc(p).replace(/\[(\d)\]/g, '<b class="rdgap">$1 ____</b>')}</p>`).join('');
+/* own exam-format reading: {part:2|3|4, title, ins, text:[paragraphs; [1] marks a gap · part 3: the four texts A–D], items:[sentences A–H | questions], key:[letters | answers]}
+   part 3 also has heads:{0:'In which text does the writer …', 3:'Which text says the following?'} – the line above question 1, 4 … */
+const readingText = r => r.text.map((p, i) => `<p>${r.part === 3 ? `<b class="rdlet">${'ABCD'[i]}</b>` : ''}${esc(p).replace(/\[(\d)\]/g, '<b class="rdgap">$1 ____</b>')}</p>`).join('');
 const readingItems = (r, lines) => r.part === 2 ? `<ol type="A" class="rdit">${r.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`
+  : r.part === 3 ? r.items.map((x, i) => `${(r.heads||{})[i] ? `${i ? '</ol>' : ''}<p class="rdhd"><b>${esc(r.heads[i])}</b></p><ol class="rdit" start="${i + 1}">` : i ? '' : '<ol class="rdit">'}<li>${esc(x)} <span class="rdbox"></span></li>`).join('') + '</ol>'
   : `<ol class="rdit">${r.items.map(x => `<li>${esc(x)}${lines ? '<div class="rdln"></div>' : ''}</li>`).join('')}</ol>`;
-const readingKey = r => `<p>${r.key.map((k, i) => `<b>${i + 1}</b> ${esc(k)}`).join(r.part === 2 ? ' &nbsp;·&nbsp; ' : '<br>')}</p>${r.why ? `<p class="topic">${esc(r.why)}</p>` : ''}`;
+const readingKey = r => `<p>${r.key.map((k, i) => `<b>${i + 1}</b> ${esc(k)}`).join(r.part === 4 ? '<br>' : ' &nbsp;·&nbsp; ')}</p>${r.why ? `<p class="topic">${esc(r.why)}</p>` : ''}`;
 function renderGrammar(){
   const g = cur, n = nStud();
   $('main').innerHTML = `<section><div class="lt"><h2>${ML} ${g.mod.n} grammar</h2><span class="pages">${esc(g.title)}</span></div></section>
@@ -99,11 +101,11 @@ function drawGame(){
   if (G && G.kind === 'plan'){ drawPlan(); return; }
   const g = G, w = g.words[g.i % g.words.length], B = $('pBody'), X = $('pExtra');
   X.innerHTML = '';
-  if (g.kind === 'task'){ B.innerHTML = `<div class="mid" style="text-align:left;white-space:pre-line;max-width:1100px;margin:0 auto;line-height:1.5">${esc(cur.task || '')}</div>`; return; }
+  if (g.kind === 'task'){ B.innerHTML = `<div class="mid" style="text-align:left;white-space:pre-line;max-width:1100px;margin:0 auto;line-height:1.5">${esc(cur.task || '')}</div>`; fitProj(B, 20); return; }
   if (g.kind === 'reading'){ const r = cur.reading; if (!r) return;
     X.innerHTML = `<button class="btn o" type="button" id="rdKey">${g.key ? 'Hide the key' : '🗝 Show the key'}</button>`;
     B.innerHTML = `<div class="rdproj"><div class="rdtx">${readingText(r)}</div><div>${g.key ? `<div class="rdkey">${readingKey(r)}</div>` : ''}${readingItems(r, false)}</div></div>`;
-    $('rdKey').onclick = () => { g.key = !g.key; drawGame(); }; return; }
+    fitProj(B, 16); $('rdKey').onclick = () => { g.key = !g.key; drawGame(); }; return; }
   if (g.kind === 'flash'){
     X.textContent = `${g.i % g.words.length + 1} / ${g.words.length}`;
     B.innerHTML = `<div class="big">${esc(headword(w))}</div><div id="back" style="visibility:${g.show?'visible':'hidden'}"><p class="mid hu">${esc(w.h)}</p><p class="mid sent">${esc(w.x)}</p></div>
@@ -179,6 +181,10 @@ function drawGame(){
     if (c){ $('sv').onclick = () => $('sol').style.visibility = 'visible'; $('nx').onclick = () => { g.i++; drawGame(); }; }
   }
 }
+/* long tasks and texts: make the letters smaller until everything fits on the projector (not below min px – then it scrolls from the top) */
+function fitProj(B, min){ const el = B.firstElementChild; if (!el) return; let f = parseFloat(getComputedStyle(el).fontSize);
+  while (f > min && B.scrollHeight > B.clientHeight + 1){ f -= 1; el.style.fontSize = f + 'px'; } B.scrollTop = 0; }
+addEventListener('resize', () => { if (G && (G.kind === 'task' || G.kind === 'reading')) drawGame(); });
 function endTurn(){ clearInterval(G.t); G.running = false; G.left = 60; team.turn = team.turn === 'A' ? 'B' : 'A'; G.i++; drawGame(); }
 /* ▶ each plan step opens its own projector material, so you go down the list as the lesson follows */
 const STEP_GAMES = [[/Project the task|Writing Task \d/i,'task'],[/Project the reading/i,'reading'],[/Grammar Quiz Show/i,'gquiz'],[/Flash cards/i,'flash'],[/(?<!Grammar )Quiz Show/i,'quiz'],[/Hot seat/i,'explain'],[/Collocation Sort/i,'sort'],[/Mystery Word/i,'mystery'],[/bingo/i,'caller']];
@@ -299,7 +305,7 @@ function printHTML(kind, l, n){ let html = '';
     for (let s = 1; s <= g; s++) html += `<div class="pg"><div class="set">Speaking cards · ${l.code} · set ${s} of ${g}</div><div class="cut q">${l.questions.map(q => `<div>${esc(q)}<small>${l.code} ${esc(l.title)}</small></div>`).join('')}</div></div>`;
   } else if (kind === 'read'){
     const r = l.reading; if (!r) return '';
-    const sheet = key => `<div class="pg rdpg"><h2>Reading Part ${r.part}${key ? ' – KEY' : ''}</h2><div class="sub">${esc(P.book)} · ${esc(l.title)}</div>${key ? '' : '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>'}
+    const sheet = key => `<div class="pg rdpg${key && r.part === 3 ? ' rdsm' : ''}"><h2>Reading Part ${r.part}${key ? ' – KEY' : ''}</h2><div class="sub">${esc(P.book)} · ${esc(l.title)}</div>${key ? '' : '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>'}
       <h4>${esc(r.ins)}</h4>${key ? readingKey(r) : ''}<h3>${esc(r.title)}</h3>${readingText(r)}${readingItems(r, !key)}</div>`;
     html = Array(n).fill(sheet(false)).join('') + sheet(true);
   } else if (kind === 'roles'){

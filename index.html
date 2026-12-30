@@ -7029,7 +7029,18 @@ const TM_BATCHES = [
     {lid:'c10-20', title:'Block 2 · It can\'t have been me! Modals 2', ch:[['Adv. Grammar · 3. Modals (Learn)','advanced-grammar/#unit=u3-check&step=learn'],['Adv. Grammar · 3. Modals (Practise)','advanced-grammar/#unit=u3-check&step=practise']]},
     {lid:'c10-21', title:'Block 2 · Are they worth it? Pay and Reading Part 2', ch:[]},
     {lid:'c10-22', title:'Block 2 · You should have said something! Stress at work', ch:[['Adv. Grammar · 3. Modals (Unit test)','advanced-grammar/#unit=u3-check&step=check'],['Adv. Grammar · 3. Modals (Use it)','advanced-grammar/#unit=u3-check&step=use'],['C1 Speaking · Work & careers · Part 3','languagecert-c1/#unit=speaking-work-p3']]},
-    {lid:'c10-23', title:'Block 2 · Weekly test + A job for life? Speaking Part 4', ch:[['C1 Speaking · Work & careers · Part 4','languagecert-c1/#unit=speaking-work-p4']]}]}];
+    {lid:'c10-23', title:'Block 2 · Weekly test + A job for life? Speaking Part 4', ch:[['C1 Speaking · Work & careers · Part 4','languagecert-c1/#unit=speaking-work-p4']]}]},
+  /* Block 2, weeks 3–4 (15–26 Feb): contracts, a report, modals in a text, Writing Part 2, Reading Part 3, Speaking Part 4, monthly test on Fri 26 Feb
+     (noTest = the Monday of a week without a weekly test, set together with the batch) */
+  {id:'c10-b2w34', plan:'p-10', key:'c1-10k', group:'g-10', noTest:['2027-02-22'], lessons:[
+    {lid:'c10-24', title:'Block 2 · Read before you sign: contracts and modals', print:'Print before the lesson: role-play cards (1 set per pair)', ch:[['Adv. Grammar · 3. Modals (Practise)','advanced-grammar/#unit=u3-check&step=practise']]},
+    {lid:'c10-25', title:'Block 2 · What do the figures say? Writing a report', ch:[['C1 Writing · Part 1 (My teacher\'s task)','languagecert-c1/#unit=writing-work-p1&task=own']]},
+    {lid:'c10-26', title:'Block 2 · Should I have said yes? Modals in a text', ch:[['Adv. Grammar · 3. Modals (Practise)','advanced-grammar/#unit=u3-check&step=practise']]},
+    {lid:'c10-27', title:'Block 2 · Weekly test + Writing Part 2: an essay on paid holiday', ch:[['C1 Writing · Part 2 (My teacher\'s task)','languagecert-c1/#unit=writing-work-p2&task=own']]},
+    {lid:'c10-28', title:'Block 2 · Everyone starts somewhere: Reading Part 3', ch:[]},
+    {lid:'c10-29', title:'Block 2 · The office of the future: Speaking Part 4', ch:[['C1 Speaking · Work & careers · Part 4','languagecert-c1/#unit=speaking-work-p4']]},
+    {lid:'c10-30', title:'Block 2 · Writing clinic & revision for the monthly test', print:'Corrected essays (hub → compositions)', ch:[['Adv. Grammar · 3. Modals (Practise)','advanced-grammar/#unit=u3-check&step=practise'],['Adv. Grammar · 3. Modals (Unit test)','advanced-grammar/#unit=u3-check&step=check']]},
+    {lid:'c10-31', title:'Block 2 · Monthly test', print:'Monthly test papers with names (📝 Monthly test on this lesson → 🖨 Print papers)', ch:[]}]}];
 /* 10K Yellow tests, set once (T.c10Tests): Friday is the test day; no weekly test in the first week (4 Jan – the first one is
    Fri 15 Jan) and in the week of the monthly test (Fri 29 Jan). The 15 January lesson had an interim check in the grammar app:
    its lesson becomes the weekly-test lesson and the app's Unit test moves to the lesson before as revision. */
@@ -7056,6 +7067,7 @@ function tmAddLessons(T){
     if (T.batches[B.id]) return;
     const P = T.plans.find(p=>p.id===B.plan); if (!P) return;
     T.batches[B.id] = 1; ch = true;
+    if (B.noTest && B.group){ T.st = T.st || {}; const st = T.st[B.group] = T.st[B.group] || {skip:[], les:{}}; st.noTest = [...new Set([...(st.noTest || []), ...B.noTest])]; }
     const urlOf = l => (l.items||[]).map(i=>i.url||'');
     const has = lid => P.lessons.some(l=>urlOf(l).includes(`${B.key}/extra-material.html#${lid}`));
     let at = -1; P.lessons.forEach((l, k)=>{ if (urlOf(l).some(u=>u.startsWith(B.key + '/'))) at = k; });
