@@ -1,6 +1,8 @@
 /* Learning Hub – MONTHLY paper tests (marked by the teacher) + the weekly/monthly test link in the lesson planner. Teacher only.
    Monthly test: a draft from the lessons taught since the last monthly test (planner, same cut-off as the weekly test):
      key-word transformations + word formation + writing task  ← hub_mbank (hub-monthly-tests.sql, teacher-only table)
+     10K Yellow (LanguageCert C1) in exam format: Reading Part 4 (text + 8 questions, part 'read') + key-word transformations
+     + a full Writing task out of 16 – hub-c1-10k-monthly.sql
      gap-fill (first letter given), Hungarian → English, error correction ← unused hub_qbank questions (new sentences)
    Every part has a mark scheme with all accepted answers. You edit the draft, print one named paper per student
    (versions A/B: same items, different order within each part), type in the points; the database works out the % and the
@@ -16,13 +18,20 @@
   const M = {mbank:{}, mbankErr:{}, mbankLoading:{}, extra:{}, view:null, cid:null, testId:null, form:null, draft:null, meta:null, rows:[], kreta:false, dirty:false};
 
   const PARTS = {
+    read: {title:'Reading Part 4', n:0, pts:8, instr:'Read the text and answer the questions. Use a maximum of five words for each answer.'},
     kwt:  {title:'Key word transformations', n:5, pts:2, instr:'Complete the second sentence so that it means the same as the first. Use the word in CAPITALS – do not change it. Use two to five words, including the word given.'},
     gap:  {title:'Gap-fill', n:8, pts:1, instr:'Complete the sentences with a word or phrase from our lessons. The first letter is given.'},
     wf:   {title:'Word formation', n:6, pts:1, instr:'Complete the sentences with the correct form of the word in CAPITALS.'},
     hu:   {title:'Hungarian → English', n:6, pts:1, instr:'Write the English word or phrase for the Hungarian in brackets. It must fit the sentence.'},
     err:  {title:'Error correction', n:6, pts:1, instr:'There is one grammar mistake in each sentence. Underline it and write the correct form on the line.'},
     task: {title:'Writing', n:1, pts:10, instr:'Write your text on the lines. Underline the words from the list that you use.'}};
-  const ORDER = ['kwt','gap','wf','hu','err','task'];
+  const ORDER = ['read','kwt','gap','wf','hu','err','task'];
+  /* groups whose monthly test follows their exam: default number of items, own titles / instructions, lines for the writing task */
+  const EXAM = {'c1-10k':{n:{read:1, kwt:5, gap:0, wf:0, hu:0, err:0, task:1},
+    task:{title:'Writing', instr:'Write your answer on the lines. Write in clear paragraphs and count your words at the end.', lines:30},
+    hint:'45 minutes, marked by you, Kréta weight 300%. The hub makes a draft in the LanguageCert format from the lessons since the last monthly test – Reading Part 4 (8 points), key-word transformations (10 points) and a full writing task (16 points, the four exam criteria) with a mark scheme. The scope appears on the class page a week before.'}};
+  const partOf = (type, book) => ({...PARTS[type], ...((EXAM[book]||{})[type] || {}), n: EXAM[book] ? EXAM[book].n[type] : PARTS[type].n});
+  const partsFor = book => ORDER.filter(k=>k!=='read' || EXAM[book]);
   const DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
   const BOOK = cid => PT() && PT().BOOK[cid];
@@ -105,13 +114,16 @@
     err: i => { const w = wrongOf(i), a = i.prompt.replace(CUE, '___');
       const txt = a.replace('___', /^___/.test(a) ? w.charAt(0).toUpperCase() + w.slice(1) : w);
       return {src:i.id, lesson:i.lesson, a:txt, k:w, acc:[i.answer], pts:1, note:`mistake: ${w}`}; },
+    read:r => ({src:r.id, lesson:r.lesson, a:r.prompt, b:r.second, acc:r.accept.slice(), pts:+r.points || 8, note:r.note || ''}),
     task:(r, words) => ({src:r.id, lesson:r.lesson, a:r.prompt, words, acc:[], pts:+r.points || 10, note:r.note || ''})
   };
   /* what is still free for a part (not in an earlier test of the class, not elsewhere in this draft) */
   function candidates(type, cid, covers, draft){
     const book = BOOK(cid), inDraft = new Set((draft ? draft.parts : []).flatMap(p=>p.items.map(i=>i.src)).filter(Boolean));
     const used = new Set(PT().testsOf(cid).filter(t=>t.id!==M.testId).flatMap(t=>t.qids||[]));
-    if (type==='kwt' || type==='wf' || type==='task') return (M.mbank[book]||[]).filter(r=>r.part===type && covers.includes(r.lesson) && !inDraft.has(r.id));
+    if (type==='kwt' || type==='wf' || type==='task' || type==='read'){
+      const usedM = new Set(monthlyOf(cid).filter(t=>t.id!==M.testId).flatMap(t=>(t.draft && t.draft.parts || []).flatMap(p=>p.items.map(i=>i.src))));   /* not again what an earlier monthly test had */
+      return (M.mbank[book]||[]).filter(r=>r.part===type && covers.includes(r.lesson) && !inDraft.has(r.id) && !usedM.has(r.id)); }
     const wmap = new Map(); wordsOf(book, covers).forEach(w=>{ if (w.h){ [w.a, w.e].forEach(x=>{ if (x && !wmap.has(norm(x))) wmap.set(norm(x), w.h); }); } });
     const free = (S().bank[book]||[]).filter(i=>covers.includes(i.lesson) && !used.has(i.id) && !inDraft.has(i.id) && /___/.test(i.prompt) && (i.prompt.match(/___/g)||[]).length===1);
     if (type==='err') return free.filter(i=>i.skill==='grammar' && wrongOf(i));
@@ -120,6 +132,7 @@
   }
   function make(type, row, cid, covers){
     if (type==='hu') return ITEM.hu(row, row._hu);
+    if (type==='task' && EXAM[BOOK(cid)]) return {...ITEM.task(row, []), lines:EXAM[BOOK(cid)].task.lines};
     if (type==='task'){ const mine = covers.filter(l=>parseInt(l, 10)===+row.module);   /* words of the task's own module */
       const ws = PT().shuffle(wordsOf(BOOK(cid), mine.length ? mine : covers).map(w=>clean(w.e)).filter(w=>w && w.length < 28));
       return ITEM.task(row, [...new Set(ws)].slice(0, 8)); }
@@ -128,13 +141,15 @@
   function buildDraft(cid, covers, counts){
     const d = {v:1, book:BOOK(cid), parts:[]};
     /* parts that come from the bank of new sentences first, so each question is used only once */
-    ['kwt','wf','task','err','hu','gap'].forEach(type=>{
+    ['read','kwt','wf','task','err','hu','gap'].forEach(type=>{
       const n = +counts[type] || 0; if (!n) return;
       let pool = candidates(type, cid, covers, d);
-      if (type==='task'){ const top = Math.max(...pool.map(r=>r.module), 0); pool = pool.filter(r=>r.module===top); }   /* the latest module's task */
+      if (EXAM[d.book] && (type==='task' || type==='read')) pool = pool.sort((a, b)=>a.id.localeCompare(b.id, 'en', {numeric:true})).slice(0, n);   /* the first unused one; ↻ gives another */
+      else if (type==='task'){ const top = Math.max(...pool.map(r=>r.module), 0); pool = pool.filter(r=>r.module===top); }   /* the latest module's task */
       if (type==='gap') { const core = pool.filter(i=>i.pool!=='b1'); pool = spread(core, n).concat(spread(pool.filter(i=>i.pool==='b1'), n)).slice(0, n); }
       else pool = spread(pool, n);
-      d.parts.push({type, title:PARTS[type].title, instr:PARTS[type].instr, items:pool.map(r=>make(type, r, cid, covers))});
+      const pt = partOf(type, d.book);
+      d.parts.push({type, title:pt.title, instr:pt.instr, items:pool.map(r=>make(type, r, cid, covers))});
     });
     d.parts.sort((a, b)=>ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
     d.parts = d.parts.filter(p=>p.items.length);
@@ -168,26 +183,26 @@
     const date = addDays(today(), 7);
     const covers = PT().plannerCovers(cid, date, book, 'monthly');
     M.form = {date, title:`Monthly test ${monthlyOf(cid).length + 1}`, covers, fromPlanner:covers.length > 0,
-              counts:Object.fromEntries(ORDER.map(k=>[k, PARTS[k].n]))};
+              counts:Object.fromEntries(partsFor(book).map(k=>[k, partOf(k, book).n]))};
     renderNew();
   }
   function chipsHTML(cid, covers, attr){
     const book = BOOK(cid), lessons = [...new Set((S().bank[book]||[]).map(i=>i.lesson))].sort(PT().lessonSort);
     const mtested = PT().testedLessons(cid, M.testId, 'monthly'), mods = new Map();
-    lessons.forEach(l=>{ const m = parseInt(l, 10); if (!mods.has(m)) mods.set(m, []); mods.get(m).push(l); });
-    return [...mods.entries()].map(([m, ls])=>`<div class="pt-mod"><b>Module ${m}</b> ${ls.map(l=>{ const on = covers.includes(l), was = mtested.get(l);
+    lessons.forEach(l=>{ const m = PT().modOf(l, book); if (!mods.has(m)) mods.set(m, []); mods.get(m).push(l); });
+    return [...mods.entries()].map(([m, ls])=>`<div class="pt-mod"><b>${PT().MOD_LABEL[book] || 'Module'} ${m}</b> ${ls.map(l=>{ const on = covers.includes(l), was = mtested.get(l);
       return `<label class="pt-les ${on?'on':''} ${was?'was':''}" title="${esc(lessonTitle(book, l))}${was ? ' – in the monthly test of ' + esc(fmtDate(was)) : ''}"><input type="checkbox" ${attr}="${esc(l)}" ${on?'checked':''}> ${esc(l)}${was ? ' <small>✓</small>' : ''}</label>`; }).join('')}</div>`).join('');
   }
   function renderNew(){
     const f = M.form, cid = M.cid, book = BOOK(cid);
-    const warn = M.mbankErr[book] ? `<p class="warn" style="margin:0 0 8px">Key-word transformations, word formation and writing tasks need <b>hub-monthly-tests.sql</b> – run it once in Supabase, then reload. (${esc(M.mbankErr[book])})</p>` : '';
+    const warn = M.mbankErr[book] ? `<p class="warn" style="margin:0 0 8px">Key-word transformations, word formation and writing tasks need <b>${EXAM[book] ? 'hub-c1-10k-monthly.sql' : 'hub-monthly-tests.sql'}</b> – run it once in Supabase, then reload. (${esc(M.mbankErr[book])})</p>` : '';
     show('New monthly test', `<div class="pt"><p class="pr-sub">${esc(clsOf(cid).title)} · ${esc(PT().BOOK_TITLE[book])} · marked by you · Kréta weight 300%</p>${warn}
       <div class="pt-row"><label>Date <input type="date" id="mmDate" value="${esc(f.date)}"></label>
         <label class="pt-grow">Title <input id="mmTitle" value="${esc(f.title)}"></label></div>
       <p class="hint" style="margin:8px 0 4px">Lessons since the last monthly test that are <b>closed in your planner</b> (the lessons of the day before the test are left out).${f.fromPlanner ? ' <b>Ticked from your planner.</b>' : ' Nothing closed in the planner yet – tick the lessons by hand.'} ✓ = in an earlier monthly test.</p>
       ${chipsHTML(cid, f.covers, 'data-mm-les')}
       <p class="hint" style="margin:10px 0 4px">How many items per part (0 = leave the part out):</p>
-      <div class="mt-counts">${ORDER.map(k=>`<label>${esc(PARTS[k].title)} <small>${PARTS[k].pts} p${k==='task' ? '' : ' each'}</small><input type="number" min="0" max="${k==='task'?1:15}" data-mm-n="${k}" value="${f.counts[k]}"></label>`).join('')}</div>
+      <div class="mt-counts">${partsFor(book).map(k=>`<label>${esc(PARTS[k].title)} <small>${k==='task' && EXAM[book] ? 16 : PARTS[k].pts} p${k==='task' || k==='read' ? '' : ' each'}</small><input type="number" min="0" max="${k==='task' || k==='read' ? 1 : 15}" data-mm-n="${k}" value="${f.counts[k]}"></label>`).join('')}</div>
       <div class="pt-row" style="margin-top:12px"><button type="button" class="btn btn-primary" data-mm="build" ${f.covers.length?'':'disabled'}>Make the draft</button>
         <button type="button" class="btn btn-outline" data-mm="close">Cancel</button></div></div>`);
   }
@@ -202,10 +217,12 @@
     await ready(BOOK(t.class_id));
     renderEdit();
   }
+  const qLines = it => String(it.b || '').split('\n').map(x=>x.trim()).filter(Boolean);   /* read: one question per line */
   function fillGapHTML(it, type){
     const ans = `<u>${esc((it.acc||[])[0] || '?')}</u>`;
     if (type==='kwt') return `${esc(it.a)} <b class="mt-kw">${esc(it.k)}</b> → ${esc(it.b).replace('___', ans)}`;
     if (type==='err') return esc(it.a);
+    if (type==='read') return `<ol>${qLines(it).map((x, i)=>`<li>${esc(x)} <u>${esc((it.acc||[])[i] || '?')}</u></li>`).join('')}</ol>`;
     return esc(it.a).replace('___', ans) + (type==='wf' ? ` <b class="mt-kw">${esc(it.k)}</b>` : type==='hu' ? ` <i>(${esc(it.k)})</i>` : '');
   }
   function itemEditHTML(p, pi, it, ii){
@@ -216,11 +233,12 @@
       : t==='gap' ? `<div class="mt-two">${f('a', 'Sentence with ___')}${f('k', 'first letter')}</div>`
       : t==='hu' ? `<div class="mt-two">${f('a', 'Sentence with ___')}${f('k', 'Hungarian')}</div>`
       : t==='err' ? f('a', 'Sentence with one mistake')
+      : t==='read' ? [['a','The text (first line = title)',12],['b','Questions – one per line',8],['accl','Answers – one per line, accepted answers separated by /',8]].map(([k, ph, rows])=>`<label class="hint">${ph}<textarea class="mt-in" rows="${rows}" data-me="${k}" data-p="${pi}" data-i="${ii}">${esc(k==='accl' ? (it.acc||[]).join('\n') : it[k])}</textarea></label>`).join('')
       : `<textarea class="mt-in" rows="3" data-me="a" data-p="${pi}" data-i="${ii}">${esc(it.a)}</textarea>${f('words', 'words, separated by commas', (it.words||[]).join(', '))}`;
     return `<li class="mt-it"><div class="mt-q">${fields}
-        ${t==='task' ? '' : `<label class="mt-acc">✔ Accept <input class="mt-in" data-me="acc" data-p="${pi}" data-i="${ii}" value="${esc(accText(it.acc))}" placeholder="answer / another answer"></label>`}
+        ${t==='task' || t==='read' ? '' : `<label class="mt-acc">✔ Accept <input class="mt-in" data-me="acc" data-p="${pi}" data-i="${ii}" value="${esc(accText(it.acc))}" placeholder="answer / another answer"></label>`}
         <label class="mt-acc">Mark-scheme note <input class="mt-in" data-me="note" data-p="${pi}" data-i="${ii}" value="${esc(it.note||'')}"></label>
-        ${t==='task' ? '' : `<small class="mt-prev">${fillGapHTML(it, t)}</small>`}</div>
+        ${t==='task' || t==='read' ? '' : `<small class="mt-prev">${fillGapHTML(it, t)}</small>`}</div>
       <div class="mt-side"><label class="mt-pts"><input type="number" min="0.5" step="0.5" data-me="pts" data-p="${pi}" data-i="${ii}" value="${esc(it.pts)}"> p</label>
         <small class="pr-dim">${esc(it.lesson||'')}</small>
         <span><button type="button" class="btn-icon" data-mm="swap" data-p="${pi}" data-i="${ii}" title="Another item for this part" aria-label="Swap item">↻</button>
@@ -228,7 +246,7 @@
   }
   function renderEdit(){
     const d = M.draft, m = M.meta, cid = M.cid, book = BOOK(cid), max = sumPts(d);
-    const missing = ORDER.filter(k=>!d.parts.some(p=>p.type===k));
+    const missing = partsFor(book).filter(k=>!d.parts.some(p=>p.type===k));
     show('Monthly test – draft', `<div class="pt pr mt-ed">
       <p class="pr-sub">${esc(clsOf(cid).title)} · ${esc(PT().BOOK_TITLE[book])} · lessons ${esc(m.covers.join(', ') || '–')} · Kréta weight 300%</p>
       <div class="pt-row"><label>Date <input type="date" id="mmEDate" value="${esc(m.date)}"></label>
@@ -265,9 +283,11 @@
     syncHead();
     const d = M.draft, m = M.meta, max = sumPts(d);
     if (!d.parts.length || !max){ toast('The test is empty'); return; }
-    const bad = d.parts.flatMap(p=>p.items.map((it, i)=>({p, it, i}))).find(x=>x.p.type!=='task' && (!String(x.it.a||'').trim() || !(x.it.acc||[]).length || (x.p.type!=='err' && !/___/.test(x.p.type==='kwt' ? x.it.b : x.it.a))));
+    const rd = d.parts.filter(p=>p.type==='read').flatMap(p=>p.items).find(it=>!String(it.a||'').trim() || !qLines(it).length || qLines(it).length!==(it.acc||[]).length);
+    if (rd){ toast(`Reading: ${qLines(rd).length} questions but ${(rd.acc||[]).length} answers – one line each`); return; }
+    const bad = d.parts.flatMap(p=>p.items.map((it, i)=>({p, it, i}))).find(x=>x.p.type!=='task' && x.p.type!=='read' && (!String(x.it.a||'').trim() || !(x.it.acc||[]).length || (x.p.type!=='err' && !/___/.test(x.p.type==='kwt' ? x.it.b : x.it.a))));
     if (bad){ toast(`${bad.p.title}, item ${bad.i+1}: ${!(bad.it.acc||[]).length ? 'add the accepted answer(s)' : 'the sentence needs a gap ___'}`); return; }
-    const qids = [...new Set(d.parts.flatMap(p=>p.items.map(i=>i.src)).filter(x=>x && !/-(k|w|t)\d+$/.test(x)))];
+    const qids = [...new Set(d.parts.flatMap(p=>p.items.map(i=>i.src)).filter(x=>x && !/-(k|w|t|r)\d+$/.test(x)))];
     const row = {title:(m.title||'').trim() || 'Monthly test', test_date:m.date, covers:m.covers.slice().sort(PT().lessonSort), draft:d, max_points:max, qids, weight:300,
                  status: status || (m.status==='ready' ? 'ready' : 'draft')};
     let saved;
@@ -304,6 +324,8 @@
   .ln.w { min-width: 70mm; }
   .kw { font-weight: bold; letter-spacing: .3mm; margin: .6mm 0; }
   .root { float: right; font-weight: bold; letter-spacing: .3mm; margin-left: 3mm; }
+  .rt { border: 0.3mm solid #000; padding: 2mm 3mm; margin: 1.5mm 0 3mm; text-align: justify; } .rt h3 { margin: 0 0 1mm; font-size: 11.5pt; } .rt p { margin: 0 0 1.5mm; }
+  .tk { white-space: pre-line; margin-bottom: 2mm; }
   .words { border: 0.3mm solid #000; padding: 1.5mm 3mm; margin: 1.5mm 0 2mm; }
   .rule { border-bottom: 0.2mm solid #777; height: 7mm; }
   .key u { text-decoration: none; border-bottom: 0.3mm solid #000; font-weight: bold; }
@@ -319,7 +341,9 @@
     if (type==='wf') return `<span class="root">${esc(it.k)}</span>${a.replace('___', '<span class="ln"></span>')}`;
     if (type==='hu') return a.replace('___', `<span class="ln"></span> <i>(${esc(it.k)})</i>`);
     if (type==='err') return `${a}<br><span class="nos">Correct form:</span> <span class="ln w"></span>`;
-    return `${a}<div class="words"><b>Words:</b> ${(it.words||[]).map(esc).join(' · ')}</div>${'<div class="rule"></div>'.repeat(10)}`;
+    if (type==='read'){ const ls = String(it.a||'').split('\n').map(x=>x.trim()).filter(Boolean);
+      return `<div class="rt"><h3>${esc(ls[0]||'')}</h3>${ls.slice(1).map(x=>`<p>${esc(x)}</p>`).join('')}</div><ol>${qLines(it).map(x=>`<li>${esc(x)}<br><span class="ln w" style="min-width:110mm"></span></li>`).join('')}</ol>`; }
+    return `<div class="tk">${a}</div>${(it.words||[]).length ? `<div class="words"><b>Words:</b> ${it.words.map(esc).join(' · ')}</div>` : ''}${'<div class="rule"></div>'.repeat(+it.lines || 10)}`;
   }
   function paperHTML(t, v, student){
     const d = t.draft, max = sumPts(d);
@@ -329,7 +353,7 @@
       <div class="box">Version<span class="v">${v}</span>Points: ____ / ${fmtPts(max)}<br>Grade: ____</div></div>
       ${d.parts.map((p, pi)=>{ const o = orderOf(t, pi, p.items.length, v);
         return `<h2><span>${pi+1}. ${esc(p.title)}</span><small>____ / ${fmtPts(partPts(p))} p</small></h2><p class="ins">${esc(p.instr)}</p>
-          ${p.type==='task' ? o.map(k=>itemPaperHTML(p.type, p.items[k])).join('') : `<ol>${o.map(k=>`<li>${itemPaperHTML(p.type, p.items[k])}</li>`).join('')}</ol>`}`; }).join('')}
+          ${p.type==='task' || p.type==='read' ? o.map(k=>itemPaperHTML(p.type, p.items[k])).join('') : `<ol>${o.map(k=>`<li>${itemPaperHTML(p.type, p.items[k])}</li>`).join('')}</ol>`}`; }).join('')}
     </section>`;
   }
   function printPapers(id, sids, w){
@@ -355,8 +379,8 @@
       ${d.parts.map((p, pi)=>{ const pa = posIn(pi, p.items.length, 'A'), pb = posIn(pi, p.items.length, 'B');
         return `<h2><span>${pi+1}. ${esc(p.title)}</span><small>${fmtPts(partPts(p))} p</small></h2>
         <ol class="key">${p.items.map((it, k)=>`<li value="${pa[k]}"><span class="nos">A${pa[k]} · B${pb[k]} · ${fmtPts(+it.pts)} p</span><br>
-          ${p.type==='task' ? `${esc(it.a)}<br><b>Words:</b> ${(it.words||[]).map(esc).join(' · ')}` : fillGapHTML(it, p.type)}
-          ${p.type==='task' ? '' : `<span class="acc">✔ ${esc(accText(it.acc))}</span>`}${it.note ? `<span class="nt">${esc(it.note)}</span>` : ''}</li>`).join('')}</ol>`; }).join('')}
+          ${p.type==='task' ? `<span class="tk" style="display:block">${esc(it.a)}</span>${(it.words||[]).length ? `<b>Words:</b> ${it.words.map(esc).join(' · ')}` : ''}` : fillGapHTML(it, p.type)}
+          ${p.type==='task' || p.type==='read' ? '' : `<span class="acc">✔ ${esc(accText(it.acc))}</span>`}${it.note ? `<span class="nt">${esc(it.note)}</span>` : ''}</li>`).join('')}</ol>`; }).join('')}
       </body></html>`;
     PT().openPrint(html);
   }
@@ -465,11 +489,12 @@
         <button type="button" class="btn-icon del" data-mm="del" data-id="${esc(t.id)}" aria-label="Delete this test" title="Delete">${typeof icon==='function' ? icon('trash') : '✕'}</button></div>`; };
     return `<section class="coursebook ct pt"><div class="cb-head"><h3>📅 Monthly tests – ${esc(c.title)}</h3>
         <button type="button" class="btn btn-sm" data-mm="new" data-c="${esc(c.id)}">${typeof icon==='function' ? icon('plus') : '+'}New monthly test</button></div>
-      <p class="hint" style="margin:0 0 10px">30–45 minutes, marked by you, Kréta weight 300%. The hub makes a draft from the lessons since the last monthly test – key-word transformations, gap-fill, word formation, Hungarian → English, error correction and a short writing task, each with a mark scheme. The scope appears on the class page a week before.</p>
+      <p class="hint" style="margin:0 0 10px">${EXAM[book] ? EXAM[book].hint : '30–45 minutes, marked by you, Kréta weight 300%. The hub makes a draft from the lessons since the last monthly test – key-word transformations, gap-fill, word formation, Hungarian → English, error correction and a short writing task, each with a mark scheme. The scope appears on the class page a week before.'}</p>
       ${rows.length ? `<div class="ct-list">${rows.map(row).join('')}</div>` : '<p class="band-empty">No monthly tests yet.</p>'}</section>`;
   }
 
   /* ---------- scope on the students' class page (from a week before) ---------- */
+  const codeOf = l => /^c\d+-/.test(l) ? '' : l;   /* c10-4 means nothing to the students – the title is enough */
   function scopeFor(cid){
     const keep = () => { try { const cp = (data.classPages||[]).find(x=>x.class_id===cid); return cp && cp.payload ? cp.payload.exams || [] : []; } catch(e){ return []; } };
     const book = BOOK(cid); if (!book) return [];
@@ -480,7 +505,7 @@
       Promise.all([loadExtra(book), PT().loadBank(book)]).then(()=>syncPage(cid)); return keep(); }
     return tests.map(t=>{ const cov = (t.covers||[]).slice().sort(PT().lessonSort);
       const gram = [...new Set((S().bank[book]||[]).filter(i=>i.skill==='grammar' && cov.includes(i.lesson)).map(i=>String(i.topic||'').replace(/\s*\(.*\)\s*$/, '').trim()).filter(Boolean))];
-      return {t:t.title, d:t.test_date, from:addDays(t.test_date, -7), lessons:cov.map(l=>({c:l, t:lessonTitle(book, l)})), grammar:gram,
+      return {t:t.title, d:t.test_date, from:addDays(t.test_date, -7), lessons:cov.map(l=>({c:codeOf(l), t:lessonTitle(book, l)})), grammar:gram,
               parts:(t.draft && t.draft.parts || []).map(p=>p.title), pts:+t.max_points || null}; });
   }
   /* the coming weekly test on the students' class page: date + lessons (saved test, or the lessons closed so far) */
@@ -497,7 +522,7 @@
     if (!saved && !S().bank[book]){ PT().loadBank(book).then(()=>syncPage(cid)); return keep(); }
     const cov = (saved ? (saved.covers||[]) : PT().plannerCovers(cid, d, book)).slice().sort(PT().lessonSort);
     if (!(window.EXTRA && window.EXTRA[book] && window.EXTRA[book].modules.length)){ loadExtra(book).then(()=>syncPage(cid)); return keep(); }
-    return {d, final:!!saved, lessons:cov.map(l=>({c:l, t:lessonTitle(book, l)}))};
+    return {d, final:!!saved, lessons:cov.map(l=>({c:codeOf(l), t:lessonTitle(book, l)}))};
   }
   function weeklyHTML(d){
     const w = d.weekly; if (!w || !w.d || w.d < today()) return '';
@@ -608,8 +633,8 @@
     else if (a==='idel'){ syncHead(); M.draft.parts[+b.dataset.p].items.splice(+b.dataset.i, 1); M.dirty = true; renderEdit(); }
     else if (a==='pdel'){ syncHead(); const p = M.draft.parts[+b.dataset.p]; if (confirm(`Remove the part “${p.title}”?`)){ M.draft.parts.splice(+b.dataset.p, 1); M.dirty = true; renderEdit(); } }
     else if (a==='pup'){ syncHead(); const i = +b.dataset.p, P = M.draft.parts; [P[i-1], P[i]] = [P[i], P[i-1]]; M.dirty = true; renderEdit(); }
-    else if (a==='padd'){ syncHead(); const k = b.dataset.k, items = PT().shuffle(candidates(k, M.cid, M.meta.covers, M.draft)).slice(0, PARTS[k].n).map(r=>make(k, r, M.cid, M.meta.covers));
-      M.draft.parts.push({type:k, title:PARTS[k].title, instr:PARTS[k].instr, items}); M.draft.parts.sort((x, y)=>ORDER.indexOf(x.type) - ORDER.indexOf(y.type)); M.dirty = true; renderEdit();
+    else if (a==='padd'){ syncHead(); const k = b.dataset.k, pt = partOf(k, BOOK(M.cid)), items = PT().shuffle(candidates(k, M.cid, M.meta.covers, M.draft)).slice(0, pt.n || PARTS[k].n || 1).map(r=>make(k, r, M.cid, M.meta.covers));
+      M.draft.parts.push({type:k, title:pt.title, instr:pt.instr, items}); M.draft.parts.sort((x, y)=>ORDER.indexOf(x.type) - ORDER.indexOf(y.type)); M.dirty = true; renderEdit();
       if (!items.length) toast('No items for this part in these lessons – add them by hand (+ Empty item)'); }
     else if (a==='makeup'){ const w = window.open('', '_blank'); printPapers(M.testId, [b.dataset.s], w); }
     else if (a==='makeup-all'){ const done = new Set(M.rows.map(r=>r.student_id)); const w = window.open('', '_blank');
@@ -620,7 +645,7 @@
   document.addEventListener('input', e=>{
     const t = e.target; if (!t.dataset || !M.draft) return;
     if (t.dataset.me){ const it = M.draft.parts[+t.dataset.p].items[+t.dataset.i], k = t.dataset.me;
-      if (k==='acc') it.acc = accParse(t.value); else if (k==='words') it.words = t.value.split(',').map(x=>x.trim()).filter(Boolean);
+      if (k==='acc') it.acc = accParse(t.value); else if (k==='accl') it.acc = t.value.split('\n').map(x=>x.trim()).filter(Boolean); else if (k==='words') it.words = t.value.split(',').map(x=>x.trim()).filter(Boolean);
       else if (k==='pts') it.pts = +t.value || 0; else it[k] = t.value;
       M.dirty = true; upd(+t.dataset.p);
       const pv = t.closest('.mt-it') && t.closest('.mt-it').querySelector('.mt-prev'); if (pv) pv.innerHTML = fillGapHTML(it, M.draft.parts[+t.dataset.p].type); }

@@ -7,7 +7,8 @@
   const IWB = {'pioneer-b1plus':'https://hu.elt-eu.com/iwb/Pioneer-B1plus-IWB-HTML-2023-12/MainMenu.html',
                'pioneer-preint':'https://hu.elt-eu.com/iwb/Pioneer-Pre-Intermediate-IWB-HTML-2023-12/MainMenu.html'};
   const GAMES = [[/Grammar Quiz Show/i,'gquiz','✏️ Grammar Quiz Show'],[/Flash cards/i,'flash','🃏 Flash cards'],[/(?<!Grammar )Quiz Show/i,'quiz','🏆 Quiz Show'],
-    [/Hot seat/i,'explain','🔥 Hot seat'],[/Collocation Sort/i,'sort','🧩 Collocation Sort'],[/Mystery Word/i,'mystery','🔍 Mystery Word'],[/bingo/i,'caller','🎱 Bingo caller']];
+    [/Hot seat/i,'explain','🔥 Hot seat'],[/Collocation Sort/i,'sort','🧩 Collocation Sort'],[/Mystery Word/i,'mystery','🔍 Mystery Word'],[/bingo/i,'caller','🎱 Bingo caller'],
+    [/Project the task/i,'task','✍️ Writing task'],[/Project the reading/i,'reading','📖 Reading']];
   const REMIND = [[/speaking cards/i,'🗣️ speaking cards'],[/worksheet/i,'📝 worksheet'],[/exit ticket|About me/i,'🎟️ exit tickets'],[/bingo cards/i,'🎱 bingo cards'],[/laptop|Extra Practice app/i,'💻 laptops: Extra Practice app']];
   let ch = null; try { ch = new BroadcastChannel('lh-lesson'); } catch(e){}
   let LM = null, shown = false;
@@ -152,13 +153,13 @@
   function closeInline(){ const b = $$('lmGame'); if (b) b.remove(); }
   window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.lh === 'close-game') closeInline(); });
   /* 🖨 the lesson's printables, from the lesson flow: one print job each (or all), copies for the group */
-  const PR_KINDS = {ws:'📄 Worksheet + key', gws:'✏️ Grammar worksheet + key', speak:'💬 Speaking cards', exit:'🎟️ Exit tickets', bingo:'🎱 Bingo cards', cards:'✂️ Explain-it cards'};
+  const PR_KINDS = {ws:'📄 Worksheet + key', gws:'✏️ Grammar worksheet + key', speak:'💬 Speaking cards', exit:'🎟️ Exit tickets', bingo:'🎱 Bingo cards', cards:'✂️ Explain-it cards', read:'📖 Reading handout + key'};
   function printBox(){
     const d = LM.d; if (!LM.key || !d || !plan().length) return '';
     let n = 0; try { n = tmCount(LM.g) || 0; } catch(e){}
     let need = []; try { need = typeof dpKindsOf === 'function' ? dpKindsOf(plan()) : []; } catch(e){}
     const many = (d.l.words || []).length >= 16;
-    const all = ['ws', ...(d.mod && d.mod.grammar ? ['gws'] : []), 'speak', 'exit', ...(many ? ['bingo', 'cards'] : [])];
+    const all = ['ws', ...(d.mod && d.mod.grammar ? ['gws'] : []), 'speak', 'exit', ...(many ? ['bingo', 'cards'] : []), ...(d.l.reading ? ['read'] : [])];
     const order = [...need.filter(k => all.includes(k)), ...all.filter(k => !need.includes(k))];
     const url = list => `${LM.key}/extra-material.html#print/${encodeURIComponent(LM.lid + ':' + list.join(',') + (n ? '@' + n : ''))}`;
     const a = (k, cls = '') => `<a class="chip ${cls}" href="${url([k])}" target="_blank" rel="noopener">${PR_KINDS[k] || k}${need.includes(k) ? ' ★' : ''}</a>`;

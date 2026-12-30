@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C1 Exam Trainer – Speaking (LanguageCert format)</title>
+<title>C1 Exam Trainer – Speaking &amp; Writing (LanguageCert format)</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Comfortaa:wght@600;700&display=swap');
 :root{
@@ -62,22 +62,42 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 .stars button{border:0;background:none;font-size:1.25rem;color:#D5DEDB;padding:0 1px}
 .stars button.on{color:#F2B84B}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin:4px 0}
-.done{color:var(--mint-2);font-weight:800}
+.done{color:var(--mint-2);font-weight:800}.pill.on .done{color:#fff}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2F3B38;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 .interlocutor{background:#FFF9EE;border:1px dashed #E8C98A;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.92rem}
 .overview table{width:100%;border-collapse:collapse;font-size:.9rem}
 .overview td,.overview th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 .overview th{color:var(--mint-2)}
+/* writing coach */
+.skill{font-size:1rem;padding:10px 20px}
+.wtask{font-size:1.05rem;margin:12px 0 8px}
+.winput{background:#FFF9EE;border:1px dashed #E8C98A;border-radius:12px;padding:10px 14px;margin:10px 0}
+.winput p{margin:4px 0}
+textarea.wtxt{width:100%;min-height:340px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;font-size:1.02rem;line-height:1.65;resize:vertical;background:#fff;color:var(--text)}
+textarea.wown{min-height:90px;margin-top:10px}
+textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.wcount{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px}
+.wcount b{font-family:Comfortaa,sans-serif;font-size:1.7rem}
+.wbar{position:relative;height:12px;background:#EEF3F1;border-radius:99px;overflow:hidden;margin-top:6px}
+.wbar i{position:absolute;inset:0 auto 0 0;background:var(--mint);transition:width .2s}
+.wbar.far i{background:#D9E3E0}.wbar.under i{background:#F2B84B}.wbar.over i{background:var(--coral)}
+.wbar u{position:absolute;top:0;bottom:0;border-left:2px solid var(--mint-2);border-right:2px solid var(--mint-2)}
+.whint{list-style:none;margin:12px 0 0;padding:0;font-size:.9rem}
+.whint li{padding:5px 0;border-top:1px solid var(--line)}
+.whint .ok{color:var(--mint-2);font-weight:700}.whint .warn{color:#9A5B12;font-weight:700}
+.wt h4{margin:12px 0 4px;font-size:.88rem;color:var(--mint-2)}.wt ul,.wt ol{margin:0;padding-left:20px;font-size:.88rem}.wt li{margin:3px 0}
+#wOverview details{border-top:1px solid var(--line);padding:10px 0}#wOverview summary{cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div><h1>C1 Exam Trainer · Speaking</h1><p>LanguageCert C1 format · Parts 1–4 · Piece of Cake</p></div>
+  <div><h1>C1 Exam Trainer</h1><p>LanguageCert C1 format · Speaking Parts 1–4 · Writing Parts 1–2 · Piece of Cake</p></div>
   <button class="hbtn" id="bigBtn" title="Bigger text for the projector">⛶ Projector</button>
 </div></header>
 <main><div class="wrap">
 
+  <div class="row" id="skills" role="group" aria-label="Skill"></div>
   <div class="lbl">Topic</div>
   <div class="row" id="topics"></div>
   <div class="lbl">Exam part</div>
@@ -96,6 +116,8 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
         </div>
       </div>
       <div class="card lang" id="lang"></div>
+      <div class="card hidden" id="wType"></div>
+      <div class="card hidden" id="wCheck"></div>
       <div class="card" id="peer">
         <b>Examiner for a day</b>
         <p class="meta" style="margin:4px 0 10px">Your partner rates you after the task (1–4 stars).</p>
@@ -118,9 +140,11 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
       <tr><td>4</td><td>30 seconds to prepare, then talk about a topic for about 2 minutes. Then answer follow-up questions.</td><td>Structure your talk (first of all… as for… to sum up…). Longer, more developed answers than in Part 1.</td></tr>
     </table>
   </section>
+  <section class="card overview hidden" id="wOverview"></section>
 </div></main>
 <div class="toast" id="toast"></div>
 
+<script src="writing.js"></script>
 <script>
 /* ============ CONTENT (all original, written for Piece of Cake) ============ */
 const TOPICS = [
@@ -263,7 +287,7 @@ const CRIT = ['Task fulfilment & coherence','Grammar: range & accuracy','Vocabul
 const POWER = ['used to / would (past habits)','a conditional (If I had… I would…)','I wish… / If only…','a past modal (must have, might have, should have)','a cleft sentence (What I like most is…)','inversion (Not only… / Never have I…)','the passive','The fact that… / It is said that…'];
 
 /* ============ STATE ============ */
-const S = {topic:'people', part:1, idx:{}, phase:'idle'};
+const S = {skill:'speaking', topic:'people', part:1, wpart:1, idx:{}, phase:'idle'};
 function key(){return S.topic+'-'+S.part;}
 function list(){return ({1:P1,2:P2,3:P3,4:P4})[S.part][S.topic];}
 function cur(){const l=list();const i=(S.idx[key()]||0)%l.length;return l[i];}
@@ -283,8 +307,10 @@ function markDone(){
 
 /* ============ RENDER ============ */
 function renderPills(){
-  const d=doneMap();
+  const d=doneMap(),W=S.skill==='writing';
+  $('skills').innerHTML=[['speaking','🎤 Speaking'],['writing','✍️ Writing']].map(([k,l])=>`<button class="pill skill ${S.skill===k?'on':''}" data-skill="${k}" aria-pressed="${S.skill===k}">${l}</button>`).join('');
   $('topics').innerHTML=TOPICS.map(t=>`<button class="pill ${t.id===S.topic?'on':''}" data-t="${t.id}">${t.name}</button>`).join('');
+  if(W){const wd=wDone();$('parts').innerHTML=[[1,'Part 1 · Formal (150–200 words)'],[2,'Part 2 · Informal (250–300 words)']].map(([n,l])=>`<button class="pill ${n===S.wpart?'on':''}" data-wp="${n}">${l}${wd[S.topic+'-p'+n]?' <span class="done">✓</span>':''}</button>`).join('');return;}
   $('parts').innerHTML=PARTS.map(p=>`<button class="pill ${p.n===S.part?'on':''}" data-p="${p.n}">${p.name}${d[S.topic+'-'+p.n]?' <span class="done">✓</span>':''}</button>`).join('');
 }
 function nav(){
@@ -325,7 +351,80 @@ function renderPeer(){
   $('crit').innerHTML=CRIT.map((c,i)=>`<span>${c}</span><span class="stars" data-c="${i}">${[1,2,3,4].map(n=>`<button data-s="${n}">★</button>`).join('')}</span>`).join('');
   $('power').innerHTML=POWER.map((p,i)=>`<label class="chk"><input type="checkbox" data-pw="${i}"> ${esc(p)}</label>`).join('');
 }
-function render(){renderPills();renderTask();}
+function render(){
+  const W=S.skill==='writing';
+  ['lang','peer','overview'].forEach(id=>$(id).classList.toggle('hidden',W));['wType','wCheck','wOverview'].forEach(id=>$(id).classList.toggle('hidden',!W));
+  renderPills();if(W)renderWriting();else renderTask();
+}
+
+/* ============ WRITING COACH (tasks and cards: writing.js) ============ */
+const wGet=k=>{try{return JSON.parse(localStorage.getItem('c1wr:'+k)||'null')}catch(e){return null}};
+const wMem={};   /* if the browser keeps nothing, the text still survives switching tasks */
+function wSet(k,v){wMem[k]=v;try{localStorage.setItem('c1wr:'+k,JSON.stringify(v))}catch(e){}}
+function wDone(){return wGet('done')||wMem.done||{};}
+const wUnit=()=>S.topic+'-p'+S.wpart;
+const wList=()=>[...W_TASKS[S.topic][S.wpart],{own:true,t:'My teacher\'s task'}];
+const wIdx=()=>(S.idx['w-'+wUnit()]||0)%wList().length;
+const wKey=()=>{const i=wIdx();return wUnit()+'-'+(wList()[i].own?'own':i);};
+function wDraft(){const d=wGet(wKey())||wMem[wKey()]||{};return {txt:d.txt||'',ticks:d.ticks||[],own:d.own||'',type:d.type||(S.wpart===1?'letterF':'letterP')};}
+function wPut(o){wSet(wKey(),{...wDraft(),...o});}
+const wCrit=()=>{const [a,b]=W_LIMIT[S.wpart];return W_CHECK.map(([h,l])=>[h,l.map(x=>x==='__LEN__'?`My text has ${a}–${b} words`:x==='__REG__'?(S.wpart===1?'Formal style: no contractions, no slang':'The style fits the reader: friendly in a letter, not too casual in a composition'):x)]);};
+function wTypeHTML(k){const y=W_TYPES[k],li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  return `<div class="wt"><span class="tag t-${y.reg==='informal'?'informal':y.reg==='formal'?'formal':'neutral'}">${y.reg}</span><h4>Organisation</h4><ol>${li(y.org)}</ol><h4>Language</h4><ul>${li(y.lang)}</ul><h4>Phrases</h4><ul>${li(y.use)}</ul></div>`;}
+function renderWriting(){
+  const L=wList(),i=wIdx(),it=L[i],d=wDraft(),type=it.own?d.type:it.type,[min,max]=W_LIMIT[S.wpart];
+  let h=`<div class="partinfo">${S.wpart===1?`<b>Formal text, ${min}–${max} words.</b> You always respond to an input text. Put its ideas into your own words.`:`<b>Informal text, ${min}–${max} words:</b> a letter to someone you know, or a composition on a general subject.`} 16 marks: 4 for each criterion in the checklist.</div>
+    <div class="row" style="margin-top:12px">${L.map((x,k)=>`<button class="pill ${k===i?'on':''}" data-wt="${k}">${x.own?'✎ ':''}${esc(x.t)}</button>`).join('')}</div>`;
+  if(it.own) h+=`<label class="meta" for="wOwn" style="display:block;margin-top:14px">Write or paste the task from your book or your teacher:</label><textarea class="wtxt wown" id="wOwn">${esc(d.own)}</textarea>
+    <div class="row" style="margin-top:8px"><span class="meta">Text type:</span>${Object.keys(W_TYPES).filter(k=>W_TYPES[k].for.includes(S.wpart)).map(k=>`<button class="pill ${k===type?'on':''}" data-wy="${k}">${W_TYPES[k].n}</button>`).join('')}</div>`;
+  else h+=`<div class="q">${esc(it.t)} <span class="tag t-start" style="vertical-align:middle">${W_TYPES[type].n}</span></div>${it.input?`<div class="winput">${it.input.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}<p class="wtask">${esc(it.task)} <b>Write ${min}–${max} words.</b></p>
+    <details><summary><b>Content points to cover</b></summary><ul class="tight">${it.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
+  h+=`<label class="lbl" for="wTxt" style="display:block">Your text</label><textarea class="wtxt" id="wTxt" spellcheck="false" placeholder="Leave an empty line between paragraphs. Your text is saved on this device while you write.">${esc(d.txt)}</textarea>
+    <div class="wcount" aria-live="polite"><b id="wNum">0</b><span id="wMsg"></span></div><div class="wbar" id="wBar"><i></i><u style="left:${100*min/(max*1.5)}%;right:${100-100*max/(max*1.5)}%"></u></div>
+    <ul class="whint" id="wHint"></ul>
+    <div class="row" style="margin-top:16px"><button class="btn ghost" data-act="wcopy">📋 Copy my text</button><button class="btn ghost" data-act="wclear">Clear</button><button class="btn" data-act="wdone" style="margin-left:auto">✓ Finished</button></div>
+    <p class="meta">Handing it in: copy your text and paste it into your Letters &amp; essays folder in the Learning Hub. The app only counts and looks for patterns – your teacher marks the text.</p>`;
+  $('task').innerHTML=h;
+  $('wType').innerHTML=`<b>${W_TYPES[type].n}</b>${wTypeHTML(type)}`;
+  let n=0;$('wCheck').innerHTML=`<b>Revision checklist</b><p class="meta" style="margin:4px 0 6px">Read your text once for each group.</p>`+wCrit().map(([c,l])=>`<div class="lbl" style="margin:12px 0 4px">${c}</div>`+l.map(x=>{const k=n++;return `<label class="chk"><input type="checkbox" data-wk="${k}" ${d.ticks.includes(k)?'checked':''}> ${esc(x)}</label>`;}).join('')).join('')+`<p class="meta" id="wTicks"></p>`;
+  $('wOverview').innerHTML=`<b>All text types at a glance</b><p class="meta">Part 1: formal letter or email, article, report. Part 2: personal letter, story, description, discussion.</p>${Object.keys(W_TYPES).map(k=>`<details><summary>${W_TYPES[k].n} <span class="meta">· Part ${W_TYPES[k].for.join(', ')}</span></summary>${wTypeHTML(k)}</details>`).join('')}`;
+  setTimer(W_MIN[S.wpart]*60,'Writing (suggested time)');wPaint();
+}
+function wPaint(){
+  const a=wAnalyse($('wTxt').value,S.wpart),[min,max]=W_LIMIT[S.wpart],n=a.words;
+  $('wNum').textContent=n;
+  $('wMsg').textContent={none:`words – aim for ${min}–${max}`,far:n<min?`words – ${min-n} more to reach ${min}. A text of half the length or less loses a mark.`:`words – far too long. A text that is 50% over the limit loses a mark.`,under:`words – ${min-n} more to reach ${min}`,ok:'words – right length ✓',over:`words – ${n-max} over ${max}: cut something`}[a.state];
+  $('wBar').className='wbar '+a.state;$('wBar').firstElementChild.style.width=Math.min(100,100*n/(max*1.5))+'%';
+  const li=(c,t)=>`<li><span class="${c}">${c==='ok'?'✓':'•'}</span> ${t}</li>`,h=[];
+  if(n>=30){
+    h.push(li(a.paras>=3?'ok':'warn',`Paragraphs: ${a.paras}${a.paras<3?' – aim for at least three':''}`));
+    h.push(li(a.linkers.length>=4?'ok':'warn',`Linking words: ${a.linkers.length?esc(a.linkers.slice(0,8).join(', ')):'none found yet'}`));
+    h.push(li(a.structs.length>=3?'ok':'warn',`Complex structures found: ${a.structs.length?a.structs.join(', '):'none yet'}`));
+    if(S.wpart===1&&a.contr.length)h.push(li('warn',`Contractions in a formal text: ${esc(a.contr.slice(0,6).join(', '))} – write the full forms`));
+    if(a.slang.length)h.push(li('warn',`Too casual for the exam: ${esc(a.slang.join(', '))}`));
+    a.plain.slice(0,4).forEach(([w,c])=>h.push(li('warn',`“${w}” ×${c} – try: ${W_PLAIN[w]}`)));
+  }
+  $('wHint').innerHTML=h.join('');
+  $('wTicks').textContent=`${wDraft().ticks.length} / 12 ticked`;
+}
+function wFinish(){
+  const a=wAnalyse($('wTxt').value,S.wpart),t=wDraft().ticks.length,[min,max]=W_LIMIT[S.wpart],ok=a.state==='ok'&&t===12;
+  if(a.words<min*.5){toast('Write your text first');return;}
+  const u=wUnit(),title=TOPICS.find(x=>x.id===S.topic).name+' – Writing Part '+S.wpart;
+  if(window.LHP)LHP.save('writing-'+u,{title,score:t,total:12,done:ok});
+  if(ok){const d=wDone();d[u]=(d[u]||0)+1;wSet('done',d);renderPills();toast('Finished ✓ Now copy it and hand it in');}
+  else toast(a.state!=='ok'?`Not finished yet: ${a.words} words (${min}–${max} needed)`:`Not finished yet: ${12-t} points on the checklist left`);
+}
+async function wCopy(){
+  const t=$('wTxt').value;if(!t.trim()){toast('Nothing to copy yet');return;}
+  try{await navigator.clipboard.writeText(t);}catch(e){$('wTxt').select();document.execCommand('copy');}
+  toast('Copied – paste it into your folder in the hub');
+}
+document.addEventListener('input',e=>{
+  if(e.target.id==='wTxt'){wPut({txt:e.target.value});wPaint();}
+  else if(e.target.id==='wOwn')wPut({own:e.target.value});
+  else if(e.target.dataset&&e.target.dataset.wk!==undefined){const k=+e.target.dataset.wk,t=new Set(wDraft().ticks);e.target.checked?t.add(k):t.delete(k);wPut({ticks:[...t]});$('wTicks').textContent=`${t.size} / 12 ticked`;}
+});
 
 /* ============ TIMER ============ */
 let T={total:30,left:30,run:false,h:null,label:''};
@@ -347,7 +446,14 @@ function toggleT(){
 /* ============ EVENTS ============ */
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.t){S.topic=b.dataset.t;render();}
+  if(b.dataset.skill){S.skill=b.dataset.skill;render();}
+  else if(b.dataset.wp){S.wpart=+b.dataset.wp;render();}
+  else if(b.dataset.wt!==undefined){S.idx['w-'+wUnit()]=+b.dataset.wt;renderWriting();}
+  else if(b.dataset.wy){wPut({type:b.dataset.wy});renderWriting();}
+  else if(b.dataset.act==='wdone')wFinish();
+  else if(b.dataset.act==='wcopy')wCopy();
+  else if(b.dataset.act==='wclear'){if(!$('wTxt').value||confirm('Delete your text for this task?')){wPut({txt:'',ticks:[]});renderWriting();}}
+  else if(b.dataset.t){S.topic=b.dataset.t;render();}
   else if(b.dataset.p){S.part=+b.dataset.p;render();}
   else if(b.dataset.act){
     const a=b.dataset.act,k=key(),n=list().length;
@@ -366,11 +472,14 @@ $('tGo').onclick=toggleT;
 $('tReset').onclick=()=>setTimer(T.total,T.label);
 $('clearPeer').onclick=renderPeer;
 $('bigBtn').onclick=()=>document.body.classList.toggle('big');
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();toggleT();}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SUMMARY/.test(e.target.tagName)){e.preventDefault();toggleT();}});
 
 /* chapter links from the hub: #unit=education&part=2 */
 function fromHash(){
   /* #unit=education&part=2 or the hub's unit ids: #unit=speaking-education-p2 */
+  const w=location.hash.match(/unit=writing-([a-z]+)-p([12])/);   /* writing coach: #unit=writing-daily-p2, &task=own = the teacher's task */
+  if(w&&TOPICS.some(t=>t.id===w[1])){S.skill='writing';S.topic=w[1];S.wpart=+w[2];if(/task=own/.test(location.hash))S.idx['w-'+wUnit()]=wList().length-1;return;}
+  if(/unit=/.test(location.hash))S.skill='speaking';
   const u=location.hash.match(/unit=speaking-([a-z]+)-p([1-4])/),m=location.hash.match(/unit=([a-z]+)/),p=location.hash.match(/part=([1-4])/);
   if(u&&TOPICS.some(t=>t.id===u[1])){S.topic=u[1];S.part=+u[2];}
   else if(m&&TOPICS.some(t=>t.id===m[1]))S.topic=m[1];
@@ -380,6 +489,6 @@ fromHash();window.addEventListener('hashchange',()=>{fromHash();render();});
 renderPeer();render();
 </script>
 <script src="https://barbaralangszabo-collab.github.io/Learning-Hub-Library/shared/lh-progress.js"></script>
-<script>if(window.LHP)LHP.init({app:'c1-speaking',title:'C1 Exam Trainer – Speaking',units:12});</script>
+<script>if(window.LHP)LHP.init({app:'c1-speaking',title:'C1 Exam Trainer',units:18});</script>
 </body>
 </html>

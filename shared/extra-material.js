@@ -49,16 +49,23 @@ function render(){
     ['cards','✂️ Explain-it cards',`${groups} set${groups>1?'s':''} (1 per group of 4)`, groups * 2],
     ['speak','💬 Speaking cards',`${pairs} set${pairs>1?'s':''} (1 per pair)`, pairs],
     ['exit', l.exit ? '🎟️ About me cards' : '🎟️ Exit tickets',`${n} ${l.exit ? 'cards' : 'tickets'} (4 per page)`, Math.ceil(n / 4)],
-    ...(l.roles ? [['roles','🎭 Role-play cards',`${pairs} set${pairs>1?'s':''} (1 per pair: candidate + examiner)`, pairs]] : [])].filter(p => bingoPool(l).length >= 16 || !['bingo','cards'].includes(p[0]));
+    ...(l.roles ? [['roles','🎭 Role-play cards',`${pairs} set${pairs>1?'s':''} (1 per pair: candidate + examiner)`, pairs]] : []),
+    ...(l.reading ? [['read','📖 Reading handout + key',`${n} student copies + 1 key`, n + 1]] : [])].filter(p => bingoPool(l).length >= 16 || !['bingo','cards'].includes(p[0]));
   $('main').innerHTML = `
   <section><div class="lt"><h2>${l.kind==='review' ? '' : l.code + ' · '}${esc(l.title)}</h2><span class="pages">${FIRST ? esc(ppOf(l)) : l.kind==='review' ? 'End of Module ' + esc(l.code) : (l.kind==='practice' ? 'Practice · coursebook ' : 'Coursebook ') + ppOf(l)}</span></div><p class="topic">${esc(l.topic)}</p></section>
-  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📽 Show on the projector</button></h3><table class="plan">${l.plan.map((p, k) => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}${stepBtns(l, p, k, [...games.map(g => g[0]), ...(l.task ? ['task'] : [])])}</td></tr>`).join('')}</table></section>
+  <section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">45-minute lesson plan <button class="btn" type="button" id="pvOpen">📽 Show on the projector</button></h3><table class="plan">${l.plan.map((p, k) => `<tr><td>${p.t} min${p.o ? '<br><small>⏭ can skip</small>' : ''}</td><td>${esc(p.s)}${p.b ? `<br><small>📖 ${esc(p.b)}</small>` : ''}</td><td>${esc(p.d)}${stepBtns(l, p, k, [...games.map(g => g[0]), ...(l.task ? ['task'] : []), ...(l.reading ? ['reading'] : [])])}</td></tr>`).join('')}</table></section>
   <section><h3>🎬 Games to project</h3><div class="grid">${games.map(g => `<button type="button" class="tile" data-game="${g[0]}"><b>${g[1]}</b><span>${g[2]}</span></button>`).join('')}</div></section>
   <section><h3>🖨️ Print for ${n} student${n>1?'s':''}</h3><div class="grid">${prints.map(p => `<button type="button" class="tile" data-print="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span><br><span class="n">${p[3]} page${p[3]>1?'s':''}</span></button>`).join('')}</div></section>
   ${l.task ? `<section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">✍️ Writing task <button class="btn" type="button" data-game="task">📽 Project the task</button></h3><p class="topic" style="white-space:pre-line;margin:0">${esc(l.task)}</p></section>` : ''}
   ${l.roles ? `<section><h3>🎭 Role plays (print the cards above)</h3>${l.roles.map((r, k) => `<p class="topic" style="margin:0 0 10px"><b>${k + 1}. ${esc(r.t)}</b><br>Candidate: ${r.c.map(esc).join(' · ')}<br><i>Examiner: ${esc(r.x)}</i></p>`).join('')}</section>` : ''}
+  ${l.reading ? `<section><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">📖 Reading Part ${l.reading.part}: ${esc(l.reading.title)} <button class="btn" type="button" data-game="reading">📽 Project the reading</button></h3><p class="topic" style="margin:0 0 8px"><b>${esc(l.reading.ins)}</b></p><div class="rdtx">${readingText(l.reading)}</div>${readingItems(l.reading, false)}<details style="margin-top:10px"><summary><b>🗝 Key</b></summary>${readingKey(l.reading)}</details></section>` : ''}
   <section><h3>Words in this lesson (${l.words.length})</h3>${keyList(l).length ? `<p class="topic" style="margin:0 0 10px">★ = the ${keyWords(l).length} key words – the class games (flash cards, Quiz Show, Hot seat, Mystery Word) use only these. The full list is in the Extra Practice app.</p>` : ''}<ul class="words">${l.words.map(w => `<li>${keyList(l).includes(w.e) ? '★ ' : ''}<b>${esc(w.e)}</b> – <i>${esc(w.h)}</i></li>`).join('')}</ul></section>`;
 }
+/* own exam-format reading: {part:2|4, title, ins, text:[paragraphs; [1] marks a gap], items:[sentences A–H | questions], key:[letters | answers]} */
+const readingText = r => r.text.map(p => `<p>${esc(p).replace(/\[(\d)\]/g, '<b class="rdgap">$1 ____</b>')}</p>`).join('');
+const readingItems = (r, lines) => r.part === 2 ? `<ol type="A" class="rdit">${r.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`
+  : `<ol class="rdit">${r.items.map(x => `<li>${esc(x)}${lines ? '<div class="rdln"></div>' : ''}</li>`).join('')}</ol>`;
+const readingKey = r => `<p>${r.key.map((k, i) => `<b>${i + 1}</b> ${esc(k)}`).join(r.part === 2 ? ' &nbsp;·&nbsp; ' : '<br>')}</p>${r.why ? `<p class="topic">${esc(r.why)}</p>` : ''}`;
 function renderGrammar(){
   const g = cur, n = nStud();
   $('main').innerHTML = `<section><div class="lt"><h2>${ML} ${g.mod.n} grammar</h2><span class="pages">${esc(g.title)}</span></div></section>
@@ -85,7 +92,7 @@ function openGame(kind){
   const l = cur, words = shuffle(l.words ? (kind === 'caller' ? l.words : keyWords(l)) : l.items);
   G = {kind, i:0, words};
   if (kind === 'gquiz') G.words = shuffle(cur.items);
-  $('pTitle').textContent = {task:'Writing task', gquiz:'Grammar Quiz Show', flash:'Flash cards', quiz:'Quiz Show', explain:'Hot seat', mystery:'Mystery Word', sort:'Collocation Sort', caller:'Bingo caller'}[kind] + ' · ' + l.code + ' ' + l.title;
+  $('pTitle').textContent = {task:'Writing task', reading:'Reading', gquiz:'Grammar Quiz Show', flash:'Flash cards', quiz:'Quiz Show', explain:'Hot seat', mystery:'Mystery Word', sort:'Collocation Sort', caller:'Bingo caller'}[kind] + ' · ' + l.code + ' ' + l.title;
   $('proj').classList.add('on'); drawGame();
 }
 function drawGame(){
@@ -93,6 +100,10 @@ function drawGame(){
   const g = G, w = g.words[g.i % g.words.length], B = $('pBody'), X = $('pExtra');
   X.innerHTML = '';
   if (g.kind === 'task'){ B.innerHTML = `<div class="mid" style="text-align:left;white-space:pre-line;max-width:1100px;margin:0 auto;line-height:1.5">${esc(cur.task || '')}</div>`; return; }
+  if (g.kind === 'reading'){ const r = cur.reading; if (!r) return;
+    X.innerHTML = `<button class="btn o" type="button" id="rdKey">${g.key ? 'Hide the key' : '🗝 Show the key'}</button>`;
+    B.innerHTML = `<div class="rdproj"><div class="rdtx">${readingText(r)}</div><div>${g.key ? `<div class="rdkey">${readingKey(r)}</div>` : ''}${readingItems(r, false)}</div></div>`;
+    $('rdKey').onclick = () => { g.key = !g.key; drawGame(); }; return; }
   if (g.kind === 'flash'){
     X.textContent = `${g.i % g.words.length + 1} / ${g.words.length}`;
     B.innerHTML = `<div class="big">${esc(headword(w))}</div><div id="back" style="visibility:${g.show?'visible':'hidden'}"><p class="mid hu">${esc(w.h)}</p><p class="mid sent">${esc(w.x)}</p></div>
@@ -170,7 +181,7 @@ function drawGame(){
 }
 function endTurn(){ clearInterval(G.t); G.running = false; G.left = 60; team.turn = team.turn === 'A' ? 'B' : 'A'; G.i++; drawGame(); }
 /* ▶ each plan step opens its own projector material, so you go down the list as the lesson follows */
-const STEP_GAMES = [[/Project the task|Writing Task \d/i,'task'],[/Grammar Quiz Show/i,'gquiz'],[/Flash cards/i,'flash'],[/(?<!Grammar )Quiz Show/i,'quiz'],[/Hot seat/i,'explain'],[/Collocation Sort/i,'sort'],[/Mystery Word/i,'mystery'],[/bingo/i,'caller']];
+const STEP_GAMES = [[/Project the task|Writing Task \d/i,'task'],[/Project the reading/i,'reading'],[/Grammar Quiz Show/i,'gquiz'],[/Flash cards/i,'flash'],[/(?<!Grammar )Quiz Show/i,'quiz'],[/Hot seat/i,'explain'],[/Collocation Sort/i,'sort'],[/Mystery Word/i,'mystery'],[/bingo/i,'caller']];
 const STEP_IWB = XM.iwb || '';
 const gramOf = l => l.gram ? l : lessons.find(x => x.gram && x.mod && l.mod && x.mod.n === l.mod.n) || null;
 function stepGamesOf(l, p, have){
@@ -214,7 +225,7 @@ document.addEventListener('keydown', e => {
   if (G.kind === 'flash' && e.key === 'ArrowLeft'){ G.show = false; G.i = Math.max(0, G.i - 1); drawGame(); }
 });
 /* ---------- the lesson plan, full size on screen (📺) – steps, timer, games ---------- */
-const GAME_NAMES = {task:'✍️ Writing task', flash:'🃏 Flash cards', quiz:'🏆 Quiz Show', explain:'🔥 Hot seat', mystery:'🔍 Mystery Word', sort:'🧩 Collocation Sort', caller:'🎱 Bingo caller', gquiz:'✏️ Grammar Quiz Show'};
+const GAME_NAMES = {task:'✍️ Writing task', reading:'📖 Reading', flash:'🃏 Flash cards', quiz:'🏆 Quiz Show', explain:'🔥 Hot seat', mystery:'🔍 Mystery Word', sort:'🧩 Collocation Sort', caller:'🎱 Bingo caller', gquiz:'✏️ Grammar Quiz Show'};
 let PV = null;
 function openPlan(step){
   const l = cur; if (!l.plan) return;
@@ -229,7 +240,7 @@ function drawPlanTimer(){
   $('pExtra').textContent = `Step ${PV.i + 1} / ${cur.plan.length}`;
 }
 function drawPlan(){
-  const l = cur, games = [...document.querySelectorAll('main .tile[data-game]')].map(b => b.dataset.game);
+  const l = cur, games = [...new Set([...document.querySelectorAll('main .tile[data-game], main .btn[data-game]')].map(b => b.dataset.game))];
   let at = 0;
   $('pBody').innerHTML = `<div class="pv">${l.plan.map((p, k) => { const from = at; at += p.t;
       return `<div class="st ${k === PV.i ? 'now' : k < PV.i ? 'done' : ''}" data-st="${k}"><span class="mn">${p.t} min<br><small style="font-weight:600;color:var(--soft)">${from}–${at}′</small></span><b>${esc(p.s)}${p.o ? ' <small style="font-weight:700;color:#b45309">⏭ can skip</small>' : ''}${p.b ? `<br><small style="font-weight:600;color:var(--soft)">📖 ${esc(p.b)}</small>` : ''}</b><span>${esc(p.d)}</span>${k === PV.i ? stepBtns(l, p, k, games) : ''}</div>`; }).join('')}
@@ -286,6 +297,11 @@ function printHTML(kind, l, n){ let html = '';
   } else if (kind === 'speak'){
     const g = Math.ceil(n / 2);
     for (let s = 1; s <= g; s++) html += `<div class="pg"><div class="set">Speaking cards · ${l.code} · set ${s} of ${g}</div><div class="cut q">${l.questions.map(q => `<div>${esc(q)}<small>${l.code} ${esc(l.title)}</small></div>`).join('')}</div></div>`;
+  } else if (kind === 'read'){
+    const r = l.reading; if (!r) return '';
+    const sheet = key => `<div class="pg rdpg"><h2>Reading Part ${r.part}${key ? ' – KEY' : ''}</h2><div class="sub">${esc(P.book)} · ${esc(l.title)}</div>${key ? '' : '<div class="nm"><span>Name: ______________________</span><span>Class: ________</span><span>Date: __________</span></div>'}
+      <h4>${esc(r.ins)}</h4>${key ? readingKey(r) : ''}<h3>${esc(r.title)}</h3>${readingText(r)}${readingItems(r, !key)}</div>`;
+    html = Array(n).fill(sheet(false)).join('') + sheet(true);
   } else if (kind === 'roles'){
     const g = Math.ceil(n / 2), card = (r, k, who) => `<div><b>${who === 'c' ? '🧑‍🎓 Candidate' : '🧑‍🏫 Examiner'} · Role play ${k + 1}: ${esc(r.t)}</b><br>${who === 'c' ? '<ul style="margin:6px 0 0 18px;padding:0">' + r.c.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : esc(r.x)}<small>${l.code} ${esc(l.title)}</small></div>`;
     if (l.roles) for (let s = 1; s <= g; s++) html += `<div class="pg"><div class="set">Role-play cards · ${l.code} · set ${s} of ${g} · cut along the lines</div><div class="cut q roles">${l.roles.map((r, k) => card(r, k, 'c') + card(r, k, 'x')).join('')}</div></div>`;

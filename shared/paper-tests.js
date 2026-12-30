@@ -1,4 +1,4 @@
-/* Learning Hub – weekly paper tests for AKG classes (8K Red: Pioneer B1+, 8K Yellow: Pioneer Pre-Intermediate).
+/* Learning Hub – weekly paper tests for AKG classes (8K Red: Pioneer B1+, 8K Yellow: Pioneer Pre-Intermediate, 10K Yellow: LanguageCert C1, 12K: Matura).
    Teacher only. The question bank, the tests (versions A/B with their keys) and the results live in Supabase
    (hub_qbank, hub_paper_tests, hub_paper_results – hub-paper-tests.sql, row-level security: teacher only).
    Nothing with answers is stored in this public file: the keys are read from the database after sign-in.
@@ -7,13 +7,14 @@
    Step 1 (this file): new weekly test from the bank → check the draft → save → print test sheets / key.
    Step 2 (shared/paper-results.js): scan the answer sheets, results, corrected copies, Kréta list. */
 (function(){
-  const BOOK = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint', '12k':'matura-12k'};
-  const BOOK_TITLE = {'pioneer-b1plus':'Pioneer B1+', 'pioneer-preint':'Pioneer Pre-Intermediate', 'matura-12k':'12K Matura'};
+  const BOOK = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint', '10k-yellow':'c1-10k', '12k':'matura-12k'};
+  const BOOK_TITLE = {'pioneer-b1plus':'Pioneer B1+', 'pioneer-preint':'Pioneer Pre-Intermediate', 'matura-12k':'12K Matura', 'c1-10k':'10K LanguageCert C1'};
   /* 20 questions: 8K Red ≈ 9 vocabulary + 2 prepositions/phrasal verbs + 7 grammar + 2 review;
      8K Yellow ≈ 6 vocabulary + 4 harder B1 words + 2 prepositions + 6 grammar + 2 review.
      Missing parts (e.g. no grammar that week, nothing to review yet) are filled from the week's other questions. */
   const MIX = {'pioneer-b1plus': {vocab:9, b1:0, prep:2, grammar:7, review:2},
                'pioneer-preint': {vocab:6, b1:4, prep:2, grammar:6, review:2},
+               'c1-10k': {vocab:9, b1:0, prep:2, grammar:7, review:2},          /* 10K Yellow: Friday test, lesson tags c10-1, c10-2 … */
                'matura-12k': {vocab:10, b1:0, prep:2, grammar:6, review:2}};   /* 12K: the previous week's unit, test on Tuesday */
   const CAT_LABEL = {vocab:'vocabulary', b1:'B1 word', prep:'preposition', grammar:'grammar', review:'review'};
   const N = 20;
@@ -29,6 +30,10 @@
   const shuffle = (a, rnd=Math.random) => { a = a.slice(); for (let i=a.length-1; i>0; i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
   const newId = () => { const a = new Uint8Array(7); crypto.getRandomValues(a); return 'w' + Array.from(a, b=>'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join(''); };
   const lessonSort = (a, b) => String(a).localeCompare(String(b), 'en', {numeric:true});
+  const LTAG = /^\s*(\d+[a-d](?:-\d)?|c\d+-\d+)\b/;   /* lesson tags: 6a-2 · 4a · 2b · c10-4 */
+  /* the module of a lesson tag: from its number (6a-2 → 6) or, for tags like c10-4, from the bank */
+  const modOf = (l, book) => { const n = parseInt(l, 10); if (n) return n; const it = (S.bank[book]||[]).find(i=>i.lesson===l); return it ? it.module : 0; };
+  const MOD_LABEL = {'c1-10k':'Part', 'matura-12k':'Week'};
   const catOf = it => it.pool==='b1' ? 'b1' : it.skill;
 
   /* ---------- loading ---------- */
@@ -87,7 +92,7 @@
       rows.filter(r=>tmL(g.id, r.lesson.id).closed).forEach(r=>{
         const cand = [r.lesson.title || ''];
         (r.lesson.items||[]).forEach(i=>{ const m = /#([^#]+)$/.exec(i.url||''); if (m) cand.push(decodeURIComponent(m[1])); });
-        cand.forEach(s=>{ const m = /^\s*(\d+[a-d](?:-\d)?)\b/.exec(s); if (m && tags.has(m[1]) && !done.has(m[1])) out.add(m[1]); });
+        cand.forEach(s=>{ const m = LTAG.exec(s); if (m && tags.has(m[1]) && !done.has(m[1])) out.add(m[1]); });
       });
       return [...out];
     } catch(e){ return []; }
@@ -241,7 +246,7 @@
     if (!bank) return `<p class="hint">Loading the question bank…</p>`;
     if (!bank.length) return `<p class="warn" style="margin:0">The ${esc(BOOK_TITLE[book])} question bank is empty – run the bank SQL file in Supabase.</p>`;
     const tested = testedLessons(c.id), mods = new Map();
-    lessonsOfBank(book).forEach(l=>{ const m = parseInt(l, 10); if (!mods.has(m)) mods.set(m, []); mods.get(m).push(l); });
+    lessonsOfBank(book).forEach(l=>{ const m = modOf(l, book); if (!mods.has(m)) mods.set(m, []); mods.get(m).push(l); });
     const usedIds = new Set(testsOf(c.id).flatMap(t=>t.qids||[]));
     const chip = l => { const all = bank.filter(i=>i.lesson===l), free = all.filter(i=>!usedIds.has(i.id)).length, on = f.covers.includes(l), was = tested.get(l);
       return `<label class="pt-les ${on?'on':''} ${was?'was':''}" title="${was ? 'Tested on ' + esc(fmtDate(was)) + ' – its unused questions can come back as review' : free + ' unused questions'}">
@@ -250,7 +255,7 @@
       <div class="pt-row"><label>Date <input type="date" id="ptDate" value="${esc(f.date)}"></label>
         <label class="pt-grow">Title <input id="ptTitle" value="${esc(f.title)}" placeholder="${esc(defaultTitle(c.id))}"></label></div>
       <p class="hint" style="margin:6px 0">Tick the lessons <b>taught this week</b> (not the lesson the day before the test). Lessons tested before come back as review questions with new sentences.${f.fromPlanner ? ' <b>Ticked from your lesson planner.</b>' : ''}</p>
-      ${[...mods.entries()].map(([m, ls])=>`<div class="pt-mod"><b>Module ${m}</b> ${ls.map(chip).join('')}</div>`).join('')}
+      ${[...mods.entries()].map(([m, ls])=>`<div class="pt-mod"><b>${MOD_LABEL[book] || 'Module'} ${m}</b> ${ls.map(chip).join('')}</div>`).join('')}
       <div class="pt-row" style="margin-top:8px"><button type="button" class="btn btn-primary btn-sm" data-pt="build" ${f.covers.length?'':'disabled'}>${f.draft ? 'Make it again' : 'Make the test'}</button>
         <button type="button" class="btn btn-outline btn-sm" data-pt="cancel">Cancel</button></div>`;
     if (f.draft){
@@ -351,6 +356,6 @@
   document.head.appendChild(css);
 
   window.LHPaperTests = {sectionHTML, load, openPrint, clsOf, rerender, _state:S, BOOK, BOOK_TITLE, loadBank, plannerCovers, testedLessons,
-    testsOf, autoWeekly, printSheets, lessonSort, shuffle, catOf, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
+    testsOf, autoWeekly, printSheets, lessonSort, modOf, MOD_LABEL, shuffle, catOf, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
   window.paperTestsHTML = sectionHTML;
 })();

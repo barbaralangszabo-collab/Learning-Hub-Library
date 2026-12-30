@@ -2532,8 +2532,8 @@ const APP_LINKS = [
    category:'B2', subcategory:'sample tests', notes:'15-minute check for each topic area: vocabulary, gap-fill and a word formation text. New questions every time.'},
   {id:'gh-topic-checks-c1', title:'Topic Checks – C1', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/topic-checks/c1/',
    category:'C1', subcategory:'sample tests', notes:'15-minute check for each topic area: vocabulary, gap-fill and a word formation text. New questions every time.'},
-  {id:'gh-c1-speaking', title:'C1 Exam Trainer · Speaking (LanguageCert format)', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/languagecert-c1/',
-   category:'C1', subcategory:'speaking', notes:'LanguageCert C1 Speaking Parts 1–4 on People, Education and Daily life: interview questions, role plays, decision tasks and 2-minute talks with timers, useful language and a peer scoring card.'},
+  {id:'gh-c1-speaking', title:'C1 Exam Trainer · Speaking & Writing (LanguageCert format)', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/languagecert-c1/',
+   category:'C1', subcategory:'speaking', notes:'LanguageCert C1 on People, Education and Daily life. Speaking Parts 1–4: interview questions, role plays, decision tasks and 2-minute talks with timers and a peer scoring card. Writing coach Parts 1–2: exam tasks, text-type cards, word counter and revision checklist.'},
   {id:'gh-vb-advanced-part2', title:'Vocabulary Builder Suite – Advanced Part 2 (C1)', url:'https://barbaralangszabo-collab.github.io/Vocabulary-Builder-Suite-Advanced-Part2/',
    category:'C1', subcategory:'vocabulary', notes:'Arts, Travel, Environment & Society: 20 topics with key words in context, flashcards, matching, gap-fill, sentence builder and discussion questions.'},
   {id:'gh-advanced-grammar', title:'Advanced Grammar Practice (B2+/C1)', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/advanced-grammar/',
@@ -6908,6 +6908,7 @@ async function tmLoad(){
   if (tmFirstLessons(TM)) tmSave();   /* spring 2027: the getting-to-know lesson goes first in every group's plan (once) */
   if (tm10kStart(TM)) tmSave();   /* 10K Yellow: the first three LanguageCert C1 lessons after the getting-to-know lesson (once) */
   if (tmAddLessons(TM)) tmSave();   /* later batches of 10K lessons (each batch once) */
+  if (tm10kTests(TM)) tmSave();   /* 10K Yellow: weekly test on Friday from 15 January, monthly test on 29 January (once) */
   if (tm12kPlan(TM)) tmSave();   /* 12K: the Matura course (matura-12k) after the getting-to-know lesson; weekly test on Tuesday */
   if (tmTimetable27(TM)) tmSave();   /* lesson times, rooms, breaks and project weeks 2026/27 (once) */
   if (tmPlanLinks(TM)) tmSave();
@@ -7008,7 +7009,36 @@ const TM_BATCHES = [
     {lid:'c10-4', title:'Block 1 · If I ran this school… Conditionals', ch:[['Adv. Grammar · 1. Conditionals (Learn)','advanced-grammar/#unit=u1-check&step=learn'],['Adv. Grammar · 1. Conditionals (Practise)','advanced-grammar/#unit=u1-check&step=practise'],['C1 Speaking · Education · Part 4','languagecert-c1/#unit=speaking-education-p4']]},
     {lid:'c10-5', title:'Block 1 · Juggling it all: daily life and time', ch:[['C1 Speaking · Daily life · Part 1','languagecert-c1/#unit=speaking-daily-p1'],['Adv. Grammar · 1. Conditionals (Use it)','advanced-grammar/#unit=u1-check&step=use']]},
     {lid:'c10-6', title:'Block 1 · Writing Part 1: a formal letter', print:'Lined paper for the handwritten letter (1 sheet per student)', ch:[]},
-    {lid:'c10-7', title:'Block 1 · Speaking Part 2 role plays & weekly check', print:'Print before the lesson: role-play cards (1 set per pair)', ch:[['C1 Speaking · Education · Part 2','languagecert-c1/#unit=speaking-education-p2'],['C1 Speaking · Daily life · Part 2','languagecert-c1/#unit=speaking-daily-p2'],['Adv. Grammar · 1. Conditionals (Unit test)','advanced-grammar/#unit=u1-check&step=check']]}]}];
+    {lid:'c10-7', title:'Block 1 · Speaking Part 2 role plays & weekly check', print:'Print before the lesson: role-play cards (1 set per pair)', ch:[['C1 Speaking · Education · Part 2','languagecert-c1/#unit=speaking-education-p2'],['C1 Speaking · Daily life · Part 2','languagecert-c1/#unit=speaking-daily-p2'],['Adv. Grammar · 1. Conditionals (Unit test)','advanced-grammar/#unit=u1-check&step=check']]}]},
+  /* Block 1, weeks 3–4 (18–29 Jan) */
+  {id:'c10-w34', plan:'p-10', key:'c1-10k', lessons:[
+    {lid:'c10-8', title:'Block 1 · If only I had… Wishes and regrets', ch:[['Adv. Grammar · 2. Wishes (Learn)','advanced-grammar/#unit=u2-check&step=learn'],['Adv. Grammar · 2. Wishes (Practise)','advanced-grammar/#unit=u2-check&step=practise'],['C1 Speaking · Education · Part 3','languagecert-c1/#unit=speaking-education-p3']]},
+    {lid:'c10-9', title:'Block 1 · Finding the missing piece: Reading Part 2', ch:[]},
+    {lid:'c10-10', title:'Block 1 · It\'s high time… Living together', ch:[['Adv. Grammar · 2. Wishes (Learn)','advanced-grammar/#unit=u2-check&step=learn'],['Adv. Grammar · 2. Wishes (Use it)','advanced-grammar/#unit=u2-check&step=use'],['C1 Speaking · Daily life · Part 4','languagecert-c1/#unit=speaking-daily-p4']]},
+    {lid:'c10-11', title:'Block 1 · Weekly test + Writing Part 2: a letter to a friend', ch:[['C1 Writing · Part 2 (My teacher\'s task)','languagecert-c1/#unit=writing-daily-p2&task=own']]},
+    {lid:'c10-12', title:'Block 1 · Money matters: Reading Part 4', ch:[]},
+    {lid:'c10-13', title:'Block 1 · Speaking Parts 3–4: exam carousel', ch:[['C1 Speaking · Daily life · Part 3','languagecert-c1/#unit=speaking-daily-p3'],['C1 Speaking · Daily life · Part 4','languagecert-c1/#unit=speaking-daily-p4'],['C1 Speaking · People & relationships · Part 4','languagecert-c1/#unit=speaking-people-p4']]},
+    {lid:'c10-14', title:'Block 1 · Writing clinic & revision for the monthly test', print:'Corrected letters (hub → compositions)', ch:[['Adv. Grammar · 2. Wishes (Unit test)','advanced-grammar/#unit=u2-check&step=check'],['C1 Writing · Education · Part 1','languagecert-c1/#unit=writing-education-p1']]},
+    {lid:'c10-15', title:'Block 1 · Monthly test', print:'Monthly test papers with names (📝 Monthly test on this lesson → 🖨 Print papers)', ch:[]}]}];
+/* 10K Yellow tests, set once (T.c10Tests): Friday is the test day; no weekly test in the first week (4 Jan – the first one is
+   Fri 15 Jan) and in the week of the monthly test (Fri 29 Jan). The 15 January lesson had an interim check in the grammar app:
+   its lesson becomes the weekly-test lesson and the app's Unit test moves to the lesson before as revision. */
+function tm10kTests(T){
+  if (T.c10Tests) return false;
+  const P = T.plans.find(p=>p.id==='p-10'), g = T.groups.find(x=>x.id==='g-10'); if (!P || !g) return false;
+  T.c10Tests = 1; g.testDay = 5;
+  T.st = T.st || {}; const st = T.st[g.id] = T.st[g.id] || {skip:[], les:{}};
+  st.noTest = [...new Set([...(st.noTest || []), '2027-01-04', '2027-01-25'])];
+  const find = lid => P.lessons.find(l=>(l.items||[]).some(i=>i.url===`c1-10k/extra-material.html#${lid}`)), a = find('c10-6'), b = find('c10-7');
+  if (b){
+    b.title = String(b.title || '').replace('& weekly check', '& weekly test');
+    (b.items||[]).forEach(i=>{ i.t = String(i.t || '').replace('& weekly check', '& weekly test'); });
+    const k = b.items.findIndex(i=>/advanced-grammar\/#unit=u1-check&step=check$/.test(i.url||''));
+    if (k >= 0 && a){ const [it] = b.items.splice(k, 1); a.items.push(it); }
+  }
+  if (a && !a.items.some(i=>/unit=writing-/.test(i.url||''))) a.items.push({id:tmId('i'), k:'digital', t:'C1 Writing · Part 1 (My teacher\'s task)', url:'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/languagecert-c1/#unit=writing-education-p1&task=own'});
+  return true;
+}
 function tmAddLessons(T){
   T.batches = T.batches || {}; let ch = false;
   const base = 'https://barbaralangszabo-collab.github.io/Learning-Hub-Library/';
@@ -7465,7 +7495,7 @@ async function tmAfterClose(gid, lid, parts){
 }
 
 /* ---------- 🖨 Print for the day: everything the day's lessons need, one print job per book, in timetable order ---------- */
-const DP_KINDS = {ws:'Worksheet + key', gws:'Grammar worksheet + key', speak:'Speaking cards', exit:'Exit tickets', bingo:'Bingo cards', cards:'Explain-it cards'};
+const DP_KINDS = {ws:'Worksheet + key', gws:'Grammar worksheet + key', speak:'Speaking cards', exit:'Exit tickets', bingo:'Bingo cards', cards:'Explain-it cards', read:'Reading handout + key'};
 function dpKindsOf(plan){
   const txt = (plan || []).map(p=>p.s + ' ' + p.d).join(' '), k = [];
   if (/grammar worksheet/i.test(txt)) k.push('gws');
@@ -7474,6 +7504,7 @@ function dpKindsOf(plan){
   if (/bingo cards/i.test(txt)) k.push('bingo');
   if (/explain-it cards/i.test(txt)) k.push('cards');
   if (/exit ticket|About me card/i.test(txt)) k.push('exit');
+  if (/reading handout/i.test(txt)) k.push('read');
   return k;
 }
 function tmDayPrint(d, tries = 0){
@@ -7643,7 +7674,7 @@ function tdSetupHTML(){
   const PT = window.LHPaperTests, testCls = TM.groups.filter(g=>window.LHMonthly && LHMonthly.isTestGroup(g)).map(g=>g.cls);
   const steps = [
     ['tt', !!st.tt, '⚙️ Timetable and days off checked (project weeks, breaks, the 12K end date)', `<button type="button" class="btn btn-outline btn-sm" data-tm="td-mode" data-m="year">Open School year</button><button type="button" class="btn btn-outline btn-sm" data-tm="setup" data-k="tt">✓ Checked</button>`],
-    ['lists', testCls.length && testCls.every(c=>classMembers(c).length), '🎓 Class lists entered for the 8K classes (names on the test sheets)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Open Classes → Students</button>`],
+    ['lists', testCls.length && testCls.every(c=>classMembers(c).length), '🎓 Class lists entered for the classes that write tests: 8K, 10K Yellow, 12K (names on the test sheets)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Open Classes → Students</button>`],
     ['n', TM.groups.every(g=>tmCount(g) > 0), '🔢 Number of students for every class (copies when printing)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Classes → Lessons → ⚙️ Class settings</button>`],
     ['ready', !!st.ready, '🎬 Ready for class tried once in the classroom (projector window + book sign-in)', ''],
     ['scan', !!st.scan || !!(PT && PT._state.ready===true && PT._state.results.length), '👁️ One answer sheet scanned as a trial (print a test at 100 %, fill it in, scan it in classroom light)', `<button type="button" class="btn btn-outline btn-sm" data-tm="setup" data-k="scan">✓ Done</button>`]];
