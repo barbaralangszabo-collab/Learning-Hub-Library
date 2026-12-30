@@ -150,7 +150,8 @@ textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px so
 const TOPICS = [
  {id:'people', name:'People & relationships'},
  {id:'education', name:'Education'},
- {id:'daily', name:'Daily life'}
+ {id:'daily', name:'Daily life'},
+ {id:'work', name:'Work & careers'}
 ];
 const PARTS = [
  {n:1, name:'Part 1 · Interview'},
@@ -189,6 +190,16 @@ const P1 = {
   'Do you help with the housework? Which jobs do you do?',
   'How do you get to school, and what do you do on the way?',
   'What small habit has made a big difference in your life?'
+ ],
+ work:[
+  'What kind of job would suit your personality, and why?',
+  'Have you ever earned your own money? What did you do?',
+  'Would you rather work in an office, outdoors or from home?',
+  'Who in your family has the most interesting job?',
+  'What matters more to you in a job: a good salary or free time?',
+  'Would you like to run your own business one day? Why or why not?',
+  'Do you work better on your own or as part of a team?',
+  'Which job would you never do, however well it was paid?'
  ]
 };
 
@@ -217,6 +228,14 @@ const P2 = {
   {who:'you', reg:'formal', role:'I am the manager of a gym. You want to cancel your membership before the end of the contract. You start.', next:['Explain the cancellation fee.','Ask for the reason.','Offer a cheaper membership instead.']},
   {who:'you', reg:'informal', role:'I am your friend. You want to change our Saturday plans because of a family event. You start.', next:['Show you are disappointed.','Suggest another day.','Agree on the new plan.']},
   {who:'you', reg:'neutral', role:'I am the receptionist at a dentist\'s. You need to change your appointment. You start.', next:['Ask for the candidate\'s name and the original time.','Offer two new times that are not ideal.','Confirm the new appointment.']}
+ ],
+ work:[
+  {who:'ex', reg:'formal', role:'I am the manager of a café. You have applied for a summer job.', line:'Thank you for coming in. I see you have never worked in a café before. Why should I give you the job?', next:['Ask about working at weekends.','Mention that the first week is unpaid training.','Say when you will decide.']},
+  {who:'ex', reg:'informal', role:'I am your colleague at your summer job.', line:'Listen, could you do my shift on Saturday? I\'ve got tickets for a festival.', next:['Say you have already asked everyone else.','Offer something in return.','Accept the answer – or try once more.']},
+  {who:'ex', reg:'neutral', role:'I am your careers adviser at school.', line:'You have ticked “no idea” on every question about your future plans. Shall we talk about it?', next:['Ask what the candidate enjoys doing.','Suggest a work experience week.','Agree on one next step.']},
+  {who:'you', reg:'formal', role:'I am your boss at a bookshop. You would like to leave two weeks earlier than we agreed. You start.', next:['Say that this is the busiest time of the year.','Ask if the candidate can find a replacement.','Agree on a date.']},
+  {who:'you', reg:'formal', role:'I work in the human resources department of a company. You had an interview three weeks ago but have heard nothing. You start.', next:['Ask for the candidate\'s name and the job title.','Apologise: somebody must have forgotten to write.','Promise an answer by a certain day.']},
+  {who:'you', reg:'informal', role:'I am your friend. You think I should not leave school to work in my uncle\'s firm. You start.', next:['Say that you are tired of studying and need money.','Ask what is so good about finishing school.','Agree to think about it.']}
  ]
 };
 
@@ -232,6 +251,10 @@ const P3 = {
  daily:[
   {q:'How can teenagers use their time better?', n:['screen-time limits','to-do lists','a part-time job','a hobby','a regular sleep routine','less time commuting'], aim:'Agree on the most useful change and the least realistic one.'},
   {q:'What makes a neighbourhood a good place to live?', n:['green spaces','public transport','safety','local shops','community events','peace and quiet'], aim:'Decide on the two most important things for a young family.'}
+ ],
+ work:[
+  {q:'What makes people happy at work?', n:['a good salary','friendly colleagues','flexible hours','interesting tasks','job security','praise from the boss'], aim:'Agree on the two most important factors and the least important one.'},
+  {q:'How can a teenager best prepare for the world of work?', n:['a summer job','volunteering','learning languages','a work experience week','starting an online business','talking to professionals'], aim:'Choose the two most useful ideas for students your age.'}
  ]
 };
 
@@ -250,6 +273,11 @@ const P4 = {
   {t:'How technology has changed our daily routines', f:['Which device could you not live without?','What do people do less because of technology?','Do smartphones save time or waste it?','Should there be phone-free times at home?']},
   {t:'Finding a balance between school and free time', f:['How much free time do students really need?','What happens if the balance is wrong?','Who is responsible for students\' workload?','How do you plan your week?']},
   {t:'Living in a city versus living in the countryside', f:['Where would you like to live in ten years?','What do city people miss most?','Is it easier to make friends in a small place?','How could villages attract young people?']}
+ ],
+ work:[
+  {t:'Working from home: freedom or loneliness?', f:['Which jobs can never be done from home?','What would you miss if you worked from home?','How can people separate work and private life?','Will offices still exist in 30 years?']},
+  {t:'Should teenagers have a part-time job during the school year?', f:['How many hours a week would be reasonable?','What can a job teach you that school cannot?','Should parents decide about it?','What are typical jobs for teenagers where you live?']},
+  {t:'Following your passion or choosing a safe career?', f:['Who has the most influence on young people\'s career choices?','Can a hobby be ruined by turning it into a job?','How often will your generation change careers?','Is it ever too late to start again?']}
  ]
 };
 
@@ -489,6 +517,6 @@ fromHash();window.addEventListener('hashchange',()=>{fromHash();render();});
 renderPeer();render();
 </script>
 <script src="https://barbaralangszabo-collab.github.io/Learning-Hub-Library/shared/lh-progress.js"></script>
-<script>if(window.LHP)LHP.init({app:'c1-speaking',title:'C1 Exam Trainer',units:18});</script>
+<script>if(window.LHP)LHP.init({app:'c1-speaking',title:'C1 Exam Trainer',units:24});</script>
 </body>
 </html>

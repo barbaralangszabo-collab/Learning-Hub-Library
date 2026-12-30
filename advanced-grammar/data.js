@@ -214,5 +214,120 @@ window.AG_UNITS = [
   {t:'ow', q:'He looked at me as ___ I had said something terrible.', a:['if','though']},
   {t:'ow', q:'If ___ I had listened to you!', a:['only']}
  ]
+},
+{
+ id:'u3', title:'Modals: present and past', ref:'Vince Grammar 11 (present and future) + Grammar 12 (past)', block:'Block 2 · Work & careers',
+ learn:[
+  {h:'1 · Rules and freedom: must, mustn\'t, don\'t have to, shall',
+   p:'<b>must / have to</b> = it is necessary. <b>mustn\'t</b> = it is forbidden. <b>don\'t have to / needn\'t</b> = it is not necessary, you are free to choose. <b>shall</b> in written rules is very formal.',
+   ex:['You mustn\'t share your password with anyone.','You don\'t have to wear a suit – jeans are fine.','Employees shall inform the manager of any accident.']},
+  {h:'2 · How sure are you? must, can\'t, may, might, could, bound to',
+   p:'<b>must</b> = I\'m sure it is · <b>can\'t</b> = I\'m sure it isn\'t (not <i>mustn\'t</i>) · <b>may / might / could</b> = perhaps · <b>be bound to</b> = it will certainly happen · <b>should</b> = I expect so. For something in progress now: <b>must be + -ing</b>.',
+   ex:['She must be the new trainee.','He can\'t be at work – his car is here.','They must be having lunch.','With that CV, you\'re bound to get an interview.']},
+  {h:'3 · Advice and annoyance: should, had better, can, could',
+   p:'<b>should / ought to</b> = advice. <b>had better (not) + infinitive</b> = strong advice about now, with a warning behind it (no <i>to</i>). <b>can be</b> = sometimes is, often as a criticism. <b>I should think…</b> makes an opinion softer.',
+   ex:['You\'d better not be late on your first day.','Customers can be really rude.','I should think they pay quite well.']},
+  {h:'4 · Fixed patterns at C1',
+   p:'<b>may / might as well</b> = there is nothing better to do · <b>couldn\'t be + comparative</b> = extremely · <b>may… but…</b> = although · <b>Try as I may / might, …</b> = although I try / tried hard · <b>It\'s strange / odd that… should…</b> = surprise at a coincidence.',
+   ex:['The bus has gone, so we might as well walk.','My colleagues couldn\'t be nicer.','She may be young, but she knows her job.','Try as I might, I couldn\'t stay awake.','It\'s odd that we should have the same birthday.']},
+  {h:'5 · Refusing and insisting: won\'t, wouldn\'t, couldn\'t possibly',
+   p:'<b>won\'t</b> = refuses (now), <b>wouldn\'t</b> = refused (past) – also for machines. <b>couldn\'t possibly</b> = polite or strong unwillingness.',
+   ex:['The printer won\'t work.','I asked him to help, but he wouldn\'t.','I couldn\'t possibly accept such an expensive present.']},
+  {h:'6 · Past certainty: must have, can\'t have',
+   p:'<b>must have + past participle</b> = I\'m sure it happened. <b>can\'t have / couldn\'t have + past participle</b> = I\'m sure it didn\'t. Careful: a past <i>duty</i> is <b>had to</b>, not <i>must have</i>.',
+   ex:['Someone must have taken my mug.','You can\'t have finished already!','I had to work late yesterday.']},
+  {h:'7 · Past possibility: may have, might have, could have',
+   p:'<b>may / might / could have + past participle</b> = perhaps it happened. <b>could / might have</b> also describe something that was possible but did <b>not</b> happen. In the negative, only <b>may not have / might not have</b> mean "perhaps not".',
+   ex:['She may have missed the train.','You could have been killed!','They might not have read the email yet.']},
+  {h:'8 · Criticism and regret: should have, might have, could have',
+   p:'<b>should have / ought to have + past participle</b> = it was the right thing, but it didn\'t happen. <b>shouldn\'t have</b> = it happened, but it was wrong. <b>You might have… / You could have…</b> with strong stress = I\'m annoyed that you didn\'t. <b>I might have known!</b> = typical!',
+   ex:['I should have checked the date.','You shouldn\'t have shouted at her.','You might have told me you\'d be late!','It was Ben who broke it? I might have known!']},
+  {h:'9 · needn\'t have or didn\'t need to?',
+   p:'<b>needn\'t have + past participle</b> = you did it, but it wasn\'t necessary. <b>didn\'t need to / didn\'t have to + infinitive</b> = it wasn\'t necessary, and usually you didn\'t do it.',
+   ex:['You needn\'t have cooked – we\'ve already eaten.','It was a holiday, so I didn\'t need to get up early.']},
+  {h:'10 · Adverbs that go with modals',
+   p:'<b>may / might / could well</b> = quite probably · <b>could easily have</b> = it nearly happened · <b>simply / just couldn\'t</b>, <b>really shouldn\'t</b>, <b>obviously must have</b> make the meaning stronger. <b>Surely</b> shows disbelief: Surely you can\'t mean that!',
+   ex:['She may well be promoted this year.','We could easily have lost that client.','You really shouldn\'t have gone to so much trouble.']}
+ ],
+ mc:[
+  {q:'You ___ be exhausted after a twelve-hour shift.', o:['must','can\'t','shall'], a:0},
+  {q:'That ___ be the new manager – she\'s abroad until Monday.', o:['can\'t','must','needn\'t'], a:0},
+  {q:'You ___ wear a tie here; most people come in jeans.', o:['don\'t have to','mustn\'t','had better'], a:0},
+  {q:'The staff ___ be more helpful – they even carried my bags.', o:['couldn\'t','shouldn\'t','mustn\'t'], a:0},
+  {q:'Nobody else is coming, so we ___ as well start.', o:['may','should','would'], a:0},
+  {q:'With her experience, she is ___ to be offered the job.', o:['bound','surely','probably'], a:0},
+  {q:'I caught the last train because I ___ finish a report.', o:['had to','must have','should have'], a:0},
+  {q:'He ___ have got my email – he has just answered it.', o:['must','can\'t','needn\'t'], a:0},
+  {q:'You ___ have printed it for me – I already had a copy. But thanks!', o:['needn\'t','mustn\'t','can\'t'], a:0},
+  {q:'You ___ have told me the meeting was cancelled! I waited for an hour.', o:['might','must','may'], a:0},
+  {q:'We ___ to work on Monday because the office was closed, so we all slept in.', o:['didn\'t need to go','needn\'t have gone','mustn\'t have gone'], a:0},
+  {q:'I asked him politely to sign the form, but he ___.', o:['wouldn\'t','shouldn\'t','mustn\'t'], a:0}
+ ],
+ vf:[
+  {q:'The lights are off. They ___ (must/go) home already.', a:['must have gone']},
+  {q:'Listen to that keyboard! Someone ___ (must/work) next door.', a:['must be working']},
+  {q:'You ___ (should/tell) me yesterday – now it\'s too late.', a:['should have told']},
+  {q:'It ___ (can/not/be) Tom you saw last week – he was in Paris.', a:['can\'t have been','couldn\'t have been']},
+  {q:'You\'d better not ___ (be) late for the interview.', a:['be']},
+  {q:'It was odd that she ___ (should/mention) your name at yesterday\'s meeting.', a:['should have mentioned','should mention']},
+  {q:'You ___ (need/not/bring) any food – there was plenty – but it was kind of you.', a:['needn\'t have brought']},
+  {q:'That was close! We ___ (could/miss) our flight.', a:['could have missed']},
+  {q:'He isn\'t here yet. He may ___ (forget) about our meeting.', a:['have forgotten']},
+  {q:'No employee shall ___ (remove) documents from this building.', a:['remove']}
+ ],
+ kw:[
+  {s:'I\'m sure she is at work.', k:'MUST', b:'She', c:'at work.', a:['must be']},
+  {s:'I\'m certain that he will be promoted.', k:'BOUND', b:'He', c:'promoted.', a:['is bound to be','is bound to get']},
+  {s:'Although I tried hard, I couldn\'t open the file.', k:'MIGHT', b:'Try', c:', I couldn\'t open the file.', a:['as I might']},
+  {s:'It was wrong of you to open my letter.', k:'SHOULDN\'T', b:'You', c:'my letter.', a:['shouldn\'t have opened']},
+  {s:'It\'s impossible that they finished so quickly.', k:'CAN\'T', b:'They', c:'so quickly.', a:['can\'t have finished']},
+  {s:'Perhaps Dana missed the bus.', k:'MAY', b:'Dana', c:'the bus.', a:['may have missed']},
+  {s:'There\'s nothing better to do, so let\'s go home.', k:'WELL', b:'We', c:'go home.', a:['may as well','might as well']},
+  {s:'I strongly advise you not to mention money at the interview.', k:'BETTER', b:'You', c:'mention money at the interview.', a:['had better not']}
+ ],
+ ow:[
+  {q:'You ___ as well ask – the worst they can say is no.', a:['may','might']},
+  {q:'We\'d ___ hurry; the interview starts in ten minutes.', a:['better']},
+  {q:'Try as I ___, I couldn\'t remember her name.', a:['might']},
+  {q:'He\'s ___ to be late – he always is.', a:['bound','sure','certain','likely','going']},
+  {q:'She ___ have been joking – nobody could seriously believe that.', a:['must']},
+  {q:'You ___ have cooked so much – half of it is still in the fridge.', a:['needn\'t','shouldn\'t']},
+  {q:'I ___ have known he would forget. He always does!', a:['might','should']},
+  {q:'It\'s strange that you ___ be working for my old company.', a:['should']}
+ ],
+ ec:[
+  {s:'You mustn\'t have locked the door – it\'s wide open.', ok:false, fix:'You can\'t have locked the door – it\'s wide open.'},
+  {s:'The timing couldn\'t have been better.', ok:true, fix:'couldn\'t have been + comparative = it was perfect – correct.'},
+  {s:'I must to finish this by five o\'clock.', ok:false, fix:'I must finish this by five o\'clock. (no to)'},
+  {s:'She could easily have got the job.', ok:true, fix:'could + easily + have + past participle – correct.'},
+  {s:'I needn\'t have hurried: the train was late anyway.', ok:true, fix:'You hurried, but it wasn\'t necessary – correct.'},
+  {s:'You should have tell me earlier.', ok:false, fix:'You should have told me earlier.'},
+  {s:'You\'d better to call them today.', ok:false, fix:'You\'d better call them today. (no to)'},
+  {s:'They might not have seen the sign.', ok:true, fix:'Perhaps they didn\'t see it – correct.'}
+ ],
+ use:{
+  prompt:'Write 4 sentences about jobs, school or your family. Use each pattern once. The boxes tick when the app finds the pattern.',
+  speak:'Pair work: your partner tells you about something that went wrong last week. React with one guess (He must have… / She might have…) and one piece of criticism (You should have… / You needn\'t have…). Then swap.',
+  tasks:[
+   {label:'a guess about now (must be / can\'t be / might be / could be)', re:"\\b(must|can't|cannot|might|may|could)( not)? be\\b"},
+   {label:'a guess about the past (must have / can\'t have / may have / might have + past participle)', re:"\\b(must|can't|cannot|couldn't|may|might)( not)? have\\s+\\w+"},
+   {label:'criticism or regret (should have / shouldn\'t have / needn\'t have + past participle)', re:"\\b(should|shouldn't|needn't|ought to)( not)? have\\s+\\w+"},
+   {label:'a fixed pattern (might as well / had better / bound to / try as I might)', re:"\\b((may|might) as well|(had|'d) better|(i|you|he|she|we|they)'d better|bound to|try as (i|he|she|we|they) (may|might))\\b"}
+  ]
+ },
+ check:[
+  {t:'mc', q:'He ___ be the director – he looks about eighteen!', o:['can\'t','mustn\'t','needn\'t'], a:0},
+  {t:'mc', q:'You ___ have shouted at the trainee. It was only her second day.', o:['shouldn\'t','can\'t','needn\'t'], a:0},
+  {t:'mc', q:'I don\'t know where Zoe is. She ___ have gone out for lunch.', o:['might','should','can'], a:0},
+  {t:'mc', q:'I ___ well decide to take a gap year.', o:['might','must','ought'], a:0},
+  {t:'vf', q:'I can\'t find my badge. I ___ (must/leave) it at home this morning.', a:['must have left']},
+  {t:'vf', q:'You ___ (need/not/worry) so much – everything went perfectly.', a:['needn\'t have worried']},
+  {t:'vf', q:'You\'d better ___ (ask) your boss before you book the flight.', a:['ask']},
+  {t:'kw', s:'It\'s possible that they didn\'t receive our offer.', k:'MIGHT', b:'They', c:'our offer.', a:['might not have received']},
+  {t:'kw', s:'She refused to answer my question.', k:'WOULDN\'T', b:'She', c:'my question.', a:['wouldn\'t answer']},
+  {t:'kw', s:'I\'m sure you didn\'t see Peter there.', k:'CAN\'T', b:'You', c:'Peter there.', a:['can\'t have seen']},
+  {t:'ow', q:'My new boss couldn\'t ___ nicer.', a:['be']},
+  {t:'ow', q:'Everything is closed, so we might as ___ go home.', a:['well']}
+ ]
 }
 ];
