@@ -1,7 +1,7 @@
 /* Extra-material pages (Pioneer B1+, Pioneer Pre-Intermediate, First lessons) – shared styles */
 :root{--mint:#2bb3a3;--mint-d:#0f766e;--mint-ink:#0b3b37;--mint-soft:#e3f5f2;--bg:#f6fbfa;--card:#fff;--line:#d5ebe7;--ink:#1d2b2a;--soft:#5b6f6c;--red:#c2410c;--ok:#15803d}
 *{box-sizing:border-box}
-body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
 h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;color:var(--mint-ink);margin:0}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 24px;background:#fff;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:5}
 header h1{font-size:1.6rem;flex:1}
