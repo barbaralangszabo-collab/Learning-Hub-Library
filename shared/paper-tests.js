@@ -189,25 +189,26 @@
     w.document.open(); w.document.write(html.replace('</body>', PRINT_BAR + '<script>window.onload=()=>setTimeout(()=>print(),400)<\/script></body>')); w.document.close();
     return w;
   }
+  /* no class list: the number of students from the class settings, otherwise 15 (no question first – the browser would then block the print window) */
+  const groupSize = cid => { try { const g = TM.groups.find(x=>x.cls===cid); return Math.min(40, +g.n || 15); } catch(e){ return 15; } };
   async function printSheets(id, w){
     const t = S.tests.find(x=>x.id===id); if (!t){ if (w) w.close(); return; }
     if (!window.LHSheets || !window.qrcode){ toast('The printing tools did not load – reload the page'); return; }
     /* one sheet per student with a blank name line (Barbara, 31 Dec 2026: the students write their own names); A, B, A, B … */
     let n = classMembers(t.class_id).length;
-    if (!n) n = Math.min(40, parseInt(prompt('How many students? (Add the class list before you scan – you choose each name from it.)', '15'), 10) || 0);
-    if (n < 1){ if (w) w.close(); return; }
+    const noList = !n; if (noList) n = groupSize(t.class_id);
     const base = {testId:t.id, title:t.title, className:clsOf(t.class_id).title.replace(/ Group$/,''), date:fmtDate(t.test_date)};
     const html = LHSheets.page(Array.from({length:n}, (_, i)=>{ const v = i % 2 && t.papers.B ? 'B' : 'A';
       return LHSheets.studentSheets({...base, version:v, items:t.papers[v]}); }).join(''), t.title);
     if (!openPrint(html, w)) return;
-    toast(`${plural(n,'sheet')}, A and B in turn – print one-sided, at 100% (no “fit to page”). Students write their names on them.`);
+    toast(`${plural(n,'sheet')}, A and B in turn – print one-sided, at 100% (no “fit to page”). Students write their names on them.${noList ? ' There is no class list yet – add it before you scan.' : ''}`);
     if (!t.printed_at){ try { await sb.from('hub_paper_tests').update({printed_at:new Date().toISOString()}).eq('id', t.id); t.printed_at = new Date().toISOString(); rerender(); } catch(e){} }
   }
   /* after the test: one solutions sheet per student (A, B, A, B … – as many of each version as test sheets) */
   function printSolutions(id){
     const t = S.tests.find(x=>x.id===id); if (!t) return;
     if (!window.LHSheets){ toast('The printing tools did not load – reload the page'); return; }
-    const n = classMembers(t.class_id).length || Math.min(40, parseInt(prompt('How many students?', '15'), 10) || 0); if (n < 1) return;
+    const n = classMembers(t.class_id).length || groupSize(t.class_id);
     const res = resultsOf(id).length, left = classMembers(t.class_id).length - res;
     const base = {title:t.title, className:clsOf(t.class_id).title.replace(/ Group$/,''), date:fmtDate(t.test_date)};
     const html = LHSheets.page(Array.from({length:n}, (_, i)=>{ const v = i % 2 && t.papers.B ? 'B' : 'A';

@@ -358,12 +358,11 @@
   }
   function printPapers(id, sids, w){
     const t = testOf(id); if (!t || !t.draft){ if (w) w.close(); return; }
-    if (t.status==='draft' && !sids && !confirm('This test is still a draft. Print it anyway?')){ if (w) w.close(); return; }
     const mem = members(t.class_id), list = sids ? mem.filter(s=>sids.includes(s.id)) : mem;
     const papers = list.length ? list.map(s=>paperHTML(t, versionFor(t.class_id, s.id), s)).join('') : paperHTML(t, 'A', null) + paperHTML(t, 'B', null);
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(t.title)}</title><style>${P_CSS}</style></head><body>${papers}</body></html>`;
     if (!PT().openPrint(html, w)) return;
-    toast(list.length ? `${plural(list.length, 'paper')} with names (A/B down the class list) – one per student, two-sided is fine.` : 'No students on the class list – one blank paper A and B.');
+    toast((t.status==='draft' ? 'This test is still marked as a draft. ' : '') + (list.length ? `${plural(list.length, 'paper')} with names (A/B down the class list) – one per student, two-sided is fine.` : 'No students on the class list – one blank paper A and B.'));
     if (!sids && !t.printed_at){ const now = new Date().toISOString(); t.printed_at = now; sb.from('hub_paper_tests').update({printed_at:now}).eq('id', t.id).then(()=>PT().rerender(), ()=>{}); }
   }
   function printScheme(id){
@@ -566,7 +565,7 @@
       const t = S().tests.find(x=>x.class_id===cid && x.kind==='weekly' && x.test_date===d);
       const skipped = (tmS(g.id).noTest || []).includes(tmMonday(d));
       if (t){ const res = S().results.filter(r=>r.test_id===t.id).length;
-        out.push(`<div class="tm-test"><span><b>📝 Weekly test (10 min)</b><small>${esc(t.title)} · ${esc((t.covers||[]).join(', '))}${res ? ` · ${res} scanned` : t.printed_at ? ' · printed' : ' · not printed yet'}</small></span>
+        out.push(`<div class="tm-test"><span><b>📝 Weekly test (10 min)</b><small>${esc(t.title)} · ${esc((t.covers||[]).join(', '))}${(t.papers && t.papers.A || []).length < 10 ? ` · <b>only ${(t.papers && t.papers.A || []).length} questions</b>` : ''}${res ? ` · ${res} scanned` : t.printed_at ? ' · printed' : ' · not printed yet'}</small></span>
           <span class="tm-tb"><button type="button" class="btn ${t.printed_at ? 'btn-outline' : ''} btn-sm" data-pt="print" data-id="${esc(t.id)}">🖨 Print sheets</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="scan" data-id="${esc(t.id)}">👁️ Scan</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}">📊 Results${S().results.some(r=>r.test_id===t.id && !r.confirmed) ? ' ⚠' : ''}</button>
@@ -588,10 +587,9 @@
     return out.join('');
   }
   async function plannerWeekly(cid, d){
-    const book = BOOK(cid); await PT().loadBank(book);
+    const book = BOOK(cid); if (!S().bank[book]) await PT().loadBank(book);
     const cov = PT().plannerCovers(cid, d, book);
     if (!cov.length){ toast('No taught lessons to test yet – finish the lessons you have taught (✓ Finish) first'); return; }
-    if (!confirm(`${clsOf(cid).title}: weekly test on ${fmtDate(d)} from lessons ${cov.join(', ')} (10 questions, versions A/B).\nSave it and print the sheets now?`)) return;
     const w = window.open('', '_blank');
     if (w){ w.document.write('<p style="font:16px Arial;margin:40px">Making the test…</p>'); }
     await PT().autoWeekly(cid, d, w);
@@ -664,6 +662,8 @@
       if (f.fromPlanner || !f.covers.length){ f.covers = PT().plannerCovers(M.cid, f.date, BOOK(M.cid), 'monthly'); f.fromPlanner = f.covers.length > 0; }
       renderNew(); }
   });
+  /* Esc: ask before unsaved changes to a draft are lost (runs before the hub's own Esc, which just hides every window) */
+  document.addEventListener('keydown', e=>{ const o = $('mMonthly'); if (e.key==='Escape' && o && !o.hidden){ e.preventDefault(); e.stopImmediatePropagation(); close(); } }, true);
   document.addEventListener('keydown', e=>{ if (e.key==='Enter' && e.target.dataset && e.target.dataset.mmPts!==undefined){ e.preventDefault(); e.target.blur(); } });
 
   const css = document.createElement('style');

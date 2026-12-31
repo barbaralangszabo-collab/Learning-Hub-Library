@@ -7710,7 +7710,7 @@ function tdSetupHTML(){
   const PT = window.LHPaperTests, testCls = TM.groups.filter(g=>window.LHMonthly && LHMonthly.isTestGroup(g)).map(g=>g.cls);
   const steps = [
     ['tt', !!st.tt, '⚙️ Timetable and days off checked (project weeks, breaks, the 12K end date)', `<button type="button" class="btn btn-outline btn-sm" data-tm="td-mode" data-m="year">Open School year</button><button type="button" class="btn btn-outline btn-sm" data-tm="setup" data-k="tt">✓ Checked</button>`],
-    ['lists', testCls.length && testCls.every(c=>classMembers(c).length), '🎓 Class lists entered for the classes that write tests: 8K, 10K Yellow, 12K (names on the test sheets)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Open Classes → Students</button>`],
+    ['lists', testCls.length && testCls.every(c=>classMembers(c).length), '🎓 Class lists entered for the classes that write tests: 8K, 10K Yellow, 12K (you choose the name when you scan)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Open Classes → Students</button>`],
     ['n', TM.groups.every(g=>tmCount(g) > 0), '🔢 Number of students for every class (copies when printing)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Classes → Lessons → ⚙️ Class settings</button>`],
     ['ready', !!st.ready, '🎬 Ready for class tried once in the classroom (projector window + book sign-in)', ''],
     ['scan', !!st.scan || !!(PT && PT._state.ready===true && PT._state.results.length), '👁️ One test sheet scanned as a trial (print a test at 100 %, fill it in, scan it in classroom light)', `<button type="button" class="btn btn-outline btn-sm" data-tm="setup" data-k="scan">✓ Done</button>`]];
