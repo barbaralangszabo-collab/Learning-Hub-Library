@@ -72,7 +72,7 @@
     const t = testOf(id); if (!t) return;
     if (!window.LHScanner || !window.jsQR || !window.LHSheets){ toast('The scanner did not load – reload the page'); return; }
     R.view = 'scan'; R.testId = id; R.scan = null; R.queue = []; R.saved = []; R.edit = null;
-    show('Scan answer sheets');
+    show('Scan the tests');
     body(`<p class="hint">Loading…</p>`);
     await loadRows(id);
     renderScan();
@@ -175,7 +175,7 @@
     c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
     const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(img, 0, 0, c.width, c.height);
     sc.src = {w:c.width, h:c.height, d:x.getImageData(0, 0, c.width, c.height).data};
-    const L = LHSheets.LAYOUT, cc = L.corner.centres;
+    const L = LHSheets.LAYOUTS[res.layout], cc = L.corner.centres; sc.L = L;
     sc.H = LHScanner._internals.homography([cc[0], cc[1], cc[3], cc[2]], res.corners.map(([px, py])=>[px*s, py*s]));
     sc.img = null; R.scan = sc; renderScan();
   }
@@ -194,25 +194,25 @@
     return ctx;
   }
   function bubblePos(q){
-    const B = LHSheets.LAYOUT.bubble, col = q <= B.perCol ? B.cols[0] : B.cols[1];
+    const B = R.scan.L.bubble, col = q <= B.perCol ? B.cols[0] : B.cols[1];
     return {xs: col.x, y: B.y0 + ((q-1) % B.perCol)*B.dy, numX: col.numX, r: B.d/2};
   }
   function drawScan(){
     const sc = R.scan; if (!sc || !sc.H) return;
-    const n = nOf(testOf(sc.testId)), B = LHSheets.LAYOUT.bubble;
+    const n = Math.min(nOf(testOf(sc.testId)), sc.L.max), B = sc.L.bubble;
     const cv = $('prSheet');
     if (cv){
-      const box = {x0:16, y0:B.y0-8, x1:178, y1:B.y0 + (B.perCol-1)*B.dy + 8}, ppm = 3.2, ctx = rectify(cv, box, ppm);
+      const box = {x0:16, y0:B.y0-6, x1:178, y1:B.y0 + (B.perCol-1)*B.dy + 6}, ppm = 3.2, ctx = rectify(cv, box, ppm);
       for (let q=1; q<=n; q++){
         const P = bubblePos(q), p = sc.picks[q-1], fl = sc.flags[q] && !sc.resolved.has(q);
-        if (fl){ ctx.fillStyle = 'rgba(245,158,11,.22)'; ctx.fillRect((P.numX-12-box.x0)*ppm, (P.y-5-box.y0)*ppm, (P.xs[3]-P.numX+20)*ppm, 10*ppm); }
+        if (fl){ ctx.fillStyle = 'rgba(245,158,11,.22)'; ctx.fillRect((P.numX-12-box.x0)*ppm, (P.y-4.6-box.y0)*ppm, (P.xs[3]-P.numX+20)*ppm, 9.2*ppm); }
         if (p){ const x = (P.xs[LET.indexOf(p)]-box.x0)*ppm, y = (P.y-box.y0)*ppm;
           ctx.strokeStyle = fl ? '#d97706' : '#0f9f86'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, (P.r+1.6)*ppm, 0, 2*Math.PI); ctx.stroke(); }
       }
     }
     document.querySelectorAll('#mPaperBody canvas[data-crop]').forEach(c=>{
       const q = +c.dataset.crop, P = bubblePos(q);
-      rectify(c, {x0:P.xs[0]-6, y0:P.y-6, x1:P.xs[3]+6, y1:P.y+6}, 6);
+      rectify(c, {x0:P.xs[0]-6, y0:P.y-5, x1:P.xs[3]+6, y1:P.y+5}, 6);
     });
   }
 
@@ -288,7 +288,7 @@
       h += `<div class="pr-box pr-missing"><div class="pr-row" style="justify-content:space-between"><b>Not written yet (${missing.length})</b>
           ${missing.length > 1 ? `<button type="button" class="btn btn-outline btn-sm" data-pr="makeup-all">🖨 All make-up sheets</button>` : ''}</div>
         ${missing.map(s=>`<div class="pr-mrow"><span>${esc(s.name)} <small class="pr-dim">version ${versionFor(t, s.id)}</small></span>
-          <button type="button" class="btn btn-outline btn-sm" data-pr="makeup" data-s="${esc(s.id)}" title="Question paper + named answer sheet for this student">🖨 Make-up sheets</button>
+          <button type="button" class="btn btn-outline btn-sm" data-pr="makeup" data-s="${esc(s.id)}" title="The named test sheet for this student">🖨 Make-up sheets</button>
           <button type="button" class="btn-icon" data-pr="hand" data-s="${esc(s.id)}" title="Type in the answers by hand" aria-label="Enter ${esc(s.name)}'s answers by hand">✎</button></div>`).join('')}
         <p class="hint" style="margin:6px 0 0">When the student writes it, scan the sheet as usual – they move into the results.</p></div>`;
     }
@@ -361,7 +361,7 @@
     if (!window.LHSheets || !window.qrcode){ toast('The printing tools did not load – reload the page'); return; }
     const base = {testId:t.id, title:t.title, className:clsTitle(t).replace(/ Group$/, ''), date:fmtDate(t.test_date)};
     const html = LHSheets.page(sids.map(sid=>{ const v = versionFor(t, sid), s = {id:sid, name:nameOf(t, sid)};
-      return LHSheets.questionPaper({...base, version:v, items:t.papers[v]}) + LHSheets.answerSheet({...base, version:v, student:s, n:t.papers[v].length}); }).join(''), t.title + ' – make-up');
+      return LHSheets.studentSheets({...base, version:v, student:s, items:t.papers[v]}); }).join(''), t.title + ' – make-up');
     if (PT().openPrint(html)) toast(`Make-up sheets for ${plural(sids.length, 'student')} – print one-sided, at 100%.`);
   }
 
@@ -378,6 +378,8 @@
   .sc { text-align: right; font-size: 3.4mm; white-space: nowrap; }
   .sc b { display: block; font-size: 7mm; }
   ol { columns: 2; column-gap: 7mm; margin: 0; padding-left: 6.5mm; font-size: 3.2mm; line-height: 1.3; }
+  ol.big { columns: 1; font-size: 4mm; line-height: 1.35; padding-left: 8mm; }
+  ol.big li { margin-bottom: 3mm; padding: 1mm 2mm; }
   li { break-inside: avoid; margin-bottom: 2mm; padding: 0.6mm 1.2mm; }
   li.x { background: #fff3c4; border-left: 1.2mm solid #000; }
   li u { text-decoration: none; border-bottom: 0.3mm solid #000; font-weight: bold; }
@@ -399,10 +401,10 @@
           <p>${esc(clsTitle(t))} · written ${esc(fmtDate(t.test_date))} · corrected ${esc(fmtDate(when))} · version ${esc(r.version)}</p>
           <p class="nm">${esc(nameOf(t, r.student_id) || r.student_name)}</p></div>
         <div class="sc"><b>${r.correct}/${r.total}</b>${r.percent}% · grade ${r.grade}</div></div>
-      <ol>${items}</ol>
+      <ol class="${n <= 10 ? 'big' : ''}">${items}</ol>
       <div class="hw"><b>Homework${wrong ? ` – ${wrong} ${wrong===1?'mistake':'mistakes'}` : ''}</b>
         ${wrong ? 'For each ✗: write the correct sentence, then one new sentence of your own with the same word / grammar point.' : 'No mistakes – well done! Write one new sentence of your own with three words from this test.'}
-        <div class="note">The correct answer is filled in in every sentence. Your teacher keeps your original answer sheet.</div></div></section>`;
+        <div class="note">The correct answer is filled in in every sentence. Your teacher keeps your original test.</div></div></section>`;
   }
   async function printCorrected(){
     const t = testOf(R.testId); if (!t) return;

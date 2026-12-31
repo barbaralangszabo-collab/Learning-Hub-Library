@@ -9,15 +9,15 @@
 (function(){
   const BOOK = {'8k-red':'pioneer-b1plus', '8k-yellow':'pioneer-preint', '10k-yellow':'c1-10k', '12k':'matura-12k'};
   const BOOK_TITLE = {'pioneer-b1plus':'Pioneer B1+', 'pioneer-preint':'Pioneer Pre-Intermediate', 'matura-12k':'12K Matura', 'c1-10k':'10K LanguageCert C1'};
-  /* 20 questions: 8K Red ≈ 9 vocabulary + 2 prepositions/phrasal verbs + 7 grammar + 2 review;
-     8K Yellow ≈ 6 vocabulary + 4 harder B1 words + 2 prepositions + 6 grammar + 2 review.
+  /* 10 questions in 10 minutes for every group (Barbara, 31 Dec 2026): 4 vocabulary (8K Yellow: 2 of them harder B1 words)
+     + 1 preposition/phrasal verb + 4 grammar + 1 review.
      Missing parts (e.g. no grammar that week, nothing to review yet) are filled from the week's other questions. */
-  const MIX = {'pioneer-b1plus': {vocab:9, b1:0, prep:2, grammar:7, review:2},
-               'pioneer-preint': {vocab:6, b1:4, prep:2, grammar:6, review:2},
-               'c1-10k': {vocab:9, b1:0, prep:2, grammar:7, review:2},          /* 10K Yellow: Friday test, lesson tags c10-1, c10-2 … */
-               'matura-12k': {vocab:10, b1:0, prep:2, grammar:6, review:2}};   /* 12K: the previous week's unit, test on Tuesday */
+  const MIX = {'pioneer-b1plus': {vocab:4, b1:0, prep:1, grammar:4, review:1},
+               'pioneer-preint': {vocab:2, b1:2, prep:1, grammar:4, review:1},
+               'c1-10k': {vocab:4, b1:0, prep:1, grammar:4, review:1},          /* 10K Yellow: Friday test, lesson tags c10-1, c10-2 … */
+               'matura-12k': {vocab:4, b1:0, prep:1, grammar:4, review:1}};   /* 12K: the previous week's unit, test on Tuesday */
   const CAT_LABEL = {vocab:'vocabulary', b1:'B1 word', prep:'preposition', grammar:'grammar', review:'review'};
-  const N = 20;
+  const N = 10;
 
   const S = {ready:null, loading:false, tests:[], results:[], bank:{}, bankLoading:{}, form:null, keyOpen:null};
   const $ = id => document.getElementById(id);
@@ -148,7 +148,7 @@
   /* answer letters: each letter about equally often, never three the same in a row */
   function keyLetters(n){
     for (;;){
-      const k = shuffle(Array.from({length:n}, (_, i)=>'abcd'[i % 4]));
+      const L = shuffle(['a','b','c','d']), k = shuffle(Array.from({length:n}, (_, i)=>L[i % 4]));
       if (k.every((x, i)=>i < 2 || !(x===k[i-1] && x===k[i-2]))) return k;
     }
   }
@@ -186,14 +186,14 @@
     const t = S.tests.find(x=>x.id===id); if (!t){ if (w) w.close(); return; }
     if (!window.LHSheets || !window.qrcode){ toast('The printing tools did not load – reload the page'); return; }
     const students = classMembers(t.class_id).map(s=>({id:s.id, name:s.name}));
-    if (!students.length){ if (w) w.close(); toast('Add the students to this class first – every answer sheet carries a name'); return; }
-    /* per student, down the class list: their question paper, then their named answer sheet (A, B, A, B …),
+    if (!students.length){ if (w) w.close(); toast('Add the students to this class first – every test sheet carries a name'); return; }
+    /* per student, down the class list: their named test, one page (A, B, A, B …),
        so the pile can be handed out as it comes from the printer */
     const base = {testId:t.id, title:t.title, className:clsOf(t.class_id).title.replace(/ Group$/,''), date:fmtDate(t.test_date)};
     const html = LHSheets.page(students.map((s, i)=>{ const v = i % 2 && t.papers.B ? 'B' : 'A';
-      return LHSheets.questionPaper({...base, version:v, items:t.papers[v]}) + LHSheets.answerSheet({...base, version:v, student:s, n:t.papers[v].length}); }).join(''), t.title);
+      return LHSheets.studentSheets({...base, version:v, student:s, items:t.papers[v]}); }).join(''), t.title);
     if (!openPrint(html, w)) return;
-    toast(`${plural(students.length,'student')}: question paper + named answer sheet each – print one-sided, at 100% (no “fit to page”).`);
+    toast(`${plural(students.length,'student')}: ${t.papers.A.length <= LHSheets.ONE ? 'one named page each' : 'question paper + named answer sheet each'} – print one-sided, at 100% (no “fit to page”).`);
     if (!t.printed_at){ try { await sb.from('hub_paper_tests').update({printed_at:new Date().toISOString()}).eq('id', t.id); t.printed_at = new Date().toISOString(); rerender(); } catch(e){} }
   }
   function printKey(id){
@@ -213,7 +213,7 @@
   async function del(id){
     const t = S.tests.find(x=>x.id===id); if (!t) return;
     const n = resultsOf(id).length;
-    if (!confirm(`Delete “${t.title}” (${fmtDate(t.test_date)})${n ? ` and its ${plural(n,'result')}` : ''}? Printed answer sheets of this test can then no longer be scanned.`)) return;
+    if (!confirm(`Delete “${t.title}” (${fmtDate(t.test_date)})${n ? ` and its ${plural(n,'result')}` : ''}? Printed sheets of this test can then no longer be scanned.`)) return;
     try { await q(sb.from('hub_paper_tests').delete().eq('id', id), 'Could not delete the test'); } catch(e){ return; }
     S.tests = S.tests.filter(x=>x.id!==id); S.results = S.results.filter(r=>r.test_id!==id); rerender();
   }
@@ -278,9 +278,9 @@
       <span class="ct-date">${esc(fmtDate(t.test_date))}</span>
       <span class="ct-title"><b>${esc(t.title)}</b><small>${(t.papers && t.papers.A || []).length} questions · ${esc((t.covers||[]).join(', ') || '–')}
         · ${res.length ? `${res.length} of ${n} scanned${avg!==null ? ' · average ' + avg + '%' : ''}` : (t.printed_at ? 'printed' : 'not printed yet')}</small></span>
-      <button type="button" class="btn ${res.length ? 'btn-outline' : 'btn-primary'} btn-sm" data-pt="print" data-id="${esc(t.id)}" title="Question papers A and B + one named answer sheet per student">🖨 Print test sheets</button>
+      <button type="button" class="btn ${res.length ? 'btn-outline' : 'btn-primary'} btn-sm" data-pt="print" data-id="${esc(t.id)}" title="One named test sheet per student, versions A and B in turn">🖨 Print test sheets</button>
       <button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="Answer key for you (A and B) – for checking by hand if needed">🗝 Key</button>
-      <button type="button" class="btn ${res.length || t.printed_at ? 'btn-primary' : 'btn-outline'} btn-sm" data-pr="scan" data-id="${esc(t.id)}" title="Photograph the answer sheets – marked automatically">👁️ Scan</button>
+      <button type="button" class="btn ${res.length || t.printed_at ? 'btn-primary' : 'btn-outline'} btn-sm" data-pr="scan" data-id="${esc(t.id)}" title="Photograph the tests – marked automatically">👁️ Scan</button>
       <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}" title="Scores, grades, not written yet, most-missed questions, corrected copies, Kréta list">📊 Results${res.some(r=>!r.confirmed) ? ' ⚠' : ''}</button>
       <button type="button" class="btn-icon del" data-pt="del" data-id="${esc(t.id)}" aria-label="Delete this test" title="Delete">${typeof icon==='function' ? icon('trash') : '✕'}</button>
     </div>`;
@@ -294,8 +294,8 @@
     const rows = testsOf(c.id).filter(t=>t.kind==='weekly').sort((a, b)=>String(b.test_date).localeCompare(String(a.test_date)));
     return `<section class="coursebook ct pt"><div class="cb-head"><h3>🗒 Weekly tests – ${esc(c.title)}</h3>
         ${S.form && S.form.cid===c.id ? '' : colleague() ? `<button type="button" class="btn btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}New weekly test</button>` : `<button type="button" class="btn btn-outline btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}Make one by hand</button>`}</div>
-      ${colleague() ? `<p class="hint" style="margin:0 0 6px"><b>New weekly test</b> → tick the lessons you taught → Make the test → Save → 🖨 Print test sheets. After the test: <b>👁️ Scan</b> the answer sheets with your phone → 📊 Results → 📋 Kréta list.</p>` : `<p class="hint" style="margin:0 0 6px"><b>You don’t need to make them:</b> each test is made two days before the test day from the lessons you finished, and you print, scan and copy it to Kréta from the lesson on <b>☀️ Today</b>. Here you find all of them with their results.</p>`}
-      <p class="hint" style="margin:0 0 10px">20 multiple-choice questions on paper (${esc(BOOK_TITLE[book])}), about 15 minutes. Versions A and B have the same questions in a different order; every answer sheet carries the student's name and a QR code. Phones in the box.</p>
+      ${colleague() ? `<p class="hint" style="margin:0 0 6px"><b>New weekly test</b> → tick the lessons you taught → Make the test → Save → 🖨 Print test sheets. After the test: <b>👁️ Scan</b> the sheets with your phone → 📊 Results → 📋 Kréta list.</p>` : `<p class="hint" style="margin:0 0 6px"><b>You don’t need to make them:</b> each test is made two days before the test day from the lessons you finished, and you print, scan and copy it to Kréta from the lesson on <b>☀️ Today</b>. Here you find all of them with their results.</p>`}
+      <p class="hint" style="margin:0 0 10px">10 multiple-choice questions on one page (${esc(BOOK_TITLE[book])}), 10 minutes. Versions A and B have the same questions in a different order; every sheet carries the student's name and a QR code. Phones in the box.</p>
       ${S.form && S.form.cid===c.id ? formHTML(c, book) : ''}
       ${rows.length ? `<div class="ct-list">${rows.map(rowHTML).join('')}</div>` : (S.form && S.form.cid===c.id ? '' : '<p class="band-empty">No weekly tests yet.</p>')}
     </section>`;

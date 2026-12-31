@@ -2,7 +2,8 @@
    Reads a phone photo of an answer sheet printed by test-sheets.js:
    1. find the four black corner squares  2. map the page (mm) onto the photo (homography)
    3. read the QR (test | version | student) with jsQR  4. measure how dark each bubble is.
-   Needs: window.LHSheets.LAYOUT (test-sheets.js) and window.jsQR (vendor/jsqr.js, Apache-2.0).
+   Two page layouts (LHSheets.LAYOUTS): LH2 = the one-page test (10 questions), LH1 = the older separate answer sheet (20). Both are tried; the QR decides.
+   Needs: window.LHSheets.LAYOUTS (test-sheets.js) and window.jsQR (vendor/jsqr.js, Apache-2.0).
    Result: {ok, qr:{test,version,student}|null, rows:[{q, scores:[4], pick:'a'|'b'|'c'|'d'|null, status:'ok'|'blank'|'double'|'unsure'}], warnings:[]} */
 (function(){
   const MAXW = 1600;               // working resolution (long side)
@@ -155,7 +156,7 @@
       for (let j=0;j<N;j++) for (let i=0;i<N;i++){ const [x,y] = Hf(x0+i/mm, y0+j/mm), v = sample(F,x,y), k=(j*N+i)*4;
         im.data[k]=im.data[k+1]=im.data[k+2]=v; im.data[k+3]=255; }
       const r = window.jsQR(im.data, N, N, {inversionAttempts:'dontInvert'});
-      if (r && /^LH1\|/.test(r.data)){ const [, test, version, student] = r.data.split('|'); return {test, version, student, raw:r.data}; }
+      if (r && /^LH[12]\|/.test(r.data)){ const [code, test, version, student] = r.data.split('|'); return {code, test, version, student, raw:r.data}; }
     }
     return null;
   }
@@ -211,9 +212,15 @@
 
   /* main entry: img = HTMLImageElement / ImageBitmap / canvas; n = number of questions on the sheet */
   function read(img, n){
-    const L = window.LHSheets.LAYOUT, G = toGray(img), warnings = [];
-    const blobs = squareBlobs(darkMask(G), G.w, G.h);
-    const C = findSheet(G, blobs, L);
+    const LS = window.LHSheets.LAYOUTS, G = toGray(img), blobs = squareBlobs(darkMask(G), G.w, G.h);
+    /* the layout whose circles line up best first; if the QR names the other one, read it with that */
+    const found = Object.values(LS).map(L=>({L, C:findSheet(G, blobs.slice(), L)})).filter(x=>x.C).sort((a,b)=>b.C.fit-a.C.fit);
+    let first = null;
+    for (const x of found){ const r = readAs(img, n, G, x.C, x.L); if (r.qr && r.qr.code===x.L.code) return r; first = first || r; }
+    return first || readAs(img, n, G, null, LS.LH2);
+  }
+  function readAs(img, n, G, C, L){
+    const warnings = [];
     if (!C) return {ok:false, error:'Could not find the four black corner squares. Photograph the whole sheet, flat, with all four corners in the picture.'};
     const cc = L.corner.centres, page = [cc[0], cc[1], cc[3], cc[2]];   // layout lists TL, TR, BL, BR → clockwise TL, TR, BR, BL
     const tryOrient = (Cs)=>{ const H = homography(page, Cs.map(p=>[p.x,p.y])); return {H, qr: readQR(G, H, L, img)}; };
@@ -221,14 +228,14 @@
     if (!o.qr){ const o2 = tryOrient([C.P[2],C.P[3],C.P[0],C.P[1]]); if (o2.qr){ o = o2; flipped = true; } }
     if (C.fit < 0.06) warnings.push('The sheet was hard to line up – check the answers carefully.');
     if (!o.qr) warnings.push('QR code not read – choose the student by hand.');
-    const B = L.bubble, rows = [], N = n || 20;
+    const B = L.bubble, rows = [], N = Math.min(n || L.max, L.max);
     for (let q=1; q<=N; q++){
       const col = q <= B.perCol ? B.cols[0] : B.cols[1], yy = B.y0 + ((q-1)%B.perCol)*B.dy;
       const scores = col.x.map(x=>bubbleScore(G, o.H, x, yy, B.d/2));
       rows.push({q, scores: scores.map(s=>+s.toFixed(3)), ...decide(scores)});
     }
     const P = flipped ? [C.P[2],C.P[3],C.P[0],C.P[1]] : C.P;
-    return {ok:true, qr:o.qr, rows, warnings, corners:P.map(p=>[p.x/G.scale, p.y/G.scale]), flipped, fit:+C.fit.toFixed(3)};
+    return {ok:true, layout:L.code, qr:o.qr, rows, warnings, corners:P.map(p=>[p.x/G.scale, p.y/G.scale]), flipped, fit:+C.fit.toFixed(3)};
   }
 
   /* marking against a key ('abcd…' string). unsure/double/blank rows are counted only after the teacher confirms them */

@@ -1,18 +1,24 @@
-/* Learning Hub – printable weekly-test sheets (question paper + answer sheet).
-   The answer sheet geometry (LAYOUT, in mm on A4) is shared with the scanner: change both together.
+/* Learning Hub – printable weekly-test sheets.
+   New (31 Dec 2026): up to 10 questions = ONE A4 page per student (code LH2): questions on top, the "Your answers" box at the bottom.
+   Longer tests (older 20-question ones) keep the old two pages: question paper + answer sheet (code LH1).
+   The geometry (LAYOUTS, in mm on A4) is shared with the scanner: change both together.
    Needs vendor/qrcode.js (qrcode-generator, MIT, Kazuhiko Arase). No answer keys are ever printed here. */
 (function(){
-  const LAYOUT = {
-    version: 1,
-    page: {w: 210, h: 297},
+  const PAGE = {page: {w: 210, h: 297},
     corner: {size: 8, centres: [[15,15],[195,15],[15,282],[195,282]]},   // solid black squares
-    qr: {x: 155, y: 22, size: 34},
-    bubble: {d: 7, cols: [{first:1, numX: 27, x:[43,55,67,79]}, {first:11, numX: 115, x:[131,143,155,167]}],
-             y0: 104, dy: 13, perCol: 10, letters: ['a','b','c','d']},
+    qr: {x: 155, y: 22, size: 34}};
+  const LAYOUTS = {
+    LH1: {...PAGE, code: 'LH1', max: 20,
+      bubble: {d: 7, cols: [{first:1, numX: 27, x:[43,55,67,79]}, {first:11, numX: 115, x:[131,143,155,167]}],
+               y0: 104, dy: 13, perCol: 10, letters: ['a','b','c','d']}},
+    LH2: {...PAGE, code: 'LH2', max: 10,
+      bubble: {d: 7, cols: [{first:1, numX: 38, x:[50,63,76,89]}, {first:6, numX: 116, x:[128,141,154,167]}],
+               y0: 230, dy: 9.8, perCol: 5, letters: ['a','b','c','d']}},
   };
+  const ONE = LAYOUTS.LH2.max;
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  /* QR as an SVG string. payload: LH1|test id|version|student id */
+  /* QR as an SVG string. payload: LH1 or LH2|test id|version|student id */
   function qrSvg(text, sizeMm){
     const q = qrcode(0, 'L'); q.addData(text); q.make();
     const n = q.getModuleCount(), quiet = 2, N = n + 2*quiet;
@@ -41,6 +47,23 @@
   .ex { display: inline-block; width: 4.2mm; height: 4.2mm; border: 0.35mm solid #000; border-radius: 50%; vertical-align: -0.9mm; margin: 0 1mm; }
   .ex.f { background: #000; }
   .box { border: 0.35mm solid #000; padding: 2mm 3mm; font-size: 3.6mm; }
+  /* one-page test */
+  .oh { left: 24mm; top: 23mm; width: 101mm; }
+  .oh h1 { font-size: 8.6mm; line-height: 1.08; font-weight: 900; margin: 0 0 1.5mm; }
+  .oh p { font-size: 3.7mm; margin: 0 0 2.2mm; }
+  .oh .name { font-size: 5.4mm; font-weight: bold; border: 0; padding: 0; margin: 0 0 2mm; }
+  .oh .sg { margin: 0; }
+  .oq { left: 17mm; top: 60mm; width: 176mm; height: 148mm; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; font-size: 4.25mm; line-height: 1.22; }
+  .oq li { position: relative; padding-left: 9mm; }
+  .oq .no { position: absolute; left: 0; width: 7mm; text-align: right; }
+  .oq .gap { display: inline-block; width: 17mm; border-bottom: 0.35mm solid #000; }
+  .oq .oo { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 4mm; margin-top: 0.7mm; }
+  .oq .oo.two { grid-template-columns: 1fr 1fr; row-gap: 0.5mm; }
+  .oq .oo span { display: flex; gap: 2.2mm; }
+  .oq .oo i { font-style: normal; }
+  .ob { left: 22mm; top: 212mm; width: 166mm; height: 63.5mm; border: 0.5mm solid #000; border-radius: 3mm; }
+  .ot { left: 26mm; top: 213.2mm; width: 158mm; font-size: 3.2mm; line-height: 1.5; }
+  .ot > b { font-size: 4.6mm; margin-right: 2mm; }
   /* question paper */
   .qp { padding: 14mm 15mm 12mm; height: auto; min-height: 297mm; }
   .qp header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 0.4mm solid #000; padding-bottom: 3mm; margin-bottom: 4mm; }
@@ -54,11 +77,45 @@
   .qp footer { margin-top: 3mm; font-size: 3mm; color: #444; }
   `;
 
+  const corners = L => L.corner.centres.map(([x,y])=>`<div class="corner" style="left:${x-L.corner.size/2}mm;top:${y-L.corner.size/2}mm;width:${L.corner.size}mm;height:${L.corner.size}mm"></div>`).join('');
+  function bubbles(L, n){
+    let h = '';
+    const b = L.bubble;
+    for (let q=1; q<=n; q++){
+      const col = q <= b.perCol ? b.cols[0] : b.cols[1], row = (q-1) % b.perCol, y = b.y0 + row*b.dy;
+      h += `<div class="qn" style="left:${col.numX-9}mm;top:${y-2.6}mm">${q}</div>`;
+      col.x.forEach((x,i)=>{ h += `<div class="bub" style="left:${x-b.d/2}mm;top:${y-b.d/2}mm;width:${b.d}mm;height:${b.d}mm">${b.letters[i]}</div>`; });
+    }
+    return h;
+  }
+
+  /* the one-page test. o: {testId, title, className, date, version, student:{id,name}, items:[{n,prompt,options[4]}]} – no keys */
+  function onePage(o){
+    const L = LAYOUTS.LH2, n = o.items.length;
+    let h = `<section class="sheet one">${corners(L)}
+      <div class="abs oh"><h1>${esc(o.title||'Weekly test')}</h1>
+        <p>${esc(o.className||'')}${o.date ? ' · ' + esc(o.date) : ''} · ${n} questions · 10 minutes</p>
+        <p class="name">${esc(o.student && o.student.name || '')}</p>
+        <p class="sg">Score ______ / ${n} &nbsp;&nbsp; Grade ______</p></div>
+      <div class="ver" style="left:128mm;top:24mm"><span>Version</span><b>${esc(o.version)}</b></div>
+      <div class="abs" style="left:${L.qr.x}mm;top:${L.qr.y}mm">${qrSvg([L.code, o.testId, o.version, o.student && o.student.id].join('|'), L.qr.size)}</div>
+      <ol class="abs oq">${o.items.map(q=>`<li><b class="no">${q.n}</b><div class="pr">${esc(q.prompt).replace(/___/g,'<span class="gap"></span>')}</div>
+        <div class="oo">${q.options.map((x,i)=>`<span><b>${'abcd'[i]}</b><i>${esc(x)}</i></span>`).join('')}</div></li>`).join('')}</ol>
+      <div class="abs ob"></div>
+      <div class="abs ot"><b>Your answers</b> Fill in one circle for each question, completely, with a dark pen: <span class="ex f"></span>
+        <br>Changed your mind? Put a big ✗ on the wrong circle and fill in the new one. No other notes in this box.</div>`;
+    return h + bubbles(L, n) + `</section>`;
+  }
+  /* everything one student gets: one page up to 10 questions, otherwise question paper + answer sheet */
+  function studentSheets(o){
+    return o.items.length <= ONE ? onePage(o) : questionPaper(o) + answerSheet({...o, n:o.items.length});
+  }
+
   /* One answer sheet. o: {testId, title, className, version, student:{id,name}, n (questions, ≤20), date} */
   function answerSheet(o){
-    const L = LAYOUT, n = o.n || 20;
+    const L = LAYOUTS.LH1, n = o.n || 20;
     let h = `<section class="sheet">`;
-    L.corner.centres.forEach(([x,y])=>{ h += `<div class="corner" style="left:${x-L.corner.size/2}mm;top:${y-L.corner.size/2}mm;width:${L.corner.size}mm;height:${L.corner.size}mm"></div>`; });
+    h += corners(L);
     h += `<div class="abs head" style="left:24mm;top:24mm;width:100mm">
       <h1>${esc(o.title||'Weekly test')}</h1>
       <p>${esc(o.className||'')}${o.date ? ' · ' + esc(o.date) : ''}</p>
@@ -70,12 +127,7 @@
       Fill in <b>one</b> circle for each question, completely, with a dark pen: <span class="ex f"></span> &nbsp;Not like this: <span class="ex">✓</span><span class="ex">✗</span>
       <br>Changed your mind? Cross out the wrong circle with a big ✗ and fill in the new one. Do not write anywhere else in the answer area.
     </div>`;
-    const b = L.bubble;
-    for (let q=1; q<=n; q++){
-      const col = q <= b.perCol ? b.cols[0] : b.cols[1], row = (q-1) % b.perCol, y = b.y0 + row*b.dy;
-      h += `<div class="qn" style="left:${col.numX-9}mm;top:${y-2.6}mm">${q}</div>`;
-      col.x.forEach((x,i)=>{ h += `<div class="bub" style="left:${x-b.d/2}mm;top:${y-b.d/2}mm;width:${b.d}mm;height:${b.d}mm">${b.letters[i]}</div>`; });
-    }
+    h += bubbles(L, n);
     h += `<div class="abs box" style="left:24mm;top:242mm;width:162mm">Teacher only: &nbsp; Score ______ / ${n} &nbsp;&nbsp; Grade ______</div>`;
     h += `<div class="abs help" style="left:24mm;top:256mm;width:162mm;color:#555">Write your answers on this sheet only. Hand in the question paper and this sheet together. Do not fold.</div>`;
     return h + `</section>`;
@@ -94,18 +146,21 @@
     return h + `</ol><footer>Version ${esc(t.version)} · Hand this paper in with your answer sheet.</footer></section>`;
   }
 
+  /* runs in the print window: long answers go two by two; a very full page gets slightly smaller type, long titles too */
+  const fit = `function(){
+    document.querySelectorAll('.one').forEach(function(s){
+      var h = s.querySelector('.oh'), t = h.querySelector('h1'), q = s.querySelector('.oq'), mm = s.getBoundingClientRect().width/210, f = 8.6;
+      while (h.getBoundingClientRect().height > 37*mm && f > 5) t.style.fontSize = (f -= 0.3) + 'mm';
+      q.querySelectorAll('.oo').forEach(function(o){
+        if ([].some.call(o.querySelectorAll('i'), function(i){ return i.getClientRects().length > 1 || i.getBoundingClientRect().height > 7*mm; })) o.classList.add('two'); });
+      var used = function(){ return [].reduce.call(q.children, function(a, li){ return a + li.getBoundingClientRect().height; }, 0); }, z = 4.25;
+      while (used() > (148 - 1.6*(q.children.length - 1))*mm && z > 2.9) q.style.fontSize = (z -= 0.08) + 'mm';
+      if (q.children.length < 8){ q.style.justifyContent = 'flex-start'; q.style.gap = '9mm'; }
+    });
+  }`;
   function page(bodyHtml, title){
-    return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title||'Test sheets')}</title><style>${CSS}</style></head><body>${bodyHtml}</body></html>`;
+    return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title||'Test sheets')}</title><style>${CSS}</style></head><body>${bodyHtml}<script>(${fit})()<\/script></body></html>`;
   }
 
-  /* Whole print run for a class: alternates A/B down the class list (neighbours differ if seated in list order). */
-  function printRun(o){
-    // o: {testId, title, className, date, students:[{id,name}], papers:{A:{items}, B:{items}}}
-    let h = '';
-    ['A','B'].forEach(v=>{ if (o.papers[v]) h += questionPaper({title:o.title, className:o.className, version:v, items:o.papers[v].items}); });
-    o.students.forEach((s,i)=>{ const v = i%2 ? 'B' : 'A'; h += answerSheet({testId:o.testId, title:o.title, className:o.className, date:o.date, version:v, student:s, n:(o.papers[v]||o.papers.A).items.length}); });
-    return page(h, o.title);
-  }
-
-  window.LHSheets = {LAYOUT, answerSheet, questionPaper, printRun, page, qrSvg};
+  window.LHSheets = {LAYOUTS, LAYOUT: LAYOUTS.LH2, ONE, studentSheets, onePage, answerSheet, questionPaper, page, qrSvg};
 })();

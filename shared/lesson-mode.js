@@ -188,7 +188,7 @@
     const optMin = p.filter(x => x.o).reduce((a, x) => a + x.t, 0);
     let testToday = false; try { testToday = !!(s && window.LHMonthly && LHMonthly.isTestGroup(g) && LHMonthly.weeklyDateOf(g, s.date) === s.date); } catch(e){}
     const banner = !p.length || (!optMin && !testToday) ? '' : testToday
-      ? `<div class="lmtip test">📝 <b>Weekly test today – it takes the last 15 minutes.</b> ${optMin ? `Skip the steps marked ⏭ (${optMin} min)${optMin < 15 ? ' and shorten the longest step' : ''}.` : 'Shorten the longest steps.'}</div>`
+      ? `<div class="lmtip test">📝 <b>Weekly test today – it takes the last 10 minutes.</b> ${optMin ? `Skip the steps marked ⏭ (${optMin} min)${optMin < 10 ? ' and shorten the longest step' : ''}.` : 'Shorten the longest steps.'}</div>`
       : `<div class="lmtip">⏭ Short on time? The steps marked “can skip” can go (${optMin} min).</div>`;
     const fp = fromPrev();
     const prevBox = !fp.length ? '' : `<div class="lmprev"><b>↪ Not reached last lesson${LM.prev && LM.prev.lesson.title ? ' (' + esc2(LM.prev.lesson.title) + ')' : ''} – fit them in or set them as homework:</b>

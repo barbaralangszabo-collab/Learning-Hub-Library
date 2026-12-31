@@ -527,7 +527,7 @@
   function weeklyHTML(d){
     const w = d.weekly; if (!w || !w.d || w.d < today()) return '';
     return `<section class="cp-sec cp-exam"><h3>📝 Weekly test – ${esc(fmtDate(w.d))}</h3>
-      <p class="hint" style="margin:0 0 6px">20 multiple-choice questions, 15 minutes. ${w.final ? 'It covers these lessons:' : (w.lessons||[]).length ? 'So far it covers these lessons – this week’s lessons are added as we go (not the lesson the day before the test):' : 'It covers the lessons of this week, except the lesson the day before.'}</p>
+      <p class="hint" style="margin:0 0 6px">10 multiple-choice questions, 10 minutes. ${w.final ? 'It covers these lessons:' : (w.lessons||[]).length ? 'So far it covers these lessons – this week’s lessons are added as we go (not the lesson the day before the test):' : 'It covers the lessons of this week, except the lesson the day before.'}</p>
       ${(w.lessons||[]).length ? `<ul>${w.lessons.map(l=>`<li><b>${esc(l.c)}</b> ${esc(l.t||'')}</li>`).join('')}</ul>` : ''}</section>`;
   }
   function examsHTML(d){
@@ -566,7 +566,7 @@
       const t = S().tests.find(x=>x.class_id===cid && x.kind==='weekly' && x.test_date===d);
       const skipped = (tmS(g.id).noTest || []).includes(tmMonday(d));
       if (t){ const res = S().results.filter(r=>r.test_id===t.id).length;
-        out.push(`<div class="tm-test"><span><b>📝 Weekly test (15 min)</b><small>${esc(t.title)} · ${esc((t.covers||[]).join(', '))}${res ? ` · ${res} scanned` : t.printed_at ? ' · printed' : ' · not printed yet'}</small></span>
+        out.push(`<div class="tm-test"><span><b>📝 Weekly test (10 min)</b><small>${esc(t.title)} · ${esc((t.covers||[]).join(', '))}${res ? ` · ${res} scanned` : t.printed_at ? ' · printed' : ' · not printed yet'}</small></span>
           <span class="tm-tb"><button type="button" class="btn ${t.printed_at ? 'btn-outline' : ''} btn-sm" data-pt="print" data-id="${esc(t.id)}">🖨 Print sheets</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="scan" data-id="${esc(t.id)}">👁️ Scan</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}">📊 Results${S().results.some(r=>r.test_id===t.id && !r.confirmed) ? ' ⚠' : ''}</button>
@@ -579,7 +579,7 @@
         if (!nextTest) cov = d < today() ? 'not made' : 'from the lessons you close by then';
         else if (S().bank[book]){ const c = PT().plannerCovers(cid, d, book); cov = c.length ? 'will test ' + c.join(', ') : 'no lessons finished yet – ✓ Finish the lessons you teach'; }
         else PT().loadBank(book);
-        out.push(`<div class="tm-test"><span><b>📝 Weekly test (15 min)</b><small>${esc(cov)} · not the lessons of the day before</small></span>
+        out.push(`<div class="tm-test"><span><b>📝 Weekly test (10 min)</b><small>${esc(cov)} · not the lessons of the day before</small></span>
           <span class="tm-tb"><button type="button" class="btn btn-sm" data-mt="weekly" data-c="${esc(cid)}" data-d="${esc(d)}" title="Makes the test from the lessons closed in the planner, saves it and prints the named sheets">🖨 Print sheets</button>
 </span></div>`);
       }
@@ -590,7 +590,7 @@
     const book = BOOK(cid); await PT().loadBank(book);
     const cov = PT().plannerCovers(cid, d, book);
     if (!cov.length){ toast('No taught lessons to test yet – finish the lessons you have taught (✓ Finish) first'); return; }
-    if (!confirm(`${clsOf(cid).title}: weekly test on ${fmtDate(d)} from lessons ${cov.join(', ')} (20 questions, versions A/B).\nSave it and print the named sheets now?`)) return;
+    if (!confirm(`${clsOf(cid).title}: weekly test on ${fmtDate(d)} from lessons ${cov.join(', ')} (10 questions, versions A/B).\nSave it and print the named sheets now?`)) return;
     const w = window.open('', '_blank');
     if (w){ w.document.write('<p style="font:16px Arial;margin:40px">Making the test…</p>'); }
     await PT().autoWeekly(cid, d, w);

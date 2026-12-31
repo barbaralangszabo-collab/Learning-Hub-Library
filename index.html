@@ -1686,7 +1686,7 @@ body:not(.mode-akg) .akg-only,body.colleague-mode .akg-only{display:none!importa
 </nav>
 
 <!-- LOGIN / SETUP / MESSAGES -->
-<button type="button" class="scan-fab" id="scanFab" data-pr="scan" aria-label="Scan answer sheets"><span class="eye" aria-hidden="true">👁️</span>Scan</button>
+<button type="button" class="scan-fab" id="scanFab" data-pr="scan" aria-label="Scan the tests"><span class="eye" aria-hidden="true">👁️</span>Scan</button>
 <button type="button" class="home-fab" id="homeFab" aria-label="Go to the home page"><span class="h" aria-hidden="true">🏠</span>Home</button>
 <main id="gateView"><div class="loading">Loading…</div></main>
 
@@ -7670,7 +7670,7 @@ function tdGuideHTML(){
     <h4>☕ In the morning</h4><ol>
       <li><b>🖨 Print for today</b> – one print job per book, in timetable order, with the right number of copies.</li>
       <li>In the classroom: <b>🎬 Ready for class</b> opens the 📽 projector window, a second tap opens the book at the right module (if the ELT-HU login page appears, sign in – both Pioneer books then work all day).</li>
-      <li>On a test day the weekly test is already made: <b>👀 Questions</b> to look at it, <b>🖨 Print sheets</b> for the named answer sheets.</li></ol>
+      <li>On a test day the weekly test is already made: <b>👀 Questions</b> to look at it, <b>🖨 Print sheets</b> for the named test sheets (one page each).</li></ol>
     <h4>🏫 In class</h4><ol>
       <li><b>▶ Start</b> opens the lesson screen: steps with timer, book pages, games for the projector. Steps marked ⏭ can be skipped.</li>
       <li><b>✓ Finish lesson</b> does the rest: book steps you didn’t reach move to the next lesson (you’re asked), the workbook homework goes to the class, the class page updates.</li>
@@ -7679,7 +7679,7 @@ function tdGuideHTML(){
       <li>Something changed? <b>⋯</b> → edit the lesson, set the homework, cancelled lesson (everything moves on).</li></ol>
     <h4>📝 On test days</h4><ol>
       <li>The test is made two days before from the lessons you finished – nothing to do.</li>
-      <li>After the lesson, on your phone: <b>👁️ Scan</b> (top of Today, or the round button bottom left) → photograph the answer sheets → <b>📊 Results</b> → <b>📋 Kréta</b> copies the grades.</li></ol>
+      <li>After the lesson, on your phone: <b>👁️ Scan</b> (top of Today, or the round button bottom left) → photograph the tests → <b>📊 Results</b> → <b>📋 Kréta</b> copies the grades.</li></ol>
     <h4>📅 Once a month</h4><ol>
       <li>A week before the monthly test it shows up here: <b>✏️ Check the draft</b>, <b>🖨 Print papers</b>, after the test <b>📊 Points</b> → Kréta.</li>
       <li>No monthly test planned for a while? <b>➕ Make the draft</b> appears here.</li></ol>
@@ -7701,7 +7701,7 @@ function updateScanFab(){
     && !document.body.classList.contains('student-mode') && !document.querySelector('.overlay:not([hidden])');
   const t = ok ? scanTest() : null;
   f.classList.toggle('show', !!t);
-  if (t){ f.dataset.id = t.id; f.title = 'Scan the answer sheets – ' + (t.title || '') + ' (' + fmtDate(t.test_date) + ')'; }
+  if (t){ f.dataset.id = t.id; f.title = 'Scan the tests – ' + (t.title || '') + ' (' + fmtDate(t.test_date) + ')'; }
 }
 /* ✅ term-start checklist on Today – each step ticks itself; hidden when done or dismissed */
 function tdSetupHTML(){
@@ -7712,7 +7712,7 @@ function tdSetupHTML(){
     ['lists', testCls.length && testCls.every(c=>classMembers(c).length), '🎓 Class lists entered for the classes that write tests: 8K, 10K Yellow, 12K (names on the test sheets)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Open Classes → Students</button>`],
     ['n', TM.groups.every(g=>tmCount(g) > 0), '🔢 Number of students for every class (copies when printing)', `<button type="button" class="btn btn-outline btn-sm" data-action="go" data-view="classes">Classes → Lessons → ⚙️ Class settings</button>`],
     ['ready', !!st.ready, '🎬 Ready for class tried once in the classroom (projector window + book sign-in)', ''],
-    ['scan', !!st.scan || !!(PT && PT._state.ready===true && PT._state.results.length), '👁️ One answer sheet scanned as a trial (print a test at 100 %, fill it in, scan it in classroom light)', `<button type="button" class="btn btn-outline btn-sm" data-tm="setup" data-k="scan">✓ Done</button>`]];
+    ['scan', !!st.scan || !!(PT && PT._state.ready===true && PT._state.results.length), '👁️ One test sheet scanned as a trial (print a test at 100 %, fill it in, scan it in classroom light)', `<button type="button" class="btn btn-outline btn-sm" data-tm="setup" data-k="scan">✓ Done</button>`]];
   if (steps.every(x=>x[1])) return '';
   return `<section class="td-setup"><h3>✅ Before the term starts <small style="font-weight:600;color:var(--ink-soft)">${steps.filter(x=>x[1]).length} of ${steps.length} done</small></h3>
     <ol>${steps.map(([k, ok, txt, btn])=>`<li class="${ok ? 'ok' : ''}"><b>${ok ? '✓' : '○'}</b><span>${txt}</span>${ok ? '' : btn}</li>`).join('')}</ol>
@@ -7782,7 +7782,7 @@ function renderToday(){
   const off = (TM.off.find(o=>o.d===t) || {}).t;
   box.innerHTML = tdModesHTML() + warn + `<div class="td-head"><h2>☀️ ${head}<small>${esc(new Date(d+'T12:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}))}${d!==t ? ` · no lessons today${off ? ' (' + esc(off) + ')' : ''}` : ''}</small></h2>
       <div class="td-tools">
-        ${(()=>{ const st = scanTest(); return st ? `<button type="button" class="btn ${st.test_date===t ? 'btn-primary' : 'btn-outline'} td-scan" data-pr="scan" data-id="${esc(st.id)}" title="${esc(st.title || '')} – ${esc(fmtDate(st.test_date))}">👁️ Scan answer sheets</button>` : ''; })()}
+        ${(()=>{ const st = scanTest(); return st ? `<button type="button" class="btn ${st.test_date===t ? 'btn-primary' : 'btn-outline'} td-scan" data-pr="scan" data-id="${esc(st.id)}" title="${esc(st.title || '')} – ${esc(fmtDate(st.test_date))}">👁️ Scan the tests</button>` : ''; })()}
         ${tdReadyHTML(d)}
         <button type="button" class="btn" data-tm="today-print" data-d="${esc(d)}">🖨 Print for ${d===t ? 'today' : esc(tmFmt(d))}</button>
 </div></div>
@@ -8014,8 +8014,8 @@ function myTestsHTML(c){
       <button type="button" class="btn btn-outline btn-sm" data-action="my-stu">${n ? '✏️ Edit the class list' : '📋 Paste the class list'}</button></div>
     ${myStuEdit ? `<div><textarea id="myStuText" placeholder="One name per line (copy the list from Kréta)">${esc((c.students||[]).map(s=>s.name).join('\n'))}</textarea>
       <div class="row"><button type="button" class="btn btn-primary btn-sm" data-action="my-stu-save">Save the class list</button><button type="button" class="btn btn-outline btn-sm" data-action="my-stu">Cancel</button>
-      <span class="hint">The names are printed on the answer sheets. Only you can see them.</span></div></div>` : ''}
-    ${c.book ? (n ? (typeof paperTestsHTML==='function' ? paperTestsHTML({id:c.id, title:c.name}) : '') : '<p class="hint" style="margin:0">Add the class list first – every student gets a named answer sheet.</p>') : '<p class="hint" style="margin:0">Choose the coursebook: the questions come from Barbara’s Pioneer question banks (20 multiple-choice questions, about 15 minutes, versions A and B).</p>'}
+      <span class="hint">The names are printed on the test sheets. Only you can see them.</span></div></div>` : ''}
+    ${c.book ? (n ? (typeof paperTestsHTML==='function' ? paperTestsHTML({id:c.id, title:c.name}) : '') : '<p class="hint" style="margin:0">Add the class list first – every student gets a named test sheet.</p>') : '<p class="hint" style="margin:0">Choose the coursebook: the questions come from Barbara’s Pioneer question banks (10 multiple-choice questions on one page, 10 minutes, versions A and B).</p>'}
   </section>`;
 }
 async function myStuSave(){
