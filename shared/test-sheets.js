@@ -2,7 +2,8 @@
    New (31 Dec 2026): up to 10 questions = ONE A4 page per student (code LH2): questions on top, the "Your answers" box at the bottom.
    Longer tests (older 20-question ones) keep the old two pages: question paper + answer sheet (code LH1).
    The geometry (LAYOUTS, in mm on A4) is shared with the scanner: change both together.
-   Needs vendor/qrcode.js (qrcode-generator, MIT, Kazuhiko Arase). No answer keys are ever printed here. */
+   Needs vendor/qrcode.js (qrcode-generator, MIT, Kazuhiko Arase). The test pages never carry the answers;
+   solutionPage() is the hand-out for after the test. */
 (function(){
   const PAGE = {page: {w: 210, h: 297},
     corner: {size: 8, centres: [[15,15],[195,15],[15,282],[195,282]]},   // solid black squares
@@ -67,6 +68,24 @@
   .ob { left: 22mm; top: 212mm; width: 166mm; height: 63.5mm; border: 0.5mm solid #000; border-radius: 3mm; }
   .ot { left: 26mm; top: 213.2mm; width: 158mm; font-size: 3.2mm; line-height: 1.5; }
   .ot > b { font-size: 4.6mm; margin-right: 2mm; }
+  /* solutions hand-out */
+  .sol { width: 210mm; height: 297mm; overflow: hidden; padding: 0 17mm 12mm; page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+  .sol .band { margin: 0 -17mm 6mm; padding: 3.5mm 17mm; background: #e6e6e6; border-bottom: 0.6mm solid #000; font-size: 5mm; font-weight: bold; letter-spacing: 1mm; }
+  .sol header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6mm; }
+  .sol h1 { font-size: 8.6mm; line-height: 1.08; font-weight: 900; margin: 0 0 1.5mm; }
+  .sol header p { margin: 0; font-size: 3.7mm; }
+  .sv { border: 0.6mm solid #000; border-radius: 2mm; min-width: 20mm; text-align: center; padding: 1mm; }
+  .sv span { font-size: 2.8mm; display: block; } .sv b { font-size: 10mm; line-height: 1; }
+  .sol ol { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; font-size: 4.25mm; line-height: 1.25; }
+  .sol li { position: relative; padding-left: 9mm; }
+  .sol .no { position: absolute; left: 0; width: 7mm; text-align: right; }
+  .sol u { text-decoration: none; font-weight: bold; border-bottom: 0.4mm solid #000; padding: 0 1mm; }
+  .sol .oo { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 3mm; margin: 1.4mm 0 0 -1.5mm; }
+  .sol .oo.two { grid-template-columns: 1fr 1fr; row-gap: 0.5mm; }
+  .sol .oo span { display: flex; gap: 2mm; padding: 0.7mm 1.5mm; border: 0.4mm solid transparent; border-radius: 1.5mm; justify-self: start; }
+  .sol .oo span.ok { border-color: #000; background: #e6e6e6; font-weight: bold; }
+  .sol i, .sol em { font-style: normal; }
+  .sol.many ol { font-size: 3.4mm; } .sol.many .oo { margin-top: 0.2mm; } .sol.many .oo span { padding-top: 0; padding-bottom: 0; }
   /* question paper */
   .qp { padding: 14mm 15mm 12mm; height: auto; min-height: 297mm; }
   .qp header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 0.4mm solid #000; padding-bottom: 3mm; margin-bottom: 4mm; }
@@ -110,6 +129,16 @@
         <br>Changed your mind? Put a big ✗ on the wrong circle and fill in the new one. No other notes in this box.</div>`;
     return h + bubbles(L, n) + `</section>`;
   }
+  /* hand-out after the test: the whole test with the right answers marked in the questions (gap filled, right option ticked and framed).
+     No name, no QR, no corner squares: it can't be mistaken for a test or scanned. o: {title, className, date, version, items:[{n,prompt,options[4],key}]} */
+  function solutionPage(o){
+    return `<section class="sol ${o.items.length > ONE ? 'many' : ''}"><div class="band">SOLUTIONS</div>
+      <header><div><h1>${esc(o.title||'Weekly test')}</h1><p>${esc(o.className||'')}${o.date ? ' · ' + esc(o.date) : ''}</p></div>
+        <div class="sv"><span>Version</span><b>${esc(o.version)}</b></div></header>
+      <ol>${o.items.map(q=>{ const k = 'abcd'.indexOf(q.key);
+        return `<li><b class="no">${q.n}</b><div>${esc(q.prompt).replace(/___/g, `<u>${esc(q.options[k])}</u>`)}</div>
+        <div class="oo">${q.options.map((x,i)=>`<span class="${i===k ? 'ok' : ''}"><b>${'abcd'[i]}</b><i>${esc(x)}</i>${i===k ? '<em>✓</em>' : ''}</span>`).join('')}</div></li>`; }).join('')}</ol></section>`;
+  }
   /* everything one student gets: one page up to 10 questions, otherwise question paper + answer sheet */
   function studentSheets(o){
     return o.items.length <= ONE ? onePage(o) : questionPaper(o) + answerSheet({...o, n:o.items.length});
@@ -152,6 +181,13 @@
 
   /* runs in the print window: long answers go two by two; a very full page gets slightly smaller type, long titles too */
   const fit = `function(){
+    document.querySelectorAll('.sol').forEach(function(s){
+      var mm = s.getBoundingClientRect().width/210, q = s.querySelector('ol'), z = s.classList.contains('many') ? 3.4 : 4.25;
+      q.querySelectorAll('.oo').forEach(function(o){
+        if ([].some.call(o.querySelectorAll('i'), function(i){ return i.getBoundingClientRect().height > 7*mm; })) o.classList.add('two'); });
+      while (q.scrollHeight > q.clientHeight + 1 && z > 2.7) q.style.fontSize = (z -= 0.08) + 'mm';
+      if (q.children.length < 8){ q.style.justifyContent = 'flex-start'; q.style.gap = '9mm'; }
+    });
     document.querySelectorAll('.one').forEach(function(s){
       var h = s.querySelector('.oh'), t = h.querySelector('h1'), q = s.querySelector('.oq'), mm = s.getBoundingClientRect().width/210, f = 8.6;
       while (h.getBoundingClientRect().height > 16.5*mm && f > 4) t.style.fontSize = (f -= 0.3) + 'mm';
@@ -166,5 +202,5 @@
     return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title||'Test sheets')}</title><style>${CSS}</style></head><body>${bodyHtml}<script>(${fit})()<\/script></body></html>`;
   }
 
-  window.LHSheets = {LAYOUTS, LAYOUT: LAYOUTS.LH2, ONE, studentSheets, onePage, answerSheet, questionPaper, page, qrSvg};
+  window.LHSheets = {LAYOUTS, LAYOUT: LAYOUTS.LH2, ONE, studentSheets, solutionPage, onePage, answerSheet, questionPaper, page, qrSvg};
 })();

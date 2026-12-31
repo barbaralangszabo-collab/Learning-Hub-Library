@@ -276,6 +276,7 @@
       <div class="pr-row">
         <button type="button" class="btn btn-primary" data-pr="scan" data-id="${esc(t.id)}">👁️ Scan sheets</button>
         <button type="button" class="btn btn-outline" data-pr="corrected" ${canPrint ? '' : 'disabled'} title="One A4 per student: every question with their answer, ✓/✗ and the correct answer">🖨 Print corrected copies</button>
+        <button type="button" class="btn btn-outline" data-pt="solutions" data-id="${esc(t.id)}" title="The same sheet for everyone: the test with the right answers marked in the questions">📄 Solutions</button>
         <button type="button" class="btn btn-outline" data-pr="kreta">📋 Kréta list</button></div>
       ${open.length ? `<p class="pr-warn">${plural(open.length, 'sheet')} still ${open.length===1?'has':'have'} rows to check (⚠ below) – corrected copies can be printed once every sheet is checked.</p>`
         : (t.corrected_printed_at ? `<p class="hint">Corrected copies printed on ${esc(fmtDate(t.corrected_printed_at))}.</p>` : '')}`;

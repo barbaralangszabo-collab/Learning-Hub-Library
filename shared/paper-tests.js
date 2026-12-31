@@ -196,6 +196,18 @@
     toast(`${plural(n,'sheet')}, A and B in turn – print one-sided, at 100% (no “fit to page”). Students write their names on them.`);
     if (!t.printed_at){ try { await sb.from('hub_paper_tests').update({printed_at:new Date().toISOString()}).eq('id', t.id); t.printed_at = new Date().toISOString(); rerender(); } catch(e){} }
   }
+  /* after the test: one solutions sheet per student (A, B, A, B … – as many of each version as test sheets) */
+  function printSolutions(id){
+    const t = S.tests.find(x=>x.id===id); if (!t) return;
+    if (!window.LHSheets){ toast('The printing tools did not load – reload the page'); return; }
+    const n = classMembers(t.class_id).length || Math.min(40, parseInt(prompt('How many students?', '15'), 10) || 0); if (n < 1) return;
+    const res = resultsOf(id).length, left = classMembers(t.class_id).length - res;
+    const base = {title:t.title, className:clsOf(t.class_id).title.replace(/ Group$/,''), date:fmtDate(t.test_date)};
+    const html = LHSheets.page(Array.from({length:n}, (_, i)=>{ const v = i % 2 && t.papers.B ? 'B' : 'A';
+      return LHSheets.solutionPage({...base, version:v, items:t.papers[v]}); }).join(''), t.title + ' – solutions');
+    if (!openPrint(html)) return;
+    toast(`${plural(n,'solutions sheet')}, A and B in turn. Give them out after you have collected the tests.${res && left > 0 ? ` ${plural(left,'student')} not scanned yet – anyone absent should not see them before the make-up test.` : ''}`);
+  }
   function printKey(id){
     const t = S.tests.find(x=>x.id===id); if (!t) return;
     const ver = v => { const P = t.papers[v] || [];
@@ -280,6 +292,7 @@
         · ${res.length ? `${res.length} of ${n} scanned${avg!==null ? ' · average ' + avg + '%' : ''}` : (t.printed_at ? 'printed' : 'not printed yet')}</small></span>
       <button type="button" class="btn ${res.length ? 'btn-outline' : 'btn-primary'} btn-sm" data-pt="print" data-id="${esc(t.id)}" title="One test sheet per student, versions A and B in turn; students write their names on it">🖨 Print test sheets</button>
       <button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="Answer key for you (A and B) – for checking by hand if needed">🗝 Key</button>
+      <button type="button" class="btn btn-outline btn-sm" data-pt="solutions" data-id="${esc(t.id)}" title="For the students, after the test: the whole test with the right answers marked in the questions">📄 Solutions</button>
       <button type="button" class="btn ${res.length || t.printed_at ? 'btn-primary' : 'btn-outline'} btn-sm" data-pr="scan" data-id="${esc(t.id)}" title="Photograph the tests – marked automatically">👁️ Scan</button>
       <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}" title="Scores, grades, not written yet, most-missed questions, corrected copies, Kréta list">📊 Results${res.some(r=>!r.confirmed) ? ' ⚠' : ''}</button>
       <button type="button" class="btn-icon del" data-pt="del" data-id="${esc(t.id)}" aria-label="Delete this test" title="Delete">${typeof icon==='function' ? icon('trash') : '✕'}</button>
@@ -318,6 +331,7 @@
     else if (a==='save') save();
     else if (a==='print') printSheets(id);
     else if (a==='key') printKey(id);
+    else if (a==='solutions') printSolutions(id);
     else if (a==='del') del(id);
   });
   document.addEventListener('change', e=>{

@@ -570,7 +570,8 @@
           <span class="tm-tb"><button type="button" class="btn ${t.printed_at ? 'btn-outline' : ''} btn-sm" data-pt="print" data-id="${esc(t.id)}">🖨 Print sheets</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="scan" data-id="${esc(t.id)}">👁️ Scan</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}">📊 Results${S().results.some(r=>r.test_id===t.id && !r.confirmed) ? ' ⚠' : ''}</button>
-          ${res ? `<button type="button" class="btn btn-outline btn-sm" data-pr="kreta-open" data-id="${esc(t.id)}">📋 Kréta</button>` : `<button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="The questions with the answers">👀 Questions</button>`}</span></div>`);
+          ${res ? `<button type="button" class="btn btn-outline btn-sm" data-pr="kreta-open" data-id="${esc(t.id)}">📋 Kréta</button>` : `<button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="The questions with the answers">👀 Questions</button>`}
+          <button type="button" class="btn btn-outline btn-sm" data-pt="solutions" data-id="${esc(t.id)}" title="To hand out after the test: the right answers marked in the questions">📄 Solutions</button></span></div>`);
       } else if (skipped){
         out.push(`<div class="tm-test off"><span><small>No weekly test this week.</small></span><span class="tm-tb"><button type="button" class="linkish" data-mt="unskip" data-g="${esc(g.id)}" data-d="${esc(d)}">undo</button></span></div>`);
       } else {
