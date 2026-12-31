@@ -668,6 +668,8 @@
 
   const css = document.createElement('style');
   css.textContent = `
+  .mt .modal-head{position:sticky;top:-24px;z-index:3;background:var(--surface);margin:-24px -24px 10px;padding:14px 24px 8px}   /* ✕ stays in sight while you scroll */
+  @media (max-width:600px){.mt .modal-head{top:-18px;margin:-18px -18px 8px;padding:12px 18px 8px}}
   .mt .mt-counts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .mt .mt-counts label{display:flex;flex-direction:column;gap:3px;font-family:var(--ui);font-size:.85rem;font-weight:700}
   .mt .mt-counts small{font-weight:400;opacity:.65}

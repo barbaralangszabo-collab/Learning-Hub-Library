@@ -8204,7 +8204,7 @@ function printTest(id, variant){
     .foot{margin-top:26px;border-top:1px solid #ccc;padding-top:6px;color:#666;font-size:9pt;text-align:center;font-family:Arial,sans-serif}
     @media print{.bar{display:none} body{padding:0}}`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(t.title||'Test')}</title><style>${css}</style></head>
-    <body><div class="bar"><span>Print:</span><button type="button" id="bS" aria-pressed="true">Student copy</button><button type="button" id="bK" aria-pressed="false">Answer key</button><button type="button" class="go" id="bP">🖨 Print / save as PDF</button></div>
+    <body><div class="bar"><span>Print:</span><button type="button" id="bS" aria-pressed="true">Student copy</button><button type="button" id="bK" aria-pressed="false">Answer key</button><button type="button" class="go" id="bP">🖨 Print / save as PDF</button><button type="button" onclick="window.close()">✕ Close</button></div>
     <h1>${esc(t.title||'Test')}${variant ? ' – Group ' + esc(variant) : ''} <span class="keytag">– answer key</span></h1>
     <p class="sub">${esc([t.level, plural(qs.length,'question')].filter(Boolean).join(' · '))}</p>
     <div class="who"><span>Name:</span><span>Class:</span><span>Date:</span></div>
@@ -8713,7 +8713,7 @@ function printCombo(cb){
   const w = window.open('', '_blank'); if (!w){ toast('Allow pop-ups for this page to print'); return; }
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(cb.title)} – ${esc(c.title)}</title><style>body{font-family:Arial,sans-serif;padding:20px}table{border-collapse:collapse;width:100%;font-size:11pt}th,td{border:1px solid #999;padding:5px 7px;text-align:left}th{background:#eef5f4}h1{font-size:16pt}.foot{margin-top:16px;color:#666;font-size:9pt}</style></head><body>
     <h1>${esc(cb.title)} – ${esc(c.title)}</h1>${comboHTML(akgClass, cb).replace(/<span class="combo-tools">[\s\S]*?<\/span><\/div>/, '</div>')}
-    <p class="foot">Grades: ${[5,4,3,2].map(g=>g + ' from ' + gradeBands()[g] + '%').join(' · ')} · 1 below ${gradeBands()[2]}%</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);
+    <p class="foot">Grades: ${[5,4,3,2].map(g=>g + ' from ' + gradeBands()[g] + '%').join(' · ')} · 1 below ${gradeBands()[2]}%</p>${window.LHPaperTests ? LHPaperTests.PRINT_BAR : ''}<script>setTimeout(()=>print(),300)<\/script></body></html>`);
   w.document.close();
 }
 const ctPin = code => { let h = 2166136261; for (const c of String(code) + '|unlock') h = Math.imul(h ^ c.charCodeAt(0), 16777619); return String(1000 + ((h >>> 0) % 9000)); };

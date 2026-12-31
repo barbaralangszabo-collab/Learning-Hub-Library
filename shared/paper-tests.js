@@ -176,10 +176,17 @@
     S.tests.push(saved || row); S.form = null; rerender();
     toast(`${title} saved – now print the test sheets`);
   }
+  /* bar on top of every page opened for printing (screen only, never on paper): Print again, Close; Escape closes too */
+  const PRINT_BAR = `<style>.lhbar{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:8px 14px;background:#e3f6f1;border-bottom:1px solid #9fd8cc;font:15px Arial,sans-serif;color:#23403b}
+    .lhbar span{margin-right:auto}.lhbar button{font:bold 15px Arial,sans-serif;min-height:42px;padding:0 18px;border-radius:21px;border:1.5px solid #1f7a6d;background:#fff;color:#1f5f56;cursor:pointer}.lhbar button.x{background:#1f7a6d;color:#fff}
+    @media screen{html{padding-top:60px}}@media print{.lhbar{display:none!important}}</style>
+    <div class="lhbar"><span id="lhbarT"></span><button type="button" onclick="print()">🖨 Print</button><button type="button" class="x" onclick="lhClose()">✕ Close</button></div>
+    <script>function lhClose(){ window.close(); setTimeout(function(){ document.getElementById('lhbarT').textContent = 'Your browser keeps this page open – close its tab.'; }, 400); }
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lhClose(); });<\/script>`;
   /* w: a window opened earlier (straight from the click, so pop-up blockers allow it) */
   function openPrint(html, w){
     w = w && !w.closed ? w : window.open('', '_blank'); if (!w){ toast('Allow pop-ups for this page to print'); return null; }
-    w.document.open(); w.document.write(html.replace('</body>', '<script>window.onload=()=>setTimeout(()=>print(),400)<\/script></body>')); w.document.close();
+    w.document.open(); w.document.write(html.replace('</body>', PRINT_BAR + '<script>window.onload=()=>setTimeout(()=>print(),400)<\/script></body>')); w.document.close();
     return w;
   }
   async function printSheets(id, w){
@@ -369,7 +376,7 @@
   .pt .btn-icon{vertical-align:middle}`;
   document.head.appendChild(css);
 
-  window.LHPaperTests = {sectionHTML, load, openPrint, clsOf, rerender, _state:S, BOOK, BOOK_TITLE, loadBank, plannerCovers, testedLessons,
+  window.LHPaperTests = {sectionHTML, load, openPrint, PRINT_BAR, clsOf, rerender, _state:S, BOOK, BOOK_TITLE, loadBank, plannerCovers, testedLessons,
     testsOf, autoWeekly, printSheets, lessonSort, modOf, MOD_LABEL, shuffle, catOf, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
   window.paperTestsHTML = sectionHTML;
 })();

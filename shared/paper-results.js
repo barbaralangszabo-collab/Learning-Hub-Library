@@ -31,7 +31,7 @@
     if (!o){
       o = document.createElement('div'); o.className = 'overlay'; o.id = 'mPaper'; o.hidden = true;
       o.innerHTML = `<div class="modal wide pr" role="dialog" aria-modal="true" aria-labelledby="mPaperTitle">
-        <div class="modal-head"><h3 id="mPaperTitle">Results</h3><button type="button" class="btn-icon" data-action="close" aria-label="Close">✕</button></div>
+        <div class="modal-head"><h3 id="mPaperTitle">Results</h3><button type="button" class="btn-icon" data-action="close" aria-label="Close" title="Close">✕</button></div>
         <div id="mPaperBody"></div>
         <input type="file" accept="image/*" capture="environment" id="prCam" hidden>
         <input type="file" accept="image/*" multiple id="prPick" hidden></div>`;
@@ -465,6 +465,8 @@
 
   const css = document.createElement('style');
   css.textContent = `
+  .pr .modal-head{position:sticky;top:-24px;z-index:3;background:var(--surface);margin:-24px -24px 10px;padding:14px 24px 8px}   /* ✕ stays in sight while you scroll */
+  @media (max-width:600px){.pr .modal-head{top:-18px;margin:-18px -18px 8px;padding:12px 18px 8px}}
   .pr .pr-sub{margin:-6px 0 8px;font-family:var(--ui);font-size:.92rem}
   .pr .pr-sum{margin:0 0 10px;font-family:var(--ui)}
   .pr .pr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
