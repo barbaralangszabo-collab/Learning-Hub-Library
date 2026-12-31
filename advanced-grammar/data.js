@@ -329,5 +329,100 @@ window.AG_UNITS = [
   {t:'ow', q:'My new boss couldn\'t ___ nicer.', a:['be']},
   {t:'ow', q:'Everything is closed, so we might as ___ go home.', a:['well']}
  ]
+},
+{
+ id:'u4', title:'Reported speech', ref:'Vince Grammar 16 (reported speech, reporting verbs)', block:'Block 3 · Arts & travel',
+ learn:[
+  {h:'1 · When do the tenses move back?', p:'After a past reporting verb (<i>said, told</i>) the tense usually moves one step back: am → <b>was</b>, did / have done → <b>had done</b>. If it is <b>still true</b>, or the reporting verb is in the present, you can keep the tense. <b>Past perfect</b> never changes, and the past simple often stays when the order of events is clear.', ex:['“I am tired.” → She said she was tired.','“I have lost my ticket.” → He said he had lost his ticket.','“The museum opens at ten.” → She told me the museum opens at ten.','He says he is on his way.']},
+  {h:'2 · Modals', p:'<b>will → would, can → could, may → might</b>. <b>Could, would, might, should</b> stay as they are. <b>must</b> (duty) → <b>had to</b>, or it stays <b>must</b>. <b>shall I…?</b> (offer, asking for advice) → <b>should</b>.', ex:['“I\'ll call you.” → He said he would call me.','“You must show your passport.” → She said I had to show my passport.','“You should book early.” → They said we should book early.','“Shall I help you?” → He asked if he should help me.']},
+  {h:'3 · Conditionals in reported speech', p:'<b>Real conditions</b> move back: if we leave, we will… → if we left, we would… <b>Unreal conditions</b> about a possible future usually stay the same. <b>Third conditionals</b> never change.', ex:['“If we hurry, we\'ll catch it.” → He said that if we hurried, we would catch it.','“If you came tomorrow, I could show you round.” → She said that if I came the next day, she could show me round.','“If I had known, I would have come.” → He said that if he had known, he would have come.']},
+  {h:'4 · Questions and orders', p:'Reported questions have <b>normal word order</b> and no <i>do / does / did</i>. Yes/no questions need <b>if / whether</b>. Orders and requests: <b>tell / ask + person + (not) to + infinitive</b>.', ex:['“Where is the exit?” → She asked where the exit was.','“Do you like opera?” → He asked me if I liked opera.','“Don\'t touch it!” → The guard told us not to touch it.','“Could you sign this, please?” → She asked me to sign it.']},
+  {h:'5 · A new point of view', p:'People, places and times change with the speaker: I → <b>he / she</b>, here → <b>there</b>, this → <b>that / the</b>, today → <b>that day</b>, tomorrow → <b>the next day</b>, yesterday → <b>the day before</b>, ago → <b>before</b>. With <b>think, expect, suppose</b> the negative moves to the first verb: I don\'t think he\'ll come.', ex:['“I bought this picture here yesterday.” → She said she had bought the picture there the day before.','“I\'ll see you tomorrow.” → He said he would see me the next day.','I don\'t suppose they\'ll cancel the concert. (not: I suppose they won\'t…)']},
+  {h:'6 · Verb + that: with or without a person?', p:'<b>Without a person:</b> say, claim, explain, admit, deny, mention, point out, complain, predict + that. <b>With a person:</b> tell, remind, warn, assure, reassure, inform, convince + person + that. With <i>explain, mention, point out, complain</i> the person needs <b>to</b>.', ex:['The critic claimed that the play was too long.','She reassured us that the flight was safe.','He explained to us that the lift was broken. (not: explained us)']},
+  {h:'7 · Verb + person + to-infinitive', p:'<b>advise, ask, beg, encourage, forbid, instruct, invite, order, persuade, remind, tell, urge, warn</b> + person + <b>(not) to</b>. <b>forbid</b> has no <i>not</i>: the verb is already negative.', ex:['She persuaded me to go to the opera.','He warned us not to drink the water.','They forbade us to take photos.']},
+  {h:'8 · Verb + to, or + -ing?', p:'<b>+ to-infinitive:</b> agree, offer, promise, refuse, threaten. <b>+ -ing:</b> admit, deny, suggest, recommend. <b>+ preposition + -ing:</b> apologise <b>for</b>, insist <b>on</b>, object <b>to</b>, accuse sb <b>of</b>, congratulate sb <b>on</b>, blame sb <b>for</b>, criticise sb <b>for</b>, warn sb <b>against</b>.', ex:['He refused to leave the stage.','She denied breaking the vase.','They accused him of copying the painting.','I apologised for being late.']},
+  {h:'9 · suggest, insist, recommend, demand + should', p:'<b>suggest, recommend, insist, demand, propose, request + that + person + (should) + infinitive</b>. In formal English <i>should</i> is left out, and the verb has no <b>-s</b> (subjunctive). Never: suggest <s>me to</s>.', ex:['She suggested that we should walk.','The director insisted that he learn his lines. (no -s)','They demanded that the painting be returned.']},
+  {h:'10 · What people say: It is said that… / He is said to…', p:'To report opinions and rumours without naming the source: <b>It is said / believed / reported / thought that…</b> or <b>subject + is said / believed… + to-infinitive</b>. About the past: <b>to have + past participle</b>. Very useful in articles and formal letters.', ex:['It is said that the castle is haunted. = The castle is said to be haunted.','The thieves are believed to have left the country.','The new museum is reported to have cost a fortune.']}
+ ],
+ mc:[
+  {q:'She ___ me that the concert had been cancelled.', o:['told','said','explained'], a:0},
+  {q:'The guide ___ us that the castle closed at five.', o:['reminded','mentioned','said'], a:0},
+  {q:'He asked me where ___.', o:['the station was','was the station','the station is it'], a:0},
+  {q:'The guard told us ___ the statue.', o:['not to touch','to not touching','don\'t touch'], a:0},
+  {q:'Anna suggested ___ a taxi.', o:['taking','to take','us to take'], a:0},
+  {q:'The actor denied ___ late for the rehearsal.', o:['having been','to be','of being'], a:0},
+  {q:'They accused the dealer ___ selling fake paintings.', o:['of','for','with'], a:0},
+  {q:'Our teacher congratulated us ___ winning the drama competition.', o:['on','for that','to'], a:0},
+  {q:'I don\'t suppose ___ tickets left for tonight.', o:['there are any','there aren\'t no','are there any'], a:0},
+  {q:'The director insisted that every actor ___ on time.', o:['be','is being','to be'], a:0},
+  {q:'The painting is said ___ over a million euros.', o:['to be worth','that it is worth','being worth'], a:0},
+  {q:'He said that if he ___ about the strike, he would have taken the train.', o:['had known','would know','has known'], a:0}
+ ],
+ vf:[
+  {q:'“I will meet you at the airport.” → He promised he ___ (meet) me at the airport.', a:['would meet']},
+  {q:'“I have never seen the sea.” → She said she ___ (never/see) the sea.', a:['had never seen']},
+  {q:'“Can you hear the music?” → He asked me if I ___ (can/hear) the music.', a:['could hear']},
+  {q:'The pilot reassured us that we ___ (land) safely in ten minutes\' time.', a:['would land','would be landing','were landing']},
+  {q:'She apologised for ___ (forget) my ticket.', a:['forgetting','having forgotten']},
+  {q:'My parents forbade me ___ (travel) alone.', a:['to travel','from travelling']},
+  {q:'He admitted ___ (copy) the picture from a postcard.', a:['copying','having copied','to copying','to having copied']},
+  {q:'The critics recommended that the last scene ___ (cut).', a:['be cut','should be cut']},
+  {q:'The artist is believed ___ (die) in Venice in 1610.', a:['to have died']},
+  {q:'They threatened ___ (call) the police.', a:['to call']}
+ ],
+ kw:[
+  {s:'“Don\'t be late for the show,” Eszter told me.', k:'NOT', b:'Eszter told', c:'late for the show.', a:['me not to be']},
+  {s:'“Did you enjoy the play?” she asked him.', k:'IF', b:'She asked him', c:'the play.', a:['if he had enjoyed','if he enjoyed']},
+  {s:'“Why don\'t we visit the castle?” said Bence.', k:'SUGGESTED', b:'Bence', c:'the castle.', a:['suggested visiting','suggested that we visit','suggested that we should visit','suggested we visit','suggested we should visit']},
+  {s:'“I\'m sorry I missed your concert,” Réka said to me.', k:'APOLOGISED', b:'Réka', c:'my concert.', a:['apologised for missing','apologised for having missed','apologised to me for missing']},
+  {s:'“You broke my camera!” he said to her.', k:'ACCUSED', b:'He', c:'his camera.', a:['accused her of breaking','accused her of having broken']},
+  {s:'“I didn\'t take the key,” said the guide.', k:'DENIED', b:'The guide', c:'the key.', a:['denied taking','denied having taken','denied that he had taken','denied that she had taken']},
+  {s:'“You should try the local food,” she told us.', k:'ADVISED', b:'She', c:'the local food.', a:['advised us to try']},
+  {s:'People say that the hotel is haunted.', k:'SAID', b:'The hotel', c:'haunted.', a:['is said to be']}
+ ],
+ ow:[
+  {q:'The tourist asked ___ there was a bank nearby.', a:['if','whether']},
+  {q:'She insisted ___ paying for all of us.', a:['on','upon']},
+  {q:'He warned us ___ to swim near the rocks.', a:['not','never']},
+  {q:'The director blamed the actor ___ ruining the scene.', a:['for']},
+  {q:'She reminded me ___ book the tickets.', a:['to']},
+  {q:'Our neighbours object ___ the noise from the theatre.', a:['to']},
+  {q:'The singer is said to ___ sold ten million records.', a:['have']},
+  {q:'The passengers demanded that they ___ given their money back.', a:['be']}
+ ],
+ ec:[
+  {s:'He explained me how the machine worked.', ok:false, fix:'He explained to me how the machine worked.'},
+  {s:'She suggested that we go by boat.', ok:true, fix:'suggest that + person + infinitive (without should) – correct.'},
+  {s:'They asked me what did I think of the film.', ok:false, fix:'They asked me what I thought of the film.'},
+  {s:'The guide warned us not to feed the monkeys.', ok:true, fix:'warn + person + not to – correct.'},
+  {s:'He suggested me to take the earlier train.', ok:false, fix:'He suggested that I (should) take the earlier train. / He suggested taking the earlier train.'},
+  {s:'The thief is believed to have escaped through the window.', ok:true, fix:'is believed + to have + past participle = about the past – correct.'},
+  {s:'She said me that she was an actress.', ok:false, fix:'She told me (that) she was an actress. / She said (that) she was an actress.'},
+  {s:'I don\'t think the museum is open on Mondays.', ok:true, fix:'The negative goes with think – correct.'}
+ ],
+ use:{
+  prompt:'Write 4 sentences about things people have said to you, or about a trip, a film or a concert. Use each pattern once. The boxes tick when the app finds the pattern.',
+  speak:'Pair work: tell your partner the most surprising thing that anybody has said to you on a trip, at a concert or at school. Your partner reports it to another pair with two different reporting verbs (not say and tell). Then swap.',
+  tasks:[
+   {label:'said / told me (that) + a tense that moved back', re:'\\b(said|told (me|us|him|her|them))\\b( that)?(\\s+[\\w\']+){1,3}?\\s+(was|were|had|would|could|might|didn\'t|did not|wasn\'t|weren\'t|hadn\'t|wouldn\'t|couldn\'t)\\b'},
+   {label:'verb + person + (not) to (asked me to, warned us not to, persuaded him to …)', re:'\\b(asked|told|advised|warned|reminded|persuaded|invited|encouraged|urged|begged|ordered|forbade)\\s+(me|us|him|her|them|my \\w+|the \\w+)\\s+(not )?to\\s+\\w+'},
+   {label:'verb + (preposition) + -ing (denied breaking, apologised for being …)', re:'\\b(denied|admitted|suggested|recommended|apologi[sz]ed for|insisted on|accused \\w+( \\w+)? of|congratulated \\w+( \\w+)? on|blamed \\w+( \\w+)? for|criticised \\w+( \\w+)? for|objected to)\\s+\\w+ing\\b'},
+   {label:'what people say (It is said that … / is said to … / is believed to …)', re:'\\b(is|are|was|were)\\s+(said|believed|thought|reported|known|rumoured)\\s+(that|to)\\b'}
+  ]
+ },
+ check:[
+  {t:'mc', q:'The guide ___ that the bridge had been built in 1849.', o:['explained','told','informed'], a:0},
+  {t:'mc', q:'She asked me how long ___ for the bus.', o:['I had been waiting','had I been waiting','was I waiting'], a:0},
+  {t:'mc', q:'My aunt persuaded me ___ to the opera.', o:['to go','going','that I go'], a:0},
+  {t:'mc', q:'The actor is said ___ the script himself.', o:['to have written','that he wrote','having written'], a:0},
+  {t:'vf', q:'“We may be late.” → They said they ___ (may/be) late.', a:['might be']},
+  {t:'vf', q:'He congratulated her on ___ (get) the leading role.', a:['getting','having got']},
+  {t:'vf', q:'The manager demanded that the visitors ___ (leave) at once.', a:['leave','should leave']},
+  {t:'kw', s:'“Please don\'t tell anyone,” Zita said to me.', k:'ASKED', b:'Zita', c:'anyone.', a:['asked me not to tell']},
+  {t:'kw', s:'“I\'ll pay for the taxi,” said Tom, and he wouldn\'t take no for an answer.', k:'INSISTED', b:'Tom', c:'for the taxi.', a:['insisted on paying','insisted that he would pay','insisted he would pay']},
+  {t:'kw', s:'“Where have you put the map?” he asked her.', k:'HAD', b:'He asked her', c:'the map.', a:['where she had put']},
+  {t:'ow', q:'They criticised the director ___ changing the ending.', a:['for']},
+  {t:'ow', q:'The stolen picture is believed ___ be somewhere in South America.', a:['to']}
+ ]
 }
 ];

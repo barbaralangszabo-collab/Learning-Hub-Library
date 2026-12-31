@@ -151,7 +151,8 @@ const TOPICS = [
  {id:'people', name:'People & relationships'},
  {id:'education', name:'Education'},
  {id:'daily', name:'Daily life'},
- {id:'work', name:'Work & careers'}
+ {id:'work', name:'Work & careers'},
+ {id:'arts', name:'Arts & travel'}
 ];
 const PARTS = [
  {n:1, name:'Part 1 · Interview'},
@@ -200,6 +201,16 @@ const P1 = {
   'Would you like to run your own business one day? Why or why not?',
   'Do you work better on your own or as part of a team?',
   'Which job would you never do, however well it was paid?'
+ ],
+ arts:[
+  'What was the last exhibition, play or concert you went to? What did you think of it?',
+  'Do you prefer modern art or older paintings? Why?',
+  'Is there a book or a film that has changed the way you see something?',
+  'Would you rather perform on stage or work behind the scenes?',
+  'What kind of holiday suits you best: active, cultural or lazy?',
+  'What do you always pack, and what do you always forget?',
+  'Do you prefer famous sights or places off the beaten track?',
+  'Which place in your own country would you show to a foreign visitor first?'
  ]
 };
 
@@ -236,6 +247,14 @@ const P2 = {
   {who:'you', reg:'formal', role:'I am your boss at a bookshop. You would like to leave two weeks earlier than we agreed. You start.', next:['Say that this is the busiest time of the year.','Ask if the candidate can find a replacement.','Agree on a date.']},
   {who:'you', reg:'formal', role:'I work in the human resources department of a company. You had an interview three weeks ago but have heard nothing. You start.', next:['Ask for the candidate\'s name and the job title.','Apologise: somebody must have forgotten to write.','Promise an answer by a certain day.']},
   {who:'you', reg:'informal', role:'I am your friend. You think I should not leave school to work in my uncle\'s firm. You start.', next:['Say that you are tired of studying and need money.','Ask what is so good about finishing school.','Agree to think about it.']}
+ ],
+ arts:[
+  {who:'ex', reg:'informal', role:'I am your friend.', line:'An exhibition? On a Saturday? Honestly, I\'d rather stay in bed.', next:['Ask what is so special about it.','Say that you do not understand modern art.','Agree, but only if you can choose the next programme.']},
+  {who:'ex', reg:'formal', role:'I am a museum attendant.', line:'Excuse me, but photography is not allowed in this room. I must ask you to put your phone away.', next:['Say that there is a sign at the entrance.','Refuse to make an exception.','Tell the candidate where postcards can be bought.']},
+  {who:'ex', reg:'neutral', role:'I am a passenger on the train.', line:'I\'m sorry, but I think you\'re sitting in my seat.', next:['Show your ticket: coach 5, seat 42.','Listen, then notice that this is coach 4.','Apologise, or ask for help with your suitcase.']},
+  {who:'you', reg:'formal', role:'I work at the information desk at an airport. Your suitcase has not arrived. You start.', next:['Ask for the flight number and a description of the suitcase.','Say that it is probably still in Frankfurt.','Promise to deliver it by tomorrow evening.']},
+  {who:'you', reg:'formal', role:'I am the manager of a theatre. You could not see the stage from your seat last night. You start.', next:['Ask why the candidate did not tell anyone during the interval.','Say that refunds are not possible.','Offer two tickets for another performance.']},
+  {who:'you', reg:'informal', role:'I am your cousin. We are planning a trip together, but my programme is far too full. You start.', next:['Defend your plan: you may never go there again.','Ask what the candidate would leave out.','Agree on one free afternoon.']}
  ]
 };
 
@@ -255,6 +274,10 @@ const P3 = {
  work:[
   {q:'What makes people happy at work?', n:['a good salary','friendly colleagues','flexible hours','interesting tasks','job security','praise from the boss'], aim:'Agree on the two most important factors and the least important one.'},
   {q:'How can a teenager best prepare for the world of work?', n:['a summer job','volunteering','learning languages','a work experience week','starting an online business','talking to professionals'], aim:'Choose the two most useful ideas for students your age.'}
+ ],
+ arts:[
+  {q:'How can museums attract more young people?', n:['free entry','interactive displays','evening events','young guides','a good café','exhibitions about games and music'], aim:'Agree on the two ideas that would work best with students your age.'},
+  {q:'What makes a trip abroad unforgettable?', n:['the sights','the food','the people you travel with','meeting local people','unexpected adventures','a perfect plan'], aim:'Decide which two matter most and which one matters least.'}
  ]
 };
 
@@ -278,6 +301,11 @@ const P4 = {
   {t:'Working from home: freedom or loneliness?', f:['Which jobs can never be done from home?','What would you miss if you worked from home?','How can people separate work and private life?','Will offices still exist in 30 years?']},
   {t:'Should teenagers have a part-time job during the school year?', f:['How many hours a week would be reasonable?','What can a job teach you that school cannot?','Should parents decide about it?','What are typical jobs for teenagers where you live?']},
   {t:'Following your passion or choosing a safe career?', f:['Who has the most influence on young people\'s career choices?','Can a hobby be ruined by turning it into a job?','How often will your generation change careers?','Is it ever too late to start again?']}
+ ],
+ arts:[
+  {t:'Does tourism do more harm than good?', f:['Which places in your country are too crowded?','Should tourists pay to enter a city?','How can travellers show respect for local people?','Will people travel more or less in twenty years\' time?']},
+  {t:'Why should schools teach art, music and drama?', f:['Which of these subjects did you enjoy most?','Can creativity be taught?','Should students get marks for art?','What do people learn from acting in a play?']},
+  {t:'Seeing the real thing or looking at it on a screen?', f:['Have you ever been disappointed by a famous sight?','Can a virtual tour replace a museum visit?','Why do people take so many photos on holiday?','Is a live concert worth the price?']}
  ]
 };
 
@@ -517,6 +545,6 @@ fromHash();window.addEventListener('hashchange',()=>{fromHash();render();});
 renderPeer();render();
 </script>
 <script src="https://barbaralangszabo-collab.github.io/Learning-Hub-Library/shared/lh-progress.js"></script>
-<script>if(window.LHP)LHP.init({app:'c1-speaking',title:'C1 Exam Trainer',units:24});</script>
+<script>if(window.LHP)LHP.init({app:'c1-speaking',title:'C1 Exam Trainer',units:30});</script>
 </body>
 </html>
