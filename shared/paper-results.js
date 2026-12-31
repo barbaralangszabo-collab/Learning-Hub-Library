@@ -12,7 +12,10 @@
   const LET = ['a','b','c','d'];
   const R = {view:null, testId:null, rows:[], loading:false, scan:null, queue:[], saved:[], edit:null, missAll:false, kreta:false};
 
-  const testOf = id => S().tests.find(t=>t.id===id);
+  const testOf = id => PT().anyTest(id);
+  const rootId = t => PT().isMakeup(t) ? PT().mkOrig(t) : t.id;   /* make-up test → the test it belongs to */
+  const rowTest = r => testOf(r.test_id);
+  const mkOf = (t, sid) => PT().makeupsOf(t.id).find(m=>PT().mkStudents(m).includes(sid));   /* the make-up sheet this student got */
   const nOf = t => ((t && t.papers && t.papers.A) || []).length;
   const clsTitle = t => PT().clsOf(t.class_id).title;
   const members = t => classMembers(t.class_id).map(s=>({id:s.id, name:s.name}));
@@ -48,6 +51,7 @@
     R.loading = true;
     try {
       const r = await sb.from('hub_paper_results').select('*').eq('test_id', id);
+      for (const m of PT().makeupsOf(id)){ if (r.error) break; const k = await sb.from('hub_paper_results').select('*').eq('test_id', m.id); if (k.error) r.error = k.error; else r.data = (r.data||[]).concat(k.data||[]); }
       if (r.error){ toast('Could not load the results: ' + r.error.message); R.rows = []; }
       else R.rows = r.data || [];
     } catch(e){ R.rows = []; }
@@ -61,7 +65,7 @@
                       grade:row.grade, confirmed:row.confirmed, flags:row.flags};
       if (i >= 0) list[i] = s; else list.push(s); }
     const j = R.rows.findIndex(r=>r.test_id===row.test_id && r.student_id===row.student_id);
-    if (removed){ if (j >= 0) R.rows.splice(j, 1); } else if (R.testId===row.test_id){ if (j >= 0) R.rows[j] = row; else R.rows.push(row); }
+    if (removed){ if (j >= 0) R.rows.splice(j, 1); } else if (R.testId===rootId(rowTest(row))){ if (j >= 0) R.rows[j] = row; else R.rows.push(row); }
     PT().rerender();
   }
 
@@ -164,13 +168,14 @@
     if (res.qr){
       const qt = testOf(res.qr.test);
       if (!qt){ R.scan = {url, error:`This sheet belongs to a test that is not in the hub (code ${res.qr.test} – deleted, or another class).`}; renderScan(); return; }
-      if (qt.id!==t.id) sc.notes.push(`This sheet is from “${qt.title}” (${PT().clsOf(qt.class_id).title}, ${fmtDate(qt.test_date)}) – it will be saved there.`);
+      if (rootId(qt)===t.id && qt.id!==t.id) sc.notes.push('Make-up test – the result goes into the same list.');
+      else if (rootId(qt)!==t.id) sc.notes.push(`This sheet is from “${qt.title}” (${PT().clsOf(qt.class_id).title}, ${fmtDate(qt.test_date)}) – it will be saved there.`);
       t = qt; sc.version = qt.papers[res.qr.version] ? res.qr.version : null;
       sc.student = res.qr.student || null;
       if (sc.student && !members(t).some(s=>s.id===sc.student)){ sc.notes.push('The student on this sheet is not on the class list any more – choose the student.'); sc.student = null; }
     } else { sc.student = null; sc.version = null; }
     sc.testId = t.id;
-    if (t.id!==R.testId){ R.testId = t.id; await loadRows(t.id); }
+    if (rootId(t)!==R.testId){ R.testId = rootId(t); await loadRows(R.testId); }
     /* a working copy of the photo for the pictures on screen (long side ≤ 2000 px) */
     const s = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement('canvas');
     c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
@@ -228,6 +233,9 @@
     let saved;
     try { saved = await q(sb.from('hub_paper_results').upsert(row, {onConflict:'test_id,student_id'}).select().single(), 'Could not save the result'); } catch(e){ return; }
     saved = saved || row;
+    /* one result per student: a result of the other test (original / make-up) is replaced */
+    for (const x of R.rows.filter(x=>x.student_id===row.student_id && x.test_id!==row.test_id)){
+      try { await q(sb.from('hub_paper_results').delete().eq('test_id', x.test_id).eq('student_id', x.student_id), 'Could not replace the old result'); patchSummary(x, true); } catch(e){} }
     patchSummary(saved);
     R.saved.push({name:row.student_name, correct:saved.correct, total:saved.total, grade:saved.grade, confirmed});
     toast(`${row.student_name}: ${saved.correct}/${saved.total} · grade ${saved.grade}`);
@@ -248,7 +256,7 @@
   function stats(t){
     const by = new Map(); (t.papers.A||[]).forEach(x=>by.set(x.id, {id:x.id, nA:x.n, item:x, written:0, wrong:0, blank:0, picks:{}}));
     (t.papers.B||[]).forEach(x=>{ const s = by.get(x.id); if (s) s.nB = x.n; });
-    R.rows.forEach(r=>{
+    R.rows.filter(r=>r.test_id===t.id).forEach(r=>{
       const P = t.papers[r.version] || []; if (!Array.isArray(r.answers)) return;
       P.forEach((x, i)=>{ const s = by.get(x.id); if (!s) return; s.written++;
         const a = r.answers[i] || '';
@@ -290,15 +298,19 @@
     if (missing.length){
       h += `<div class="pr-box pr-missing"><div class="pr-row" style="justify-content:space-between"><b>Not written yet (${missing.length})</b>
           ${missing.length > 1 ? `<button type="button" class="btn btn-outline btn-sm" data-pr="makeup-all">🖨 All make-up sheets</button>` : ''}</div>
-        ${missing.map(s=>`<div class="pr-mrow"><span>${esc(s.name)} <small class="pr-dim">version ${versionFor(t, s.id)}</small></span>
-          <button type="button" class="btn btn-outline btn-sm" data-pr="makeup" data-s="${esc(s.id)}" title="A test sheet with this student’s name printed on it">🖨 Make-up sheets</button>
+        ${missing.map(s=>`<div class="pr-mrow"><span>${esc(s.name)} ${mkOf(t, s.id) ? `<small class="pr-dim">make-up printed, version ${PT().mkVersion(mkOf(t, s.id), s.id)}</small>` : ''}</span>
+          <button type="button" class="btn btn-outline btn-sm" data-pr="makeup" data-s="${esc(s.id)}" title="A test with different questions from the same lessons, with this student’s name on it">🖨 Make-up sheet</button>
           <button type="button" class="btn-icon" data-pr="hand" data-s="${esc(s.id)}" title="Type in the answers by hand" aria-label="Enter ${esc(s.name)}'s answers by hand">✎</button></div>`).join('')}
-        <p class="hint" style="margin:6px 0 0">When the student writes it, scan the sheet as usual – they move into the results.</p></div>`;
+        <p class="hint" style="margin:6px 0 0">A make-up has <b>different questions</b> from the same lessons, so the others’ solutions don’t help. When the student has written it, scan it as usual – the result goes into this list.</p></div>`;
     }
-    if (R.edit) h += editHTML(t);
+    const mks = PT().makeupsOf(t.id);
+    if (mks.length) h += `<div class="pr-box">${mks.map((m, i)=>`<div class="pr-row" style="margin:2px 0"><b>Make-up test${mks.length > 1 ? ' ' + (i+1) : ''}</b> <small class="pr-dim">${esc(PT().mkStudents(m).map(sid=>nameOf(t, sid)).filter(Boolean).join(', '))}</small>
+        <button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(m.id)}">👀 Questions</button>
+        <button type="button" class="btn btn-outline btn-sm" data-pt="solutions" data-id="${esc(m.id)}" title="Solutions of the make-up test, for the students who wrote it">📄 Solutions</button></div>`).join('')}</div>`;
+    if (R.edit) h += editHTML(testOf(R.edit.tid));
     if (listed.length){
       h += `<div class="pr-table">${listed.map(r=>`<div class="pr-r ${r.confirmed?'':'chk'}">
-          <span class="pr-n">${esc(nameOf(t, r.student_id) || r.student_name)}${mem.some(s=>s.id===r.student_id) ? '' : ' <small class="pr-dim">(not on the list)</small>'}</span>
+          <span class="pr-n">${esc(nameOf(t, r.student_id) || r.student_name)}${mem.some(s=>s.id===r.student_id) ? '' : ' <small class="pr-dim">(not on the list)</small>'}${r.test_id!==t.id ? ' <small class="pr-dim">make-up</small>' : ''}</span>
           <span class="pr-dim">${esc(r.version||'')}</span>
           <span><b>${r.correct ?? '–'}</b>/${r.total ?? n}</span><span>${r.percent ?? '–'}%</span>
           <span class="pr-grade g${r.grade}">${r.grade ?? '–'}</span>
@@ -321,15 +333,15 @@
 
   /* fixing a result (misread found later, or a flagged row) – or typing a sheet in by hand */
   function startEdit(sid, hand){
-    const t = testOf(R.testId), r = R.rows.find(x=>x.student_id===sid);
-    const v = r ? r.version : versionFor(t, sid), n = nOf(t);
-    R.edit = {sid, hand:!r, version:v, picks: r ? Array.from({length:n}, (_, i)=>(r.answers||[])[i] || '') : Array(n).fill(''),
+    const root = testOf(R.testId), r = R.rows.find(x=>x.student_id===sid), mk = mkOf(root, sid), t = r ? rowTest(r) : mk || root;
+    const v = r ? r.version : mk ? PT().mkVersion(mk, sid) : versionFor(root, sid), n = nOf(t);
+    R.edit = {sid, tid:t.id, hand:!r, version:v, picks: r ? Array.from({length:n}, (_, i)=>(r.answers||[])[i] || '') : Array(n).fill(''),
               flags: r ? (r.flags||{}) : {}};
     renderResults();
   }
   function editHTML(t){
     const e = R.edit, n = nOf(t), key = keyOf(t, e.version), ok = e.picks.filter((p, i)=>p && p===key[i]).length, pg = pctGrade(ok, n);
-    return `<div class="pr-box pr-edit"><div class="pr-row" style="justify-content:space-between"><b>${e.hand ? 'Enter by hand' : 'Answers'}: ${esc(nameOf(t, e.sid))}</b>
+    return `<div class="pr-box pr-edit"><div class="pr-row" style="justify-content:space-between"><b>${e.hand ? 'Enter by hand' : 'Answers'}: ${esc(nameOf(t, e.sid))}${PT().isMakeup(t) ? ' <small>(make-up test)</small>' : ''}</b>
         <span>Version ${['A','B'].filter(v=>t.papers[v]).map(v=>`<button type="button" class="pr-v ${e.version===v?'on':''}" data-pr="ever" data-v="${v}">${v}</button>`).join('')}</span>
         <span><b>${ok}/${n}</b> · ${pg.p}% · grade <b>${pg.g}</b></span></div>
       <p class="hint" style="margin:4px 0 8px">Compare with the student's sheet and tap the answer they marked (– = no answer). ⚠ = the scanner was not sure.</p>
@@ -340,7 +352,7 @@
         <button type="button" class="btn btn-outline btn-sm" data-pr="ecancel">Cancel</button></div></div>`;
   }
   async function saveEdit(){
-    const t = testOf(R.testId), e = R.edit; if (!t || !e) return;
+    const e = R.edit, t = e && testOf(e.tid); if (!t || !e) return;
     const old = R.rows.find(x=>x.student_id===e.sid);
     const row = {test_id:t.id, student_id:e.sid, student_name:nameOf(t, e.sid), version:e.version, answers:e.picks.slice(),
                  flags:e.flags, confirmed:true, source: old ? old.source : 'hand'};
@@ -353,19 +365,22 @@
   async function delResult(sid){
     const t = testOf(R.testId), r = R.rows.find(x=>x.student_id===sid); if (!t || !r) return;
     if (!confirm(`Delete ${r.student_name}'s result (${r.correct}/${r.total})? They go back to “Not written yet”.`)) return;
-    try { await q(sb.from('hub_paper_results').delete().eq('test_id', t.id).eq('student_id', sid), 'Could not delete'); } catch(e){ return; }
+    try { await q(sb.from('hub_paper_results').delete().eq('test_id', r.test_id).eq('student_id', sid), 'Could not delete'); } catch(e){ return; }
     if (R.edit && R.edit.sid===sid) R.edit = null;
     patchSummary(r, true); renderResults();
   }
 
   /* ---------- printing ---------- */
-  function printMakeup(sids){
-    const t = testOf(R.testId); if (!t || !sids.length) return;
+  async function printMakeup(sids){
+    const o = testOf(R.testId); if (!o || !sids.length) return;
     if (!window.LHSheets || !window.qrcode){ toast('The printing tools did not load – reload the page'); return; }
-    const base = {testId:t.id, title:t.title, className:clsTitle(t).replace(/ Group$/, ''), date:fmtDate(t.test_date)};
-    const html = LHSheets.page(sids.map(sid=>{ const v = versionFor(t, sid), s = {id:sid, name:nameOf(t, sid)};
-      return LHSheets.studentSheets({...base, version:v, student:s, items:t.papers[v]}); }).join(''), t.title + ' – make-up');
-    if (PT().openPrint(html)) toast(`Make-up sheets for ${plural(sids.length, 'student')} – print one-sided, at 100%.`);
+    const w = window.open('', '_blank'); if (w) w.document.write('<p style="font:16px Arial;margin:40px">Making the make-up test…</p>');
+    const mk = await PT().makeupFor(o.id, sids);
+    if (!mk){ if (w) w.close(); return; }
+    const html = LHSheets.page(sids.map(sid=>{ const t = mk.of.get(sid), v = PT().mkVersion(t, sid);
+      return LHSheets.studentSheets({testId:t.id, title:t.title, className:clsTitle(o).replace(/ Group$/, ''), date:fmtDate(t.test_date), version:v, student:{id:sid, name:nameOf(o, sid)}, items:t.papers[v]}); }).join(''), o.title + ' – make-up');
+    renderResults();
+    if (PT().openPrint(html, w)) toast(`Make-up test for ${plural(sids.length, 'student')} – different questions, print at 100%.${mk.short ? ` ${nOf(mk.of.get(sids[sids.length-1])) - mk.short || 'No'} new questions were left in these lessons – the other ${mk.short} have been used in this test before.` : ''}`);
   }
 
   const CC_CSS = `
@@ -417,7 +432,7 @@
     const ord = members(t).map(s=>s.id), rows = R.rows.slice().sort((a, b)=>{ const i = ord.indexOf(a.student_id), j = ord.indexOf(b.student_id);
       return (i<0?999:i) - (j<0?999:j) || String(a.student_name).localeCompare(String(b.student_name), 'hu'); });
     const when = today();
-    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(t.title)} – corrected copies</title><style>${CC_CSS}</style></head><body>${rows.map(r=>correctedPage(t, r, when)).join('')}</body></html>`;
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(t.title)} – corrected copies</title><style>${CC_CSS}</style></head><body>${rows.map(r=>correctedPage(rowTest(r), r, when)).join('')}</body></html>`;
     if (!PT().openPrint(html)) return;
     toast(`${rows.length} corrected ${rows.length===1 ? 'copy' : 'copies'} – one A4 each, print at 100%.`);
     try { const now = new Date().toISOString(); await sb.from('hub_paper_tests').update({corrected_printed_at:now}).eq('id', t.id); t.corrected_printed_at = now; renderResults(); } catch(e){}
@@ -459,6 +474,8 @@
   document.addEventListener('change', e=>{
     const f = e.target.dataset && e.target.dataset.prF; if (!f || !R.scan) return;
     if (f==='student'){ R.scan.student = e.target.value || null;
+      if (R.scan.student && !(R.scan.res.qr && R.scan.res.qr.test)){   /* QR not read: a student with a make-up sheet is marked with the make-up key */
+        const root = testOf(R.testId), mk = mkOf(root, R.scan.student); R.scan.testId = (mk || root).id; if (mk) R.scan.version = PT().mkVersion(mk, R.scan.student); }
       if (R.scan.student && !R.scan.version){ const t = testOf(R.scan.testId); R.scan.version = versionFor(t, R.scan.student); R.scan.notes.push('Version guessed from the class list – check the big letter on the sheet.'); }
       renderScan(); }
   });

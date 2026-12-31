@@ -4,7 +4,7 @@
      10K Yellow (LanguageCert C1) in exam format: Reading Part 4 (text + 8 questions, part 'read') + key-word transformations
      + a full Writing task out of 16 – hub-c1-10k-monthly.sql
      gap-fill (first letter given), Hungarian → English, error correction ← unused hub_qbank questions (new sentences)
-   Every part has a mark scheme with all accepted answers. You edit the draft, print one named paper per student
+   Every part has a mark scheme with all accepted answers. You edit the draft, print one paper per student (blank name line)
    (versions A/B: same items, different order within each part), type in the points; the database works out the % and the
    AKG grade (hub_paper_results.points, hub_paper_tests.max_points). Kréta weight 300%.
    The scope (lessons, grammar, parts) is shown on the class page from one week before the test.
@@ -120,7 +120,7 @@
   /* what is still free for a part (not in an earlier test of the class, not elsewhere in this draft) */
   function candidates(type, cid, covers, draft){
     const book = BOOK(cid), inDraft = new Set((draft ? draft.parts : []).flatMap(p=>p.items.map(i=>i.src)).filter(Boolean));
-    const used = new Set(PT().testsOf(cid).filter(t=>t.id!==M.testId).flatMap(t=>t.qids||[]));
+    const used = new Set([...PT().testsOf(cid).filter(t=>t.id!==M.testId), ...S().makeups.filter(t=>t.class_id===cid)].flatMap(t=>t.qids||[]));
     if (type==='kwt' || type==='wf' || type==='task' || type==='read'){
       const usedM = new Set(monthlyOf(cid).filter(t=>t.id!==M.testId).flatMap(t=>(t.draft && t.draft.parts || []).flatMap(p=>p.items.map(i=>i.src))));   /* not again what an earlier monthly test had */
       return (M.mbank[book]||[]).filter(r=>r.part===type && covers.includes(r.lesson) && !inDraft.has(r.id) && !usedM.has(r.id)); }
@@ -313,6 +313,8 @@
   .hd h1 { font-size: 14pt; margin: 0 0 1mm; }
   .hd p { margin: 0; font-size: 9.5pt; }
   .hd .nm { font-size: 12pt; font-weight: bold; margin-top: 1mm; }
+  .hd .nl { display: flex; align-items: flex-end; gap: 2.5mm; width: 105mm; height: 11mm; margin-top: 1mm; }
+  .hd .nl i { flex: 1; border-bottom: 0.4mm solid #000; }
   .box { border: 0.4mm solid #000; padding: 1.5mm 3mm; font-size: 10pt; white-space: nowrap; text-align: right; }
   .box .v { font-size: 16pt; font-weight: bold; display: block; text-align: center; }
   h2 { font-size: 11.5pt; margin: 4mm 0 1mm; display: flex; justify-content: space-between; border-bottom: 0.2mm solid #000; }
@@ -349,7 +351,7 @@
     const d = t.draft, max = sumPts(d);
     return `<section class="paper"><div class="hd"><div><h1>${esc(t.title)}</h1>
         <p>${esc(clsOf(t.class_id).title)} · ${esc(fmtDate(t.test_date))} · version ${v} · ${fmtPts(max)} points</p>
-        <p class="nm">${student ? esc(student.name) : 'Name: ______________________________'}</p></div>
+        ${student ? `<p class="nm">${esc(student.name)}</p>` : '<p class="nm nl">Name: <i></i></p>'}</div>
       <div class="box">Version<span class="v">${v}</span>Points: ____ / ${fmtPts(max)}<br>Grade: ____</div></div>
       ${d.parts.map((p, pi)=>{ const o = orderOf(t, pi, p.items.length, v);
         return `<h2><span>${pi+1}. ${esc(p.title)}</span><small>____ / ${fmtPts(partPts(p))} p</small></h2><p class="ins">${esc(p.instr)}</p>
@@ -358,11 +360,13 @@
   }
   function printPapers(id, sids, w){
     const t = testOf(id); if (!t || !t.draft){ if (w) w.close(); return; }
-    const mem = members(t.class_id), list = sids ? mem.filter(s=>sids.includes(s.id)) : mem;
-    const papers = list.length ? list.map(s=>paperHTML(t, versionFor(t.class_id, s.id), s)).join('') : paperHTML(t, 'A', null) + paperHTML(t, 'B', null);
+    const mem = members(t.class_id), list = sids ? mem.filter(s=>sids.includes(s.id)) : null;
+    /* the class print has a blank name line (Barbara, 31 Dec 2026); only a make-up paper has the name on it */
+    const n = list ? list.length : mem.length || PT().groupSize(t.class_id);
+    const papers = list ? list.map(s=>paperHTML(t, versionFor(t.class_id, s.id), s)).join('') : Array.from({length:n}, (_, i)=>paperHTML(t, i % 2 ? 'B' : 'A', null)).join('');
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(t.title)}</title><style>${P_CSS}</style></head><body>${papers}</body></html>`;
     if (!PT().openPrint(html, w)) return;
-    toast((t.status==='draft' ? 'This test is still marked as a draft. ' : '') + (list.length ? `${plural(list.length, 'paper')} with names (A/B down the class list) – one per student, two-sided is fine.` : 'No students on the class list – one blank paper A and B.'));
+    toast((t.status==='draft' ? 'This test is still marked as a draft. ' : '') + (list ? `${plural(n, 'make-up paper')} with the name on it.` : `${plural(n, 'paper')}, A and B in turn – students write their names. Two-sided is fine.`));
     if (!sids && !t.printed_at){ const now = new Date().toISOString(); t.printed_at = now; sb.from('hub_paper_tests').update({printed_at:now}).eq('id', t.id).then(()=>PT().rerender(), ()=>{}); }
   }
   function printScheme(id){
@@ -441,7 +445,7 @@
     if (p > +t.max_points){ toast(`The test has ${fmtPts(+t.max_points)} points`); return; }
     if (cur && +cur.points===p) return;
     const name = (members(t.class_id).find(s=>s.id===sid) || {}).name || (cur && cur.student_name) || '';
-    const row = {test_id:t.id, student_id:sid, student_name:name, version:cur ? cur.version : versionFor(t.class_id, sid), points:p, source:'hand', confirmed:true, answers:[], flags:{}};
+    const row = {test_id:t.id, student_id:sid, student_name:name, version:cur ? cur.version : null, points:p, source:'hand', confirmed:true, answers:[], flags:{}};
     let saved;
     try { saved = await q(sb.from('hub_paper_results').upsert(row, {onConflict:'test_id,student_id'}).select().single(), 'Could not save the points'); } catch(e){ return; }
     saved = saved || {...row, percent:Math.round(p*100/t.max_points), grade:grade(p*100/t.max_points)};
@@ -482,7 +486,7 @@
         <span class="ct-title"><b>${esc(t.title)}</b> ${t.status==='draft' ? '<span class="mt-st">draft</span>' : ''}<small>${fmtPts(+t.max_points || 0)} points · ${esc((t.covers||[]).join(', ') || '–')}
           · ${res.length ? `${res.length} of ${n} marked${avg!==null ? ' · average ' + avg + '%' : ''}` : (t.printed_at ? 'printed' : 'not printed yet')}</small></span>
         <button type="button" class="btn btn-outline btn-sm" data-mm="edit" data-id="${esc(t.id)}">✏️ Draft</button>
-        <button type="button" class="btn ${t.status==='ready' && !res.length ? 'btn-primary' : 'btn-outline'} btn-sm" data-mm="print" data-id="${esc(t.id)}" title="One named paper per student, versions A/B">🖨 Print papers</button>
+        <button type="button" class="btn ${t.status==='ready' && !res.length ? 'btn-primary' : 'btn-outline'} btn-sm" data-mm="print" data-id="${esc(t.id)}" title="One paper per student, versions A and B in turn; students write their names on it">🖨 Print papers</button>
         <button type="button" class="btn btn-outline btn-sm" data-mm="scheme" data-id="${esc(t.id)}" title="All accepted answers, points, grade bands">🗝 Mark scheme</button>
         <button type="button" class="btn ${t.printed_at ? 'btn-primary' : 'btn-outline'} btn-sm" data-mm="points" data-id="${esc(t.id)}" title="Type in the points – % and grade, Kréta list">📊 Points</button>
         <button type="button" class="btn-icon del" data-mm="del" data-id="${esc(t.id)}" aria-label="Delete this test" title="Delete">${typeof icon==='function' ? icon('trash') : '✕'}</button></div>`; };
@@ -564,11 +568,11 @@
     if (wd===d && !mon){
       const t = S().tests.find(x=>x.class_id===cid && x.kind==='weekly' && x.test_date===d);
       const skipped = (tmS(g.id).noTest || []).includes(tmMonday(d));
-      if (t){ const res = S().results.filter(r=>r.test_id===t.id).length;
+      if (t){ const res = PT().resultsOf(t.id).length;
         out.push(`<div class="tm-test"><span><b>📝 Weekly test (10 min)</b><small>${esc(t.title)} · ${esc((t.covers||[]).join(', '))}${(t.papers && t.papers.A || []).length < 10 ? ` · <b>only ${(t.papers && t.papers.A || []).length} questions</b>` : ''}${res ? ` · ${res} scanned` : t.printed_at ? ' · printed' : ' · not printed yet'}</small></span>
           <span class="tm-tb"><button type="button" class="btn ${t.printed_at ? 'btn-outline' : ''} btn-sm" data-pt="print" data-id="${esc(t.id)}">🖨 Print sheets</button>
           <button type="button" class="btn btn-outline btn-sm" data-pr="scan" data-id="${esc(t.id)}">👁️ Scan</button>
-          <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}">📊 Results${S().results.some(r=>r.test_id===t.id && !r.confirmed) ? ' ⚠' : ''}</button>
+          <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}">📊 Results${PT().resultsOf(t.id).some(r=>!r.confirmed) ? ' ⚠' : ''}</button>
           ${res ? `<button type="button" class="btn btn-outline btn-sm" data-pr="kreta-open" data-id="${esc(t.id)}">📋 Kréta</button>` : `<button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="The questions with the answers">👀 Questions</button>`}
           <button type="button" class="btn btn-outline btn-sm" data-pt="solutions" data-id="${esc(t.id)}" title="To hand out after the test: the right answers marked in the questions">📄 Solutions</button></span></div>`);
       } else if (skipped){

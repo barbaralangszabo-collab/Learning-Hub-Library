@@ -19,7 +19,7 @@
   const CAT_LABEL = {vocab:'vocabulary', b1:'B1 word', prep:'preposition', grammar:'grammar', review:'review'};
   const N = 10;
 
-  const S = {ready:null, loading:false, tests:[], results:[], bank:{}, bankLoading:{}, form:null, keyOpen:null};
+  const S = {ready:null, loading:false, tests:[], makeups:[], results:[], bank:{}, bankLoading:{}, form:null, keyOpen:null};
   const $ = id => document.getElementById(id);
   const colleague = () => typeof ROLE!=='undefined' && ROLE==='colleague';
   const owner = () => typeof ROLE==='undefined' || !ROLE || ROLE==='owner' || ROLE==='colleague';   /* colleagues: weekly tests of their own classes (RLS: hub-paper-tests-colleagues.sql) */
@@ -47,7 +47,8 @@
         sb.from('hub_paper_tests').select('*').order('test_date').order('created_at'),
         sb.from('hub_paper_results').select('test_id,student_id,correct,total,percent,grade,confirmed,flags')]);
       if (t.error || r.error){ S.ready = false; console.warn('paper tests:', (t.error||r.error).message); }
-      else { S.ready = true; S.tests = t.data || []; S.results = r.data || []; }
+      else { S.ready = true; /* make-up tests are rows of their own (notes = makeup:<original id>:<student ids>), kept apart from the normal tests */
+        const all = t.data || []; S.makeups = all.filter(isMakeup); S.tests = all.filter(x=>!isMakeup(x)); S.results = r.data || []; }
     } catch(e){ S.ready = false; }
     S.loading = false;
     if (S.again) return load(true);
@@ -69,7 +70,13 @@
     rerender();
   }
   const testsOf = cid => S.tests.filter(t=>t.class_id===cid);
-  const resultsOf = id => S.results.filter(r=>r.test_id===id);
+  const isMakeup = t => /^makeup:/.test((t && t.notes) || '');
+  const mkOrig = t => String(t.notes).split(':')[1] || '', mkStudents = t => (String(t.notes).split(':')[2] || '').split(',').filter(Boolean);
+  const makeupsOf = id => S.makeups.filter(t=>mkOrig(t)===id);
+  const anyTest = id => S.tests.find(t=>t.id===id) || S.makeups.find(t=>t.id===id);
+  const usedIds = cid => new Set([...testsOf(cid), ...S.makeups.filter(t=>t.class_id===cid)].flatMap(t=>t.qids||[]));
+  /* results of a test together with those of its make-up tests */
+  const resultsOf = id => { const ids = new Set([id, ...makeupsOf(id).map(t=>t.id)]); return S.results.filter(r=>ids.has(r.test_id)); };
 
   /* ---------- which lessons a new test covers ---------- */
   const lessonsOfBank = book => [...new Set((S.bank[book]||[]).map(i=>i.lesson))].sort(lessonSort);
@@ -100,7 +107,7 @@
 
   /* ---------- building a test ---------- */
   function pools(cid, book, covers){
-    const used = new Set(testsOf(cid).flatMap(t=>t.qids||[]));
+    const used = usedIds(cid);
     const old = testedLessons(cid);
     const bank = (S.bank[book]||[]).filter(i=>!used.has(i.id));
     return {week: bank.filter(i=>covers.includes(i.lesson)),
@@ -206,18 +213,18 @@
   }
   /* after the test: one solutions sheet per student (A, B, A, B … – as many of each version as test sheets) */
   function printSolutions(id){
-    const t = S.tests.find(x=>x.id===id); if (!t) return;
+    const t = anyTest(id); if (!t) return;
     if (!window.LHSheets){ toast('The printing tools did not load – reload the page'); return; }
-    const n = classMembers(t.class_id).length || groupSize(t.class_id);
-    const res = resultsOf(id).length, left = classMembers(t.class_id).length - res;
+    const n = isMakeup(t) ? Math.max(1, mkStudents(t).length) : classMembers(t.class_id).length || groupSize(t.class_id);
+    const res = resultsOf(id).length, left = isMakeup(t) ? 0 : classMembers(t.class_id).length - res;
     const base = {title:t.title, className:clsOf(t.class_id).title.replace(/ Group$/,''), date:fmtDate(t.test_date)};
     const html = LHSheets.page(Array.from({length:n}, (_, i)=>{ const v = i % 2 && t.papers.B ? 'B' : 'A';
       return LHSheets.solutionPage({...base, version:v, items:t.papers[v]}); }).join(''), t.title + ' – solutions');
     if (!openPrint(html)) return;
-    toast(`${plural(n,'solutions sheet')}, A and B in turn. Give them out after you have collected the tests.${res && left > 0 ? ` ${plural(left,'student')} not scanned yet – anyone absent should not see them before the make-up test.` : ''}`);
+    toast(`${plural(n,'solutions sheet')}, A and B in turn. Give them out after you have collected the tests.${res && left > 0 ? ` ${plural(left,'student')} not scanned yet – absent students get different questions with 🖨 Make-up sheets.` : ''}`);
   }
   function printKey(id){
-    const t = S.tests.find(x=>x.id===id); if (!t) return;
+    const t = anyTest(id); if (!t) return;
     const ver = v => { const P = t.papers[v] || [];
       return `<h2>Version ${v}</h2><p class="k">${P.map(x=>`<span><b>${x.n}</b> ${x.key}</span>`).join('')}</p>
         <ol>${P.map(x=>`<li value="${x.n}">${esc(x.prompt).replace(/___/g,'<u>&nbsp;' + esc(x.options['abcd'.indexOf(x.key)]) + '&nbsp;</u>')} <small>(${x.key})</small></li>`).join('')}</ol>`; };
@@ -234,9 +241,40 @@
     const t = S.tests.find(x=>x.id===id); if (!t) return;
     const n = resultsOf(id).length;
     if (!confirm(`Delete “${t.title}” (${fmtDate(t.test_date)})${n ? ` and its ${plural(n,'result')}` : ''}? Printed sheets of this test can then no longer be scanned.`)) return;
-    try { await q(sb.from('hub_paper_tests').delete().eq('id', id), 'Could not delete the test'); } catch(e){ return; }
-    S.tests = S.tests.filter(x=>x.id!==id); S.results = S.results.filter(r=>r.test_id!==id); rerender();
+    const mk = makeupsOf(id).map(x=>x.id);
+    try { for (const m of mk) await q(sb.from('hub_paper_tests').delete().eq('id', m), 'Could not delete the make-up test');
+      await q(sb.from('hub_paper_tests').delete().eq('id', id), 'Could not delete the test'); } catch(e){ return; }
+    const gone = new Set([id, ...mk]); S.tests = S.tests.filter(x=>x.id!==id); S.makeups = S.makeups.filter(x=>!gone.has(x.id)); S.results = S.results.filter(r=>!gone.has(r.test_id)); rerender();
   }
+  /* the make-up test of a student: other questions from the same lessons, same mix.
+     Printed before → the same one again. A make-up nobody has written yet is shared. Otherwise a new one is made.
+     Too few unused questions → the rest comes from an earlier make-up or the original test (reported in short). */
+  async function makeupFor(id, sids){
+    const o = S.tests.find(x=>x.id===id); if (!o) return null;
+    const out = new Map(); let short = 0;
+    sids.forEach(s=>{ const m = makeupsOf(id).find(t=>mkStudents(t).includes(s)); if (m) out.set(s, m); });
+    const rest = sids.filter(s=>!out.has(s));
+    if (rest.length){
+      let m = makeupsOf(id).find(t=>!S.results.some(r=>r.test_id===t.id));
+      try {
+        if (m){ const notes = `makeup:${id}:${[...mkStudents(m), ...rest].join(',')}`;
+          await q(sb.from('hub_paper_tests').update({notes}).eq('id', m.id), 'Could not save the make-up test'); m.notes = notes; }
+        else {
+          const book = BOOK[o.class_id]; await loadBank(book); if (!S.bank[book]) return null;
+          const want = o.papers.A.length, items = build(o.class_id, book, o.covers || []).slice(0, want);
+          if (items.length < want){ short = want - items.length;
+            [...makeupsOf(id), o].forEach(src=>takeSpread(src.papers.A.filter(x=>!items.some(i=>i.id===x.id))   /* an earlier make-up first: fewer students know it */
+                .map(x=>({id:x.id, lesson:'', prompt:x.prompt, options:x.options, answer:x.options['abcd'.indexOf(x.key)]})), want - items.length, items).forEach(i=>items.push(i))); }
+          const row = {id:newId(), class_id:o.class_id, kind:'weekly', title:`${o.title} – make-up`, test_date:today(), status:'ready', covers:o.covers || [], papers:papers(items), weight:o.weight || 100, notes:`makeup:${id}:${rest.join(',')}`};
+          m = (await q(sb.from('hub_paper_tests').insert(row).select().single(), 'Could not save the make-up test')) || row;
+          if (!m.qids) m.qids = items.map(i=>i.id);
+          S.makeups.push(m); }
+      } catch(e){ return null; }
+      rest.forEach(s=>out.set(s, m));
+    }
+    return {of:out, short};
+  }
+  const mkVersion = (t, sid) => mkStudents(t).indexOf(sid) % 2 === 1 && t.papers.B ? 'B' : 'A';
   const defaultTitle = cid => `Weekly test ${testsOf(cid).filter(t=>t.kind==='weekly').length + 1}`;
 
   /* from the planner: make the weekly test of a date from the lessons marked as taught, save it and print it.
@@ -267,8 +305,8 @@
     if (!bank.length) return `<p class="warn" style="margin:0">The ${esc(BOOK_TITLE[book])} question bank is empty – run the bank SQL file in Supabase.</p>`;
     const tested = testedLessons(c.id), mods = new Map();
     lessonsOfBank(book).forEach(l=>{ const m = modOf(l, book); if (!mods.has(m)) mods.set(m, []); mods.get(m).push(l); });
-    const usedIds = new Set(testsOf(c.id).flatMap(t=>t.qids||[]));
-    const chip = l => { const all = bank.filter(i=>i.lesson===l), free = all.filter(i=>!usedIds.has(i.id)).length, on = f.covers.includes(l), was = tested.get(l);
+    const usedQ = usedIds(c.id);
+    const chip = l => { const all = bank.filter(i=>i.lesson===l), free = all.filter(i=>!usedQ.has(i.id)).length, on = f.covers.includes(l), was = tested.get(l);
       return `<label class="pt-les ${on?'on':''} ${was?'was':''}" title="${was ? 'Tested on ' + esc(fmtDate(was)) + ' – its unused questions can come back as review' : free + ' unused questions'}">
         <input type="checkbox" data-pt-les="${esc(l)}" ${on?'checked':''}> ${esc(l)} <small>${was ? '✓ tested' : free}</small></label>`; };
     let h = `<div class="pt-form">
@@ -378,6 +416,6 @@
   document.head.appendChild(css);
 
   window.LHPaperTests = {sectionHTML, load, openPrint, PRINT_BAR, clsOf, rerender, _state:S, BOOK, BOOK_TITLE, loadBank, plannerCovers, testedLessons,
-    testsOf, autoWeekly, printSheets, lessonSort, modOf, MOD_LABEL, shuffle, catOf, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
+    testsOf, resultsOf, makeupsOf, isMakeup, mkOrig, mkStudents, mkVersion, makeupFor, anyTest, usedIds, groupSize, autoWeekly, printSheets, lessonSort, modOf, MOD_LABEL, shuffle, catOf, _build:build, _papers:papers, _keyLetters:keyLetters, _plannerCovers:plannerCovers};
   window.paperTestsHTML = sectionHTML;
 })();
