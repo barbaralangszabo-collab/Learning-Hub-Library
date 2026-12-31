@@ -580,7 +580,7 @@
         else if (S().bank[book]){ const c = PT().plannerCovers(cid, d, book); cov = c.length ? 'will test ' + c.join(', ') : 'no lessons finished yet – ✓ Finish the lessons you teach'; }
         else PT().loadBank(book);
         out.push(`<div class="tm-test"><span><b>📝 Weekly test (10 min)</b><small>${esc(cov)} · not the lessons of the day before</small></span>
-          <span class="tm-tb"><button type="button" class="btn btn-sm" data-mt="weekly" data-c="${esc(cid)}" data-d="${esc(d)}" title="Makes the test from the lessons closed in the planner, saves it and prints the named sheets">🖨 Print sheets</button>
+          <span class="tm-tb"><button type="button" class="btn btn-sm" data-mt="weekly" data-c="${esc(cid)}" data-d="${esc(d)}" title="Makes the test from the lessons closed in the planner, saves it and prints the sheets">🖨 Print sheets</button>
 </span></div>`);
       }
     }
@@ -590,7 +590,7 @@
     const book = BOOK(cid); await PT().loadBank(book);
     const cov = PT().plannerCovers(cid, d, book);
     if (!cov.length){ toast('No taught lessons to test yet – finish the lessons you have taught (✓ Finish) first'); return; }
-    if (!confirm(`${clsOf(cid).title}: weekly test on ${fmtDate(d)} from lessons ${cov.join(', ')} (10 questions, versions A/B).\nSave it and print the named sheets now?`)) return;
+    if (!confirm(`${clsOf(cid).title}: weekly test on ${fmtDate(d)} from lessons ${cov.join(', ')} (10 questions, versions A/B).\nSave it and print the sheets now?`)) return;
     const w = window.open('', '_blank');
     if (w){ w.document.write('<p style="font:16px Arial;margin:40px">Making the test…</p>'); }
     await PT().autoWeekly(cid, d, w);

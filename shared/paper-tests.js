@@ -185,15 +185,15 @@
   async function printSheets(id, w){
     const t = S.tests.find(x=>x.id===id); if (!t){ if (w) w.close(); return; }
     if (!window.LHSheets || !window.qrcode){ toast('The printing tools did not load – reload the page'); return; }
-    const students = classMembers(t.class_id).map(s=>({id:s.id, name:s.name}));
-    if (!students.length){ if (w) w.close(); toast('Add the students to this class first – every test sheet carries a name'); return; }
-    /* per student, down the class list: their named test, one page (A, B, A, B …),
-       so the pile can be handed out as it comes from the printer */
+    /* one sheet per student with a blank name line (Barbara, 31 Dec 2026: the students write their own names); A, B, A, B … */
+    let n = classMembers(t.class_id).length;
+    if (!n) n = Math.min(40, parseInt(prompt('How many students? (Add the class list before you scan – you choose each name from it.)', '15'), 10) || 0);
+    if (n < 1){ if (w) w.close(); return; }
     const base = {testId:t.id, title:t.title, className:clsOf(t.class_id).title.replace(/ Group$/,''), date:fmtDate(t.test_date)};
-    const html = LHSheets.page(students.map((s, i)=>{ const v = i % 2 && t.papers.B ? 'B' : 'A';
-      return LHSheets.studentSheets({...base, version:v, student:s, items:t.papers[v]}); }).join(''), t.title);
+    const html = LHSheets.page(Array.from({length:n}, (_, i)=>{ const v = i % 2 && t.papers.B ? 'B' : 'A';
+      return LHSheets.studentSheets({...base, version:v, items:t.papers[v]}); }).join(''), t.title);
     if (!openPrint(html, w)) return;
-    toast(`${plural(students.length,'student')}: ${t.papers.A.length <= LHSheets.ONE ? 'one named page each' : 'question paper + named answer sheet each'} – print one-sided, at 100% (no “fit to page”).`);
+    toast(`${plural(n,'sheet')}, A and B in turn – print one-sided, at 100% (no “fit to page”). Students write their names on them.`);
     if (!t.printed_at){ try { await sb.from('hub_paper_tests').update({printed_at:new Date().toISOString()}).eq('id', t.id); t.printed_at = new Date().toISOString(); rerender(); } catch(e){} }
   }
   function printKey(id){
@@ -278,7 +278,7 @@
       <span class="ct-date">${esc(fmtDate(t.test_date))}</span>
       <span class="ct-title"><b>${esc(t.title)}</b><small>${(t.papers && t.papers.A || []).length} questions · ${esc((t.covers||[]).join(', ') || '–')}
         · ${res.length ? `${res.length} of ${n} scanned${avg!==null ? ' · average ' + avg + '%' : ''}` : (t.printed_at ? 'printed' : 'not printed yet')}</small></span>
-      <button type="button" class="btn ${res.length ? 'btn-outline' : 'btn-primary'} btn-sm" data-pt="print" data-id="${esc(t.id)}" title="One named test sheet per student, versions A and B in turn">🖨 Print test sheets</button>
+      <button type="button" class="btn ${res.length ? 'btn-outline' : 'btn-primary'} btn-sm" data-pt="print" data-id="${esc(t.id)}" title="One test sheet per student, versions A and B in turn; students write their names on it">🖨 Print test sheets</button>
       <button type="button" class="btn btn-outline btn-sm" data-pt="key" data-id="${esc(t.id)}" title="Answer key for you (A and B) – for checking by hand if needed">🗝 Key</button>
       <button type="button" class="btn ${res.length || t.printed_at ? 'btn-primary' : 'btn-outline'} btn-sm" data-pr="scan" data-id="${esc(t.id)}" title="Photograph the tests – marked automatically">👁️ Scan</button>
       <button type="button" class="btn btn-outline btn-sm" data-pr="results" data-id="${esc(t.id)}" title="Scores, grades, not written yet, most-missed questions, corrected copies, Kréta list">📊 Results${res.some(r=>!r.confirmed) ? ' ⚠' : ''}</button>
@@ -295,7 +295,7 @@
     return `<section class="coursebook ct pt"><div class="cb-head"><h3>🗒 Weekly tests – ${esc(c.title)}</h3>
         ${S.form && S.form.cid===c.id ? '' : colleague() ? `<button type="button" class="btn btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}New weekly test</button>` : `<button type="button" class="btn btn-outline btn-sm" data-pt="new">${typeof icon==='function' ? icon('plus') : '+'}Make one by hand</button>`}</div>
       ${colleague() ? `<p class="hint" style="margin:0 0 6px"><b>New weekly test</b> → tick the lessons you taught → Make the test → Save → 🖨 Print test sheets. After the test: <b>👁️ Scan</b> the sheets with your phone → 📊 Results → 📋 Kréta list.</p>` : `<p class="hint" style="margin:0 0 6px"><b>You don’t need to make them:</b> each test is made two days before the test day from the lessons you finished, and you print, scan and copy it to Kréta from the lesson on <b>☀️ Today</b>. Here you find all of them with their results.</p>`}
-      <p class="hint" style="margin:0 0 10px">10 multiple-choice questions on one page (${esc(BOOK_TITLE[book])}), 10 minutes. Versions A and B have the same questions in a different order; every sheet carries the student's name and a QR code. Phones in the box.</p>
+      <p class="hint" style="margin:0 0 10px">10 multiple-choice questions on one page (${esc(BOOK_TITLE[book])}), 10 minutes. Versions A and B have the same questions in a different order; students write their names on the sheet, and you choose the name when you scan it. Phones in the box.</p>
       ${S.form && S.form.cid===c.id ? formHTML(c, book) : ''}
       ${rows.length ? `<div class="ct-list">${rows.map(rowHTML).join('')}</div>` : (S.form && S.form.cid===c.id ? '' : '<p class="band-empty">No weekly tests yet.</p>')}
     </section>`;

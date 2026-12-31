@@ -6,7 +6,8 @@
 (function(){
   const PAGE = {page: {w: 210, h: 297},
     corner: {size: 8, centres: [[15,15],[195,15],[15,282],[195,282]]},   // solid black squares
-    qr: {x: 155, y: 22, size: 34}};
+    qr: {x: 155, y: 22, size: 34},
+    name: {x0: 23, y0: 38.5, x1: 126, y1: 50.5}};      // the handwritten name (LH2) – shown on the scan page
   const LAYOUTS = {
     LH1: {...PAGE, code: 'LH1', max: 20,
       bubble: {d: 7, cols: [{first:1, numX: 27, x:[43,55,67,79]}, {first:11, numX: 115, x:[131,143,155,167]}],
@@ -51,9 +52,11 @@
   .oh { left: 24mm; top: 23mm; width: 101mm; }
   .oh h1 { font-size: 8.6mm; line-height: 1.08; font-weight: 900; margin: 0 0 1.5mm; }
   .oh p { font-size: 3.7mm; margin: 0 0 2.2mm; }
-  .oh .name { font-size: 5.4mm; font-weight: bold; border: 0; padding: 0; margin: 0 0 2mm; }
-  .oh .sg { margin: 0; }
-  .oq { left: 17mm; top: 60mm; width: 176mm; height: 148mm; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; font-size: 4.25mm; line-height: 1.22; }
+  .onm { left: 24mm; top: 38.5mm; width: 100mm; height: 10.5mm; display: flex; align-items: flex-end; gap: 2.5mm; font-size: 4.6mm; font-weight: bold; }
+  .onm i { flex: 1; border-bottom: 0.4mm solid #000; margin-bottom: 0.6mm; }
+  .onm b { font-size: 5.4mm; }
+  .osg { left: 24mm; top: 51.5mm; font-size: 3.7mm; }
+  .oq { left: 17mm; top: 61.5mm; width: 176mm; height: 146.5mm; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; font-size: 4.25mm; line-height: 1.22; }
   .oq li { position: relative; padding-left: 9mm; }
   .oq .no { position: absolute; left: 0; width: 7mm; text-align: right; }
   .oq .gap { display: inline-block; width: 17mm; border-bottom: 0.35mm solid #000; }
@@ -89,16 +92,17 @@
     return h;
   }
 
-  /* the one-page test. o: {testId, title, className, date, version, student:{id,name}, items:[{n,prompt,options[4]}]} – no keys */
+  /* the one-page test. Without o.student: a blank name line, and no student in the QR (the teacher picks the name when scanning). o: {testId, title, className, date, version, student:{id,name}, items:[{n,prompt,options[4]}]} – no keys */
   function onePage(o){
     const L = LAYOUTS.LH2, n = o.items.length;
     let h = `<section class="sheet one">${corners(L)}
       <div class="abs oh"><h1>${esc(o.title||'Weekly test')}</h1>
         <p>${esc(o.className||'')}${o.date ? ' · ' + esc(o.date) : ''} · ${n} questions · 10 minutes</p>
-        <p class="name">${esc(o.student && o.student.name || '')}</p>
-        <p class="sg">Score ______ / ${n} &nbsp;&nbsp; Grade ______</p></div>
+      </div>
+      <div class="abs onm"><span>Name:</span>${o.student && o.student.name ? `<b>${esc(o.student.name)}</b>` : '<i></i>'}</div>
+      <div class="abs osg">Score ______ / ${n} &nbsp;&nbsp; Grade ______</div>
       <div class="ver" style="left:128mm;top:24mm"><span>Version</span><b>${esc(o.version)}</b></div>
-      <div class="abs" style="left:${L.qr.x}mm;top:${L.qr.y}mm">${qrSvg([L.code, o.testId, o.version, o.student && o.student.id].join('|'), L.qr.size)}</div>
+      <div class="abs" style="left:${L.qr.x}mm;top:${L.qr.y}mm">${qrSvg([L.code, o.testId, o.version, o.student ? o.student.id : ''].join('|'), L.qr.size)}</div>
       <ol class="abs oq">${o.items.map(q=>`<li><b class="no">${q.n}</b><div class="pr">${esc(q.prompt).replace(/___/g,'<span class="gap"></span>')}</div>
         <div class="oo">${q.options.map((x,i)=>`<span><b>${'abcd'[i]}</b><i>${esc(x)}</i></span>`).join('')}</div></li>`).join('')}</ol>
       <div class="abs ob"></div>
@@ -119,10 +123,10 @@
     h += `<div class="abs head" style="left:24mm;top:24mm;width:100mm">
       <h1>${esc(o.title||'Weekly test')}</h1>
       <p>${esc(o.className||'')}${o.date ? ' · ' + esc(o.date) : ''}</p>
-      <p class="name" style="margin-top:5mm">${esc(o.student && o.student.name || '')}</p>
+      <p class="name" style="margin-top:5mm">Name: ${esc(o.student && o.student.name || '')}</p>
     </div>`;
     h += `<div class="ver" style="left:126mm;top:24mm"><span>Version</span><b>${esc(o.version)}</b></div>`;
-    h += `<div class="abs" style="left:${L.qr.x}mm;top:${L.qr.y}mm">${qrSvg(['LH1', o.testId, o.version, o.student && o.student.id].join('|'), L.qr.size)}</div>`;
+    h += `<div class="abs" style="left:${L.qr.x}mm;top:${L.qr.y}mm">${qrSvg(['LH1', o.testId, o.version, o.student ? o.student.id : ''].join('|'), L.qr.size)}</div>`;
     h += `<div class="abs help" style="left:24mm;top:68mm;width:162mm">
       Fill in <b>one</b> circle for each question, completely, with a dark pen: <span class="ex f"></span> &nbsp;Not like this: <span class="ex">✓</span><span class="ex">✗</span>
       <br>Changed your mind? Cross out the wrong circle with a big ✗ and fill in the new one. Do not write anywhere else in the answer area.
@@ -150,11 +154,11 @@
   const fit = `function(){
     document.querySelectorAll('.one').forEach(function(s){
       var h = s.querySelector('.oh'), t = h.querySelector('h1'), q = s.querySelector('.oq'), mm = s.getBoundingClientRect().width/210, f = 8.6;
-      while (h.getBoundingClientRect().height > 37*mm && f > 5) t.style.fontSize = (f -= 0.3) + 'mm';
+      while (h.getBoundingClientRect().height > 16.5*mm && f > 4) t.style.fontSize = (f -= 0.3) + 'mm';
       q.querySelectorAll('.oo').forEach(function(o){
         if ([].some.call(o.querySelectorAll('i'), function(i){ return i.getClientRects().length > 1 || i.getBoundingClientRect().height > 7*mm; })) o.classList.add('two'); });
       var used = function(){ return [].reduce.call(q.children, function(a, li){ return a + li.getBoundingClientRect().height; }, 0); }, z = 4.25;
-      while (used() > (148 - 1.6*(q.children.length - 1))*mm && z > 2.9) q.style.fontSize = (z -= 0.08) + 'mm';
+      while (used() > (146.5 - 1.6*(q.children.length - 1))*mm && z > 2.9) q.style.fontSize = (z -= 0.08) + 'mm';
       if (q.children.length < 8){ q.style.justifyContent = 'flex-start'; q.style.gap = '9mm'; }
     });
   }`;

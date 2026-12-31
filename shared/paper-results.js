@@ -110,9 +110,10 @@
     const open = flagged.filter(q=>!sc.resolved.has(q));
     const ok = sc.picks.slice(0, n).filter((p, i)=>p && p===key[i]).length, pg = pctGrade(ok, n);
     const prev = sc.student ? R.rows.find(r=>r.student_id===sc.student) : null;
-    const opts = members(st).map(s=>`<option value="${esc(s.id)}" ${s.id===sc.student?'selected':''}>${esc(s.name)}${done.has(s.id) && s.id!==sc.student ? ' (scanned)' : ''}</option>`).join('');
-    const who = `<div class="pr-who">
-        <label>Student <select data-pr-f="student"><option value="">– choose –</option>${opts}</select></label>
+    const opts = members(st).sort((a, b)=>(done.has(a.id)?1:0) - (done.has(b.id)?1:0)).map(s=>`<option value="${esc(s.id)}" ${s.id===sc.student?'selected':''}>${esc(s.name)}${done.has(s.id) && s.id!==sc.student ? ' (scanned)' : ''}</option>`).join('');
+    const handName = sc.res.layout==='LH2' && !(sc.res.qr && sc.res.qr.student);
+    const who = (handName ? `<canvas class="pr-name" id="prName" aria-label="The name written on the sheet"></canvas>` : '') + `<div class="pr-who">
+        <label>Student <select data-pr-f="student"><option value="">– choose the name –</option>${opts}</select></label>
         <label>Version <span class="pr-vers">${['A','B'].filter(v=>st.papers[v]).map(v=>`<button type="button" class="pr-v ${sc.version===v?'on':''}" data-pr="ver" data-v="${v}">${v}</button>`).join('')}</span></label>
         <div class="pr-score">${sc.version ? `<b>${ok}/${n}</b> · ${pg.p}% · grade <b>${pg.g}</b>` : 'Choose the version'}</div></div>`;
     const notes = [...(sc.notes||[]), ...(sc.res.warnings||[])].map(w=>`<p class="pr-warn">${esc(w)}</p>`).join('')
@@ -165,8 +166,8 @@
       if (!qt){ R.scan = {url, error:`This sheet belongs to a test that is not in the hub (code ${res.qr.test} – deleted, or another class).`}; renderScan(); return; }
       if (qt.id!==t.id) sc.notes.push(`This sheet is from “${qt.title}” (${PT().clsOf(qt.class_id).title}, ${fmtDate(qt.test_date)}) – it will be saved there.`);
       t = qt; sc.version = qt.papers[res.qr.version] ? res.qr.version : null;
-      sc.student = res.qr.student;
-      if (!members(t).some(s=>s.id===sc.student)){ sc.notes.push('The student on this sheet is not on the class list any more – choose the student.'); sc.student = null; }
+      sc.student = res.qr.student || null;
+      if (sc.student && !members(t).some(s=>s.id===sc.student)){ sc.notes.push('The student on this sheet is not on the class list any more – choose the student.'); sc.student = null; }
     } else { sc.student = null; sc.version = null; }
     sc.testId = t.id;
     if (t.id!==R.testId){ R.testId = t.id; await loadRows(t.id); }
@@ -201,6 +202,7 @@
     const sc = R.scan; if (!sc || !sc.H) return;
     const n = Math.min(nOf(testOf(sc.testId)), sc.L.max), B = sc.L.bubble;
     const cv = $('prSheet');
+    if ($('prName')) rectify($('prName'), LHSheets.LAYOUTS.LH2.name, 6);
     if (cv){
       const box = {x0:16, y0:B.y0-6, x1:178, y1:B.y0 + (B.perCol-1)*B.dy + 6}, ppm = 3.2, ctx = rectify(cv, box, ppm);
       for (let q=1; q<=n; q++){
@@ -288,7 +290,7 @@
       h += `<div class="pr-box pr-missing"><div class="pr-row" style="justify-content:space-between"><b>Not written yet (${missing.length})</b>
           ${missing.length > 1 ? `<button type="button" class="btn btn-outline btn-sm" data-pr="makeup-all">🖨 All make-up sheets</button>` : ''}</div>
         ${missing.map(s=>`<div class="pr-mrow"><span>${esc(s.name)} <small class="pr-dim">version ${versionFor(t, s.id)}</small></span>
-          <button type="button" class="btn btn-outline btn-sm" data-pr="makeup" data-s="${esc(s.id)}" title="The named test sheet for this student">🖨 Make-up sheets</button>
+          <button type="button" class="btn btn-outline btn-sm" data-pr="makeup" data-s="${esc(s.id)}" title="A test sheet with this student’s name printed on it">🖨 Make-up sheets</button>
           <button type="button" class="btn-icon" data-pr="hand" data-s="${esc(s.id)}" title="Type in the answers by hand" aria-label="Enter ${esc(s.name)}'s answers by hand">✎</button></div>`).join('')}
         <p class="hint" style="margin:6px 0 0">When the student writes it, scan the sheet as usual – they move into the results.</p></div>`;
     }
@@ -481,6 +483,7 @@
   .pr .pr-flags p{margin:2px 0 8px;font-size:.92rem}
   .pr .pr-frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed #f0d9a8}
   .pr .pr-frow.done{opacity:.6}
+  .pr .pr-name{display:block;width:100%;max-width:420px;border-radius:8px;border:1.5px solid var(--teal,#2a9d8f);margin:6px 0}
   .pr .pr-crop{height:44px;border-radius:6px;border:1px solid var(--line);max-width:58vw}
   .pr .pr-why{font-size:.8rem;color:#b45309;min-width:80px}
   .pr .pr-qn{font:700 .95rem var(--ui);min-width:28px;text-align:right}

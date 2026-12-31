@@ -7560,7 +7560,7 @@ function tmDayPrint(d, tries = 0){
     lines.push(`<li><b>${esc(r.ses.slot.s)} ${esc(g.em || '')} ${esc(g.name)}</b> – ${esc(r.lesson.title || 'Lesson')}${n ? ` <small>(${n} students)</small>` : ''}<br>
       ${ks.length ? ks.map(k=>`<span class="tm-badge">${esc(DP_KINDS[k])}</span>`).join(' ') : '<small>Nothing from the extra material.</small>'}
       ${own.map(it=>`<span class="tm-badge">✋ ${esc(it.t || 'print item')}${it.cp ? ' ×' + esc(it.cp) : ''}</span>`).join(' ')}
-      ${test ? '<br><small>📝 Weekly test today – print the named sheets with <b>🖨 Print sheets</b> on the lesson card.</small>' : ''}</li>`);
+      ${test ? '<br><small>📝 Weekly test today – print the sheets with <b>🖨 Print sheets</b> on the lesson card.</small>' : ''}</li>`);
   });
   const titleOf = k => (EXTRA_BOOKS.find(b=>b.key===k) || {}).title || (k==='first-lessons' ? 'First lessons' : (window.EXTRA && EXTRA[k] && EXTRA[k].book) || k);
   const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'mDayPrint';
@@ -7670,7 +7670,7 @@ function tdGuideHTML(){
     <h4>☕ In the morning</h4><ol>
       <li><b>🖨 Print for today</b> – one print job per book, in timetable order, with the right number of copies.</li>
       <li>In the classroom: <b>🎬 Ready for class</b> opens the 📽 projector window, a second tap opens the book at the right module (if the ELT-HU login page appears, sign in – both Pioneer books then work all day).</li>
-      <li>On a test day the weekly test is already made: <b>👀 Questions</b> to look at it, <b>🖨 Print sheets</b> for the named test sheets (one page each).</li></ol>
+      <li>On a test day the weekly test is already made: <b>👀 Questions</b> to look at it, <b>🖨 Print sheets</b> for the test sheets (one page each; students write their names on them).</li></ol>
     <h4>🏫 In class</h4><ol>
       <li><b>▶ Start</b> opens the lesson screen: steps with timer, book pages, games for the projector. Steps marked ⏭ can be skipped.</li>
       <li><b>✓ Finish lesson</b> does the rest: book steps you didn’t reach move to the next lesson (you’re asked), the workbook homework goes to the class, the class page updates.</li>
@@ -7679,7 +7679,7 @@ function tdGuideHTML(){
       <li>Something changed? <b>⋯</b> → edit the lesson, set the homework, cancelled lesson (everything moves on).</li></ol>
     <h4>📝 On test days</h4><ol>
       <li>The test is made two days before from the lessons you finished – nothing to do.</li>
-      <li>After the lesson, on your phone: <b>👁️ Scan</b> (top of Today, or the round button bottom left) → photograph the tests → <b>📊 Results</b> → <b>📋 Kréta</b> copies the grades.</li></ol>
+      <li>After the lesson, on your phone: <b>👁️ Scan</b> (top of Today, or the round button bottom left) → photograph the tests and choose each student’s name → <b>📊 Results</b> → <b>📋 Kréta</b> copies the grades.</li></ol>
     <h4>📅 Once a month</h4><ol>
       <li>A week before the monthly test it shows up here: <b>✏️ Check the draft</b>, <b>🖨 Print papers</b>, after the test <b>📊 Points</b> → Kréta.</li>
       <li>No monthly test planned for a while? <b>➕ Make the draft</b> appears here.</li></ol>
@@ -8014,8 +8014,8 @@ function myTestsHTML(c){
       <button type="button" class="btn btn-outline btn-sm" data-action="my-stu">${n ? '✏️ Edit the class list' : '📋 Paste the class list'}</button></div>
     ${myStuEdit ? `<div><textarea id="myStuText" placeholder="One name per line (copy the list from Kréta)">${esc((c.students||[]).map(s=>s.name).join('\n'))}</textarea>
       <div class="row"><button type="button" class="btn btn-primary btn-sm" data-action="my-stu-save">Save the class list</button><button type="button" class="btn btn-outline btn-sm" data-action="my-stu">Cancel</button>
-      <span class="hint">The names are printed on the test sheets. Only you can see them.</span></div></div>` : ''}
-    ${c.book ? (n ? (typeof paperTestsHTML==='function' ? paperTestsHTML({id:c.id, title:c.name}) : '') : '<p class="hint" style="margin:0">Add the class list first – every student gets a named test sheet.</p>') : '<p class="hint" style="margin:0">Choose the coursebook: the questions come from Barbara’s Pioneer question banks (10 multiple-choice questions on one page, 10 minutes, versions A and B).</p>'}
+      <span class="hint">You choose the name from this list when you scan a test. Only you can see it.</span></div></div>` : ''}
+    ${c.book ? (n ? (typeof paperTestsHTML==='function' ? paperTestsHTML({id:c.id, title:c.name}) : '') : '<p class="hint" style="margin:0">Add the class list first – you choose each student’s name from it when you scan.</p>') : '<p class="hint" style="margin:0">Choose the coursebook: the questions come from Barbara’s Pioneer question banks (10 multiple-choice questions on one page, 10 minutes, versions A and B).</p>'}
   </section>`;
 }
 async function myStuSave(){
