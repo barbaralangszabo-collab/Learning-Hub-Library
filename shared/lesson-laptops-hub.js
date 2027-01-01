@@ -70,5 +70,28 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('mLap')){ e.stopImmediatePropagation(); close(); } }, true);
   /* for the class page: the lessons with laptop activities and their dates */
   function days(cid){ const g = TM.groups.find(x => x.cls === cid); return !g ? [] : tmTimeline(g).rows.filter(r => r.ses).map(r => ({ln:tmLinkOf(r.lesson), d:r.ses.date})).filter(x => x.ln && LHLap.has(x.ln.id, x.ln.key)).map(x => ({id:x.ln.id, d:x.d})); }
-  window.LHLapHub = {step, end, side, paint, open, link, days};
+  /* 👀 Student view tab: the real student pages of a class inside the hub (&see=1: nothing is saved) */
+  let SV = {cid:'', page:'class', l:'', steps:[], k:-1};
+  function svOpen(cid, page, l){ SV = {cid:cid || SV.cid, page:page || SV.page, l:l || '', steps:[], k:-1}; if (view === 'preview') svDraw(); else go('preview'); }
+  function svDraw(){
+    const el = document.getElementById('previewBody'); if (!el) return;
+    window.scrollTo(0, 0);
+    if (!SV.cid) SV.cid = typeof akgClass === 'string' ? akgClass : AKG_CLASSES[0].id;
+    const p = Array.isArray(data.classPages) ? cpOf(SV.cid) : null, chip = (on, a, v, t) => `<button type="button" class="chip all" data-sv="${a}" data-v="${esc(v)}" aria-pressed="${on}">${esc(t)}</button>`;
+    el.innerHTML = `<div class="sv-bar"><div class="sv-g" role="group" aria-label="Class">${AKG_CLASSES.map(c => chip(c.id === SV.cid, 'cls', c.id, c.emoji + ' ' + c.title.replace(' Group', ''))).join('')}</div>
+      <div class="sv-g" role="group" aria-label="Page">${chip(SV.page === 'class', 'page', 'class', 'Class page')}${chip(SV.page === 'today', 'page', 'today', 'Today’s lesson')}</div>
+      <div class="sv-g" id="svStep" hidden></div><button type="button" class="btn btn-outline btn-sm" data-sv="again">↻ Start again</button></div>
+      <p class="hint" style="margin:6px 0 10px">This is the students’ real page. Nothing you do here is saved or sent.</p>
+      ${p ? `<iframe class="sv-f" id="svF" title="Student view" src="${esc(SV.page === 'class' ? `index.html#c=${p.code}&u=${projectRef()}&see=1` : `today/index.html#c=${p.code}&u=${projectRef()}&see=1${SV.l ? '&l=' + SV.l : ''}`)}"></iframe>` : '<p class="band-empty">The class page is being set up. Try again in a moment.</p>'}`;
+  }
+  function svStep(){ const e = document.getElementById('svStep'); if (!e) return; e.hidden = !SV.steps.length; 
+    e.innerHTML = `<span>Your step:</span><button type="button" class="btn btn-outline btn-sm" data-sv="step" data-v="-1" aria-label="Previous step" ${SV.k < 0 ? 'disabled' : ''}>◀</button><b>${SV.k < 0 ? 'not started' : esc((SV.k + 1) + '. ' + SV.steps[SV.k])}</b><button type="button" class="btn btn-outline btn-sm" data-sv="step" data-v="1" aria-label="Next step" ${SV.k >= SV.steps.length - 1 ? 'disabled' : ''}>▶</button>`; }
+  document.addEventListener('click', e => { const t = e.target.closest('[data-sv]'); if (!t) return; const a = t.dataset.sv, v = t.dataset.v;
+    if (a === 'cls') svOpen(v, '', ''); else if (a === 'page') svOpen('', v, ''); else if (a === 'open') svOpen(v, 'today', t.dataset.l);
+    else if (a === 'again'){ try { Object.keys(localStorage).filter(k => k.startsWith('lh_td_see_')).forEach(k => localStorage.removeItem(k)); } catch(x){} svOpen('', '', SV.l); }
+    else if (a === 'step'){ SV.k += +v; svStep(); const f = document.getElementById('svF'); if (f) f.contentWindow.postMessage({lh:'see-step', step:SV.k}, location.origin); } });
+  /* the page inside tells which lesson is open (also after a click on “Today’s lesson” or “← Class page”) */
+  window.addEventListener('message', e => { const m = e.data || {}, f = document.getElementById('svF'); if (e.origin !== location.origin || !f || e.source !== f.contentWindow) return;
+    if (m.lh === 'see-lesson' || m.lh === 'see-class'){ SV.page = m.lh === 'see-class' ? 'class' : 'today'; SV.l = m.id || ''; SV.steps = m.steps || []; SV.k = -1; svStep(); document.querySelectorAll('[data-sv="page"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === SV.page)); } });
+  window.LHLapHub = {svDraw, step, end, side, paint, open, link, days};
 })();

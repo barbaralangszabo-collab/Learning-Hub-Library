@@ -1576,7 +1576,9 @@ img.wi.gi{width:1.45em;height:1.45em;vertical-align:-.35em}
 .tm-week .tm-badge,.tm-list .tm-badge{font-size:.85rem}
 
 /* ☀️ Today screen (AKG start page), simpler lesson cards, class hub tabs (20 Dec 2026) */
-body:not(.mode-akg) #tab-today{display:none!important}
+body:not(.mode-akg) #tab-today,body:not(.mode-akg) #tab-preview,body.partner-mode #tab-preview,body.colleague-mode #tab-preview{display:none!important}
+.sv-bar,.sv-g{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sv-bar{gap:10px 22px}
+.sv-f{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:2px solid var(--line);border-radius:16px;background:#fff}
 #tab-colleagues{display:none!important}
 body.mode-akg #tab-library{order:9}
 body.mode-akg #tab-tests{order:8}
@@ -1706,6 +1708,7 @@ body:not(.mode-akg) .akg-only,body.colleague-mode .akg-only{display:none!importa
   <button class="tab" role="tab" id="tab-hubs" aria-selected="false" data-action="go" data-view="hubs"><span class="em" aria-hidden="true">🏫</span>Class hubs <span class="sr">(<span id="c-hubs">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-students" aria-selected="false" data-action="go" data-view="students"><span class="em" aria-hidden="true">🎓</span>Students <span class="sr">(<span id="c-stds">0</span>)</span></button>
   <button class="tab" role="tab" id="tab-classes" aria-selected="false" data-action="go" data-view="classes"><span class="em" aria-hidden="true">🏫</span>Classes</button>
+  <button class="tab" role="tab" id="tab-preview" aria-selected="false" data-action="go" data-view="preview"><span class="em" aria-hidden="true">👀</span>Student view</button>
   <button class="tab" role="tab" id="tab-colleagues" aria-selected="false" data-action="go" data-view="colleagues"><span class="em" aria-hidden="true">👥</span>Colleagues</button>
   <button class="tab" role="tab" id="tab-tests" aria-selected="false" data-action="go" data-view="tests"><span class="em" aria-hidden="true">🖥</span>Online tests</button>
   <button class="tab" role="tab" id="tab-myclasses" aria-selected="false" data-action="go" data-view="myclasses"><span class="em" aria-hidden="true">🏫</span>My classes</button>
@@ -1846,6 +1849,7 @@ body:not(.mode-akg) .akg-only,body.colleague-mode .akg-only{display:none!importa
 
   <!-- LESSON PLANNER -->
   <section class="view" id="view-today" hidden><div id="todayBody"></div></section>
+  <section class="view" id="view-preview" hidden><div id="previewBody"></div></section>
   <section class="view" id="view-colleagues" hidden>
     <div class="hero"><div class="page-head"><h2>👥 AKG colleagues</h2></div>
       <p class="note-box">This is separate from your classes: nothing about your students, planner or class pages is shared here. Colleagues log in on this page and see <b>the coursebooks' extra material</b> (lesson plans, games, worksheets) and <b>your tests</b>. In <b>My classes</b> they can print and 👁️ scan <b>weekly paper tests for their own classes</b> from your Pioneer question banks (they can read the banks, never change them, and never see your tests, results or students).</p></div>
@@ -4146,7 +4150,7 @@ document.addEventListener('input', e=>{ if (e.target.id==='lStart') lessonFormCh
 document.addEventListener('submit', e=>{ if (e.target.id==='lessonForm') saveLesson(e); });
 
 /* ================= navigation ================= */
-const VIEWS = ['today','colleagues','library','hubs','students','classes','tests','myclasses','diary','compositions','folder','sales','lessons'];
+const VIEWS = ['today','preview','colleagues','library','hubs','students','classes','tests','myclasses','diary','compositions','folder','sales','lessons'];
 function go(v){
   applyMode(); updateBackupBanner(); try { updateCounts(); } catch(e){}
   if (hubMode==='akg' && AKG_HIDDEN_VIEWS.includes(v)) v = 'classes';
@@ -4154,6 +4158,7 @@ function go(v){
   if (v==='planner'){ tdMode = 'week'; v = 'today'; }   /* the week view lives on ☀️ Today, each class's plan in 🏫 Classes */
   if ((hubMode!=='akg' || ROLE!=='owner') && v==='today') v = hubMode==='akg' ? 'classes' : 'library';
   if (ROLE!=='owner' && v==='colleagues') v = 'library';
+  if (v==='preview' && (hubMode!=='akg' || ROLE!=='owner')) v = 'library';
   if (ROLE==='colleague' && !['library','tests','myclasses'].includes(v)) v = 'library';
   if (v==='myclasses' && ROLE!=='colleague') v = 'library';
   if (v!=='library' && selecting){ selecting = false; selected = new Set(); updateSelBar(); }
@@ -4168,6 +4173,7 @@ function go(v){
   if (v==='students') renderStudents();
   if (v==='classes') renderClasses();
   if (v==='today') renderToday();
+  if (v==='preview') LHLapHub.svDraw(); else $('previewBody').innerHTML = '';
   if (v==='colleagues') $('colleaguesBody').innerHTML = colleaguesHTML();
   if (v==='tests') renderTests();
   if (v==='myclasses') renderMyClasses();
@@ -7694,7 +7700,7 @@ function tdLessonHTML(g, row){
       ${tmMoreHTML(g, row, st)}</div>
     ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
     ${tmLeftHTML(g, row, st)}${tmHwHTML(g, row, st)}
-    ${(ln=>ln && LHLap.has(ln.id, ln.key) ? `<div class="td-lap">💻 On the laptops, nothing to print <button type="button" class="btn btn-outline btn-sm" data-lap="open" data-g="${g.id}" data-l="${esc(ln.id)}">📊 Results and exit tickets</button>${(u=>u ? `<a class="btn btn-outline btn-sm" href="${esc(u)}" target="_blank" rel="noopener">👀 Student view</a>` : '')(LHLapHub.link(g.cls, true))}</div>` : '')(tmLinkOf(row.lesson))}
+    ${(ln=>ln && LHLap.has(ln.id, ln.key) ? `<div class="td-lap">💻 On the laptops, nothing to print <button type="button" class="btn btn-outline btn-sm" data-lap="open" data-g="${g.id}" data-l="${esc(ln.id)}">📊 Results and exit tickets</button><button type="button" class="btn btn-outline btn-sm" data-sv="open" data-v="${esc(g.cls)}" data-l="${esc(ln.id)}">👀 Student view</button></div>` : '')(tmLinkOf(row.lesson))}
     ${spFold(g, row, (x=>x && x.g.id===g.id && x.r.lesson.id===row.lesson.id)(tdNextLesson(s.date)))}
   </article>`;
 }
@@ -9092,7 +9098,9 @@ document.addEventListener('click', e=>{
 });
 
 /* ---------- the students' class page (link #c=…) ---------- */
+const SEE_CP = /&see=1/.test(location.hash);   /* the teacher looks (👀 Student view) */
 async function startClassPage(code){
+  if (SEE_CP && parent !== window) parent.postMessage({lh:'see-class'}, location.origin);
   document.body.classList.add('student-mode');
   const tg = document.querySelector('.brand .tagline'); if (tg) tg.textContent = 'Your class page';
   sb = supabase.createClient(projectUrl, SUPABASE_ANON_KEY, {auth:{storageKey:'lh-classpage', persistSession:false, detectSessionInUrl:false}});
@@ -9112,7 +9120,7 @@ async function startClassPage(code){
   /* order: the last lesson's homework and the next lesson → tests → coursebook & Extra Practice → route and the other apps folded */
   box.innerHTML = `<div class="cp-page">
     <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
-    ${(L=>L.length && today() <= tmAddDays(L[L.length-1].d, 7) ? `<section class="cp-sec cp-lap"><a class="btn btn-primary" href="today/#c=${esc(code)}&u=${esc(projectRef())}">💻 Today’s lesson ➜</a><span>Worksheets, speaking cards and exit tickets for your laptop</span></section>` : '')(d.laptops||[])}
+    ${(L=>L.length && today() <= tmAddDays(L[L.length-1].d, 7) ? `<section class="cp-sec cp-lap"><a class="btn btn-primary" href="today/#c=${esc(code)}&u=${esc(projectRef())}${SEE_CP ? '&see=1' : ''}">💻 Today’s lesson ➜</a><span>Worksheets, speaking cards and exit tickets for your laptop</span></section>` : '')(d.laptops||[])}
     ${last || R0.now ? `<section class="cp-sec cp-route cp-now"><h3>📌 Now</h3><div class="cp-steps">
       ${last ? `<div class="cp-step done"><span class="cp-tag">Last lesson</span><b>${esc(last.t)}</b><small>${esc(fmtDate(last.d))}</small>${lnk(last)}${(last.hw||[]).length ? `<span class="cp-hw">📒 Homework – Workbook: ${esc(wbT(last))}</span>` : ''}</div>` : ''}
       ${R0.now ? `<div class="cp-step now"><span class="cp-tag">▶ Next lesson</span><b>${esc(R0.now.t)}</b><small>${esc(fmtDate(R0.now.d))}</small>${lnk(R0.now)}</div>` : ''}</div></section>` : ''}

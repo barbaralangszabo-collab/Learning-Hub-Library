@@ -8,7 +8,7 @@ const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000
 let WHO = store.get('who', ''); if (!WHO){ WHO = uuid(); store.set('who', WHO); }
 let sb = null, days = [], lesson = '', list = [], open = null, live = null, liveErr = 0, timer = null, left = 0;
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const K = a => lesson + '_' + a.id, st = a => store.get(K(a), {m:{}, done:false});
+const K = a => (SEE ? 'see_' : '') + lesson + '_' + a.id, st = a => store.get(K(a), {m:{}, done:false});
 function put(a, s){ store.set(K(a), s); send(a, s); }
 const sendT = {};
 function send(a, s){ if (SEE || !sb) return; clearTimeout(sendT[a.id]); const l = lesson;
@@ -20,7 +20,7 @@ function loadData(ids){
   return files.reduce((p, f) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = '../' + f; s.onload = s.onerror = ok; document.head.appendChild(s); })), Promise.resolve());
 }
 async function start(){
-  $('back').href = `../#c=${CODE}&u=${REF}`;
+  $('back').href = `../#c=${CODE}&u=${REF}${SEE ? '&see=1' : ''}`;
   const bad = t => { $('main').innerHTML = `<h2>${t}</h2><p>Please ask your teacher for the class page link.</p>`; };
   if (!CODE || !REF) return bad('This link doesn’t work');
   if (!window.supabase) return bad('No connection');
@@ -33,12 +33,13 @@ async function start(){
   if (!days.length){ $('main').innerHTML = '<h2>Nothing for the laptops yet</h2><p>Your class page has everything else.</p>'; return; }
   await loadData(days.map(x => x.id));
   const t = today(), pick = [...days].reverse().find(x => x.d <= t) || days[0];
-  show(live && days.some(x => x.id === live.lesson) ? live.lesson : pick.id);
+  const want = SEE && days.some(x => x.id === H.get('l')) ? H.get('l') : '';
+  show(want || (live && days.some(x => x.id === live.lesson) ? live.lesson : pick.id));
   setInterval(tickLive, 8000);
 }
 async function getLive(){ try { const r = await sb.rpc('class_live', {p_code:CODE}); if (r.error){ liveErr++; live = null; } else { liveErr = 0; live = r.data || null; } } catch(e){ liveErr++; } }
 async function tickLive(){
-  if (document.hidden || liveErr > 3) return;
+  if (document.hidden || liveErr > 3 || sim) return;
   const was = live ? live.lesson + '|' + live.step : ''; await getLive();
   const is = live ? live.lesson + '|' + live.step : ''; if (is === was) return;
   if (live && live.lesson !== lesson && !open && days.some(x => x.id === live.lesson)) return show(live.lesson);
@@ -47,12 +48,16 @@ async function tickLive(){
 function show(id){
   lesson = id; open = null; list = LHLap.acts(id) || []; const f = LHLap.find(id);
   $('ttl').textContent = f ? f.l.title : 'Today’s lesson';
-  const t = today(), upTo = days.filter(x => x.d <= t || x.id === id);
+  const t = today(), upTo = days.filter(x => SEE || x.d <= t || x.id === id);
   $('pick').hidden = upTo.length < 2;
   $('pick').innerHTML = upTo.map(x => `<option value="${esc(x.id)}" ${x.id === id ? 'selected' : ''}>${esc(new Date(x.d + 'T12:00').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}))} · ${esc((LHLap.find(x.id) || {l:{title:''}}).l.title)}</option>`).join('');
   if (!SEE && !store.get('in_' + id, 0)){ store.set('in_' + id, 1); } send({id:'open'}, {m:{}, done:false});
+  if (SEE && parent !== window) parent.postMessage({lh:'see-lesson', id, steps:f ? f.l.plan.map(p => p.s) : []}, location.origin);
   home(); banner();
 }
+/* teacher's look inside the hub: the hub plays the teacher's step */
+let sim = false;
+if (SEE) addEventListener('message', e => { const m = e.data || {}; if (e.origin !== location.origin || m.lh !== 'see-step') return; sim = true; live = m.step < 0 ? null : {lesson, step:m.step}; if (!open) home(); banner(); });
 $('pick').onchange = e => show(e.target.value);
 const isNow = a => !!(live && live.lesson === lesson && live.step === a.at && !a.extra && !a.home);
 function banner(){ const a = list.find(x => isNow(x) && !(open && x.id === open.id)), other = a && open && !isNow(open); $('now').hidden = !other;
@@ -63,7 +68,7 @@ function home(){
     return `<button type="button" class="act ${isNow(a) ? 'now' : ''}" data-a="${a.id}">${inner}</button>`; };
   const sec = (t, x) => x.length ? `${t ? `<p class="sub">${t}</p>` : ''}${x.map(row).join('')}` : '';
   const main = list.filter(a => !a.extra && !a.home);
-  $('main').innerHTML = (SEE ? '<p class="soft">You are looking at the page as a teacher. Nothing you do here is saved for the class.</p>' : '') + (main.length ? '' : '<p>This lesson is mostly with the book. Keep your laptop closed until your teacher asks for it.</p>') + sec('', main) + sec('Homework', list.filter(a => a.home)) + sec('Finished early? Try these', list.filter(a => a.extra));
+  $('main').innerHTML = (SEE && parent === window ? '<p class="soft">You are looking at the page as a teacher. Nothing you do here is saved for the class.</p>' : '') + (main.length ? '' : '<p>This lesson is mostly with the book. Keep your laptop closed until your teacher asks for it.</p>') + sec('', main) + sec('Homework', list.filter(a => a.home)) + sec('Finished early? Try these', list.filter(a => a.extra));
   document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => go(list.find(a => a.id === b.dataset.a)));
   banner();
 }
