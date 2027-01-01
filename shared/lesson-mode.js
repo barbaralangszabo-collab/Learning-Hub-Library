@@ -6,7 +6,7 @@
 (function(){
   const IWB = {'pioneer-b1plus':'https://hu.elt-eu.com/iwb/Pioneer-B1plus-IWB-HTML-2023-12/MainMenu.html',
                'pioneer-preint':'https://hu.elt-eu.com/iwb/Pioneer-Pre-Intermediate-IWB-HTML-2023-12/MainMenu.html'};
-  const GAMES = [[/Grammar Quiz Show/i,'gquiz','✏️ Grammar Quiz Show'],[/Flash cards/i,'flash','🃏 Flash cards'],[/(?<!Grammar )Quiz Show/i,'quiz','🏆 Quiz Show'],
+  const GAMES = [[/Grammar Quiz Show/i,'gquiz','✏️ Grammar Quiz Show'],[/Flash cards/i,'flash','🃏 Flash cards'],[/Flash cards|key words/i,'words','🔤 All key words'],[/(?<!Grammar )Quiz Show/i,'quiz','🏆 Quiz Show'],
     [/Hot seat/i,'explain','🔥 Hot seat'],[/Collocation Sort/i,'sort','🧩 Collocation Sort'],[/Mystery Word/i,'mystery','🔍 Mystery Word'],[/bingo/i,'caller','🎱 Bingo caller'],
     [/Project the task/i,'task','✍️ Writing task'],[/Project the reading/i,'reading','📖 Reading']];
   const REMIND = [[/speaking cards/i,'🗣️ speaking cards'],[/worksheet/i,'📝 worksheet'],[/exit ticket|About me/i,'🎟️ exit tickets'],[/bingo cards/i,'🎱 bingo cards'],[/laptop|Extra Practice app/i,'💻 laptops: Extra Practice app']];
@@ -60,9 +60,9 @@
 #lm .lmb{flex:1;display:grid;grid-template-columns:1fr 330px;gap:16px;padding:16px 18px;overflow:hidden}
 #lm .lms{overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
 #lm .st{background:#fff;border:2px solid transparent;border-radius:16px;padding:10px 16px;cursor:pointer;color:#5b6b67}
-#lm .st .h{display:flex;gap:12px;align-items:baseline}#lm .st .h b{color:#12312b;font-size:calc(1.05rem*var(--tt,1))}#lm .st .mn{font-weight:800;color:#0f766e;min-width:62px}
+#lm .st .h{display:flex;gap:12px;align-items:baseline}#lm .st .h b{color:#12312b;font-size:calc(.95rem*var(--tt,1))}#lm .st .mn{font-weight:800;color:#0f766e;min-width:62px}
 #lm .st .d{margin:4px 0 0 74px;display:none}#lm .st .x{margin:6px 0 0 74px;display:flex;flex-wrap:wrap;gap:6px}
-#lm .st.now{border-color:#0f766e;color:#12312b;box-shadow:0 6px 22px rgba(15,118,110,.08)}#lm .st.now .d{display:block;font-size:1.2rem;line-height:1.45}#lm .st.now .h b{font-size:calc(1.35rem*var(--tt,1))}
+#lm .st.now{border-color:#0f766e;color:#12312b;box-shadow:0 6px 22px rgba(15,118,110,.08)}#lm .st.now .d{display:block;font-size:1rem;line-height:1.5}#lm .st.now .h b{font-size:calc(1.05rem*var(--tt,1))}
 #lm .st.done{opacity:.5}
 #lm .chip{border:1.5px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:4px 12px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
 #lm .chip.bk{background:#0f766e;color:#fff}#lm .chip.wb{border-color:#b45309;color:#92400e;cursor:default}
@@ -142,11 +142,11 @@
     return all.length;
   }
   /* a game right here, on top of the lesson flow (no display window needed – e.g. the projector mirrors the laptop) */
-  function openInline(kind, range){
+  function openInline(kind, range, mean){
     if (!LM.key){ toast('This lesson has no extra material'); return; }
     closeInline();
     const box = document.createElement('div'); box.id = 'lmGame';
-    box.innerHTML = `<iframe title="Game" allow="fullscreen" src="${LM.key}/extra-material.html#${encodeURIComponent(LM.lid)}/game/${kind}${range ? '/' + range[0] + '-' + range[1] : ''}"></iframe>`;
+    box.innerHTML = `<iframe title="Game" allow="fullscreen" src="${LM.key}/extra-material.html#${encodeURIComponent(LM.lid)}/game/${kind}${range ? '/' + range[0] + '-' + range[1] : ''}${mean ? '/mean' : ''}"></iframe>`;
     $$('lm').appendChild(box);
     try { box.querySelector('iframe').focus(); } catch(e){}
   }
@@ -172,6 +172,10 @@
       ${order.map(k => a(k)).join('')}</div>
       ${want.length ? '<p style="margin:6px 0 0;font-size:.8rem;color:#5b6b67">★ = used in this lesson plan</p>' : ''}</div>`;
   }
+  /* 🔤 all the key words on the projector – stays up while you go on to the next steps (⬜ Clear the projector takes it away) */
+  function keyCount(){ const l = LM.d && LM.d.l; if (!l || !l.words) return 0; const k = ((window.EXTRA_KEYS || {})[LM.key] || {})[l.id] || [], n = l.words.filter(w => k.includes(w.e)).length; return n >= 5 ? n : l.words.length; }
+  function wordsBox(){ const n = keyCount(); return !n ? '' : `<div class="box"><h3>🔤 Key words (${n})</h3><div class="row"><button class="btn btn-sm" type="button" data-lmw="">📽 On the board</button><button class="btn btn-outline btn-sm" type="button" data-lmw="1">+ meanings</button></div>
+      <p style="margin:8px 0 0;font-size:.85rem;color:#5b6b67;text-align:center">stays up while you go on · ⬜ Clear the projector</p></div>`; }
   function toggle(){ LM.run = !LM.run; draw(); sendStep(); }
   function tick(){ if (!shown || !LM || !LM.run) return; LM.left--; const el = $$('lmTm'); if (el) paintTimer(el); }
   function paintTimer(el){ const s = Math.abs(LM.left); el.textContent = (LM.left < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('up', LM.left < 0); }
@@ -214,6 +218,7 @@
       ${p.length ? `<div class="box"><h3>⏱ ${esc2(p[LM.i].s)}</h3><div class="tmr" id="lmTm"></div>
         <div class="row"><button class="btn btn-outline btn-sm" type="button" id="lmPrev">◀</button><button class="btn btn-sm" type="button" id="lmRun">${LM.run ? '⏸ Pause' : '▶ Start'}</button><button class="btn btn-outline btn-sm" type="button" id="lmNext">▶▶ Next step</button></div>
         <p style="margin:8px 0 0;font-size:.85rem;color:#5b6b67;text-align:center">← → steps · Space timer · the class sees the step and the timer</p></div>` : ''}
+      ${wordsBox()}
       ${printBox()}
       ${apps.length ? `<div class="box"><h3>🔗 Apps for this lesson</h3><ul>${apps.map(i => `<li><a href="${esc2(i.url)}" target="_blank" rel="noopener">${esc2(i.t || i.url)}</a></li>`).join('')}</ul></div>` : ''}
       <div class="box"><h3>📒 Homework</h3><ul>${wb.map(i => `<li>${esc2(i.t)}</li>`).join('') || '<li>No workbook exercises on this lesson.</li>'}</ul></div>
@@ -229,6 +234,7 @@
       const x = plan()[si], r = /sentences (\d+)[–-](\d+)/.exec(x ? x.d : '');
       const msg = k === 'gquiz' && gram ? {cmd:'game', kind:k, id:gram, range:r ? [+r[1], +r[2]] : null} : {cmd:'game', kind:k};
       if (LM.here){ post(msg); toast('On the projector'); } else openInline(k, msg.range); });
+    document.querySelectorAll('[data-lmw]').forEach(b => b.onclick = () => { if (LM.here){ post({cmd:'game', kind:'words', mean:!!b.dataset.lmw}); toast('On the projector'); } else openInline('words', null, !!b.dataset.lmw); });
     $$('lmHwOk') && ($$('lmHwOk').onclick = () => { try { tmL(g.id, l.id).hwChecked = 1; tmSave(); } catch(e){} draw(); });
     $$('lmTipOk') && ($$('lmTipOk').onclick = () => { try { localStorage.setItem('lh_lm_tip', '1'); } catch(e){} draw(); });
     $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };

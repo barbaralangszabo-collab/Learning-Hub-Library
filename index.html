@@ -1611,6 +1611,9 @@ body:not(.mode-akg) .akg-only,body.colleague-mode .akg-only{display:none!importa
 .lp-steps li{display:grid;grid-template-columns:62px 1fr;gap:2px 12px;padding:8px 0;border-top:1px solid var(--line);line-height:1.5}
 .lp-steps li:first-child{border-top:0}.lp-steps .mn{font-weight:800;color:var(--teal)}
 .lp-steps p{margin:2px 0 0}.lp-steps small{color:var(--ink-soft);font-weight:600}
+.sp{font-size:.95rem;line-height:1.45}.sp p{margin:6px 0}.sp ol{list-style:none;margin:6px 0;padding:0}
+.sp li{display:grid;grid-template-columns:62px 1fr;gap:2px 10px;padding:5px 0;border-top:1px solid var(--line)}.sp .mn{font-weight:800;color:var(--teal);white-space:nowrap}.sp small{color:var(--ink-soft);font-weight:600}
+.sp-fold{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}.sp-fold>summary{cursor:pointer;font-weight:700;color:var(--teal)}
 .lp-one{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:980px;margin:0 auto}
 .lp-one h3{margin:2px 0 6px}
 .lp-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:980px;margin:0 auto 12px;position:sticky;top:84px;z-index:20;background:var(--bg);padding:6px 0}
@@ -7356,6 +7359,7 @@ function tmCardHTML(g, row, opts={}){
     ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
     ${tmLeftHTML(g, row, st)}${tmHwHTML(g, row, st)}
     ${items.length ? `<details class="tm-what"><summary>What’s on the card (${items.length})</summary><ul class="tm-items">${items.map(it=>tmItemLi(g, row.lesson, it)).join('')}</ul></details>` : '<p class="band-empty">Nothing on this card yet – ⋯ → Edit the lesson.</p>'}
+    ${spFold(g, row)}
     <div class="tm-acts">
       ${st==='closed' ? '' : `<button type="button" class="btn btn-sm" data-tm="start" data-g="${g.id}" data-l="${row.lesson.id}" title="Teach from the lesson screen: plan, timer, book references, games on the projector">▶ Start</button>
         <button type="button" class="btn btn-outline btn-sm" data-tm="close" data-g="${g.id}" data-l="${row.lesson.id}" title="Closes the lesson, moves what you didn't reach to the next one, sets the workbook homework and updates the class page">✓ Finish</button>`}
@@ -7629,6 +7633,51 @@ function tdDay(){
   for (let k = 0; k < 28; k++){ const d = tmAddDays(from, k); if (tmDayOf(d) <= 5 && tdRowsOn(d).length) return d; }
   return t;
 }
+/* ---------- 📋 short plan: a lesson on one small card, to read before class (made from the full plan; not for printing) ---------- */
+const spOpen = {};   /* what you opened or closed by hand */
+const spCut = (t, n) => { t = t.trim(); if (t.length <= n) return t; const c = t.slice(0, n), k = Math.max(c.lastIndexOf('; '), c.lastIndexOf(', '), c.lastIndexOf(' – ')); return (k > n*.55 ? c.slice(0, k) : c.replace(/\s+\S*$/, '')).replace(/[\s,;:–(]+$/, '') + ' …'; };
+/* the first sentence or two of a step, without the long examples in brackets */
+function spText(p){
+  const hw = /^(Homework|Before the test)/i.test(p.s);
+  let t = String(p.d || '').replace(/^Homework:\s*/i, '');
+  if (!hw) t = t.replace(/\s*\([^()]{18,}\)/g, '');
+  const parts = t.replace(/\b(Ex|ex|p|pp|vs|e\.g|etc)\. /g, '$1.\u0001').split(/(?<=[.!?…])\s+(?=[A-Z“0-9])/).map(x=>x.replace(/\u0001/g, ' '));
+  const max = hw ? 170 : 135; let out = parts.shift() || '';
+  while (parts.length && (out + ' ' + parts[0]).length <= max) out += ' ' + parts.shift();
+  if (parts.length && out.length < 60) out += ' ' + parts.join(' ');
+  out = spCut(out, max);
+  /* a game that fell off the end still shows */
+  const g = (/(Grammar Quiz Show|Quiz Show|Collocation Sort|Flash cards|Hot seat|Mystery Word)(?: \((sentences [\d–-]+)\))?/.exec(p.d) || []);
+  return g[1] && !out.includes(g[1]) ? `${out.replace(/ …$/, '')} → ${g[1]}${g[2] ? ` (${g[2]})` : ''}` : out;
+}
+function spNeeds(x){
+  const txt = x.plan.map(p=>p.s + ' ' + p.d).join(' '), out = dpKindsOf(x.plan).map(k=>'🖨 ' + DP_KINDS[k].replace(' + key', ''));
+  if (/\blaptops?\b|Extra Practice app, Module/i.test(txt)) out.push('💻 Laptops');
+  if (x.plan.some(p=>/^Listening/i.test(p.s) || /\blisten(?:,| and| again)/i.test(p.d))) out.push('🔊 Book audio');
+  return out;
+}
+function spHTML(g, r){
+  const x = lpLesson(r.lesson);
+  if (x===undefined) return '<p class="hint">Loading the plan…</p>';
+  if (!x || !x.plan){ const items = tmItemsOf(g, r.lesson); return items.length ? `<ul class="tm-items">${items.map(it=>tmItemLi(g, r.lesson, it)).join('')}</ul>` : '<p class="hint">No plan on this lesson yet.</p>'; }
+  const ln = tmLinkOf(r.lesson), ks = ((window.EXTRA_KEYS||{})[ln.key]||{})[x.id] || [], kw = (x.words||[]).filter(w=>ks.includes(w.e)), words = (kw.length >= 5 ? kw : x.kind==='review' ? [] : (x.words||[])).map(w=>w.e.replace(/\s*\((?:n|v|adj)\.\)/g, ''));
+  const need = spNeeds(x); let at = 0;
+  const aim = x.topic ? spCut(x.topic.replace(/\s*\([^()]{18,}\)/g, '').split(/(?<=[a-z)”"]{2}\.)\s+(?=[A-Z])/)[0].replace(/\.$/, ''), 170) : '';
+  return `<div class="sp">${aim ? `<p>🎯 ${esc(aim)}</p>` : ''}
+    <ol>${x.plan.map(p=>{ const a = at; at += +p.t || 0; return `<li><span class="mn">${a}–${at}′</span><span><b>${esc(p.s)}</b>${p.b ? ` <small>📖 ${esc(p.b)}</small>` : ''}${p.o ? ' <small title="Can be dropped when time is short">⏭</small>' : ''}<br>${esc(spText(p))}</span></li>`; }).join('')}</ol>
+    ${words.length ? `<p>🔤 ${words.map(esc).join(' · ')}</p>` : ''}${need.length ? `<p>🧰 ${need.map(esc).join(' · ')}</p>` : ''}</div>`;
+}
+/* folded on a lesson card; the next lesson of the day is open */
+function spFold(g, row, open){
+  const k = lpKey(g, row), on = k in spOpen ? spOpen[k] : !!open;
+  return `<details class="sp-fold" data-sp="${esc(k)}" ${on ? 'open' : ''}><summary>📋 Short plan</summary><div>${on ? spHTML(g, row) : ''}</div></details>`;
+}
+document.addEventListener('click', e=>{ const s = e.target.closest('.sp-fold>summary'); if (s) spOpen[s.parentElement.dataset.sp] = !s.parentElement.open; });
+document.addEventListener('toggle', e=>{
+  const d = e.target; if (!d || !d.dataset || !d.dataset.sp || !TM) return;
+  const k = d.dataset.sp, box = d.lastElementChild; if (!d.open || box.innerHTML) return;
+  const [gid, lid] = k.split('|'), g = tmG(gid), r = g && tmTimeline(g).rows.find(y=>y.lesson.id===lid); if (r) box.innerHTML = spHTML(g, r);
+}, true);
 function tdLessonHTML(g, row){
   const st = tmStatus(g, row), s = row.ses, pages = tmPagesOf(row.lesson), L = tmL(g.id, row.lesson.id);
   return `<article class="td-les st-${st}">
@@ -7642,6 +7691,7 @@ function tdLessonHTML(g, row){
       ${tmMoreHTML(g, row, st)}</div>
     ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
     ${tmLeftHTML(g, row, st)}${tmHwHTML(g, row, st)}
+    ${spFold(g, row, (x=>x && x.g.id===g.id && x.r.lesson.id===row.lesson.id)(tdNextLesson(s.date)))}
   </article>`;
 }
 /* lessons of earlier days that were not finished */
@@ -7703,7 +7753,10 @@ function tdGuideHTML(){
       <li><b>🖨 Print for today</b> – one print job per book, in timetable order, with the right number of copies.</li>
       <li>In the classroom: <b>🎬 Ready for class</b> opens the 📽 projector window, a second tap opens the book at the right module (if the ELT-HU login page appears, sign in – both Pioneer books then work all day).</li>
       <li>On a test day the weekly test is already made: <b>👀 Questions</b> to look at it, <b>🖨 Print sheets</b> for the test sheets (one page each; students write their names on them).</li></ol>
+    <h4>📋 Before the lesson</h4><ol>
+      <li><b>📋 Short plan</b> on each lesson: the aim, the steps with minutes and pages, the key words and what to bring. <b>📅 Lesson plans</b> (top of Today) has them for the whole year.</li></ol>
     <h4>🏫 In class</h4><ol>
+      <li><b>🔤 Key words → On the board</b> shows all the key words on the projector; they stay there while you go on.</li>
       <li><b>▶ Start</b> opens the lesson screen: steps with timer, book pages, games for the projector. Steps marked ⏭ can be skipped.</li>
       <li><b>✓ Finish lesson</b> does the rest: book steps you didn’t reach move to the next lesson (you’re asked), the workbook homework goes to the class, the class page updates.</li>
       <li>The lesson starts with <b>📒 Check the homework</b> when homework was set last time.</li>
@@ -7806,7 +7859,8 @@ function tdModesHTML(){
 /* ---------- 📅 Lesson plans (31 Dec 2026): every lesson plan of a class (or all classes) month by month, the whole year in one list,
    or one plan at a time (◀ ▶ or the arrow keys) from the first lesson to the last ---------- */
 let lpG = '', lpM = '', lpRead = '', lpOpen = new Set(), lpWait = {};
-try { lpG = localStorage.getItem('lh_lp_g') || ''; } catch(e){}
+let lpShort = true;   /* 📋 short plans (default) or 📄 full plans */
+try { lpG = localStorage.getItem('lh_lp_g') || ''; lpShort = localStorage.getItem('lh_lp_full') !== '1'; } catch(e){}
 const lpKey = (g, r) => g.id + '|' + r.lesson.id;
 const lpMonthName = (m, y) => new Date(m + '-15T12:00:00').toLocaleDateString('en-GB', y ? {month:'long', year:'numeric'} : {month:'long'});
 /* the lesson's extra-material entry (its plan); the data file is loaded when first needed: undefined = still loading, null = no plan */
@@ -7817,7 +7871,7 @@ function lpLesson(lesson){
   if (!E || (!E.practiceAdded && xmLoading[ln.key]!=='done')){
     try { xmLessons(ln.key); } catch(e){}
     if (!lpWait[ln.key]){ let n = 0; const t = lpWait[ln.key] = setInterval(()=>{ const D = window.EXTRA && window.EXTRA[ln.key];
-      if ((D && (D.practiceAdded || xmLoading[ln.key]==='done')) || xmLoading[ln.key]==='none' || ++n > 100){ clearInterval(t); if (n > 100) xmLoading[ln.key] = 'none'; delete lpWait[ln.key]; if (view==='today' && tdMode==='plans') renderToday(); } }, 150); }
+      if ((D && (D.practiceAdded || xmLoading[ln.key]==='done')) || xmLoading[ln.key]==='none' || ++n > 100){ clearInterval(t); if (n > 100) xmLoading[ln.key] = 'none'; delete lpWait[ln.key]; renderPlanner(); } }, 150); }
     return undefined;
   }
   for (const m of E.modules){ const x = m.lessons.find(y=>y.id===ln.id); if (x) return x; }
@@ -7831,11 +7885,11 @@ function lpRows(){
 }
 function lpMonths(){ const out = []; let m = TM.start.slice(0, 7); while (m <= TM_END.slice(0, 7)){ out.push(m); const [y, k] = m.split('-').map(Number); m = k===12 ? `${y+1}-01` : `${y}-${String(k+1).padStart(2, '0')}`; } return out; }
 function lpPlanHTML(g, r){
-  const x = lpLesson(r.lesson), ln = tmLinkOf(r.lesson), items = tmItemsOf(g, r.lesson), st = tmStatus(g, r);
-  const steps = x && x.plan ? `<ol class="lp-steps">${x.plan.map(p=>`<li><span class="mn">${esc(p.t)} min</span><div><b>${esc(p.s)}</b>${p.b ? ` <small>· 📖 ${esc(p.b)}</small>` : ''}${p.o ? ' <small>· ⏭ can skip</small>' : ''}<p>${esc(p.d)}</p></div></li>`).join('')}</ol>`
+  const x = lpLesson(r.lesson), ln = tmLinkOf(r.lesson), items = tmItemsOf(g, r.lesson), st = tmStatus(g, r), short = lpShort && x && x.plan;
+  const steps = short ? spHTML(g, r) : x && x.plan ? `<ol class="lp-steps">${x.plan.map(p=>`<li><span class="mn">${esc(p.t)} min</span><div><b>${esc(p.s)}</b>${p.b ? ` <small>· 📖 ${esc(p.b)}</small>` : ''}${p.o ? ' <small>· ⏭ can skip</small>' : ''}<p>${esc(p.d)}</p></div></li>`).join('')}</ol>`
     : x===undefined ? '<p class="hint">Loading the lesson plan…</p>'
     : items.length ? `<ul class="tm-items">${items.map(it=>tmItemLi(g, r.lesson, it)).join('')}</ul>` : '<p class="hint">No plan on this lesson yet – ⋯ → Edit the lesson.</p>';
-  return `${x && x.topic ? `<p class="tm-sum">${esc(x.topic)}</p>` : ''}${steps}
+  return `${x && x.topic && !short ? `<p class="tm-sum">${esc(x.topic)}</p>` : ''}${steps}
     <div class="tm-acts">${st==='closed' ? '' : `<button type="button" class="btn btn-sm" data-tm="start" data-g="${g.id}" data-l="${r.lesson.id}">▶ Start</button>`}
       ${ln && x && x.plan ? `<a class="btn btn-outline btn-sm" href="${esc(ln.key)}/extra-material.html#${encodeURIComponent(ln.id)}/plan" target="_blank" rel="noopener">📺 Full size</a>` : ''}
       ${lpRead ? '' : `<button type="button" class="btn btn-outline btn-sm" data-lp="read" data-k="${esc(lpKey(g, r))}">📖 One by one from here</button>`}
@@ -7873,7 +7927,8 @@ function lpHTML(){
   const ms = lpMonths(), t = today().slice(0, 7);
   if (lpM!=='year' && !ms.includes(lpM)) lpM = ms.includes(t) ? t : t > ms[ms.length-1] ? 'year' : ms[0];
   const rows = lpRows();
-  const groups = `<div class="lp-bar" role="group" aria-label="Class">${[...TM.groups.map(g=>[g.id, `${g.em || ''} ${g.name}`]), ['all', 'All classes']].map(([id, l])=>`<button type="button" class="chip all" data-lp="g" data-k="${esc(id)}" aria-pressed="${lpG===id}">${esc(l)}</button>`).join('')}</div>`;
+  const groups = `<div class="lp-bar" role="group" aria-label="Class">${[...TM.groups.map(g=>[g.id, `${g.em || ''} ${g.name}`]), ['all', 'All classes']].map(([id, l])=>`<button type="button" class="chip all" data-lp="g" data-k="${esc(id)}" aria-pressed="${lpG===id}">${esc(l)}</button>`).join('')}</div>
+    <div class="lp-bar" role="group" aria-label="How much of the plan">${[['1', '📋 Short plans'], ['', '📄 Full plans']].map(([id, l])=>`<button type="button" class="chip all" data-lp="short" data-k="${id}" aria-pressed="${lpShort===!!id}">${l}</button>`).join('')}</div>`;
   if (lpRead){
     const i = rows.findIndex(x=>lpKey(x.g, x.r)===lpRead);
     if (i >= 0){ const {g, r} = rows[i], pg = tmPagesOf(r.lesson);
@@ -7902,6 +7957,7 @@ document.addEventListener('click', e=>{
   const a = b.dataset.lp, k = b.dataset.k;
   if (a==='g'){ lpG = k; lpRead = ''; try { localStorage.setItem('lh_lp_g', k); } catch(err){} }
   else if (a==='m') lpM = k;
+  else if (a==='short'){ lpShort = !!k; try { localStorage.setItem('lh_lp_full', k ? '0' : '1'); } catch(err){} }
   else if (a==='read'){ lpRead = k; renderToday(); lpTop(); return; }
   else if (a==='step'){ lpStep(+k); return; }
   else if (a==='list'){ const r = lpRows().find(x=>lpKey(x.g, x.r)===lpRead), was = lpRead; lpRead = ''; if (r){ lpOpen.add(was); if (lpM!=='year') lpM = r.r.ses.date.slice(0, 7); }
