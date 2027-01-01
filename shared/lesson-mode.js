@@ -68,7 +68,7 @@
 #lm .chip.bk{background:#0f766e;color:#fff}#lm .chip.wb{border-color:#b45309;color:#92400e;cursor:default}
 #lm .opt{margin-left:auto;font-size:.8rem;font-weight:800;color:#b45309;background:#fef3c7;border-radius:999px;padding:2px 10px;white-space:nowrap}
 #lm #lmGame{position:fixed;inset:0;z-index:10;background:#0b2a26}#lm #lmGame iframe{width:100%;height:100%;border:0;display:block}
-#lm .prt{display:flex;flex-direction:column;gap:6px}#lm .prt .chip{text-decoration:none;text-align:left}#lm .prt .chip.all{background:#0f766e;color:#fff;border-color:#0f766e}
+#lm .prt{display:flex;flex-direction:column;gap:6px}#lm .prt .chip{text-decoration:none;text-align:left}#lm .prt .chip.all{background:#0f766e;color:#fff;border-color:#0f766e}#lm .prt .chip.star{background:#dff5ee}
 #lm .lmprev{background:#eef7ff;border:1.5px solid #9cc7ee;border-radius:14px;padding:8px 14px;color:#123a5e}#lm .lmprev .pv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}#lm .lmprev .pv>span:first-child{font-weight:700;flex:1;min-width:180px}
 #lm .lmtip{background:#fff7e6;border:1.5px solid #f5c26b;color:#7c4a03;border-radius:14px;padding:8px 14px;font-weight:600}#lm .lmtip.test{background:#fde8e8;border-color:#f19999;color:#8a1c1c}#lm .chip.rm{border-style:dashed;color:#5b6b67;border-color:#a7c4bd;cursor:default;font-weight:600}
 #lm .side{overflow:auto;display:flex;flex-direction:column;gap:12px}#lm .box{background:#fff;border-radius:16px;padding:12px 14px}
@@ -153,19 +153,22 @@
   function closeInline(){ const b = $$('lmGame'); if (b) b.remove(); }
   window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.lh === 'close-game') closeInline(); });
   /* 🖨 the lesson's printables, from the lesson flow: one print job each (or all), copies for the group */
-  const PR_KINDS = {ws:'📄 Worksheet + key', gws:'✏️ Grammar worksheet + key', speak:'💬 Speaking cards', exit:'🎟️ Exit tickets', bingo:'🎱 Bingo cards', cards:'✂️ Explain-it cards', read:'📖 Reading handout + key'};
+  const PR_KINDS = {ws:'📄 Worksheet + key', gws:'✏️ Grammar worksheet + key', speak:'💬 Speaking cards', exit:'🎟️ Exit tickets', bingo:'🎱 Bingo cards', cards:'✂️ Explain-it cards', read:'📖 Reading handout + key', roles:'🎭 Role-play cards'};
+  /* A4 pages per printable, as printHTML in extra-material.js makes them */
+  const PR_PAGES = {ws:n => n + 1, gws:n => n + 1, read:n => n + 1, speak:n => Math.ceil(n / 2), roles:(n, l) => Math.ceil(n / 2) * Math.ceil(l.roles.length / 4), exit:n => Math.ceil(n / 4), bingo:n => Math.ceil(n / 2), cards:n => Math.ceil(n / 4) * 2};
   function printBox(){
     const d = LM.d; if (!LM.key || !d || !plan().length) return '';
     let n = 0; try { n = tmCount(LM.g) || 0; } catch(e){}
     let need = []; try { need = typeof dpKindsOf === 'function' ? dpKindsOf(plan()) : []; } catch(e){}
-    const many = (d.l.words || []).length >= 16;
-    const all = ['ws', ...(d.mod && d.mod.grammar ? ['gws'] : []), 'speak', 'exit', ...(many ? ['bingo', 'cards'] : []), ...(d.l.reading ? ['read'] : [])];
+    const all = dpAllOf(d.l, d.mod);
     const order = [...need.filter(k => all.includes(k)), ...all.filter(k => !need.includes(k))];
     const url = list => `${LM.key}/extra-material.html#print/${encodeURIComponent(LM.lid + ':' + list.join(',') + (n ? '@' + n : ''))}`;
     const a = (k, cls = '') => `<a class="chip ${cls}" href="${url([k])}" target="_blank" rel="noopener">${PR_KINDS[k] || k}${need.includes(k) ? ' ★' : ''}</a>`;
     const want = need.filter(k => all.includes(k));
+    const pages = list => n ? ` · ${list.reduce((s, k) => s + PR_PAGES[k](n, d.l), 0)} pages` : '';
     return `<div class="box"><h3>🖨 Print${n ? ` · ${n} students` : ''}</h3><div class="prt">
-      ${want.length ? `<a class="chip all" href="${url(want)}" target="_blank" rel="noopener">🖨 Everything for today ★</a>` : ''}
+      <a class="chip all" href="${url(order)}" target="_blank" rel="noopener">🖨 Everything for today${pages(order)}</a>
+      ${want.length && want.length < order.length ? `<a class="chip star" href="${url(want)}" target="_blank" rel="noopener">★ Only what the plan uses${pages(want)}</a>` : ''}
       ${order.map(k => a(k)).join('')}</div>
       ${want.length ? '<p style="margin:6px 0 0;font-size:.8rem;color:#5b6b67">★ = used in this lesson plan</p>' : ''}</div>`;
   }

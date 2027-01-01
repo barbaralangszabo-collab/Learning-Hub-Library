@@ -7556,7 +7556,12 @@ async function tmAfterClose(gid, lid, parts){
 }
 
 /* ---------- 🖨 Print for the day: everything the day's lessons need, one print job per book, in timetable order ---------- */
-const DP_KINDS = {ws:'Worksheet + key', gws:'Grammar worksheet + key', speak:'Speaking cards', exit:'Exit tickets', bingo:'Bingo cards', cards:'Explain-it cards', read:'Reading handout + key'};
+const DP_KINDS = {ws:'Worksheet + key', gws:'Grammar worksheet + key', speak:'Speaking cards', exit:'Exit tickets', bingo:'Bingo cards', cards:'Explain-it cards', read:'Reading handout + key', roles:'Role-play cards'};
+/* every printable a lesson really has (same rules as the extra-material page: bingo and explain-it cards need 16 different words) */
+function dpAllOf(l, mod){
+  const seen = new Set((l.words || []).map(w=>w.e.replace(/\s*\((?:n|v|adj)\.\)/g, '').toLowerCase()).filter(w=>w.length <= 26)), many = seen.size >= 16;
+  return ['ws', ...(mod && mod.grammar ? ['gws'] : []), 'speak', 'exit', ...(l.roles ? ['roles'] : []), ...(many ? ['bingo', 'cards'] : []), ...(l.reading ? ['read'] : [])];
+}
 function dpKindsOf(plan){
   const txt = (plan || []).map(p=>p.s + ' ' + p.d).join(' '), k = [];
   if (/grammar worksheet/i.test(txt)) k.push('gws');
@@ -7566,6 +7571,7 @@ function dpKindsOf(plan){
   if (/explain-it cards/i.test(txt)) k.push('cards');
   if (/exit ticket|About me card/i.test(txt)) k.push('exit');
   if (/reading handout/i.test(txt)) k.push('read');
+  if (/role-play cards/i.test(txt)) k.push('roles');
   return k;
 }
 function tmDayPrint(d, tries = 0){
@@ -7578,9 +7584,9 @@ function tmDayPrint(d, tries = 0){
   if (waiting.length && tries < 20){ if (!tries) toast('Loading the lesson material…'); setTimeout(()=>tmDayPrint(d, tries + 1), 400); return; }
   const jobs = {}, lines = [];
   rows.forEach(({g, r})=>{
-    const ln = tmLinkOf(r.lesson), n = tmCount(g), own = tmItemsOf(g, r.lesson).filter(it=>it.k==='print' && !(ln && /^Print: (worksheet|bingo cards)/i.test(it.t || '')));   /* the planner's own reminders for the extra material are in the job already */
-    let l = null; if (ln && window.EXTRA && window.EXTRA[ln.key]) for (const m of EXTRA[ln.key].modules){ const x = m.lessons.find(y=>y.id===ln.id); if (x){ l = x; break; } }
-    const ks = l ? dpKindsOf(l.plan) : [];
+    const ln = tmLinkOf(r.lesson), n = tmCount(g), own = tmItemsOf(g, r.lesson).filter(it=>it.k==='print' && !(ln && /^Print: (worksheet|bingo cards|(role-play|speaking) cards \([^·]*$)/i.test(it.t || '')));   /* the planner's own reminders for the extra material are in the job already */
+    let l = null, lm = null; if (ln && window.EXTRA && window.EXTRA[ln.key]) for (const m of EXTRA[ln.key].modules){ const x = m.lessons.find(y=>y.id===ln.id); if (x){ l = x; lm = m; break; } }
+    const ks = l ? dpKindsOf(l.plan).filter(k=>dpAllOf(l, lm).includes(k)) : [];
     if (l && ks.length) (jobs[ln.key] = jobs[ln.key] || []).push(`${ln.id}:${ks.join(',')}${n ? '@' + n : ''}`);
     const test = window.LHMonthly && LHMonthly.isTestGroup(g) && LHMonthly.weeklyDateOf(g, d)===d;
     lines.push(`<li><b>${esc(r.ses.slot.s)} ${esc(g.em || '')} ${esc(g.name)}</b> – ${esc(r.lesson.title || 'Lesson')}${n ? ` <small>(${n} students)</small>` : ''}<br>

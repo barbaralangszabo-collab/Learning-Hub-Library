@@ -49,7 +49,7 @@ function render(){
     ['cards','✂️ Explain-it cards',`${groups} set${groups>1?'s':''} (1 per group of 4)`, groups * 2],
     ['speak','💬 Speaking cards',`${pairs} set${pairs>1?'s':''} (1 per pair)`, pairs],
     ['exit', l.exit ? '🎟️ About me cards' : '🎟️ Exit tickets',`${n} ${l.exit ? 'cards' : 'tickets'} (4 per page)`, Math.ceil(n / 4)],
-    ...(l.roles ? [['roles','🎭 Role-play cards',`${pairs} set${pairs>1?'s':''} (1 per pair: candidate + examiner)`, pairs]] : []),
+    ...(l.roles ? [['roles','🎭 Role-play cards',`${pairs} set${pairs>1?'s':''} (1 per pair: candidate + examiner)`, pairs * Math.ceil(l.roles.length / 4)]] : []),
     ...(l.reading ? [['read','📖 Reading handout + key',`${n} student copies + 1 key`, n + 1]] : [])].filter(p => bingoPool(l).length >= 16 || !['bingo','cards'].includes(p[0]));
   $('main').innerHTML = `
   <section><div class="lt"><h2>${l.kind==='review' ? '' : l.code + ' · '}${esc(l.title)}</h2><span class="pages">${FIRST ? esc(ppOf(l)) : l.kind==='review' ? 'End of Module ' + esc(l.code) : (l.kind==='practice' ? 'Practice · coursebook ' : 'Coursebook ') + ppOf(l)}</span></div><p class="topic">${esc(l.topic)}</p></section>
