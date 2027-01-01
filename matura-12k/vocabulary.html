@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12K Matura · Vocabulary and Grammar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/vocabulary-portal.css">
+</head>
+<body>
+<header><h1>12K Matura · Vocabulary and Grammar</h1><p>Learn the words of each lesson, then practise the words and the grammar in sentences.</p></header>
+<div id="menu" class="container"></div>
+<div id="app" class="container hidden">
+  <button class="back" type="button" id="back">← Back</button>
+  <h2 id="ttl"></h2>
+  <div class="tabs"><button class="tab" type="button" id="tLearn" aria-pressed="true">📖 Learn</button><button class="tab" type="button" id="tPrac" aria-pressed="false">✍️ Practise</button></div>
+  <div id="learn"><div class="flip" id="flip"><div class="inner" id="inner">
+    <div class="face"><div class="w" id="w"></div><div class="x" id="x"></div><button class="say" type="button" id="say" aria-label="Listen">🔊</button></div>
+    <div class="face b"><div class="h" id="h"></div><div class="x" id="x2"></div></div></div></div>
+    <p id="tap" style="text-align:center;color:var(--soft)"></p></div>
+  <div id="rules" class="zone hidden" style="text-align:left;margin-bottom:16px;font-size:1rem"></div>
+  <div id="prac" class="zone hidden">
+    <div class="hint" id="hint"></div>
+    <div class="sent" id="q"></div>
+    <input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the English word…">
+    <div class="fb" id="fb"></div>
+    <div class="row"><button class="sm" type="button" id="first">💡 First letter</button><button class="sm" type="button" id="show">👀 Show answer</button><button class="sm" type="button" id="reset">↺ Start again</button></div>
+    <div class="badge" id="score"></div>
+  </div>
+  <div class="nav"><button type="button" id="prev" aria-label="Previous">←</button><span id="cnt"></span><button type="button" id="next" aria-label="Next">→</button></div>
+</div>
+<footer></footer>
+<script src="data/matura-12k.js"></script>
+<script src="../shared/english-meanings.js"></script>
+<script>window.VP = {book:'matura-12k', title:'12K Matura · Vocabulary and Grammar', all:'All weeks'};</script>
+<script src="../shared/vocabulary-portal.js"></script>
+</body>
+</html>
