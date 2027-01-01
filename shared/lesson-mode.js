@@ -90,7 +90,7 @@
     $$('lmBook').onclick = () => openBook();
     $$('lmBlank').onclick = () => post({cmd:'blank'});
     document.addEventListener('keydown', e => {
-      if (!shown || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+      if (!shown || $$('mLap') || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
       if ($$('lmGame')){ if (e.key === 'Escape') closeInline(); return; }   /* a game is open on top of the flow */
       if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); go(LM.i + 1); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(LM.i - 1); }
@@ -99,6 +99,7 @@
     });
     if (ch) ch.addEventListener('message', e => { const m = e.data || {}; if (m.cmd === 'here' && LM && m.key === LM.key){ const first = !LM.here; LM.here = Date.now(); dot(); if (first && shown) sendStep(); } });
     setInterval(tick, 1000);
+    setInterval(() => { if (shown && LM && !document.hidden) LHLapHub.paint(LM.g.id, LM.lid, LM.key); }, 10000);
   }
   function ping(){ LM.here = 0; dot(); post({cmd:'ping'}); }
   function dot(){ const d = $$('lmDot'); if (d) d.classList.toggle('ok', !!(LM && LM.here)); }
@@ -166,11 +167,12 @@
     const a = (k, cls = '') => `<a class="chip ${cls}" href="${url([k])}" target="_blank" rel="noopener">${PR_KINDS[k] || k}${need.includes(k) ? ' ★' : ''}</a>`;
     const want = need.filter(k => all.includes(k));
     const pages = list => n ? `<small>${list.reduce((s, k) => s + PR_PAGES[k](n, d.l), 0)} pages</small>` : '';
-    return `<div class="box"><h3>🖨 Print${n ? ` · ${n} students` : ''}</h3><div class="prt">
+    const lap = LHLap.has(LM.lid, LM.key);   /* on the laptops: printing is only the backup */
+    return `<${lap ? 'details' : 'div'} class="box">${lap ? '<summary><b>🖨 Print – only if the laptops fail</b></summary>' : `<h3>🖨 Print${n ? ` · ${n} students` : ''}</h3>`}<div class="prt">
       <a class="chip all" href="${url(order)}" target="_blank" rel="noopener">🖨 Everything for today${pages(order)}</a>
       ${want.length && want.length < order.length ? `<a class="chip star" href="${url(want)}" target="_blank" rel="noopener">★ Only what the plan uses${pages(want)}</a>` : ''}
       ${order.map(k => a(k)).join('')}</div>
-      ${want.length ? '<p style="margin:6px 0 0;font-size:.8rem;color:#5b6b67">★ = used in this lesson plan</p>' : ''}</div>`;
+      ${want.length ? '<p style="margin:6px 0 0;font-size:.8rem;color:#5b6b67">★ = used in this lesson plan</p>' : ''}</${lap ? 'details' : 'div'}>`;
   }
   /* 🔤 all the key words on the projector – stays up while you go on to the next steps (⬜ Clear the projector takes it away) */
   function keyCount(){ const l = LM.d && LM.d.l; if (!l || !l.words) return 0; const k = ((window.EXTRA_KEYS || {})[LM.key] || {})[l.id] || [], n = l.words.filter(w => k.includes(w.e)).length; return n >= 5 ? n : l.words.length; }
@@ -179,7 +181,7 @@
   function toggle(){ LM.run = !LM.run; draw(); sendStep(); }
   function tick(){ if (!shown || !LM || !LM.run) return; LM.left--; const el = $$('lmTm'); if (el) paintTimer(el); }
   function paintTimer(el){ const s = Math.abs(LM.left); el.textContent = (LM.left < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('up', LM.left < 0); }
-  function sendStep(){ const p = plan()[LM.i]; if (!p) return; post({cmd:'step', title:p.s, left:LM.left, until:LM.run ? Date.now() + LM.left * 1000 : null, book:p.b || ''}); }
+  function sendStep(){ const p = plan()[LM.i]; if (!p) return; LHLapHub.step(LM.g.id, LM.lid, LM.i, LM.key); post({cmd:'step', title:p.s, left:LM.left, until:LM.run ? Date.now() + LM.left * 1000 : null, book:p.b || ''}); }
   function gamesOf(p){
     const txt = p.s + ' ' + p.d, out = [], have = new Set();
     GAMES.forEach(([re, kind, label]) => { if (re.test(txt) && !have.has(kind)){ have.add(kind); out.push({kind, label}); } });
@@ -206,7 +208,7 @@
     /* first time only: how the lesson screen works */
     let tip = ''; try { if (!localStorage.getItem('lh_lm_tip')) tip = `<div class="lmtip">👋 <b>How it works:</b> ← → or the clicker moves between steps · Space starts the step timer · ▶ opens a game or the book on the projector · ✓ Finish lesson at the end (homework, next lesson, class page and the Kréta topic follow) <button class="chip" type="button" id="lmTipOk">Got it</button></div>`; } catch(e){}
     $$('lmMain').innerHTML = tip + banner + hwBox + prevBox + (p.length ? p.map((x, k) => {
-        const ref = bookRef(x), gs = gamesOf(x), rm = REMIND.filter(([re]) => re.test(x.d)).map(r => r[1]);
+        const ref = bookRef(x), gs = gamesOf(x), la = LHLap.has(LM.lid, LM.key) ? (LHLap.acts(LM.lid) || []).filter(a => a.at === k) : null, rm = la ? la.map(a => `💻 ${a.t}${a.extra ? ' (early finishers)' : a.home ? ' (homework)' : ''}`) : REMIND.filter(([re]) => re.test(x.d)).map(r => r[1]);
         return `<div class="st ${k === LM.i ? 'now' : k < LM.i ? 'done' : ''}" data-lmst="${k}"><div class="h"><span class="mn">${x.t} min</span><b>${esc2(x.s)}</b>${x.o ? '<span class="opt" title="Can be dropped when time is short">⏭ can skip</span>' : ''}</div>
           <div class="d">${esc2(x.d)}</div>
           ${ref || gs.length || rm.length || x.wb ? `<div class="x">${x.wb ? `<span class="chip wb">📒 ${esc2(x.wb)}</span>` : ''}${ref ? `<button class="chip bk" type="button" data-lmbk="${esc2(ref)}">📖 ${esc2(ref)}</button>` : ''}${gs.map(z => `<button class="chip" type="button" data-lmg="${z.kind}" title="Open on the projector">▶ ${z.label}</button>`).join('')}${rm.map(z => `<span class="chip rm">${esc2(z)}</span>`).join('')}</div>` : ''}</div>`; }).join('')
@@ -219,11 +221,13 @@
         <div class="row"><button class="btn btn-outline btn-sm" type="button" id="lmPrev">◀</button><button class="btn btn-sm" type="button" id="lmRun">${LM.run ? '⏸ Pause' : '▶ Start'}</button><button class="btn btn-outline btn-sm" type="button" id="lmNext">▶▶ Next step</button></div>
         <p style="margin:8px 0 0;font-size:.85rem;color:#5b6b67;text-align:center">← → steps · Space timer · the class sees the step and the timer</p></div>` : ''}
       ${wordsBox()}
+      ${LHLapHub.side(LM.g.id, LM.lid, LM.key)}
       ${printBox()}
       ${apps.length ? `<div class="box"><h3>🔗 Apps for this lesson</h3><ul>${apps.map(i => `<li><a href="${esc2(i.url)}" target="_blank" rel="noopener">${esc2(i.t || i.url)}</a></li>`).join('')}</ul></div>` : ''}
       <div class="box"><h3>📒 Homework</h3><ul>${wb.map(i => `<li>${esc2(i.t)}</li>`).join('') || '<li>No workbook exercises on this lesson.</li>'}</ul></div>
       <button class="btn" type="button" id="lmFin" style="width:100%">✓ Finish lesson</button>`;
     const tm = $$('lmTm'); if (tm) paintTimer(tm);
+    LHLapHub.paint(LM.g.id, LM.lid, LM.key);
     $$('lmPrev') && ($$('lmPrev').onclick = () => go(LM.i - 1)); $$('lmNext') && ($$('lmNext').onclick = () => go(LM.i + 1)); $$('lmRun') && ($$('lmRun').onclick = toggle);
     document.querySelectorAll('[data-lmst]').forEach(e => e.onclick = ev => { if (ev.target.closest('button')) return; go(+e.dataset.lmst); });
     document.querySelectorAll('[data-lmbk]').forEach(b => b.onclick = () => { const st = b.closest('[data-lmst]'); if (st && +st.dataset.lmst !== LM.i) go(+st.dataset.lmst); openBook(b.dataset.lmbk); });
@@ -240,6 +244,6 @@
     $$('lmFin').onclick = () => { const gid = g.id, lid = l.id, n = saveLeft(); exit(); tmOpenClose(gid, lid, {fromLesson:true, note:n ? `${n} book step${n > 1 ? 's' : ''} moved to the next lesson` : ''}); };
     const now = document.querySelector('#lm .st.now'); if (now) now.scrollIntoView({block:'nearest'});
   }
-  function exit(){ closeInline(); shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function') renderPlanner(); }
+  function exit(){ closeInline(); if (LM) LHLapHub.end(LM.g.id); shown = false; if (LM) LM.run = false; post({cmd:'blank'}); $$('lm').classList.remove('on'); document.body.style.overflow = ''; if (typeof renderPlanner === 'function') renderPlanner(); }
   window.LHLesson = {open, IWB};
 })();

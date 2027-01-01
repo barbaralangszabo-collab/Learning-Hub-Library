@@ -1190,6 +1190,8 @@ body:not(.mode-akg) #tab-planner{display:none!important}
 .cp-page h2{font-family:var(--script);font-size:calc(2.6rem*var(--tt,1));margin:6px 0 2px;color:var(--teal-ink,#0b3b37)}
 .cp-sec{margin:22px 0}.cp-sec h3{font-size:calc(1.3rem*var(--tt,1));margin:0 0 10px}
 .cp-row{display:flex;flex-wrap:wrap;gap:10px}
+.cp-lap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.cp-lap .btn{font-size:1.25rem;padding:14px 28px}.cp-lap span{color:var(--ink-soft)}
+.lap-r{border-top:1px solid var(--line);padding:10px 0}.lap-r ol{margin:6px 0;padding-left:22px}.lap-r small{color:var(--ink-soft)}.lap-t{background:var(--surface-2);border-radius:12px;padding:8px 12px;margin:8px 0}.lap-t p{margin:6px 0;white-space:pre-line}
 .cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .cp-tile{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
 .cp-tile:hover,.cp-tile:focus-visible{transform:translateY(-3px);outline:2px solid var(--cherry-line,#0f766e)}
@@ -1613,6 +1615,7 @@ body:not(.mode-akg) .akg-only,body.colleague-mode .akg-only{display:none!importa
 .lp-steps p{margin:2px 0 0}.lp-steps small{color:var(--ink-soft);font-weight:600}
 .sp{font-size:.95rem;line-height:1.45}.sp p{margin:6px 0}.sp ol{list-style:none;margin:6px 0;padding:0}
 .sp li{display:grid;grid-template-columns:62px 1fr;gap:2px 10px;padding:5px 0;border-top:1px solid var(--line)}.sp .mn{font-weight:800;color:var(--teal);white-space:nowrap}.sp small{color:var(--ink-soft);font-weight:600}
+.td-lap{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:.92rem}
 .sp-fold{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}.sp-fold>summary{cursor:pointer;font-weight:700;color:var(--teal)}
 .lp-one{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:980px;margin:0 auto}
 .lp-one h3{margin:2px 0 6px}
@@ -7590,11 +7593,11 @@ function tmDayPrint(d, tries = 0){
   rows.forEach(({g, r})=>{
     const ln = tmLinkOf(r.lesson), n = tmCount(g), own = tmItemsOf(g, r.lesson).filter(it=>it.k==='print' && !(ln && /^Print: (worksheet|bingo cards|(role-play|speaking) cards \([^·]*$)/i.test(it.t || '')));   /* the planner's own reminders for the extra material are in the job already */
     let l = null, lm = null; if (ln && window.EXTRA && window.EXTRA[ln.key]) for (const m of EXTRA[ln.key].modules){ const x = m.lessons.find(y=>y.id===ln.id); if (x){ l = x; lm = m; break; } }
-    const ks = l ? dpKindsOf(l.plan).filter(k=>dpAllOf(l, lm).includes(k)) : [];
+    const lap = !!(l && LHLap.has(l.id, ln.key)), ks = l && !lap ? dpKindsOf(l.plan).filter(k=>dpAllOf(l, lm).includes(k)) : [];
     if (l && ks.length) (jobs[ln.key] = jobs[ln.key] || []).push(`${ln.id}:${ks.join(',')}${n ? '@' + n : ''}`);
     const test = window.LHMonthly && LHMonthly.isTestGroup(g) && LHMonthly.weeklyDateOf(g, d)===d;
     lines.push(`<li><b>${esc(r.ses.slot.s)} ${esc(g.em || '')} ${esc(g.name)}</b> – ${esc(r.lesson.title || 'Lesson')}${n ? ` <small>(${n} students)</small>` : ''}<br>
-      ${ks.length ? ks.map(k=>`<span class="tm-badge">${esc(DP_KINDS[k])}</span>`).join(' ') : '<small>Nothing from the extra material.</small>'}
+      ${ks.length ? ks.map(k=>`<span class="tm-badge">${esc(DP_KINDS[k])}</span>`).join(' ') : lap ? '<small>💻 On the laptops – nothing to print. (Backup: ▶ Start → 🖨 Print, if the laptops fail.)</small>' : '<small>Nothing from the extra material.</small>'}
       ${own.map(it=>`<span class="tm-badge">✋ ${esc(it.t || 'print item')}${it.cp ? ' ×' + esc(it.cp) : ''}</span>`).join(' ')}
       ${test ? '<br><small>📝 Weekly test today – print the sheets with <b>🖨 Print sheets</b> on the lesson card.</small>' : ''}</li>`);
   });
@@ -7650,9 +7653,9 @@ function spText(p){
   const g = (/(Grammar Quiz Show|Quiz Show|Collocation Sort|Flash cards|Hot seat|Mystery Word)(?: \((sentences [\d–-]+)\))?/.exec(p.d) || []);
   return g[1] && !out.includes(g[1]) ? `${out.replace(/ …$/, '')} → ${g[1]}${g[2] ? ` (${g[2]})` : ''}` : out;
 }
-function spNeeds(x){
-  const txt = x.plan.map(p=>p.s + ' ' + p.d).join(' '), out = dpKindsOf(x.plan).map(k=>'🖨 ' + DP_KINDS[k].replace(' + key', ''));
-  if (/\blaptops?\b|Extra Practice app, Module/i.test(txt)) out.push('💻 Laptops');
+function spNeeds(x, key){
+  const lap = LHLap.has(x.id, key), txt = x.plan.map(p=>p.s + ' ' + p.d).join(' '), out = lap ? ['💻 Laptops (nothing to print)'] : dpKindsOf(x.plan).map(k=>'🖨 ' + DP_KINDS[k].replace(' + key', ''));
+  if (!lap && /\blaptops?\b|Extra Practice app, Module/i.test(txt)) out.push('💻 Laptops');
   if (x.plan.some(p=>/^Listening/i.test(p.s) || /\blisten(?:,| and| again)/i.test(p.d))) out.push('🔊 Book audio');
   return out;
 }
@@ -7661,7 +7664,7 @@ function spHTML(g, r){
   if (x===undefined) return '<p class="hint">Loading the plan…</p>';
   if (!x || !x.plan){ const items = tmItemsOf(g, r.lesson); return items.length ? `<ul class="tm-items">${items.map(it=>tmItemLi(g, r.lesson, it)).join('')}</ul>` : '<p class="hint">No plan on this lesson yet.</p>'; }
   const ln = tmLinkOf(r.lesson), ks = ((window.EXTRA_KEYS||{})[ln.key]||{})[x.id] || [], kw = (x.words||[]).filter(w=>ks.includes(w.e)), words = (kw.length >= 5 ? kw : x.kind==='review' ? [] : (x.words||[])).map(w=>w.e.replace(/\s*\((?:n|v|adj)\.\)/g, ''));
-  const need = spNeeds(x); let at = 0;
+  const need = spNeeds(x, ln.key); let at = 0;
   const aim = x.topic ? spCut(x.topic.replace(/\s*\([^()]{18,}\)/g, '').split(/(?<=[a-z)”"]{2}\.)\s+(?=[A-Z])/)[0].replace(/\.$/, ''), 170) : '';
   return `<div class="sp">${aim ? `<p>🎯 ${esc(aim)}</p>` : ''}
     <ol>${x.plan.map(p=>{ const a = at; at += +p.t || 0; return `<li><span class="mn">${a}–${at}′</span><span><b>${esc(p.s)}</b>${p.b ? ` <small>📖 ${esc(p.b)}</small>` : ''}${p.o ? ' <small title="Can be dropped when time is short">⏭</small>' : ''}<br>${esc(spText(p))}</span></li>`; }).join('')}</ol>
@@ -7691,6 +7694,7 @@ function tdLessonHTML(g, row){
       ${tmMoreHTML(g, row, st)}</div>
     ${window.LHMonthly ? LHMonthly.plannerStrip(g, row) : ''}
     ${tmLeftHTML(g, row, st)}${tmHwHTML(g, row, st)}
+    ${(ln=>ln && LHLap.has(ln.id, ln.key) ? `<div class="td-lap">💻 On the laptops, nothing to print <button type="button" class="btn btn-outline btn-sm" data-lap="open" data-g="${g.id}" data-l="${esc(ln.id)}">📊 Results and exit tickets</button>${(u=>u ? `<a class="btn btn-outline btn-sm" href="${esc(u)}" target="_blank" rel="noopener">👀 Student view</a>` : '')(LHLapHub.link(g.cls, true))}</div>` : '')(tmLinkOf(row.lesson))}
     ${spFold(g, row, (x=>x && x.g.id===g.id && x.r.lesson.id===row.lesson.id)(tdNextLesson(s.date)))}
   </article>`;
 }
@@ -9059,7 +9063,7 @@ function classPagePayload(c){
           ...(b.files||[]).filter(f=>f.url).map(f=>({t:f.name, u:f.url, k:f.kind}))],
     extra: bk && !px.practice ? {t:bk.title, u:`${key}/vocabulary.html`} : null,
     sections: order.filter(f=>groups[f]).map(f=>({k:f, label:sk(f).label, emoji:sk(f).emoji, items:groups[f]})),
-    route: cpRoute(c.id), exams: window.LHMonthly ? LHMonthly.scopeFor(c.id) : [], weekly: window.LHMonthly && LHMonthly.weeklyFor ? LHMonthly.weeklyFor(c.id) : null};
+    route: cpRoute(c.id), laptops: TM ? LHLapHub.days(c.id) : ((cpOf(c.id)||{}).payload||{}).laptops || [], exams: window.LHMonthly ? LHMonthly.scopeFor(c.id) : [], weekly: window.LHMonthly && LHMonthly.weeklyFor ? LHMonthly.weeklyFor(c.id) : null};
 }
 const cpOf = cid => (data.classPages||[]).find(x=>x.class_id===cid);
 const cpLink = code => appBase() ? appBase() + '#c=' + code + '&u=' + projectRef() : '';
@@ -9108,6 +9112,7 @@ async function startClassPage(code){
   /* order: the last lesson's homework and the next lesson → tests → coursebook & Extra Practice → route and the other apps folded */
   box.innerHTML = `<div class="cp-page">
     <h2>${esc(d.emoji||'')} ${esc(d.title||'')}</h2><p class="hint">${esc(d.level||'')} · Bookmark this page – everything for our English lessons is here.</p>
+    ${(L=>L.length && today() <= tmAddDays(L[L.length-1].d, 7) ? `<section class="cp-sec cp-lap"><a class="btn btn-primary" href="today/#c=${esc(code)}&u=${esc(projectRef())}">💻 Today’s lesson ➜</a><span>Worksheets, speaking cards and exit tickets for your laptop</span></section>` : '')(d.laptops||[])}
     ${last || R0.now ? `<section class="cp-sec cp-route cp-now"><h3>📌 Now</h3><div class="cp-steps">
       ${last ? `<div class="cp-step done"><span class="cp-tag">Last lesson</span><b>${esc(last.t)}</b><small>${esc(fmtDate(last.d))}</small>${lnk(last)}${(last.hw||[]).length ? `<span class="cp-hw">📒 Homework – Workbook: ${esc(wbT(last))}</span>` : ''}</div>` : ''}
       ${R0.now ? `<div class="cp-step now"><span class="cp-tag">▶ Next lesson</span><b>${esc(R0.now.t)}</b><small>${esc(fmtDate(R0.now.d))}</small>${lnk(R0.now)}</div>` : ''}</div></section>` : ''}
@@ -9717,6 +9722,9 @@ addEventListener('resize', scheduleSeries);
 <script src="vendor/jsqr.js"></script>
 <script src="shared/sheet-scanner.js"></script>
 <script src="shared/paper-tests.js"></script>
+<script src="shared/english-meanings.js"></script>
+<script src="shared/lesson-laptops.js"></script>
+<script src="shared/lesson-laptops-hub.js"></script>
 <script src="shared/lesson-mode.js"></script>
 <script src="shared/paper-results.js"></script>
 <script src="shared/paper-monthly.js"></script>
